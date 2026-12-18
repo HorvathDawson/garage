@@ -4,6 +4,11 @@
   "name": "garage",
   "main": "worker/index.js",
   "compatibility_date": "2025-09-27",
+  // workers.dev and preview URLs are on so pull requests get a preview
+  // (see .github/workflows/build.yml); the real site is reached through the
+  // portfolio's service binding.
+  "workers_dev": true,
+  "preview_urls": true,
   "observability": {
     "enabled": true
   },

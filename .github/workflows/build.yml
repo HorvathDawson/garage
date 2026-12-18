@@ -1,0 +1,69 @@
+# On every pull request and push: build the garage (constants and roadmap
+# checks, type-check, Vite build).
+# On a pull request from this repo: upload a preview version of the Worker and
+#   comment its URL, so changes can be checked before they merge.
+# On main: deploy to Cloudflare (dawsonhorvath.com/garage/).
+# Cloudflare steps run once the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+# secrets exist. Room for later jobs, e.g. building the A40 dash firmware.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      - name: Deploy to Cloudflare
+        if: github.ref == 'refs/heads/main' && env.CF_TOKEN != ''
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.76.0"
+          command: deploy
+
+      # Fork PRs get no secrets, so CF_TOKEN is empty there and this is skipped.
+      - name: Upload a preview version
+        id: preview
+        if: github.event_name == 'pull_request' && env.CF_TOKEN != ''
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.76.0"
+          command: versions upload --preview-alias pr-${{ github.event.number }} --message "PR #${{ github.event.number }} ${{ github.event.pull_request.head.sha }}"
+
+      - name: Comment the preview URL
+        if: steps.preview.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTPUT: ${{ steps.preview.outputs.command-output }}
+          PR: ${{ github.event.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          url=$(printf '%s\n' "$OUTPUT" | grep -oE 'https://pr-[A-Za-z0-9-]+\.[A-Za-z0-9.-]+\.workers\.dev' | head -n1)
+          if [ -z "$url" ]; then echo "No preview alias URL in the wrangler output"; exit 0; fi
+          body="Preview of ${SHA:0:7}: ${url}/garage/"
+          echo "$body" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$body" --edit-last 2>/dev/null \
+            || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$body"

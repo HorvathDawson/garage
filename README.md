@@ -54,6 +54,15 @@ dawsonhorvath.com.
 
 ## Deploying
 
-Connect this repo to Cloudflare Workers Builds with the build command `npm run build` and the
-deploy command `npx wrangler deploy`. The Worker must be named `garage`, because the portfolio
-site's service binding refers to it by that name.
+GitHub Actions builds every push and pull request (`.github/workflows/build.yml`), the same
+way the [papr](https://github.com/HorvathDawson/papr) repo does, so later jobs (such as
+building the A40 dash firmware) can sit beside the site build.
+
+- **main** deploys the `garage` Worker. The name matters: the portfolio site's service
+  binding refers to it.
+- **Pull requests** upload a preview version and comment its URL
+  (`https://pr-<number>-garage.<account>.workers.dev/garage/`).
+
+Both need two repository secrets: `CLOUDFLARE_API_TOKEN` (a token with Workers edit access)
+and `CLOUDFLARE_ACCOUNT_ID`. Until they exist the workflow only builds. The first deploy
+from main creates the Worker; previews work after that.
