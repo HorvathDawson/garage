@@ -108,37 +108,37 @@ The front-view four-bar is set by four points: LCA pivot, UCA pivot, LBJ and UBJ
 ## Donor reference visuals
 
 <figure style="margin:1rem 0">
-  <img src="/assets/projects/a40-austin/blog/reference/lower-control-arm.png" alt="Miata NA lower control arm photo" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
+  <img src="/garage/assets/projects/a40-austin/blog/reference/lower-control-arm.png" alt="Miata NA lower control arm photo" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
   <figcaption>Lower control arm (LCA) - donor photo. Both inner pivots are {{lca_pivot_miata}} from car CL. BJ is 25 mm forward of the front pivot; rear pivot is 322.5 mm rearward of the front pivot. Coilover lower mount and ARB end-link visible along the rear blade.</figcaption>
 </figure>
 
 <figure style="margin:1rem 0">
-  <img src="/assets/projects/a40-austin/blog/plots/lca_plan.png" alt="LCA plan view schematic" style="width:100%" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/lca_plan.png" alt="LCA plan view schematic" style="width:100%" />
   <figcaption>LCA plan view (top-down). BJ at origin (0, 0); +x outboard, +y forward. Both inner pivots are 336.25 mm inboard of the BJ. BJ is 25 mm forward of the front pivot; rear pivot is 347.5 mm aft of BJ. Fore-aft span = 322.5 mm. Coilover mount {{lca_coilover_lever}} outboard of the pivot line, 25 mm forward of the BJ. ARB end-link 185 mm outboard of the pivot line, 35 mm forward of the BJ.</figcaption>
 </figure>
 
 <figure style="margin:1rem 0">
-  <img src="/assets/projects/a40-austin/blog/reference/upper-control-arm.png" alt="Miata NA upper control arm photo" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
+  <img src="/garage/assets/projects/a40-austin/blog/reference/upper-control-arm.png" alt="Miata NA upper control arm photo" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
   <figcaption>Upper control arm (UCA) - donor photo. Symmetric arm: BJ midway between the two inner pivots, +/-110 mm along the bushing axis (220 mm c-to-c). Lateral arm length 250 mm (UBJ to inner pivot line). UCA pivot line sits {{uca_lca_offset}} outboard of the LCA pivot line ({{uca_pivot_miata:raw:0}} vs {{lca_pivot_miata}} from CL).</figcaption>
 </figure>
 
 <figure style="margin:1rem 0">
-  <img src="/assets/projects/a40-austin/blog/plots/uca_plan.png" alt="UCA plan view schematic" style="width:100%" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/uca_plan.png" alt="UCA plan view schematic" style="width:100%" />
   <figcaption>UCA plan view (top-down). BJ at origin, +x outboard, +y forward. Symmetric arm: both pivots 110 mm either side of the pivot-line midpoint, along the bushing axis (220 mm c-to-c), 57 mm bushings drawn along that axis. Lateral arm length (UBJ -> pivot-line midpoint) = 250 mm; the UCA pivot line sits {{uca_lca_offset}} outboard of the LCA pivot line. The axis is drawn at its plan cant, {{uca_plan_cant}} (front pivot {{uca_cant_offset}} outboard of the rear; dotted line = parallel to the CL), so the pivots sit +124 mm and −96 mm fore-aft of the BJ. The cant is inferred from the scanned UBJ position and the symmetric arm, not measured directly (see the [narrowing analysis](./narrowing-analysis#scanned-donor-geometry-what-it-changes)). The axis is also tilted ~3.5° front-high in side view.</figcaption>
 </figure>
 
 <figure style="margin:1rem 0">
-  <img src="/assets/projects/a40-austin/blog/reference/miata-spindle.jpg" alt="Miata NA front spindle and knuckle photo" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
+  <img src="/garage/assets/projects/a40-austin/blog/reference/miata-spindle.jpg" alt="Miata NA front spindle and knuckle photo" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
   <figcaption>Front spindle (knuckle) - donor photo. The casting fixes KPI and the ball-joint positions relative to the hub, so narrowing does not change them. Scrub and trail still change with tyre height and wheel ET (see the narrowing analysis).</figcaption>
 </figure>
 
 <figure class="wide" style="margin:1rem 0">
-  <img src="/assets/projects/a40-austin/blog/plots/knuckle_3view.png" alt="Knuckle 3-view schematic - front, side, and plan views" style="width:100%" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/knuckle_3view.png" alt="Knuckle 3-view schematic - front, side, and plan views" style="width:100%" />
   <figcaption>Knuckle 3-view (scanned). Front: kingpin axis, LBJ at -86 mm below hub, UBJ at +137.75 mm above hub, KPI ~= {{kpi:raw}} deg. Side: UBJ is 14.15 mm rearward of LBJ -> caster ~= {{caster:raw}} deg. Plan: lateral KPI spread (UBJ 47.75 mm more inboard than LBJ). The green steering-arm point is the forum-CAD estimate, not scanned.</figcaption>
 </figure>
 
 <figure class="wide" style="margin:1rem 0">
-  <img src="/assets/projects/a40-austin/blog/plots/pickups_3view.png" alt="Pickup point 3-view schematic - front, plan, and side views stacked vertically" style="width:100%" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/pickups_3view.png" alt="Pickup point 3-view schematic - front, plan, and side views stacked vertically" style="width:100%" />
   <figcaption>Donor (stock) inner pivot positions - front, plan, and side views. Gold squares = LCA inner pivots, blue triangles = UCA inner pivots. Lateral from car CL / fore-aft from LCA front pivot / height from LCA pivot. The A40 build moves every lateral value {{front_narrowing}} inboard (LCA {{lca_pivot:raw}}, UCA {{uca_pivot:0}}); heights and fore-aft are unchanged. The plan view draws the UCA bushing axis at its {{uca_plan_cant}} plan cant (front pivot outboard); the front view shows the pivot-line midpoint.</figcaption>
 </figure>
 
@@ -147,11 +147,11 @@ The front-view four-bar is set by four points: LCA pivot, UCA pivot, LBJ and UBJ
 The two scans below are the published Miata reference drawings (factory documentation, photographed). They were the source of the forum-CAD estimates. Where the scan disagrees, the scan wins (Forum CAD vs Value columns in the tables above).
 
 <figure class="wide" style="margin:1rem 0">
-  <img src="/assets/projects/a40-austin/blog/reference/arms-p0.png" alt="Miata front control arm key dimensions technical drawing" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
+  <img src="/garage/assets/projects/a40-austin/blog/reference/arms-p0.png" alt="Miata front control arm key dimensions technical drawing" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
   <figcaption>frontcontrolarms.pdf - Miata NA front control arm key dimensions. Published reference.</figcaption>
 </figure>
 
 <figure class="wide" style="margin:1rem 0">
-  <img src="/assets/projects/a40-austin/blog/reference/pickups-p0.png" alt="Miata front suspension pickup points technical drawing" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
+  <img src="/garage/assets/projects/a40-austin/blog/reference/pickups-p0.png" alt="Miata front suspension pickup points technical drawing" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
   <figcaption>frontcontrolpickups.pdf - Miata NA front suspension pickup point reference. Published reference, but the donor subframe scan disagreed materially with the UCA pickup positions and the LCA inner-pivot lateral shown here. Treat this drawing as illustrative; the scanned coordinates in the Numbers table override it.</figcaption>
 </figure>

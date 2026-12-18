@@ -75,14 +75,14 @@ Both gearbox options have an overdrive top gear (CD009 6th, Z32 5th), so {{final
 The engine and gearbox sit **{{engine_angle}} down at the rear** (tail-down). The diff pinion is set parallel, {{pinion_angle}} nose-up. The shaft drops {{shaft_drop}} over its {{shaft_length}} length, so it runs at {{shaft_angle}} and each U-joint sees {{shaft_angle:raw}} − {{engine_angle:raw:1}} = **{{ujoint_front}}**. The angles are equal and opposite, in the same plane and non-zero, which cancels the speed fluctuation. Because the diff is chassis-mounted, these angles stay the same through suspension travel.
 
 <figure class="wide" style="margin:1rem 0">
-  <img src="/assets/projects/a40-austin/blog/plots/driveshaft_angles.png" alt="Driveshaft angle layout side view showing transmission, driveshaft, and pinion angles with U-joint operating angles" style="width:100%" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/driveshaft_angles.png" alt="Driveshaft angle layout side view showing transmission, driveshaft, and pinion angles with U-joint operating angles" style="width:100%" />
   <figcaption>Driveshaft side view: gearbox output {{engine_angle}} tail-down, shaft {{shaft_angle}} down to the rear ({{shaft_drop}} drop over {{shaft_length}} centre to centre), RX-8 pinion {{pinion_angle}} nose-up, parallel to the gearbox. Both U-joints run at {{ujoint_front}}. The diff is chassis-mounted, so this holds through suspension travel.</figcaption>
 </figure>
 
 U-joint life is roughly inversely proportional to operating angle (manufacturers rate it at 3° and 3000 rpm), so {{ujoint_front}} is in the long-life range. Phase the yokes in line.
 
 <figure class="wide" style="margin:1rem 0">
-  <img src="/assets/projects/a40-austin/blog/plots/ujoint_life.png" alt="U-joint life expectancy vs operating angle chart" style="width:100%" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/ujoint_life.png" alt="U-joint life expectancy vs operating angle chart" style="width:100%" />
   <figcaption>U-joint life vs operating angle at rated load and 3000 rpm (life ∝ 1/angle, 5000 h at the 3° rating). The build's {{ujoint_front}} joints sit at ~6240 h, in the ideal 1–3° band; doubling to 6° would halve life to 2500 h.</figcaption>
 </figure>
 

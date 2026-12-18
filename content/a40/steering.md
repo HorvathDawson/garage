@@ -87,7 +87,7 @@ The usual route keeps the toothed section of the bar untouched:
 Machining a new bar from billet is the fallback if the stock bar cannot be shortened cleanly; it is not the default.
 
 <figure>
-  <img src="/assets/projects/a40-austin/blog/plots/rack_narrowing.png" alt="Rack narrowing required vs front track width with difficulty zones" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/rack_narrowing.png" alt="Rack narrowing required vs front track width with difficulty zones" />
   <figcaption>Rack narrowing vs front track ({{front_track_miata}} donor baseline), with difficulty zones from LocostUSA builder data. The build (~{{front_track_nominal}} track, tyres {{tyre_outer_front}} outer-to-outer, +{{tyre_poke}}/side) needs {{rack_narrowing}} ({{rack_narrowing_in}}), in the moderate zone. Pulling the tyres in to 1400 mm would need 225 mm; matching the stock A40's {{a40_stock_outer}} would need 260 mm, past the practical limit.</figcaption>
 </figure>
 
@@ -102,7 +102,7 @@ In the approximate model the excess is about {{ackermann_excess_15:1}} at 15° o
 The plot uses a **virtual-wheelbase approximation**, not a real linkage solve. Once the steering arm is scanned (it is still an estimate in [donor geometry dimensions](./donor-geometry-dimensions)), solve the actual rack/tie-rod/arm linkage in SA V2 at the chosen rack position and re-check this before committing to the rack mount.
 
 <figure class="wide">
-  <img src="/assets/projects/a40-austin/blog/plots/ackermann.png" alt="Ackermann error vs steering angle with driving scenarios and turn radii" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/ackermann.png" alt="Ackermann error vs steering angle with driving scenarios and turn radii" />
   <figcaption>Stock Miata knuckle arms ({{ackermann_knuckle}}) on the A40 (track ~{{front_track_nominal}}, wheelbase {{wheelbase}}), approximate virtual-wheelbase model. Top: excess Ackermann vs steering lock, with driving scenarios and turn radii. Excess is {{ackermann_excess_15}} at 15°, {{ackermann_excess_20}} at 20° and {{ackermann_excess_25}} at 25° (parking-speed lock). Bottom: the 15° and 20° values against tyre pressure, bushing compliance, driver input and the ~4° tyre slip angle at {{lateral_accel}}. A linkage solve with the scanned steering arm is still needed.</figcaption>
 </figure>
 

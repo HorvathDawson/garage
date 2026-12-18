@@ -9,15 +9,15 @@ tags: [frame, fabrication, jig]
 
 Built a jig to hold the frame square and flat while it's welded: an I-beam base with two parallel rails running the length of the frame, tied together by three cross members. If the jig is off, the frame is off, and so is everything that bolts to it.
 
-![Frame jig layout](/assets/projects/a40-austin/blog/frame-jig-1.jpg)
+![Frame jig layout](/garage/assets/projects/a40-austin/blog/frame-jig-1.jpg)
 
-![Frame jig detail](/assets/projects/a40-austin/blog/frame-jig-2.jpg)
+![Frame jig detail](/garage/assets/projects/a40-austin/blog/frame-jig-2.jpg)
 
 Tacked the cross members first, levelled and checked everything with several bubble levels, then welded it out.
 
-![Frame jig welded](/assets/projects/a40-austin/blog/frame-jig-3.jpg)
+![Frame jig welded](/garage/assets/projects/a40-austin/blog/frame-jig-3.jpg)
 
-![Completed frame jig](/assets/projects/a40-austin/blog/frame-jig-4.jpg)
+![Completed frame jig](/garage/assets/projects/a40-austin/blog/frame-jig-4.jpg)
 
 ## Checks before the frame goes on
 

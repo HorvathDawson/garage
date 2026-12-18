@@ -81,14 +81,14 @@ A plain `>` blockquote (no marker) stays a quote.
 An image alone in its paragraph becomes a numbered figure. The title (in quotes) is the caption:
 
 ```markdown
-![Driveshaft side view](/assets/projects/a40-austin/blog/plots/driveshaft_angles.png "Driveshaft side view: gearbox output 3° tail-down.")
+![Driveshaft side view](/garage/assets/projects/a40-austin/blog/plots/driveshaft_angles.png "Driveshaft side view: gearbox output 3° tail-down.")
 ```
 
 HTML figures still work and are numbered the same way; `class="wide"` lets a figure use the full column:
 
 ```html
 <figure class="wide">
-  <img src="/assets/…/plot.png" alt="What the plot shows" />
+  <img src="/garage/assets/…/plot.png" alt="What the plot shows" />
   <figcaption>Caption text.</figcaption>
 </figure>
 ```
@@ -140,7 +140,7 @@ Link to another post with a relative path: `[geometry reference](./geometry-desi
   "status": "in-progress",
   "accent": "#4978f4",
   "order": 1,
-  "art": { "outline": "/assets/garage/<id>/outline.svg", "colored": "/assets/garage/<id>/colored.svg", "width": 1279, "height": 873 },
+  "art": { "outline": "/garage/assets/garage/<id>/outline.svg", "colored": "/garage/assets/garage/<id>/colored.svg", "width": 1279, "height": 873 },
   "roadmap": false
 }
 ```

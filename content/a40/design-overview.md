@@ -51,6 +51,6 @@ The integration view: one line per system, then the clearance problems I have to
 
 ### Downpipe routing
 
-![SR20DET assembly with forward top-mount turbo and downpipe routing down the driver side between cylinders 3 and 4](/assets/projects/a40-austin/blog/reference/sr20-downpipe-routing.png)
+![SR20DET assembly with forward top-mount turbo and downpipe routing down the driver side between cylinders 3 and 4](/garage/assets/projects/a40-austin/blog/reference/sr20-downpipe-routing.png)
 
 Forward top-mount manifold, turbo high and ahead of the head. The downpipe drops on the driver side between cylinders 3 and 4, runs under the pedal box and along the driver-side frame rail to a single rear exit. The path clears every crossmember, so none need relief notches.

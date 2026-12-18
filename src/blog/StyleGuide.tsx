@@ -74,7 +74,7 @@ shaft_drop:
 
 $$\\theta_{UJ} = \\arctan\\left(\\frac{\\Delta z}{L}\\right) - \\theta_{gb}$$
 
-![Driveshaft angle layout](/assets/projects/a40-austin/blog/plots/driveshaft_angles.png "Driveshaft side view (a figure from Markdown image syntax with a title).")
+![Driveshaft angle layout](/garage/assets/projects/a40-austin/blog/plots/driveshaft_angles.png "Driveshaft side view (a figure from Markdown image syntax with a title).")
 
 ### A third-level heading
 

@@ -1,0 +1,59 @@
+# The Garage
+
+Build and maintenance logs for Dawson Horvath's cars, published at
+**[dawsonhorvath.com/garage](https://dawsonhorvath.com/garage)**:
+
+- **[Austin A40 Devon](https://dawsonhorvath.com/garage/a40)**: an ongoing restomod of a 1950
+  Austin A40 on a custom ladder frame with narrowed Miata suspension and an SR20DET. Design
+  sheets, a build constants file shared by the posts and the geometry scripts, and a roadmap.
+- **[Autozam AZ-1](https://dawsonhorvath.com/garage/autozam)**: maintenance and mods log for a
+  mid-engine kei car.
+
+The garage used to live in the
+[portfolio-website](https://github.com/HorvathDawson/portfolio-website) repo; its history came
+along with it.
+
+## How it's served
+
+The garage is its own Cloudflare Worker, named `garage`. The portfolio site's Worker forwards
+`/garage` and `/garage/*` to it over a service binding, the same way it forwards
+`/resume-generator/*` and `/papr/*`. Old `/a40/*` links are redirected by the portfolio site.
+
+- `vite.config.ts` builds everything under `/garage/` into `dist/garage/`, so bundles and
+  `public/` files are served at `/garage/assets/…` and never clash with the portfolio's
+  `/assets/`.
+- `worker/index.js` serves the built files and answers every other `/garage/…` page with the
+  app, whose router picks the car, post or roadmap.
+- The build also writes `/garage/sitemap.xml`; the portfolio's `robots.txt` lists it.
+
+## Running it locally
+
+```sh
+npm install
+npm run dev      # dev server; open http://localhost:5173/garage/
+npm run build    # checks constants and the roadmap, type-checks, builds to dist/garage/
+npm run lint
+npm run preview  # build, then serve through the Worker (wrangler dev)
+```
+
+The links back to the portfolio (`← Portfolio`) go to `/`, which only exists on
+dawsonhorvath.com.
+
+## Where things are
+
+- `content/<car>/`: each car's `car.json` and its posts. See [content/README.md](content/README.md)
+  for how to write a post.
+- `content/a40/constants.yaml`: the A40's build numbers. `scripts/a40_constants.py` turns them
+  into `src/blog/a40-constants.generated.json`; `npm run build` refuses to build if that file is
+  stale or a post uses a constant that doesn't exist.
+- `scripts/`: the A40 geometry and plotting scripts (Python) and the build checks.
+- `src/blog/`: the garage app (selector, logs, roadmap). `src/components/`, `src/utils/` and
+  `src/data/site.ts` are small pieces copied from the portfolio site.
+- `public/assets/`: car art, post images and plots, served at `/garage/assets/`.
+- `tickets/`: Markdown work tickets (A40, GAR, FUT); see [tickets/README.md](tickets/README.md).
+
+## Deploying
+
+Connect this repo to Cloudflare Workers Builds with the build command `npm run build` and the
+deploy command `npx wrangler deploy`. The Worker must be named `garage`, because the portfolio
+site's service binding refers to it by that name.

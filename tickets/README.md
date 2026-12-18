@@ -1,6 +1,6 @@
 # Tickets
 
-Markdown tickets for the garage blog (A40 build log, Autozam log). One file per ticket: `A40-NNN-…` for A40 content, `GAR-NNN-…` for the garage site itself. Not published to the site (the site only reads `content/`).
+Markdown tickets for the garage blog (A40 build log, Autozam log). One file per ticket: `A40-NNN-…` for A40 content, `GAR-NNN-…` for the garage site itself. Not published to the site (the site only reads `content/`). These tickets moved here from the portfolio-website repo with the garage; paths in older tickets (for example `public/assets/...` URLs) describe the old layout, where the garage lived at the root of the portfolio site.
 
 ## Workflow
 

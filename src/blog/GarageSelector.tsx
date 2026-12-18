@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { GarageScene } from './GarageScene';
 import { returningCar } from './garageSceneTransition';
 import { GARAGE_PATH, carPath, cars, type Car } from './cars';
 import { postsFor } from './postIndex';
 import { kindLabel } from './format';
 import { usePageMeta } from '../utils/usePageMeta';
+import { HOME_URL } from '../data/site';
 import './styles/garage.css';
 import './styles/selector.css';
 
@@ -29,7 +30,7 @@ export const GarageSelector: React.FC = () => {
   return (
     <div className="garage garage-select">
       <header className="garage-select-head">
-        <Link to="/" className="back-link">&larr; Portfolio</Link>
+        <a href={HOME_URL} className="back-link">&larr; Portfolio</a>
         {/* The scene draws its own neon sign; the heading stays for screen readers. */}
         <h1 className="sr-only">The Garage</h1>
         <p className="garage-select-lede">Build logs and maintenance logs. Pick a bay.</p>

@@ -68,14 +68,14 @@ The taller tyre is not a few-mm effect: on the custom frame the pickups move up 
 | Jacking ratio $h_{RC}/(T/2)$ | {{jacking_pct_miata}} | {{jacking_pct}} (≈{{jacking_force_front:r10}} front axle at {{lateral_accel}}) |
 
 <figure class="wide">
-  <img src="/assets/projects/a40-austin/blog/plots/rc_combined.png" alt="Front view roll centre construction, stock Miata vs A40 build" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/rc_combined.png" alt="Front view roll centre construction, stock Miata vs A40 build" />
   <figcaption>Front-view RC construction: stock Miata ({{front_track_miata}}, {{tyre_size_miata}} ET{{et_miata:raw}}) vs the A40 build ({{front_track}}, {{tyre_size}} ET{{wheel_et:raw}}). The IC sits past the centreline on the far side for both.</figcaption>
 </figure>
 
 **Migration.** Sweeping body heave and roll across the full wheel travel ({{travel_bump:raw}}/{{travel_droop}}), the A40 RC stays within ±69 mm laterally (Miata ±203 mm) and 41-286 mm vertically (Miata 38-321 mm). The longer swing arm relative to the half-track makes the A40 behave more like a long swing axle: steadier balance through curbs and asymmetric inputs.
 
 <figure class="wide">
-  <img src="/assets/projects/a40-austin/blog/plots/rc_migration_a40.png" alt="RC migration cloud for the A40 build across the heave and roll envelope" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/rc_migration_a40.png" alt="RC migration cloud for the A40 build across the heave and roll envelope" />
   <figcaption>A40 RC migration. Each dot is one admissible (heave, roll) body pose with both wheels inside the travel limits; markers show the extreme cases. The donor equivalent (rc_migration_miata.png) spreads three times wider laterally.</figcaption>
 </figure>
 
@@ -106,7 +106,7 @@ $h_{RA}$ is the roll-axis height under the CG: front RC + {{rear_weight_fraction
 CG uncertainty matters as much as the rear RC: at {{cg_height_low:raw}} / {{cg_height_high}}, springs-only roll is {{roll_springs_cg_low}} / {{roll_springs_cg_high}} and the ARB need for {{roll_target_nom}} is {{arb_add_cg_low:raw}} / {{arb_add_cg_high}}.
 
 <figure>
-  <img src="/assets/projects/a40-austin/blog/plots/roll_vs_cg.png" alt="Body roll at {{lateral_accel}} vs CG height for springs only and added ARB stiffness" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/roll_vs_cg.png" alt="Body roll at {{lateral_accel}} vs CG height for springs only and added ARB stiffness" />
   <figcaption>Roll at {{lateral_accel}} vs CG height. Lines at rear RC {{rear_rc_nom}}, bands span rear RC {{rear_rc_lo:raw}}-{{rear_rc_hi}}. About {{arb_add_rc_nom_nom:0}} of bar stiffness puts the estimated CG at {{roll_target_nom}}.</figcaption>
 </figure>
 
@@ -140,14 +140,14 @@ $$MR = \frac{{{lca_coilover_lever:raw}} \cdot \sin\alpha}{{{mr_lever:raw}}}, \qq
 Front wheel rate {{kw_front}} ({{ride_freq_front}} on a {{corner_mass_front}} corner) → **spring ≈ {{spring_front:0}} (~{{spring_front_lbin:r10}})** at MR {{front_mr:2}}. Specify springs as wheel rates; the conversion is the only place MR enters. A ±15 mm wheel-offset change moves MR by about 1%.
 
 <figure>
-  <img src="/assets/projects/a40-austin/blog/plots/motion_ratio_vs_angle.png" alt="Front motion ratio vs shock angle, four-bar based, with the old LCA-pivot value for reference" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/motion_ratio_vs_angle.png" alt="Front motion ratio vs shock angle, four-bar based, with the old LCA-pivot value for reference" />
   <figcaption>MR at ride height vs shock angle at the lower mount, from the four-bar. Dotted: the old LCA-pivot lever (wrong). Pick the shock-tower position inside the 65-85° band.</figcaption>
 </figure>
 
 **Travel.** With a 5" ({{shock_stroke}}) stroke and {{shock_bump_fraction}} of it in bump at ride height (assumed, about the stock Miata split), the wheel gets **{{travel_bump}} bump / {{travel_droop}} droop**. Keeping the stock Miata wheel travel (70-75 mm bump, 85-90 mm droop) instead needs about {{stroke_for_stock_travel_lo:raw}}-{{stroke_for_stock_travel_hi}} of stroke at MR {{front_mr:2}}. MR stays within {{front_mr_travel_lo}}-{{front_mr_travel_hi}} across the travel at {{shock_angle}}.
 
 <figure>
-  <img src="/assets/projects/a40-austin/blog/plots/motion_ratio.png" alt="Front motion ratio through wheel travel for three shock angles" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/motion_ratio.png" alt="Front motion ratio through wheel travel for three shock angles" />
   <figcaption>MR through travel for 70°, 80° and 90° shocks ({{shock_length_ride}} eye-to-eye at ride assumed). At 80° it is nearly constant; travel limits come from the {{shock_stroke}} stroke.</figcaption>
 </figure>
 

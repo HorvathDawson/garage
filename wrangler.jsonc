@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The portfolio site's service binding refers to this Worker by name.
+  "name": "garage",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-27",
+  "observability": {
+    "enabled": true
+  },
+  // vite.config.ts nests the build under garage/ so asset paths match the
+  // public URL, dawsonhorvath.com/garage/. Unknown paths reach the Worker,
+  // which answers page routes with the app (see worker/index.js).
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  }
+}

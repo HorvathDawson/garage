@@ -11,8 +11,8 @@
   "accent": "#4978f4",
   "order": 1,
   "art": {
-    "outline": "/assets/garage/autozam/outline.svg",
-    "colored": "/assets/garage/autozam/colored.svg",
+    "outline": "/garage/assets/garage/autozam/outline.svg",
+    "colored": "/garage/assets/garage/autozam/colored.svg",
     "width": 1279,
     "height": 873
   },

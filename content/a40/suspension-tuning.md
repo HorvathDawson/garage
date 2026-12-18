@@ -48,7 +48,7 @@ To measure instead: corner-weigh the car, then subtract the unsprung mass of a w
 1 lb/in = 0.175 N/mm.
 
 <figure>
-  <img src="/assets/projects/a40-austin/blog/plots/ride_frequency.png" alt="Ride frequency vs spring rate for different corner masses" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/ride_frequency.png" alt="Ride frequency vs spring rate for different corner masses" />
   <figcaption>Ride frequency vs <em>wheel</em> rate for the {{corner_mass_front}} front and {{corner_mass_rear}} rear sprung corners (dotted: corner mass ±10%). Shaded: {{ride_freq_front_lo:raw}}–{{ride_freq_front_hi}} street band. Markers: front {{kw_front}} at {{ride_freq_front}} (spring {{spring_front}} at MR {{front_mr}}), rear {{kw_rear}} at {{ride_freq_rear}} (spring {{spring_rear_lo:raw:0}} / {{spring_rear_mid:raw:0}} / {{spring_rear_hi:0}} at MR {{rear_mr_lo}} / {{rear_mr_mid}} / {{rear_mr_hi}}).</figcaption>
 </figure>
 
@@ -61,7 +61,7 @@ To measure instead: corner-weigh the car, then subtract the unsprung mass of a w
 Bar stiffness scales with diameter⁴. Use solid bar. As a scale, a front bar alone gives 22 mm → {{bar_k_22:raw}}, 25 mm → {{bar_k_25}}; this is indicative only, because the {{bar_ir}} installation ratio is back-calculated, not measured. Stock Miata front bars run ~19–22 mm depending on trim (verify for the donor). Expect ~22–25 mm front plus a rear bar, finalised once the rear RC and CG are known.
 
 <figure>
-  <img src="/assets/projects/a40-austin/blog/plots/arb_sizing.png" alt="Required total roll stiffness vs target roll angle with ARB diameter lines" />
+  <img src="/garage/assets/projects/a40-austin/blog/plots/arb_sizing.png" alt="Required total roll stiffness vs target roll angle with ARB diameter lines" />
   <figcaption>ARB stiffness to add on top of the {{roll_stiffness_total}} from the springs (front + rear) vs target roll at {{lateral_accel}}. White: CG {{cg_height}}, rear RC {{rear_rc_nom}} ({{arb_add_rc_nom_lo:raw:0}} / {{arb_add_rc_nom_nom:raw:0}} / {{arb_add_rc_nom_hi:0}} at {{roll_target_lo:raw}} / {{roll_target_nom:raw}} / {{roll_target_hi}}); band: rear RC {{rear_rc_lo:raw}}–{{rear_rc_hi}}; dotted / dashed: CG {{cg_height_low:raw}} / {{cg_height_high}}. Horizontal lines: a 19–28 mm front bar alone at the assumed {{bar_ir}} installation ratio; where one crosses the curve gives the resulting roll.</figcaption>
 </figure>
 
