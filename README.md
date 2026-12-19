@@ -63,6 +63,6 @@ building the A40 dash firmware) can sit beside the site build.
 - **Pull requests** upload a preview version and comment its URL
   (`https://pr-<number>-garage.<account>.workers.dev/garage/`).
 
-Both need two repository secrets: `CLOUDFLARE_API_TOKEN` (a token with Workers edit access)
-and `CLOUDFLARE_ACCOUNT_ID`. Until they exist the workflow only builds. The first deploy
+Both need one repository secret, `CLOUDFLARE_API_TOKEN` (a token with Workers edit access);
+the account id is in `wrangler.jsonc`. Until the secret exists the workflow only builds. The first deploy
 from main creates the Worker; previews work after that.

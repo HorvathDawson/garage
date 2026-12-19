@@ -3,8 +3,8 @@
 # On a pull request from this repo: upload a preview version of the Worker and
 #   comment its URL, so changes can be checked before they merge.
 # On main: deploy to Cloudflare (dawsonhorvath.com/garage/).
-# Cloudflare steps run once the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
-# secrets exist. Room for later jobs, e.g. building the A40 dash firmware.
+# Cloudflare steps run once the CLOUDFLARE_API_TOKEN secret exists (the account
+# id is in wrangler.jsonc). Room for later jobs, e.g. building the A40 dash firmware.
 name: Build and deploy
 
 on:
@@ -38,7 +38,6 @@ jobs:
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.76.0"
           command: deploy
 
@@ -49,7 +48,6 @@ jobs:
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.76.0"
           command: versions upload --preview-alias pr-${{ github.event.number }} --message "PR #${{ github.event.number }} ${{ github.event.pull_request.head.sha }}"
 
