@@ -1,5 +1,16 @@
 /* The garage's styles, in cascade order. Import this once per garage
    entry point (log, roadmap, selector); Vite shares it between chunks. */
+/* Garage-only fonts, self-hosted, loaded with the garage's own CSS chunk. */
+@import '@fontsource/lora/400.css';
+@import '@fontsource/lora/700.css';
+@import '@fontsource/lora/400-italic.css';
+@import '@fontsource/lora/700-italic.css';
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/playfair-display/900.css';
+@import '@fontsource/playfair-display/400-italic.css';
+@import '@fontsource/playfair-display/700-italic.css';
+@import '@fontsource/playfair-display/900-italic.css';
 @import './tokens.css';
 @import './base.css';
 @import './components.css';

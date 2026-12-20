@@ -1,3 +1,9 @@
+/* Space Mono, self-hosted (the shared 404 and loader pages use it). */
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+@import '@fontsource/space-mono/400-italic.css';
+@import '@fontsource/space-mono/700-italic.css';
+
 /* Base styles, the same as the portfolio site's, plus the loader and not-found page. */
 /* Document base. The root background is the canvas colour, seen when the
    page overscrolls and, in Safari, in strips not yet drawn during a fast
