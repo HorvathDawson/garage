@@ -14,7 +14,7 @@ The dash is a UI and the gateway is part of the steering, so they share a Pi and
 | | Dash | Gateway |
 |---|---|---|
 | Failure mode | Black screen | Change in steering assist |
-| Stack | Godot, sway, Plymouth | Small C/Python service, systemd, SocketCAN |
+| Stack | Slint (linuxkms), Plymouth | Small C/Python service, systemd, SocketCAN |
 | Buses | `can0` read-only | `can0` in, `can1` out |
 
 ## Architecture
@@ -101,7 +101,8 @@ These come before writing any code.
    - systemd unit with `Restart=always`, `RestartSec=200ms`, `StartLimitIntervalSec=0` (never gives up), and `WatchdogSec=` with `sd_notify` from the main loop.
    - Hardware watchdog: `RuntimeWatchdogSec=` in `/etc/systemd/system.conf`, so a hung kernel reboots.
    - Start early in boot: depend only on the CAN interfaces, not on the dash, network-online or the user session.
-7. **Stronger design to keep in mind:** a small dual-CAN microcontroller (for example a Teensy 4.x or an STM32 with two CAN controllers) boots in milliseconds and has no OS to hang. The Pi gateway is the prototype, and the MCU is the upgrade path if the bench tests show slow boot or a latched DTC.
+   - Keep it off the dash's CPU: reserve core 3 with `isolcpus=3` in `cmdline.txt`, and in the unit set `CPUAffinity=3`, `CPUSchedulingPolicy=fifo`, `CPUSchedulingPriority=50`. The dash and everything else run on cores 0-2.
+7. **The gateway stays on the Pi** (owner decision, Dec 2026): the FD Duo's two channels cover it. For the 10-20 s after key-on while the Pi boots, the column sees no frames and gives its fixed assist. A small dual-CAN microcontroller (Teensy 4.x, STM32) is the fallback only if the bench shows the column latching a DTC when frames arrive late.
 
 ## Status
 

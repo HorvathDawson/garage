@@ -32,7 +32,7 @@ This is my working log for the A40 build: a 1950 Austin A40 Devon body on a cust
 10. [Frame jig](./frame-jig).
 11. [Ladder frame design](./frame-design), then the [design overview](./design-overview) (integration and clearance checks), then [design finalization and cut list](./design-finalization).
 12. [Wiring overview](./wiring-overview): Haltech Nexus S2 and the harness decisions.
-13. [Digital dash](./digital-dash): Godot dash on a Pi over CAN.
+13. [Digital dash](./digital-dash): Slint dash on a Pi over CAN.
 14. [EPAS CAN gateway](./epas-can-gateway): the same Pi as a dual-bus gateway so the Prius column gets speed-sensitive assist (only if EPAS is chosen).
 
 ## By system

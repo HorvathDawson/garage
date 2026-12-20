@@ -604,7 +604,7 @@ export const roadmap: Roadmap = {
       epic: 'design',
       status: 'complete',
       posts: ['digital-dash'],
-      summary: 'Architecture locked: Pi 5 (4GB) + Active Cooler + Freenove M.2 NVMe + PiCAN FD Duo Isolated HAT + Waveshare 12.3″ portrait-DSI behind the original A40 bezel, Godot/GDScript UI consuming the Haltech Nexus S2 CAN broadcast, Mini-Box DCDC-USB (V(out) jumpered to 5 V) for the Pi + display supply and graceful ignition-off shutdown (Automotive-mode timing preset: OFFDELAY 1 min / HARDOFF 1 min). The architecture is done; the digital-dash post stays in-progress because it also logs the hardware and software build (t-dash-hardware, t-dash-software).',
+      summary: 'Architecture locked: Pi 5 (4GB) + Active Cooler + Freenove M.2 NVMe + PiCAN FD Duo Isolated HAT + Waveshare 12.3″ portrait-DSI behind the original A40 bezel, Slint UI (Rust, linuxkms backend, no compositor) consuming the Haltech Nexus S2 CAN broadcast, Mini-Box DCDC-USB (V(out) jumpered to 5 V) for the Pi + display supply and graceful ignition-off shutdown (Automotive-mode timing preset: OFFDELAY 1 min / HARDOFF 1 min). The architecture is done; the digital-dash post stays in-progress because it also logs the hardware and software build (t-dash-hardware, t-dash-software).',
     },
     {
       id: 't-dash-hardware',
@@ -626,7 +626,7 @@ export const roadmap: Roadmap = {
       epic: 'design',
       status: 'in-progress',
       posts: ['digital-dash'],
-      summary: 'Godot/GDScript dashboard app on the Pi 5: layout (survival data peripheral, driving data center, admin right), CAN frame parsing, render loop. Built as a Godot 2D scene exported to dash_app.arm64 with Sway autoboot. Can be developed against synthetic / replayed CAN data before a real ECU is on hand.',
+      summary: 'Slint dashboard app (Rust) on the Pi 5: layout (survival data peripheral, driving data center, admin right), SocketCAN frame parsing, render loop. One binary drawing straight to DRM/KMS, started by a systemd service after Plymouth. Can be developed against synthetic / replayed CAN data before a real ECU is on hand.',
       notes: [
         'Priority order: coolant temp, oil pressure, AFR, MAP, tach, speed, oil temp, fuel level, battery V, IAT',
         'Slot layout (left to right): oil pressure + battery V, coolant + oil temp, tach + km/h + gear, boost + AFR, fuel + IAT',
@@ -1175,7 +1175,7 @@ export const roadmap: Roadmap = {
       epic: 'design',
       status: 'planning',
       posts: ['epas-can-gateway'],
-      summary: 'Lightweight C/Python systemd service translating Haltech → Toyota frames. Reads RPM (Haltech 0x360, bytes 0-1) and speed (Haltech 0x370, bytes 0-1) on can0; writes Toyota 0x1C4 ENGINE_RPM (bytes 0-1, signed, 0.78125 rpm/bit, + ENGINE_RUNNING) and 0xB4 SPEED (bytes 5-6, 0.01 km/h/bit) on can1, per the opendbc Gen 4 Prius DBC; send rates from a Prius log (verify). 0xB4 carries the opendbc toyota_checksum in the last byte; 0x1C4 has none. Runs outside the Godot dash app so a UI crash never costs power steering.',
+      summary: 'Lightweight C/Python systemd service translating Haltech → Toyota frames. Reads RPM (Haltech 0x360, bytes 0-1) and speed (Haltech 0x370, bytes 0-1) on can0; writes Toyota 0x1C4 ENGINE_RPM (bytes 0-1, signed, 0.78125 rpm/bit, + ENGINE_RUNNING) and 0xB4 SPEED (bytes 5-6, 0.01 km/h/bit) on can1, per the opendbc Gen 4 Prius DBC; send rates from a Prius log (verify). 0xB4 carries the opendbc toyota_checksum in the last byte; 0x1C4 has none. Runs outside the dash app, on its own CPU core, so a UI crash never costs power steering.',
       notes: [
         'Separate systemd unit, Restart=always, StartLimitIntervalSec=0, WatchdogSec + sd_notify, hardware watchdog (RuntimeWatchdogSec), early-boot start',
         'Loss policy: stale Haltech speed → hold last speed, then ramp toward high-speed/low assist (never toward 0); rate-limit speed changes',
@@ -1897,9 +1897,9 @@ export const roadmap: Roadmap = {
       status: 'decided',
       decision: 'Dual-bus CAN gateway on the dash Pi: rebroadcast Haltech RPM + speed as Toyota 0x1C4 + 0xB4 frames so the Prius column delivers speed-sensitive assist. The column has a hard-wired IG wake; its behaviour without frames (fixed assist, reduced assist or latched DTC) is to be bench-tested. Any fault fails to manual steering (mechanical shaft).',
       posts: ['epas-can-gateway'],
-      summary: 'Failsafe-mode column EPAS (default, simple) vs ECU-controlled assist over CAN. Chosen: gateway. Implementation lives outside the Godot dash app as a separate systemd service for safety isolation.',
+      summary: 'Failsafe-mode column EPAS (default, simple) vs ECU-controlled assist over CAN. Chosen: gateway. Implementation lives outside the dash app as a separate systemd service for safety isolation.',
       notes: [
-        'Gateway runs as its own systemd service — NOT inside the Godot dash app (UI crash != lose power steering)',
+        'Gateway runs as its own systemd service — NOT inside the dash app (UI crash != lose power steering)',
         'Hardware: PiCAN FD Duo Isolated (non-SMPS) HAT replacing the single-channel PiCAN3',
         'Toyota frames (opendbc, Gen 4 Prius): 0x1C4 ENGINE_RPM (0.78125 rpm/bit, no checksum) + 0xB4 SPEED (raw = km/h ÷ 0.01, toyota_checksum in the last byte); rates from a Prius log (verify); confirm on the bench that the column needs no other frames',
         'Failure mode: unknown until bench-tested (possible latched DTC); speed source must be a wheel/driveshaft sensor, not GPS; dual-CAN MCU gateway is the upgrade path',

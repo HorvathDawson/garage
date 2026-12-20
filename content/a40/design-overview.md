@@ -20,7 +20,7 @@ The integration view: one line per system, then the clearance problems I have to
 | Driveshaft | One-piece, {{shaft_drop}} drop over {{shaft_length}}: shaft {{shaft_angle}}, both U-joints {{ujoint_front}}. The diff is sprung, so the angles don't change with travel. | [rear suspension](./rear-suspension#driveshaft-and-u-joint-angles) |
 | Steering | Narrowed Miata NA rack ({{rack_narrowing}} total), manual steering or a Prius Gen 4 (2016–2022) EPAS column on a Pi CAN gateway (open). | [steering](./steering) |
 | Body | Original A40 shell, laser-scanned (done). Mount style (welded / rubber / hybrid) still open. | this post |
-| Electronics | Haltech Nexus S2; Godot digital dash on a Pi behind the original bezel. | [wiring](./wiring-overview) · [dash](./digital-dash) |
+| Electronics | Haltech Nexus S2; Slint digital dash on a Pi behind the original bezel. | [wiring](./wiring-overview) · [dash](./digital-dash) |
 
 | Ancillary | Plan |
 |---|---|
