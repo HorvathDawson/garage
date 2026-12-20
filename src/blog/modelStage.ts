@@ -36,7 +36,7 @@ export interface Stage {
 
 export function createStage(el: HTMLElement, onDispose: () => void = () => undefined): Stage {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.domElement.className = 'model-canvas';
   el.appendChild(renderer.domElement);
@@ -89,16 +89,18 @@ export function createStage(el: HTMLElement, onDispose: () => void = () => undef
     camera.updateProjectionMatrix();
   };
 
+  // `raf` stays set while a frame runs, so a 'change' event fired by
+  // controls.update() inside it can't schedule a second loop (each extra loop
+  // would double every frame and lock up the page).
   const render = (now: number) => {
-    raf = 0;
     if (disposed) return;
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
     last = now;
     let more = controls.update();
     for (const h of hooks) more = h(dt) || more;
     renderer.render(scene, camera);
-    if (visible && (more || controls.autoRotate)) raf = requestAnimationFrame(render);
-    else last = 0;
+    raf = visible && (more || controls.autoRotate) ? requestAnimationFrame(render) : 0;
+    if (!raf) last = 0;
   };
   const kick = () => { if (!raf && !disposed) raf = requestAnimationFrame(render); };
   controls.addEventListener('change', kick);
