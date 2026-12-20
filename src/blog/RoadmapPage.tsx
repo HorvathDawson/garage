@@ -1,0 +1,126 @@
+import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { postPath, type Car } from './cars';
+import { postsFor } from './postIndex';
+import type { RoadmapTask } from './roadmapData';
+import { jobType, makePlan, plainTitle, type JobType, type Plan } from './roadmapStreams';
+
+/**
+ * /garage/<car>/roadmap: three jobs to do next, then one line per work
+ * stream (what's next in it, what it waits on, how far along it is).
+ * Tap a stream to see its jobs; tap a job for its note and posts.
+ */
+
+const TYPE_HINT: Record<JobType, string> = {
+  buy: 'costs money',
+  decide: 'a choice to make',
+  design: 'CAD or sums',
+  build: 'hands on the car',
+};
+
+const Type: React.FC<{ t: RoadmapTask }> = ({ t }) => {
+  const y = jobType(t);
+  return <span className={`rp-type rp-type--${y}`}>{y}</span>;
+};
+
+const Job: React.FC<{ car: Car; t: RoadmapTask; plan: Plan; dim?: boolean }> = ({ car, t, plan, dim }) => {
+  const posts = useMemo(() => {
+    const bySlug = new Map(postsFor(car.id).map((p) => [p.slug, p]));
+    return (t.posts ?? []).map((s) => bySlug.get(s)).filter((p) => !!p);
+  }, [car.id, t.posts]);
+  const holds = plan.holds.get(t.id) ?? 0;
+  const waits = plan.now.has(t.id) ? [] : plan.waitsOn(t.id);
+  return (
+    <details className={`rp-job${dim ? ' rp-job--later' : ''}`}>
+      <summary>
+        <Type t={t} />
+        <span className="rp-job-t">
+          {plainTitle(t.title)}
+          {t.status === 'in-progress' && <span className="rp-on"> · on it</span>}
+        </span>
+      </summary>
+      <div className="rp-job-more">
+        {t.summary && <p>{t.summary}</p>}
+        {waits.length > 0 && (
+          <p className="rp-small">Waits on {waits.slice(0, 3).map((w) => plainTitle(w.title).toLowerCase()).join(', ')}{waits.length > 3 ? ` and ${waits.length - 3} more` : ''}.</p>
+        )}
+        {holds > 0 && <p className="rp-small">{holds} {holds === 1 ? 'job waits' : 'jobs wait'} on this.</p>}
+        {posts.length > 0 && (
+          <p className="rp-small">
+            {posts.map((p, i) => (
+              <React.Fragment key={p.slug}>
+                {i > 0 && ', '}
+                <Link to={postPath(car.id, p.slug)}>{p.title}</Link>
+              </React.Fragment>
+            ))}
+          </p>
+        )}
+      </div>
+    </details>
+  );
+};
+
+const StreamRow: React.FC<{ car: Car; s: Plan['streams'][number]; plan: Plan }> = ({ car, s, plan }) => {
+  const [all, setAll] = useState(false);
+  const next = s.now[0];
+  const pct = s.total ? (100 * s.done) / s.total : 0;
+  return (
+    <details className="rp-stream">
+      <summary>
+        <span className="rp-stream-name">{s.stream.name}</span>
+        <span className="rp-stream-count">{s.done}/{s.total}</span>
+        <span className="rp-stream-next">
+          {next ? <><span className="rp-small">next</span> {plainTitle(next.title)}</> : <span className="rp-small">nothing ready, waiting on other streams</span>}
+        </span>
+        {s.waitsOnStreams.length > 0 && (
+          <span className="rp-stream-waits">then waits on {s.waitsOnStreams[0].name.toLowerCase()}{s.waitsOnStreams.length > 1 ? ` +${s.waitsOnStreams.length - 1}` : ''}</span>
+        )}
+        <span className="rp-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /></span>
+      </summary>
+      <div className="rp-stream-in">
+        {s.now.length > 0 && <p className="rp-sub">Can start now</p>}
+        {s.now.map((t) => <Job key={t.id} car={car} t={t} plan={plan} />)}
+        {s.later.length > 0 && (all ? (
+          <>
+            <p className="rp-sub">Later</p>
+            {s.later.map((t) => <Job key={t.id} car={car} t={t} plan={plan} dim />)}
+          </>
+        ) : (
+          <button type="button" className="rp-more" onClick={() => setAll(true)}>
+            and {s.later.length} more after these
+          </button>
+        ))}
+      </div>
+    </details>
+  );
+};
+
+export const RoadmapPage: React.FC<{ car: Car; mapHref: string }> = ({ car, mapHref }) => {
+  const plan = useMemo(() => makePlan(), []);
+  return (
+    <div className="rp">
+      <h1>Roadmap</h1>
+      <p className="rp-meta">{plan.done} of {plan.total} jobs done</p>
+
+      <p className="rp-key">
+        {(Object.keys(TYPE_HINT) as JobType[]).map((y) => (
+          <span key={y}><span className={`rp-type--${y}`}>{y}</span> {TYPE_HINT[y]}</span>
+        ))}
+      </p>
+
+      <h2>Next up</h2>
+      <p className="rp-note">The jobs holding up the most other work.</p>
+      <div className="rp-next">
+        {plan.nextUp.map((t) => <Job key={t.id} car={car} t={t} plan={plan} />)}
+      </div>
+
+      <h2>Streams</h2>
+      <p className="rp-note">Each stream can move on its own until it waits on another. Tap one to see its jobs.</p>
+      <div className="rp-streams">
+        {plan.streams.map((s) => <StreamRow key={s.stream.id} car={car} s={s} plan={plan} />)}
+      </div>
+
+      <p className="rp-foot"><Link to={mapHref}>Every job and how they connect</Link></p>
+    </div>
+  );
+};
