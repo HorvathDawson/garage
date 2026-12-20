@@ -307,17 +307,17 @@ export const roadmap: Roadmap = {
       id: 't-narrowing-analysis',
       title: 'Narrowing & Geometry Analysis',
       epic: 'narrowing',
-      status: 'in-progress',
+      status: 'complete',
       posts: ['narrowing-analysis', 'geometry-design-reference'],
-      summary: `Front: track, tyre, ${k('front_narrowing')}/side narrowing and ${k('rack_narrowing')} rack cut locked. Still open: verify the donor baseline track (1405 published vs ${raw('front_track_miata')} used) by measuring hub-face width, and set the rear narrowing amount from t-measure-donor-rear. Suspension-geometry validation (RC, camber, Ackermann, MR sweeps) lives in t-sa-v2.`,
+      summary: `Done Dec 2026: the CAD model is final. Track, ${k('front_narrowing')}/side front narrowing and the ${k('rack_narrowing')} rack cut all come from it; the donor numbers in the posts are history. Suspension numbers live in t-sa-v2.`,
     },
     {
       id: 't-sa-v2',
-      title: 'SA V2 Output Pack: RC, Camber, Ackermann, MR + Tuning Targets',
+      title: 'Hardpoint Numbers: RC, Camber, Ackermann, MR + Tuning Targets',
       epic: 'narrowing',
       status: 'in-progress',
       posts: ['geometry-design-reference', 'suspension-tuning'],
-      summary: 'Run SA V2 with donor-verified pickup coords. Done = numbers in hand for: front RC height + migration cloud, camber curve, anti-dive/squat, Ackermann error vs lock, motion ratio, ARB stiffness split, plus the on-paper tuning targets (ride frequency, wheel rate, damper-stroke envelope) that feed coilover + ARB purchasing. Covers the narrowed Miata rear too. NOT track tuning — corner weights / damper clicks / ride height live post-build under t-alignment.',
+      summary: 'Geometry runs in Hardpoint from the CAD points: RC, camber, Ackermann, bump steer and motion ratio are in hand. Still open: ride frequency, wheel rate and ARB split, which wait on real weights and CG. Done = numbers in hand for: front RC height + migration cloud, camber curve, anti-dive/squat, Ackermann error vs lock, motion ratio, ARB stiffness split, plus the on-paper tuning targets (ride frequency, wheel rate, damper-stroke envelope) that feed coilover + ARB purchasing. Covers the narrowed Miata rear too. NOT track tuning — corner weights / damper clicks / ride height live post-build under t-alignment.',
       notes: [
         'Tool runs but inputs are mix of real + placeholder estimates',
         'Main blocker: time',
@@ -372,11 +372,11 @@ export const roadmap: Roadmap = {
     /* ─────────── Epic: design (CAD, decisions, subsystem layout) ─────────── */
     {
       id: 't-design-overview',
-      title: 'Basic CAD Mockup',
+      title: 'CAD Model',
       epic: 'design',
       status: 'in-progress',
       posts: ['design-overview'],
-      summary: 'Rough CAD assembly tying body (scanned), frame, drivetrain, and suspension together. Re-opened Oct 2026 to swap the Ford 9″ / four-link for the narrowed Miata IRS + RX-8 diff (pickups, diff mounts, half-shaft clearance).',
+      summary: 'One CAD model of the whole car: scanned body, frame, drivetrain, suspension (points from Hardpoint) and the jig fixturing. Being redone in Onshape; redoing it is still this one job.',
     },
     {
       id: 't-decide-tubbing',
@@ -583,7 +583,7 @@ export const roadmap: Roadmap = {
       epic: 'design',
       status: 'planning',
       posts: ['steering'],
-      summary: 'Cut and re-weld the donor rack to match the narrowed track.',
+      summary: 'Cut and re-weld the donor rack to match the narrowed track. Rack sits 95 mm back and ~8 mm up (one-piece rear-sump pan, engine +20 mm); the cut length comes from the model\'s inner tie-rod points.',
     },
     {
       id: 't-design-finalization',
@@ -768,11 +768,11 @@ export const roadmap: Roadmap = {
     },
     {
       id: 't-buy-miata-rear',
-      title: 'Buy: Miata NA Rear Suspension',
+      title: 'Buy: Miata NA Rear Arms and Knuckles',
       epic: 'fabrication',
       status: 'planning',
       kind: 'purchase',
-      summary: 'Donor NA rear: subframe (for measurement / possible narrowing), upper + lower arms, toe links, uprights with hubs. Rear calipers/rotors are already on hand (t-buy-calipers).',
+      summary: 'Still to buy: NA rear upper + lower control arms, toe links and knuckles (uprights with hubs). Rear calipers/rotors are already on hand (t-buy-calipers).',
     },
     {
       id: 't-buy-rx8-diff',

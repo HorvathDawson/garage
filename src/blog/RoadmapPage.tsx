@@ -45,6 +45,7 @@ const Job: React.FC<{ car: Car; t: RoadmapTask; plan: Plan; dim?: boolean }> = (
           <p className="rp-small">Waits on {waits.slice(0, 3).map((w) => plainTitle(w.title).toLowerCase()).join(', ')}{waits.length > 3 ? ` and ${waits.length - 3} more` : ''}.</p>
         )}
         {holds > 0 && <p className="rp-small">{holds} {holds === 1 ? 'job waits' : 'jobs wait'} on this.</p>}
+        <p className="rp-small"><Link to={`?view=tree&task=${encodeURIComponent(t.id)}`}>Show it in the tree</Link></p>
         {posts.length > 0 && (
           <p className="rp-small">
             {posts.map((p, i) => (
@@ -95,7 +96,7 @@ const StreamRow: React.FC<{ car: Car; s: Plan['streams'][number]; plan: Plan }> 
   );
 };
 
-export const RoadmapPage: React.FC<{ car: Car; mapHref: string }> = ({ car, mapHref }) => {
+export const RoadmapPage: React.FC<{ car: Car }> = ({ car }) => {
   const plan = useMemo(() => makePlan(), []);
   return (
     <div className="rp">
@@ -120,7 +121,9 @@ export const RoadmapPage: React.FC<{ car: Car; mapHref: string }> = ({ car, mapH
         {plan.streams.map((s) => <StreamRow key={s.stream.id} car={car} s={s} plan={plan} />)}
       </div>
 
-      <p className="rp-foot"><Link to={mapHref}>Every job and how they connect</Link></p>
+      <p className="rp-foot">
+        See how it all connects: <Link to="?view=tree">tree</Link> · <Link to="?view=map">full map</Link>
+      </p>
     </div>
   );
 };
