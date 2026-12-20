@@ -27,7 +27,7 @@ The stock A40 steering is unassisted, and the column is a solid shaft pointed at
 Manual is a realistic option:
 
 - **Load.** Front axle load is ≈ {{axle_load_front:r10}} ({{operating_mass}} × {{front_weight_ratio}}), about the same as an NA Miata, which was sold with a manual rack.
-- **Effort.** Heavier than a stock Miata at parking speed: wider {{tyre_size}} tyres and more caster (target {{caster_target_lo:raw}}–{{caster_target_hi}}). The {{trail}} trail adds a little on-centre weight at speed. Judge it by feel: drive a manual-rack NA Miata on 205-width tyres.
+- **Effort.** Heavier than a stock Miata at parking speed: wider {{tyre_size}} tyres and more caster (target {{caster_target_lo:raw}}–{{caster_target_hi}}). The {{hp_trail}} trail adds a little on-centre weight at speed. Judge it by feel: drive a manual-rack NA Miata on 205-width tyres.
 - **Main knob:** steering wheel diameter (14–15 in / 350–380 mm).
 - **What manual removes:** the column motor, the CAN gateway, its bench tests, and a safety-critical failure mode.
 - **Keep EPAS possible.** It can be added later if parking effort is too much. Keep space and mounting for the Prius column.
@@ -95,33 +95,23 @@ Machining a new bar from billet is the fallback if the stock bar cannot be short
 
 ## Ackermann
 
-The stock Miata steering arms point at the Miata rear axle: knuckle angle atan({{half_track_miata:raw}} / {{wheelbase_miata:raw}}) = **{{ackermann_knuckle}}**. On the A40 (half-track {{front_half_track}}, wheelbase {{wheelbase}}) the same arms converge ahead of the rear axle, so the car has slightly more Ackermann than ideal.
+Stock Miata steering arms on the A40's narrower track and longer wheelbase. [Hardpoint](/hardpoint/) solves the real rack, tie-rod and arm linkage from the Onshape points ([Ackermann theory](/hardpoint/#theory=ackermann-turn-radius)):
 
-In the approximate model the excess is about {{ackermann_excess_15:1}} at 15° of lock and **about {{ackermann_excess_20:0}} at 20°** (autocross slalom, ~6.5 m radius). That is marginal: comparable to compliance steer, still well below tyre slip angles (4°+). I am keeping the stock arms for now.
+![Ackermann error across the rack](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-ackermann.svg "Ackermann error from lock to lock, from Hardpoint")
 
-The plot uses a **virtual-wheelbase approximation**, not a real linkage solve. Once the steering arm is scanned (it is still an estimate in [donor geometry dimensions](./donor-geometry-dimensions)), solve the actual rack/tie-rod/arm linkage in SA V2 at the chosen rack position and re-check this before committing to the rack mount.
-
-<figure class="wide">
-  <img src="/garage/assets/projects/a40-austin/blog/plots/ackermann.png" alt="Ackermann error vs steering angle with driving scenarios and turn radii" />
-  <figcaption>Stock Miata knuckle arms ({{ackermann_knuckle}}) on the A40 (track ~{{front_track_nominal}}, wheelbase {{wheelbase}}), approximate virtual-wheelbase model. Top: excess Ackermann vs steering lock, with driving scenarios and turn radii. Excess is {{ackermann_excess_15}} at 15°, {{ackermann_excess_20}} at 20° and {{ackermann_excess_25}} at 25° (parking-speed lock). Bottom: the 15° and 20° values against tyre pressure, bushing compliance, driver input and the ~4° tyre slip angle at {{lateral_accel}}. A linkage solve with the scanned steering arm is still needed.</figcaption>
-</figure>
+I'm keeping the stock arms for now. The car is mostly street with some autocross, so the next step is optimising the rack position for Ackermann and bump steer together in Hardpoint, then building the rack mount to that.
 
 ### Rack position
 
 - Moving the rack 10-15 mm fore-aft changes Ackermann noticeably. Use this before considering custom arms.
 - Keep the inner tie-rod angle within 10-12° of horizontal to avoid binding and wear.
-- Build at least ±15 mm of vertical rack adjustment for bump steer (see [geometry design reference](./geometry-design-reference)).
+- Build at least ±15 mm of vertical rack adjustment for bump steer (see [suspension geometry](./geometry-design-reference)).
 
 ---
 
 ## Lock and turning circle
 
-Body clearance, not the rack, limits lock. Expect to lose **{{lock_loss_lo:raw}}-{{lock_loss_hi}} of lock** compared with the Miata (the tyre sits further out and further in than the stock A40 tyre; see [narrowing analysis](./narrowing-analysis)).
-
-| | Turning circle (diameter) |
-|---|---|
-| Miata NA | ~{{turning_circle_miata}} |
-| A40 build, estimate | **~{{turning_circle_lo:raw:0}}-{{turning_circle_hi:0}}** ({{turning_circle_lo}} at {{lock_loss_lo}} lost, {{turning_circle_hi}} at {{lock_loss_hi}}) |
+Body clearance, not the rack, limits lock. Expect to lose **{{lock_loss_lo:raw}}-{{lock_loss_hi}} of lock** compared with the Miata (the tyre sits further out and further in than the stock A40 tyre; see [narrowing analysis](./narrowing-analysis)). The Miata turns a ~{{turning_circle_miata}} circle; the A40's will be bigger.
 
 That is a real drivability cost (three-point turns, parking). Steering stops are **mandatory**: set them on the jig where the tyre clears the scanned body at full lock and full bump, with margin. Then measure the actual turning circle.
 

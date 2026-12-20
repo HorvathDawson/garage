@@ -16,7 +16,7 @@ The frame is a ladder (two main rails plus crossmembers) designed from scratch i
 | Wheelbase | {{wheelbase}} (locked, stock A40) | [constants](./build-constants) |
 | Front track | ~{{front_track_nominal}}: hub face {{front_hub_face}} from CL ({{front_narrowing}}/side narrowing) | [narrowing](./narrowing-analysis) |
 | Rear track | {{rear_track}}: hub face {{rear_hub_face}} from CL | [rear suspension](./rear-suspension) |
-| Front inner pivots | LCA {{lca_pivot}}, UCA {{uca_pivot:0}} from CL (UCA to the pivot-line midpoint; with the {{uca_plan_cant}} plan cant the front/rear pivots sit ±{{uca_cant_half}} either side, {{uca_pivot_front:raw}}/{{uca_pivot_rear}}); fore/aft spacing and heights kept from the donor | [donor dimensions](./donor-geometry-dimensions) |
+| Front inner pivots | Lower arm {{hp_lca_pivot}}, upper arm {{hp_uca_pivot}} from CL, from the Onshape ride-height points; fore/aft spacing and heights kept from the donor | [donor dimensions](./donor-geometry-dimensions) |
 | Rear inner pivots | Every Miata rear inboard pickup (toe links included) moved inboard by ~{{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}}/side (measure the donor) | [rear suspension](./rear-suspension) |
 | Diff | RX-8, on custom frame mounts, pinion parallel to the gearbox | [rear suspension](./rear-suspension) |
 | Engine + gearbox | SR20DET, CD009 or Z32; tunnel sized to the CD009; {{engine_angle}} tail-down | [motor selection](./motor-selection) |
@@ -41,7 +41,7 @@ Shock towers are part of the frame, not bolted plates. The front towers tie into
 
 ## Loads
 
-From the [geometry reference](./geometry-design-reference): peak weight transfer at {{lateral_accel}} is ~{{wt_increase_pct}} higher than the donor Miata, mostly because the CG is higher (~{{cg_height}} vs ~{{cg_height_miata}}). That loads the UCA mount, the shock tower tops and the rear pickups hardest. Rail and crossmember sizes go in the cut list in [design finalization](./design-finalization).
+The CG sits higher than the donor Miata's (~{{cg_height}} vs ~{{cg_height_miata}}), so weight transfer is higher too. Hardpoint works out the load transfer once the car is weighed ([lateral load transfer](/hardpoint/#theory=lateral-load-transfer)). That loads the UCA mount, the shock tower tops and the rear pickups hardest. Rail and crossmember sizes go in the cut list in [design finalization](./design-finalization).
 
 ## Still open
 
@@ -49,7 +49,7 @@ From the [geometry reference](./geometry-design-reference): peak weight transfer
 |---|---|
 | Body mounting (welded / rubber / hybrid) | Weld tabs vs bushing pockets at each body mount. |
 | Rear pickups: built into the frame vs narrowed Miata subframe | Rear crossmember layout. Needs the donor rear measured first. |
-| Front shock tower position | Shock angle. Front motion ratio is ≈{{front_mr:2}} (see the [geometry reference](./geometry-design-reference)); confirm once the shock and stroke are chosen. |
+| Front shock tower position | Proposed Bilstein coilover top hat on a plate tower; front spring motion ratio {{hp_front_mr}} ([suspension geometry](./geometry-design-reference)). Confirm once the shocks are bought. |
 | Rear shock towers | Rear motion ratio, to be measured on the donor. |
 | Gearbox (CD009 vs Z32) | Only the crossmember position and shifter hole; the tunnel fits either. |
 

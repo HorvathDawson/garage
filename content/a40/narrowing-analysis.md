@@ -7,7 +7,7 @@ kind: tutorial
 tags: [suspension, geometry, analysis, miata, research]
 ---
 
-How much the Miata front suspension narrows, what wheel and tyre go on the corner, and where that puts the tyre relative to the A40 body. Geometry consequences (roll centre, camber, scrub, anti-dive) are in the [geometry design reference](./geometry-design-reference); donor coordinates are in [donor geometry dimensions](./donor-geometry-dimensions).
+How much the Miata front suspension narrows, what wheel and tyre go on the corner, and where that puts the tyre relative to the A40 body. Geometry consequences (roll centre, camber, scrub, anti-dive) are in [suspension geometry](./geometry-design-reference); donor coordinates are in [donor geometry dimensions](./donor-geometry-dimensions).
 
 ## Decisions
 
@@ -47,7 +47,7 @@ Same size all four corners, steel wheel so the original A40 hubcaps fit.
 
 | Path | Tyre | OD | Trade-off |
 |---|---|---|---|
-| **Match A40 stock height (chosen)** | {{tyre_size}} | {{tyre_od}} | Period ride height. The whole corner rises with the tyre on the custom frame, so camber curve and KPI are preserved. Scrub and trail change slightly (below). |
+| **Match A40 stock height (chosen)** | {{tyre_size}} | {{tyre_od}} | Period ride height. The whole corner rises with the tyre on the custom frame, so camber curve and KPI are preserved. Scrub and trail change slightly; see [suspension geometry](./geometry-design-reference). |
 | Stay near Miata stock | 185/60R15 | 603 mm | Closer to factory; car sits low and the wheels look small in the fenders. |
 
 ---
@@ -81,33 +81,19 @@ This is the main fitment risk. Check against the scanned body envelope:
 
 ---
 
-## Scanned donor geometry: what it changes
+## Where the pickups land
 
-Coordinates are in [donor geometry dimensions](./donor-geometry-dimensions). Points that drive fabrication:
+The narrowed pickup positions are the ride-height points in the Onshape model, which [Hardpoint](/hardpoint/) runs. From the centreline: lower arm inner pivots **{{hp_lca_pivot}}**, upper arm inner pivots **{{hp_uca_pivot}}**, wheel centre **{{hp_front_half_track}}**. Roll centre, camber, scrub and trail for those points are in [suspension geometry](./geometry-design-reference); donor coordinates are in [donor geometry dimensions](./donor-geometry-dimensions).
 
-| Item | Stock (from CL) | Narrowed (from CL) | Note |
-|---|---|---|---|
-| Hub face | {{front_hub_face_miata}} | **{{front_hub_face}}** | build reference plane |
-| LCA inner pivots (both) | {{lca_pivot_miata}} | **{{lca_pivot}}** | 322.5 mm fore-aft c-to-c |
-| UCA inner pivots | {{uca_pivot_miata:0}} | **{{uca_pivot:0}}** | {{uca_lca_offset}} **outboard** of the LCA pivots (normal short-long-arm layout) |
-
-- **Arm-length ratio 1.34 : 1** (LCA 336.25 mm, UCA 250 mm, lateral). Closer to equal than the ~1.9 : 1 often assumed, so camber gain per mm of bump is modest. Static negative camber comes from alignment shims, not the camber curve.
-- **UCA bushing axis is tilted and canted.** Side view: front pivot 13.56 mm higher than rear over 220 mm (≈3.5° nose-up). Plan: the axis is canted **{{uca_plan_cant}}** to the car centreline, front pivot {{uca_cant_offset}} outboard of the rear. That cant is inferred, not measured directly: the arm is symmetric about the UBJ, and the scanned UBJ sits 14.15 mm aft of the pivot pair's midpoint, so the axis has to be square to that line (atan(14.15 / 250)). **Verify** it on the donor subframe. The brackets must reproduce both rotations, not just the pivot centres.
-- **Scrub and trail on the A40 package** (scanned knuckle, ET{{et_miata:raw}} → ET{{wheel_et:raw}}, hub ~{{hub_z_delta:0}} higher):
-
-| | Miata stock ({{tyre_size_miata}}, ET{{et_miata:raw}}) | A40 ({{tyre_size}}, ET{{wheel_et:raw}}) |
-|---|---|---|
-| Scrub radius | {{scrub_miata}} | **≈ {{scrub}}** (near zero) |
-| Mechanical trail ({{caster}} caster) | {{trail_miata}} | **≈ {{trail}}** |
-
-Near-zero scrub means less kickback and less self-centring under braking; the extra trail adds a little on-centre feel. Derivation in the [geometry design reference](./geometry-design-reference).
+> [!warning] Model vs locked hub face
+> The model's front wheel centre is {{hp_front_half_track}} from the centreline, but the locked hub face ({{front_hub_face}}) with ET{{wheel_et:raw}} puts it at {{front_half_track}}. One of them needs updating before brackets are cut.
 
 ### Fabrication notes
 
-1. Build to the hub face ({{front_hub_face}} from CL), not to "track". The scanned LBJ/UBJ offsets are measured from the hub-face plane and do not change with narrowing.
-2. LCA brackets: both pivots at {{lca_pivot}} from CL, 322.5 mm apart fore-aft.
-3. UCA brackets: {{uca_pivot:0}} from CL to the pivot-line midpoint ({{uca_lca_offset}} outboard of the LCA pivots). With the {{uca_plan_cant}} plan cant the front pivot sits {{uca_cant_half}} outboard of that ({{uca_pivot_front}}) and the rear pivot {{uca_cant_half}} inboard ({{uca_pivot_rear}}); do not build both brackets at {{uca_pivot:raw:0}}. Check clearance to the SR20 valve cover, exhaust manifold side and inner fender before committing.
-4. Fixture the UCA brackets off the actual arm with a bar through the bushing axis so the 3.5° tilt and the {{uca_plan_cant}} plan cant are captured. ±1 mm on pivot centres is necessary but not sufficient: orientation errors matter as much.
+1. Build to the hub face, not to "track". The ball-joint offsets are fixed by the knuckle and don't change with narrowing.
+2. Take bracket positions from the Onshape layout, which is driven by the same points as Hardpoint.
+3. Fixture the upper-arm brackets off the actual arm with a bar through the bushing axis, so the bushing tilt is captured. ±1 mm on pivot centres is necessary but not enough: orientation errors matter as much.
+4. Check upper-bracket clearance to the SR20 valve cover, exhaust manifold side and inner fender before committing.
 
 ---
 

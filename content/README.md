@@ -54,6 +54,8 @@ A40 posts never type a build number by hand. Write a placeholder and it is fille
 
 `npm run check-constants` fails on an unknown name. After editing `constants.yaml`, run `npm run constants` and commit the regenerated JSON.
 
+Suspension numbers and plots are not computed here. `{{hp_...}}` names (for example `{{hp_rc_front}}`) and the SVGs in `plots/hardpoint/` come from the [Hardpoint](/hardpoint/) engine: check Hardpoint out next to this repo (or set `HARDPOINT_DIR`), run `npm run snapshots`, and commit what it writes. Explain a quantity by linking Hardpoint's theory page, `/hardpoint/#theory=<topic-id>`, not by deriving it in the post.
+
 ## Callouts
 
 A blockquote whose first line is `[!type]` becomes a callout with a sticker label. An optional title follows the marker.

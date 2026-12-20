@@ -5,11 +5,9 @@
     python3 scripts/a40_constants.py --test    # self-tests against A40-000 only
 
 Inputs live in content/a40/constants.yaml (see its header). This module
-adds the values computed from them (derive()) and merges the kinematic
-results written by scripts/plot_geometry_reference.py
-(scripts/a40_geometry_results.json). Those results carry a hash of the
-inputs they were computed from; if the inputs changed since, generation
-stops and asks for the geometry script to be rerun.
+adds the values computed from them (derive()). Suspension geometry is
+not computed here: those numbers come from the Hardpoint engine
+(scripts/hardpoint/snapshots.ts, `npm run snapshots`).
 
 Plot scripts import the values:
 
@@ -32,9 +30,9 @@ import yaml
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 YAML_PATH = os.path.join(ROOT, "content", "a40", "constants.yaml")
-GEOMETRY_PATH = os.path.join(ROOT, "scripts", "a40_geometry_results.json")
-GEOMETRY_SCRIPT = os.path.join(ROOT, "scripts", "plot_geometry_reference.py")
 OUT_PATH = os.path.join(ROOT, "src", "blog", "a40-constants.generated.json")
+# Hardpoint numbers ({{hp_...}}), written by scripts/hardpoint/snapshots.ts; tables may use them.
+HARDPOINT_PATH = os.path.join(ROOT, "src", "blog", "a40-hardpoint.generated.json")
 STATUSES = ("locked", "working", "target", "open", "measure")
 LB_IN = 0.17513  # N/mm per lb/in
 G_ACC = 9.81
@@ -110,13 +108,6 @@ def load_yaml(path=YAML_PATH):
         inputs[key] = entry(spec["value"], spec["unit"] or "", spec["status"], spec["note"] or "",
                             spec.get("decimals"), label=spec.get("label"), kind="input")
     return inputs, doc.get("tables", {})
-
-
-def inputs_hash(inputs):
-    """Hash of the input values only (notes and labels don't affect results)."""
-    payload = json.dumps({k: [e["value"], e["unit"]] for k, e in sorted(inputs.items())},
-                         sort_keys=True, ensure_ascii=False)
-    return hashlib.sha256(payload.encode()).hexdigest()[:16]
 
 
 # ── Derived values ───────────────────────────────────────────
@@ -249,67 +240,12 @@ def derive(i):
     return d
 
 
-def derive_geometry(i, g):
-    """Values that need both the inputs and the geometry results. Pure."""
-    d = {}
-
-    def put(name, value, unit="", status="working", note="", decimals=None, **kw):
-        d[name] = entry(value, unit, status, note, decimals, kind="derived", **kw)
-        return value
-
-    base = derive(i)
-    mr = g["front_mr"]["value"]
-    ks = put("spring_front", base["kw_front"]["value"] / mr ** 2, "N/mm", note="Front wheel rate / MR².",
-             decimals=1)
-    put("spring_front_lbin", ks / LB_IN, "lb/in", decimals=0)
-    put("damping_crit_front_damper", base["damping_crit_front"]["value"] / mr ** 2, "kN·s/m",
-        note="Critical damping at the damper: wheel value / MR².", decimals=1)
-    put("stroke_for_stock_travel_lo", i["miata_wheel_travel_lo"] * mr, "mm", decimals=0)
-    put("stroke_for_stock_travel_hi", i["miata_wheel_travel_hi"] * mr, "mm", decimals=0)
-    # Front bump-travel budget: roll travel plus a road input amplified at
-    # resonance by 1/(2ζ) (relative motion, base excitation).
-    amp_lo = put("travel_road_lo", i["road_input"] / (2 * i["damping_ride_hi"]), "mm", decimals=0,
-                 note="Road input / (2ζ) at the high end of the ride damping band.")
-    amp_hi = put("travel_road_hi", i["road_input"] / (2 * i["damping_ride_lo"]), "mm", decimals=0,
-                 note="Road input / (2ζ) at the low end of the ride damping band.")
-    put("travel_budget_lo", g["roll_travel_wheel"]["value"] + amp_lo, "mm", decimals=0,
-        note="Roll travel at the nominal roll target + amplified road input.")
-    put("travel_budget_hi", g["roll_travel_wheel"]["value"] + amp_hi, "mm", decimals=0,
-        note="Roll travel at the nominal roll target + amplified road input.")
-    half = g["uca_cant_offset"]["value"] / 2
-    put("uca_cant_half", half, "mm", decimals=1,
-        note="Half the plan-cant offset: each UCA pivot sits this far either side of the pivot-line midpoint.")
-    put("uca_pivot_front", g["uca_pivot"]["value"] + half, "mm", decimals=0,
-        note="Front UCA pivot from CL (midpoint + half the cant offset).")
-    put("uca_pivot_rear", g["uca_pivot"]["value"] - half, "mm", decimals=0,
-        note="Rear UCA pivot from CL (midpoint − half the cant offset).")
-    put("roll_arm_lo", i["cg_height"] - g["roll_axis_rc_hi"]["value"], "mm", decimals=0,
-        note="CG height − roll-axis height (rear RC high end).")
-    put("roll_arm_hi", i["cg_height"] - g["roll_axis_rc_lo"]["value"], "mm", decimals=0,
-        note="CG height − roll-axis height (rear RC low end).")
-    return d
-
-
-# ── Assemble ─────────────────────────────────────────────────
-def load_geometry(inputs):
-    """Geometry results, or None if missing or computed from other inputs."""
-    if not os.path.exists(GEOMETRY_PATH):
-        return None, "missing"
-    with open(GEOMETRY_PATH, encoding="utf-8") as f:
-        g = json.load(f)
-    if g.get("inputs_hash") != inputs_hash(inputs):
-        return None, "computed from different inputs"
-    return {k: entry(v["value"], v["unit"], v["status"], v.get("note", ""), v["decimals"], kind="geometry",
-                     signed=v.get("signed")) for k, v in g["results"].items()}, None
-
-
 class Constants:
     """Attribute access gives the number: C.front_track. C.entry(name) gives the record."""
 
-    def __init__(self, entries, tables, geometry_ok):
+    def __init__(self, entries, tables):
         self._e = entries
         self._tables = tables
-        self.geometry_ok = geometry_ok
 
     def __getattr__(self, name):
         if name.startswith("_"):
@@ -332,8 +268,8 @@ class Constants:
         return self._e.items()
 
 
-def build(geometry=None):
-    """Return (entries, tables_spec, geometry_error). geometry: results dict to use instead of the file."""
+def build():
+    """Return (entries, tables_spec)."""
     inputs, tables = load_yaml()
     values = {k: e["value"] for k, e in inputs.items()}
     entries = dict(inputs)
@@ -341,21 +277,11 @@ def build(geometry=None):
         if k in entries:
             raise ValueError(f"derived value {k} clashes with an input")
         entries[k] = e
-    err = None
-    if geometry is None:
-        geometry, err = load_geometry(inputs)
-    if geometry is not None:
-        for k, e in geometry.items():
-            if k in entries:
-                raise ValueError(f"geometry result {k} clashes with a constant")
-            entries[k] = e
-        for k, e in derive_geometry(values, geometry).items():
-            entries[k] = e
-    return entries, tables, err
+    return entries, tables
 
 
-_entries, _tables, _geom_err = build()
-C = Constants(_entries, _tables, _geom_err is None)
+_entries, _tables = build()
+C = Constants(_entries, _tables)
 
 
 # ── Templates (same syntax and modifiers as src/blog/a40Constants.ts) ──
@@ -392,7 +318,25 @@ def first_status(entries, template):
     return entries[m.group(1)]["status"] if m and m.group(1) in entries else ""
 
 
+class EngineEntry(Entry):
+    """A Hardpoint number: shown exactly as snapshots.ts formatted it."""
+
+    def raw(self, decimals=None, round_to=None):
+        return self["raw"]
+
+    def text(self, decimals=None, round_to=None):
+        return self["text"]
+
+
+def hardpoint_entries():
+    if not os.path.exists(HARDPOINT_PATH):
+        return {}
+    with open(HARDPOINT_PATH, encoding="utf-8") as f:
+        return {k: EngineEntry(v) for k, v in json.load(f)["constants"].items()}
+
+
 def render_tables(entries, tables):
+    entries = {**hardpoint_entries(), **entries}
     out = {}
     for name, rows in tables.items():
         lines = ["| Parameter | Value | Status | Notes |", "|---|---|---|---|"]
@@ -409,7 +353,7 @@ def render_tables(entries, tables):
 # ── Output ───────────────────────────────────────────────────
 def source_hash():
     h = hashlib.sha256()
-    for p in (YAML_PATH, os.path.abspath(__file__), GEOMETRY_PATH):
+    for p in (YAML_PATH, os.path.abspath(__file__), HARDPOINT_PATH):
         h.update(os.path.relpath(p, ROOT).replace(os.sep, "/").encode() + b"\0")
         if os.path.exists(p):
             with open(p, "rb") as f:
@@ -445,11 +389,8 @@ def generated_json(entries, tables_spec):
     return json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
 
 
-def write_generated(geometry=None):
-    entries, tables, err = build(geometry)
-    if err:
-        raise SystemExit(f"Geometry results {err}: run `python3 scripts/plot_geometry_reference.py` "
-                         "(or `npm run constants`) first.")
+def write_generated():
+    entries, tables = build()
     run_self_tests()
     text = generated_json(entries, tables)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
@@ -518,9 +459,7 @@ def main():
         print(f"ok: {run_self_tests()} self-tests")
         return
     if a.check:
-        entries, tables, err = build()
-        if err:
-            sys.exit(f"STALE: geometry results {err}; run `npm run constants`.")
+        entries, tables = build()
         want = generated_json(entries, tables)
         have = open(OUT_PATH, encoding="utf-8").read() if os.path.exists(OUT_PATH) else ""
         if want != have:

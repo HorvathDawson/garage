@@ -51,7 +51,7 @@ Rear corner mass, wheel rate and the spring rate for each possible motion ratio 
 The system decisions so far are manual brakes (no booster) and a dual circuit. A **diagonal (X) split has no rear circuit**, so a single rear proportioning valve can't work with it. Pick one:
 
 - **Front/rear split + one adjustable rear valve.** Simplest, common on kit cars. Recommended unless there's a reason for X.
-- **Diagonal split + two proportioning valves** (one in each circuit's rear line, set identically). A diagonal split also wants near-zero or negative scrub radius so a single-circuit failure doesn't pull the car; the build's front scrub is ≈ {{scrub}}.
+- **Diagonal split + two proportioning valves** (one in each circuit's rear line, set identically). A diagonal split also wants near-zero or negative scrub radius so a single-circuit failure doesn't pull the car; the build's front scrub radius is {{hp_scrub}} ([suspension geometry](./geometry-design-reference)).
 
 Miata rears are sized for a ~1000 kg car closer to 50/50; the A40 is ~{{operating_mass}} at ~{{front_weight_fraction:raw}}/{{rear_weight_fraction:raw}}, so expect to dial rear pressure down at shakedown.
 

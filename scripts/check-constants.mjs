@@ -1,7 +1,7 @@
 // Checks the generated A40 constants before a build:
 //   1. src/blog/a40-constants.generated.json is up to date with
-//      content/a40/constants.yaml, scripts/a40_constants.py and
-//      scripts/a40_geometry_results.json (same hash as the Python writer);
+//      content/a40/constants.yaml, scripts/a40_constants.py and the
+//      Hardpoint numbers its tables use (same hash as the Python writer);
 //   2. every {{placeholder}} in content/a40/*.md resolves (same code the
 //      site uses, src/blog/a40Constants.ts), and none sit in frontmatter;
 //   3. src/blog/roadmapData.ts loads (its k()/raw() calls resolve).
@@ -21,7 +21,7 @@ const errors = [];
 
 // 1. Staleness (mirrors source_hash() in scripts/a40_constants.py).
 const generatedPath = path.join(root, 'src/blog/a40-constants.generated.json');
-const sources = ['content/a40/constants.yaml', 'scripts/a40_constants.py', 'scripts/a40_geometry_results.json'];
+const sources = ['content/a40/constants.yaml', 'scripts/a40_constants.py', 'src/blog/a40-hardpoint.generated.json'];
 const h = crypto.createHash('sha256');
 for (const s of sources) {
   const p = path.join(root, s);

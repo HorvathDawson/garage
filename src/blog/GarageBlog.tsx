@@ -161,7 +161,8 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost; onSheets: (
     const a = target.closest('a');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
     const url = new URL(a.href, window.location.href);
-    if (url.origin !== window.location.origin) return;
+    // other apps on the same site (Hardpoint's theory links: /hardpoint/#theory=...) load normally
+    if (url.origin !== window.location.origin || !url.pathname.startsWith(import.meta.env.BASE_URL)) return;
     e.preventDefault();
     if (a.classList.contains('heading-anchor')) {
       navigate({ search, hash: url.hash }, { replace: true });
