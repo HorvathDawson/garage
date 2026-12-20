@@ -8,6 +8,8 @@
    ========================================================== */
 @import '@fontsource/space-mono/400.css';
 @import '@fontsource/space-mono/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
 
 .log {
   --lg-bg: #0f172a;
@@ -199,3 +201,9 @@ html:has(.log), html:has(.log) body { background: #0f172a; scroll-padding-top: 2
   .rp-next .rp-job summary { font-size: 17px; }
   .rp-job-more { margin-left: 0; }
 }
+
+/* Roadmap pages: Inter for job titles and text, Space Mono for headings
+   and labels (Dawson's pick, Dec 2026). */
+.rp, .rv-log { --lg-serif: Inter, system-ui, sans-serif; }
+.rp { font-family: Inter, system-ui, sans-serif; }
+.rp :is(.rp-job-t, .rp-stream-next, .rp-note, .rp-job-more) { font-family: Inter, system-ui, sans-serif; }
