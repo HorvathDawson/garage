@@ -95,7 +95,28 @@ HTML figures still work and are numbered the same way; `class="wide"` lets a fig
 </figure>
 ```
 
-Every figure gets a Zoom button (and clicking the image) to open it full screen. Put images under `public/assets/…` and always write alt text.
+Two photos side by side (stacked on phones), one caption:
+
+```html
+<figure class="pair">
+  <img src="/garage/assets/…/a.jpg" alt="…" />
+  <img src="/garage/assets/…/b.jpg" alt="…" />
+  <figcaption>Caption for both.</figcaption>
+</figure>
+```
+
+A 3D model (STL) the reader can turn; three.js is only loaded on posts that have one. Keep the STL small (decimate scans to ~60k triangles, about 3 MB):
+
+```html
+<figure class="wide">
+  <div class="model-view" data-stl="/garage/assets/…/part.stl" role="img" aria-label="What the model is"></div>
+  <figcaption>Caption. <a href="/garage/assets/…/part.stl" download>Download the STL</a>.</figcaption>
+</figure>
+```
+
+For a stamping, `<div class="model-view" data-press="/garage/assets/…/press/">` plays a press animation from that folder (die-top.stl, die-bottom.stl, floor-patch-smooth.stl and press-hf.json); see `src/blog/pressViewer.ts`.
+
+Keep a figure's HTML free of blank lines, or Markdown splits it. Every figure gets a Zoom button (and clicking the image) to open it full screen. Put images under `public/assets/…` and always write alt text.
 
 ## Tables and status chips
 
