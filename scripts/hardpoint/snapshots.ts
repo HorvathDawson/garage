@@ -1,18 +1,15 @@
 /**
- * A40 suspension snapshots from the Hardpoint engine.
+ * A40 suspension plots and numbers, built from the A40 design kept in this repo.
  *
- * The garage posts do no suspension maths of their own: every plot and number comes from Hardpoint
- * (github.com/HorvathDawson/hardpoint) running its bundled Austin A40 file, and every explanation is a
- * link to Hardpoint's theory drawer. This script, run from a Hardpoint checkout, writes
+ * The design is content/a40/hardpoint/hardpoints.csv (ride-height points, Onshape `name,mm`) plus
+ * setup.json (springs, alignment, weights). This script builds the vehicle with the Hardpoint engine
+ * (git submodule vendor/hardpoint, pinned) and writes, uncommitted:
  *
- *   public/assets/projects/a40-austin/blog/plots/hardpoint/<id>.svg   the plots (light and dark in one file)
+ *   public/assets/projects/a40-austin/blog/plots/hardpoint/<id>.svg   the plots
  *   src/blog/a40-hardpoint.generated.json                              numbers for posts ({{hp_...}}) + plot index
- * and then regenerates src/blog/a40-constants.generated.json (its tables quote some hp_ numbers).
+ * then regenerates src/blog/a40-constants.generated.json (its tables quote some hp_ numbers).
  *
- *   npm run snapshots                          # Hardpoint checked out next to this repo (../hardpoint)
- *   HARDPOINT_DIR=/path/to/hardpoint npm run snapshots
- *
- * Commit what it writes. Each plot and the JSON name the Hardpoint commit they came from.
+ * `npm run build` runs it first. Alone: `npm run snapshots` (HARDPOINT_DIR overrides the submodule).
  */
 import { execSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -22,29 +19,42 @@ import { chartSvg, frontViewSvg, rcMigrationSvg, type Line } from './svg';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const garage = resolve(here, '../..');
-const hp = resolve(process.env.HARDPOINT_DIR ?? join(garage, '../hardpoint'));
+const hp = resolve(process.env.HARDPOINT_DIR ?? join(garage, 'vendor/hardpoint'));
+const design = join(garage, 'content/a40/hardpoint');
 const coreEntry = join(hp, 'packages/core/src/index.ts');
 if (!existsSync(coreEntry)) {
-  console.error(`No Hardpoint checkout at ${hp} (set HARDPOINT_DIR).`);
+  console.error(`No Hardpoint checkout at ${hp}. Run: git submodule update --init (or set HARDPOINT_DIR).`);
   process.exit(1);
 }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const core: any = await import(pathToFileURL(coreEntry).href);
 const { DEFAULT_PREFS, ZERO_MOTION, analyze, buildScene, getTopic, readDocument, rollCenterMigration, runGraph } = core;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const headless: any = await import(pathToFileURL(join(hp, 'packages/core/src/headless.ts')).href);
 
+// Build the A40 from this repo's design files (the double A-arm template ships with Hardpoint).
 const SOURCE = 'Austin A40.susp';
-const file = readDocument(readFileSync(join(hp, 'packages/core/src/__fixtures__/examples', SOURCE), 'utf8'), SOURCE).file;
+const csvText = readFileSync(join(design, 'hardpoints.csv'), 'utf8');
+const setup = JSON.parse(readFileSync(join(design, 'setup.json'), 'utf8'));
+const template = readFileSync(join(hp, 'packages/core/src/__fixtures__/examples/Lefthander 2002.sa'), 'latin1');
+const built = headless.buildFromOnshapeCsv(csvText, setup, template);
+for (const w of built.warnings) console.warn(`  design: ${w}`);
+const file = readDocument(built.text, SOURCE).file;
 // geometric (kinematic) roll centre: the usual one for migration plots
 const prefs = { ...DEFAULT_PREFS, rollCenterMethod: 'K' };
 // file lengths are cm when metric, inches otherwise; everything here is mm
 const toMm = file.metric ? 10 : 25.4;
 
-const git = (args: string) => execSync(`git ${args}`, { cwd: hp }).toString().trim();
-const sha = git('rev-parse --short HEAD');
+const git = (args: string, cwd = hp) => { try { return execSync(`git ${args}`, { cwd, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } };
+const sha = git('rev-parse --short HEAD') || 'unknown';
 const dirty = git('status --porcelain -- packages/core') !== '';
 const commit = dirty ? `${sha}+local` : sha;
-const day = new Date().toISOString().slice(0, 10);
-const credit = `Hardpoint ${commit} · ${day} · Austin A40`;
+// Name the design revision instead of today's date, so the same inputs always give the same output.
+const designLog = git('log -1 --format=%h_%cs -- content/a40/hardpoint', garage);
+const designDirty = git('status --porcelain -- content/a40/hardpoint', garage) !== '';
+const [designSha, day] = designLog ? designLog.split('_') : ['new', 'uncommitted'];
+const design_ = designDirty ? `${designSha}+local` : designSha;
+const credit = `Hardpoint ${commit} · A40 design ${design_} (${day})`;
 
 const travel = { bump: 50, droop: 60, rack: 70, ...(file.onshape?.travel ?? {}) };
 const range = (sweep: string) => {
@@ -123,13 +133,13 @@ const span = (sweep: string, q: number, scale = 1): [number, number] => {
 const fo = analyze(file, ZERO_MOTION, prefs).front.L.outputs;
 // the measured ride-height points the A40 file is built from (left side, mm from the car centreline)
 const csv = Object.fromEntries(
-  readFileSync(join(hp, 'scripts/a40-points.csv'), 'utf8')
+  csvText
     .split('\n')
     .filter((l) => /^[a-z]\w*,-?[\d.]+$/.test(l.trim()))
     .map((l) => { const [k, v] = l.trim().split(','); return [k, Number(v)]; }),
 );
 const point = (k: string): number => {
-  if (!(k in csv)) throw new Error(`scripts/a40-points.csv has no ${k}`);
+  if (!(k in csv)) throw new Error(`content/a40/hardpoint/hardpoints.csv has no ${k}`);
   return csv[k];
 };
 const values: Record<string, [number, string, number, string]> = {
@@ -186,7 +196,7 @@ const constants = Object.fromEntries(
   Object.entries(values).map(([k, [v, unit, d, label]]) => {
     const raw = fmt(v, d);
     const suffix = unit === '' ? '' : unit === '°' || unit === '%' ? unit : ` ${unit}`;
-    return [k, { value: Math.round(v * 10 ** d) / 10 ** d, unit, text: raw + suffix, raw, suffix, decimals: d, status: 'engine', kind: 'geometry', label, note: `Hardpoint ${commit}, Austin A40 file, ${day}.`, ...(PANEL[k] ? { short: PANEL[k][0], group: PANEL[k][1], ...(PANEL[k][2] ? { theory: PANEL[k][2] } : {}) } : {}) }];
+    return [k, { value: Math.round(v * 10 ** d) / 10 ** d, unit, text: raw + suffix, raw, suffix, decimals: d, status: 'engine', kind: 'geometry', label, note: `Hardpoint ${commit}, A40 design ${design_} (${day}).`, ...(PANEL[k] ? { short: PANEL[k][0], group: PANEL[k][1], ...(PANEL[k][2] ? { theory: PANEL[k][2] } : {}) } : {}) }];
   }),
 );
 
@@ -204,7 +214,7 @@ const snapshots = SNAPS.map((s) => {
   });
   return { id: s.id, title: s.title, theory };
 });
-const json = { _comment: 'Written by scripts/hardpoint/snapshots.ts (npm run snapshots). Do not edit.', hardpoint: commit, generated: day, constants, snapshots };
+const json = { _comment: 'Written by scripts/hardpoint/snapshots.ts (npm run snapshots). Do not edit.', hardpoint: commit, design: design_, designDate: day, constants, snapshots };
 writeFileSync(join(garage, 'src/blog/a40-hardpoint.generated.json'), JSON.stringify(json, null, 2) + '\n');
 // the build-constants tables quote some of these numbers
 execSync('python3 scripts/a40_constants.py', { cwd: garage, stdio: 'inherit' });

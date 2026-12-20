@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "test -f src/blog/a40-hardpoint.generated.json || npm run snapshots",
     "dev": "vite",
-    "build": "node scripts/check-constants.mjs && tsc -b && node scripts/check-roadmap-plan.mjs && vite build",
+    "build": "npm run snapshots && node scripts/check-constants.mjs && tsc -b && node scripts/check-roadmap-plan.mjs && vite build",
     "constants": "python3 scripts/a40_constants.py",
     "check-constants": "node scripts/check-constants.mjs && python3 scripts/a40_constants.py --check",
     "lint": "eslint .",

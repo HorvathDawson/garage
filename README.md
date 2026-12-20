@@ -46,8 +46,9 @@ dawsonhorvath.com.
 - `content/a40/constants.yaml`: the A40's build numbers. `scripts/a40_constants.py` turns them
   into `src/blog/a40-constants.generated.json`; `npm run build` refuses to build if that file is
   stale or a post uses a constant that doesn't exist.
-- `scripts/`: the A40 constants and dash scripts (Python), the Hardpoint snapshot generator
-  (`scripts/hardpoint/`, `npm run snapshots`) and the build checks.
+- `scripts/`: the A40 constants and dash scripts (Python), the Hardpoint plot generator
+  (`scripts/hardpoint/`, run by `npm run build`; the engine is the `vendor/hardpoint` submodule) and the build checks.
+- `content/a40/hardpoint/`: the A40 suspension design (hardpoints + setup), the source of truth for Hardpoint.
 - `src/blog/`: the garage app (selector, logs, roadmap). `src/components/`, `src/utils/` and
   `src/data/site.ts` are small pieces copied from the portfolio site.
 - `public/assets/`: car art, post images and plots, served at `/garage/assets/`.

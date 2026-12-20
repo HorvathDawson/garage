@@ -79,7 +79,7 @@ I'm keeping the stock Miata steering arms on the A40's narrower track and longer
 
 ![Ackermann across the steering range, from Hardpoint](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-ackermann.svg "Ackermann across the steering range, from Hardpoint")
 
-With the rack where the model has it now, the car has a bit of anti-Ackermann. The car's mostly street with some autocross, so I'm using Hardpoint's optimiser to place the rack for Ackermann and bump steer together, then building the mount to that. A rack 10 to 15 mm further forward or back changes Ackermann a lot, which is why I'd try that before custom arms. Inner tie rods stay within about 10° of horizontal, and the mount gets ±15 mm of height adjustment for bump steer.
+Where the rack sat in my first model it gave a bit of anti-Ackermann. The car's mostly street with some autocross, so I used Hardpoint's optimiser on Ackermann and bump steer together. It put the rack 95 mm further back, about where a stock Miata has it relative to the knuckle, and 7 mm up: about 36 % Ackermann and almost no bump steer. Moving the rack is a lot easier than custom arms. The catch is that it needs a one-piece rear-sump oil pan and the engine up 20 to 30 mm. Inner tie rods stay within about 10° of horizontal, and the mount gets ±15 mm of height adjustment for bump steer.
 
 ## Lock and turning circle
 

@@ -30,11 +30,11 @@ Plotted over {{hp_travel_droop}} of droop and {{hp_travel_bump}} of bump. Camber
 
 ![Front camber in body roll](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-camber-roll.svg "Front camber in roll, both sides.")
 
-There's a bit of bump steer. The rack mount will have ±15 mm of height adjustment and I'll set it on the car. Before I weld that mount I want to move the rack around in Hardpoint and see what it does to Ackermann as well.
+I moved the rack 95 mm back to where it sits on a stock Miata relative to the knuckle, and about 7 mm up. That took bump steer to almost nothing and Ackermann from slightly negative to about 36 %. The mount still gets ±15 mm of height adjustment so I can set bump steer on the car.
 
 ![Front bump steer](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-bump-steer.svg "Front toe through the travel.")
 
-![Ackermann error across the rack](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-ackermann.svg "Ackermann error from lock to lock, stock Miata steering arms.")
+![Ackermann error across the rack](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-ackermann.svg "Ackermann from lock to lock, stock Miata steering arms, rack in its new spot.")
 
 The roll centre doesn't wander much:
 
