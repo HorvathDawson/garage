@@ -146,3 +146,33 @@ body {
   overflow-x: hidden;
   width: 100%;
 }
+
+/* ---- Screen-reader-only utility ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Skip-to-content link (the garage sets its colours in base.css) ---- */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 100000;
+  padding: 12px 24px;
+  font-weight: 700;
+  border-radius: 0 0 8px 8px;
+  text-decoration: underline;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
