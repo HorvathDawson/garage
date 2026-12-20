@@ -125,7 +125,7 @@ constants:
     value: 95
     unit: mm
     status: locked
-    note: Every front inboard pickup moves this far inboard per side; hub face moves by the same amount.
+    note: Planned inboard move of every front pickup per side. The hub face now comes from the model (front_hub_face).
   hub_z_miata:
     value: 265
     unit: mm
@@ -170,11 +170,6 @@ constants:
     note: Donor tyre 185/60R14.
 
   # ── Rear ────────────────────────────────────────────────
-  rear_track:
-    value: 1340
-    unit: mm
-    status: locked
-    note: Tyre CL to tyre CL, from the rear scan with the ET38 wheels.
   rear_track_miata:
     value: 1420
     unit: mm
@@ -480,13 +475,13 @@ tables:
   wheels:
     - label: Front narrowing
       value: "{{front_narrowing:raw}} mm per side"
-      note: Hub face moves from {{front_hub_face_miata:raw}} to {{front_hub_face}} from centreline. Rack cut {{rack_narrowing}} total.
+      note: Hub face {{front_hub_face_miata:raw}} on the donor, {{front_hub_face}} in the model ({{front_hub_face_shift}} in). Rack cut {{rack_narrowing}} total.
     - label: Front track
       value: "~{{front_track_nominal}} ({{front_track:raw}} at ET{{wheel_et:raw}})"
       note: "Track = 2 × (hub face − ET). Stock A40 is {{a40_stock_track}}. Donor baseline (1405 published vs {{front_track_miata:raw}} used) is unverified: measure the donor hub faces."
     - label: Rear track
       value: "{{rear_track}}"
-      note: Narrowed Miata rear, hub face {{rear_hub_face}} from centreline.
+      note: From the model, hub face {{rear_hub_face}} from centreline.
     - label: Rear narrowing
       value: "~{{rear_narrowing_lo:raw}}–{{rear_narrowing_hi:raw}} mm per side"
       note: Stock rear hub-face distance − {{rear_hub_face}}. See [rear suspension](./rear-suspension).

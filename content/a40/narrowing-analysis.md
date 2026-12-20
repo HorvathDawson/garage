@@ -15,13 +15,13 @@ How far the Miata front comes in, what wheel and tyre go on it, and where that p
 
 | Item | Value | Status |
 |---|---|---|
-| Front narrowing | {{front_narrowing:raw}} mm per side | locked |
-| Hub face from centreline | {{front_hub_face_miata:raw}} to {{front_hub_face}} | locked, this is what I build to |
+| Front pickups moved in | {{front_narrowing:raw}} mm per side | locked |
+| Hub face from centreline | {{front_hub_face_miata:raw}} on the donor, {{front_hub_face}} in the model | the model is what I build to |
 | Wheel and tyre | 15×6 ET{{wheel_et:raw}}, 4×100, {{tyre_size}} (OD {{tyre_od}}) | chosen |
 | Front track | 2 × ({{front_hub_face:raw}} − {{wheel_et:raw}}) = {{front_track}} (about {{front_track_nominal}}) | follows from hub face and ET |
 | Rack narrowing | {{rack_narrowing}} total | see [steering](./steering) |
 
-I'm locking the pickups and the hub face, not the track. Track is whatever the wheel offset makes it.
+The model sets the pickups and the hub face; track is whatever the wheel offset makes it. The hub face comes in {{front_hub_face_shift}} from the donor's, which is less than the {{front_narrowing}} the pickups move. I still need to work out why before cutting brackets.
 
 The donor baseline ({{front_track_miata}} track at ET{{et_miata:raw}}, so hub face at {{front_hub_face_miata}}) comes from the scan. Published NA numbers run 1405 to 1425 mm, so I need to measure the donor hub face to hub face before cutting anything.
 
@@ -47,18 +47,18 @@ Same size on all four corners, on a steel wheel so the original hubcaps fit. I w
 
 The hub face is fixed, so the wheel centre is the hub face minus the offset, and every 10 mm less offset puts each tyre 10 mm further out. This table is how far outside the stock A40 tyres the new ones sit, outside to outside (half of it per side):
 
-| Tyre width | ET25 (T 1260) | ET30 (T 1250) | ET38 (T 1234) | ET45 (T 1220) |
+| Tyre width | ET25 (T {{track_et25:raw}}) | ET30 (T {{track_et30:raw}}) | ET38 (T {{track_et38:raw}}) | ET45 (T {{track_et45:raw}}) |
 |---|---|---|---|---|
-| 175 mm | +70 | +60 | +44 | +30 |
-| 185 mm | +80 | +70 | +54 | +40 |
-| 195 mm | +90 | +80 | +64 | +50 |
-| 205 mm (chosen) | +100 | +90 | +74 | +60 |
+| 175 mm | {{outer_gain_w175_et25:raw}} | {{outer_gain_w175_et30:raw}} | {{outer_gain_w175_et38:raw}} | {{outer_gain_w175_et45:raw}} |
+| 185 mm | {{outer_gain_w185_et25:raw}} | {{outer_gain_w185_et30:raw}} | {{outer_gain_w185_et38:raw}} | {{outer_gain_w185_et45:raw}} |
+| 195 mm | {{outer_gain_w195_et25:raw}} | {{outer_gain_w195_et30:raw}} | {{outer_gain_w195_et38:raw}} | {{outer_gain_w195_et45:raw}} |
+| 205 mm (chosen) | {{outer_gain_w205_et25:raw}} | {{outer_gain_w205_et30:raw}} | {{outer_gain_w205_et38:raw}} | {{outer_gain_w205_et45:raw}} |
 
-So the 205s on ET{{wheel_et:raw}} sit about {{tyre_poke}} per side outside the stock tyres ({{tyre_outer_front}} outside to outside against {{a40_stock_outer}}). At the exact {{front_track}} track it's {{tyre_poke_exact}} per side; the {{tyre_poke_rounding}} difference is inside the uncertainty on the donor track. They also reach about {{tyre_inner_shift}} further in than the stock tyre. An earlier version of this table said 10 mm per side; every cell was 25 mm out. No offset in the table gets a 205 under +60.
+So the 205s on ET{{wheel_et:raw}} sit about {{tyre_poke}} per side outside the stock tyres ({{tyre_outer_front}} outside to outside against {{a40_stock_outer}}). At the exact {{front_track}} track it's {{tyre_poke_exact}} per side; the {{tyre_poke_rounding}} difference is inside the uncertainty on the donor track. They also reach about {{tyre_inner_shift}} further in than the stock tyre.
 
 This is the main fitment risk, so I'll check it against the body scan:
 
-1. Put the tyre in the scan at ride height (wheel centre {{front_half_track}} from centreline) and measure sidewall to lip and tread to arch. I want 25 to 50 mm.
+1. Put the tyre in the scan at ride height (wheel centre {{hp_front_half_track}} from centreline) and measure sidewall to lip and tread to arch. I want 25 to 50 mm.
 2. Full bump, wheels straight: outer shoulder against the lip.
 3. Full lock at ride: inner shoulder against the inner arch and the rail.
 4. Full lock and full bump together.
@@ -67,8 +67,6 @@ This is the main fitment risk, so I'll check it against the body scan:
 ## Where the pickups land
 
 The narrowed pickups are the ride-height points in the Onshape model, which [Hardpoint](/hardpoint/) runs. Lower arm inner pivots are {{hp_lca_pivot}} from the centreline, upper arm inner pivots {{hp_uca_pivot}}, and the wheel centre {{hp_front_half_track}}.
-
-The model's wheel centre ({{hp_front_half_track}}) and the one from the locked hub face and ET{{wheel_et:raw}} ({{front_half_track}}) don't agree yet. One of them gets fixed before any brackets are cut.
 
 When I build the brackets:
 

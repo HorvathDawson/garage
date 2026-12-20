@@ -17,16 +17,14 @@ It's the same idea as the front: keep the Miata geometry and move every inner pi
 
 | Item | Value | Status |
 |---|---|---|
-| Rear track | {{rear_track}} | locked by the body |
-| Hub face from centreline | {{rear_hub_face}} ({{rear_half_track:raw}} half track + ET{{wheel_et:raw}}) | locked |
+| Rear track | {{rear_track}} | from the model |
+| Hub face from centreline | {{rear_hub_face}} ({{rear_half_track:raw}} half track + ET{{wheel_et:raw}}) | from the model |
 | Narrowing per side | about {{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}} | measure the donor |
 | Diff | RX-8 | decided |
 | Final drive | about {{final_drive}}, stock RX-8 6-speed | check on the unit |
 | Half-shafts | custom, RX-8 flanges to Miata hubs | to order |
 
 The narrowing depends on which offset the published Miata rear track ({{rear_track_miata}}) was quoted at: {{rear_narrowing_lo}} per side at ET{{rear_et_miata_lo:raw}}, {{rear_narrowing_hi}} at ET{{rear_et_miata_hi:raw}}. I'll measure hub face to hub face on the donor rather than trust either.
-
-The Hardpoint model has the rear wheel centre at {{hp_rear_half_track}} from the centreline, against {{rear_half_track}} from the locked hub face. That gets settled with the front one.
 
 ## Why I changed it
 

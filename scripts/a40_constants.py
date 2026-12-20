@@ -139,9 +139,14 @@ def derive(i):
     # Front track from hub face and ET
     hf_m = put("front_hub_face_miata", i["front_track_miata"] / 2 + i["et_miata"], "mm", "measure",
                "Donor hub face from CL = half-track + ET.")
-    hf = put("front_hub_face", hf_m - i["front_narrowing"], "mm", "locked",
-             "Build reference plane: donor hub face − narrowing.")
-    ht = put("front_half_track", hf - i["wheel_et"], "mm", "locked", "Hub face − ET.", decimals=0)
+    # The model drives the build: the wheel centre comes from the Hardpoint A40 design
+    # (content/a40/hardpoint/hardpoints.csv), and the hub face is that plus the wheel offset.
+    ht = put("front_half_track", i["hp_front_half_track"], "mm", "engine",
+             "Front wheel centre from the centreline, from the A40 design (Hardpoint).", decimals=0)
+    hf = put("front_hub_face", ht + i["wheel_et"], "mm", "engine",
+             "Build reference plane: model wheel centre + ET.", decimals=0)
+    put("front_hub_face_shift", hf_m - hf, "mm", "engine",
+        "How far the hub face moved in from the donor's, in the model.", decimals=0)
     t = put("front_track", 2 * ht, "mm", "locked", "2 × (hub face − ET).", decimals=0)
     tn = put("front_track_nominal", 10 * math.floor(t / 10 + 0.5), "mm", "locked",
              "Front track rounded to 10 mm; used for vehicle-level ratios.")
@@ -179,12 +184,20 @@ def derive(i):
         "Exact-track outer-to-outer minus stock A40.", decimals=0, signed=True)
     put("tyre_poke_rounding", abs(t - tn) / 2, "mm", "working",
         "Per-side poke difference between the exact and nominal track.", decimals=0)
+    # Fitment table for the narrowing post: track and outer-to-outer gain vs stock for other offsets/widths
+    for e in (25, 30, 38, 45):
+        put(f"track_et{e}", 2 * (hf - e), "mm", "engine", f"Front track at ET{e} on the model hub face.", decimals=0)
+        for w in (175, 185, 195, 205):
+            put(f"outer_gain_w{w}_et{e}", 2 * (hf - e) + w - a40_out, "mm", "engine",
+                f"{w} mm tyre at ET{e}: outer-to-outer minus stock A40.", decimals=0, signed=True)
     put("tyre_inner_shift", (i["a40_stock_track"] - i["a40_stock_tyre_width"]) / 2 - (ht - i["tyre_width"] / 2),
         "mm", "working", "How much further inboard the inner tyre edge sits than stock.", decimals=0)
 
     # Rear
-    rht = put("rear_half_track", i["rear_track"] / 2, "mm", "locked")
-    rhf = put("rear_hub_face", rht + i["wheel_et"], "mm", "locked", "Half-track + ET.")
+    rht = put("rear_half_track", i["hp_rear_half_track"], "mm", "engine",
+              "Rear wheel centre from the centreline, from the A40 design (Hardpoint).", decimals=0)
+    put("rear_track", 2 * rht, "mm", "engine", "2 × model rear half track.", decimals=0)
+    rhf = put("rear_hub_face", rht + i["wheel_et"], "mm", "engine", "Model wheel centre + ET.", decimals=0)
     put("rear_hub_face_miata_lo", i["rear_track_miata"] / 2 + i["rear_et_miata_lo"], "mm", "measure")
     put("rear_hub_face_miata_hi", i["rear_track_miata"] / 2 + i["rear_et_miata_hi"], "mm", "measure")
     put("rear_narrowing_lo", i["rear_track_miata"] / 2 + i["rear_et_miata_lo"] - rhf, "mm", "measure",
@@ -209,7 +222,7 @@ def derive(i):
     # Roll stiffness from springs: K = Kw T² / 2 (N/mm × m² → kN·m/rad)
     kpf = put("roll_stiffness_front", kwf * (tn / 1000) ** 2 / 2, "kN·m/rad", note="Kw T²/2 at the nominal track.",
               decimals=1)
-    kpr = put("roll_stiffness_rear", kwr * (i["rear_track"] / 1000) ** 2 / 2, "kN·m/rad", note="Kw T²/2.", decimals=1)
+    kpr = put("roll_stiffness_rear", kwr * ((2 * i["hp_rear_half_track"]) / 1000) ** 2 / 2, "kN·m/rad", note="Kw T²/2.", decimals=1)
     put("roll_stiffness_total", kpf + kpr, "kN·m/rad", decimals=1)
 
     # Critical damping at the wheel: 2√(k m)  (k in N/m → kN·s/m)
@@ -272,6 +285,10 @@ def build():
     """Return (entries, tables_spec)."""
     inputs, tables = load_yaml()
     values = {k: e["value"] for k, e in inputs.items()}
+    # the model's numbers (Hardpoint) feed the derived track and hub-face values
+    if os.path.exists(HARDPOINT_PATH):
+        with open(HARDPOINT_PATH, encoding="utf-8") as f:
+            values.update({k: v["value"] for k, v in json.load(f)["constants"].items()})
     entries = dict(inputs)
     for k, e in derive(values).items():
         if k in entries:
@@ -404,14 +421,14 @@ A40_000_INPUTS = dict(
     cg_height=575, cg_height_tol=50, cg_height_miata=460, front_track_miata=1420, et_miata=40,
     front_narrowing=95, wheel_et=38, wheel_diameter=15, tyre_width=205, tyre_aspect=65,
     wheel_diameter_miata=14, tyre_width_miata=185, tyre_aspect_miata=60, hub_z_miata=265,
-    a40_stock_track=1232, a40_stock_tyre_width=133, rear_track=1340, rear_track_miata=1420,
+    a40_stock_track=1232, a40_stock_tyre_width=133, rear_track_miata=1420,
     rear_et_miata_lo=40, rear_et_miata_hi=45, ride_freq_front=1.4, ride_freq_rear=1.5,
     ride_freq_front_lo=1.2, ride_freq_front_hi=1.6, ride_freq_rear_lo=1.3, ride_freq_rear_hi=1.7,
     rear_mr_lo=0.65, rear_mr_mid=0.75, rear_mr_hi=0.85, lltd_offset_lo=3, lltd_offset_hi=5,
     final_drive=4.44, final_drive_alt1=4.10, final_drive_alt2=3.91, gear_5th=1.0, gear_6th=0.794,
     gear_z32_top=0.759,
     reference_speed=100, engine_angle=3, pinion_angle=3, shaft_drop=3.5, shaft_length=37,
-    wheelbase_miata=2265,
+    wheelbase_miata=2265, hp_front_half_track=617, hp_rear_half_track=670,
 )
 
 

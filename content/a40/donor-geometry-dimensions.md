@@ -24,7 +24,7 @@ I scanned the subframe with an Einstar 2 because the forum CAD gave about 11.5°
 |---|---|---|
 | Miata front track | {{front_track_miata}} | published (1405 to 1425 depending on source; I still need to measure the donor) |
 | Miata wheel offset | {{et_miata}} | published, hub face {{front_hub_face_miata}} from centreline |
-| A40 hub face | {{front_hub_face}} from centreline | donor hub face moved in {{front_narrowing}}, locked |
+| A40 hub face | {{front_hub_face}} from centreline | from the model, {{front_hub_face_shift}} in from the donor |
 | A40 tyre | {{tyre_size}} on 15×6 ET{{wheel_et:raw}} | chosen |
 
 ## Knuckle
