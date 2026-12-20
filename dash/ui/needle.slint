@@ -1,0 +1,47 @@
+// One gauge needle: soft shadow, needle and hub cap, turned about the dial pivot.
+export component Needle {
+    in property <image> sprite;
+    in property <image> shadow;
+    in property <image> cap;
+    in property <length> pivot-x;    // screen px (manifest gauges.<slot>.pivot)
+    in property <length> pivot-y;
+    in property <length> hinge-x;    // needle px (manifest needles.<size>.hinge)
+    in property <length> hinge-y;
+    in property <length> shadow-dx;
+    in property <length> shadow-dy;
+    in property <angle> a0;          // angle at min and max (manifest a0 / a1)
+    in property <angle> a1;
+    in property <float> t;           // 0..1 along the scale
+    in property <bool> stale;        // no CAN data: fade the needle
+    property <angle> angle: a0 + (a1 - a0) * clamp(t, -0.03, 1.03);
+
+    Image {
+        source: shadow;
+        x: root.pivot-x - root.hinge-x + root.shadow-dx;
+        y: root.pivot-y - root.hinge-y + root.shadow-dy;
+        width: self.source.width * 1px;
+        height: self.source.height * 1px;
+        transform-origin: { x: root.hinge-x, y: root.hinge-y };
+        transform-rotation: root.angle;
+        animate transform-rotation { duration: 70ms; easing: ease-out; }
+    }
+    Image {
+        source: sprite;
+        x: root.pivot-x - root.hinge-x;
+        y: root.pivot-y - root.hinge-y;
+        width: self.source.width * 1px;
+        height: self.source.height * 1px;
+        transform-origin: { x: root.hinge-x, y: root.hinge-y };
+        transform-rotation: root.angle;
+        opacity: root.stale ? 0.35 : 1.0;
+        animate transform-rotation { duration: 70ms; easing: ease-out; }
+        animate opacity { duration: 200ms; }
+    }
+    Image {
+        source: cap;
+        x: root.pivot-x - self.width / 2;
+        y: root.pivot-y - self.height / 2;
+        width: self.source.width * 1px;
+        height: self.source.height * 1px;
+    }
+}

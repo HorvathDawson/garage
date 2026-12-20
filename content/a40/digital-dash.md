@@ -309,175 +309,68 @@ The original openings are small: the side gauges are 23 × 39 mm, and their numb
 - **Fit to the screen:** the panel's back face should sit within about 1 mm of the screen glass. The baked edge shadow assumes the panel lip sits right over the face, and a bigger gap shows parallax at the edges of the openings.
 - **Mounting:** a printed cradle clamps the screen to the back of the panel, so the openings and the art can't drift apart. The art is drawn from the same outlines as the panel CAD, so print the panel from the layout the script used.
 
-## Build the UI in Slint
+## Try it: the dash simulator
 
-**Project** (Rust, on the Mac first):
+This is the real dash app (Slint, compiled to WebAssembly) running on a fake Haltech CAN bus. A simulated engine drives a 60 s loop: key-on sweep, warm-up, a pull through the gears, cruise with an indicator, braking. Each value goes through the same Haltech frame encoding and decoding as in the car. Untick **Drive cycle** to set values with the sliders, tick **Unplug CAN** to see the needles fade after 0.5 s, and press **Key on** for the needle sweep.
+
+<figure class="wide">
+  <iframe src="/garage/assets/projects/a40-austin/blog/dash/demo/index.html" title="A40 dash simulator" loading="lazy" style="width:100%;aspect-ratio:1920/890;border:0;display:block;background:#15130f"></iframe>
+  <figcaption>Live dash simulator (about 8 MB, loads when you scroll to it). The wood panel is the Plus option; it's an overlay in the simulator only, the car has the printed panel instead.</figcaption>
+</figure>
+
+The same app runs on a desktop with no hardware:
 
 ```bash
-cargo new a40-dash && cd a40-dash
-cargo add slint socketcan
-cargo add --build slint-build
-mkdir ui && cp -r <repo>/public/assets/projects/a40-austin/blog/dash/gauges ui/
-# plus Jost-Medium.ttf (OFL) into ui/
+cd dash
+cargo run                  # Mac / Linux / Windows: dash + controls on the built-in fake Haltech bus
+cargo test                 # Haltech frame round trip, CAN-lost detection
+cargo run --bin fake-can -- --log drive.log --seconds 60   # candump log of a drive cycle
+./build-web.sh             # rebuild the simulator above
 ```
 
-```rust title="build.rs"
-fn main() { slint_build::compile("ui/dash.slint").unwrap(); }
+On Linux, the real CAN path runs against a fake ECU on a virtual bus:
+
+```bash
+./tools/vcan-up.sh                                              # creates vcan0
+cargo run --release --features can --bin fake-can -- vcan0 &    # fake Haltech sending live
+DASH_CAN=vcan0 cargo run --release --features can               # the dash, exactly as in the car
+candump vcan0                                                   # watch the frames
+canplayer -I drive.log                                          # or replay a log instead
 ```
 
-**Layers.** The whole screen is one `faces.png`. On top of it go the needle shadows, the needles, the hub caps, the lit lamps, the readout text and finally `glass.png`. Each needle turns about its pivot. The numbers below are from `gauges/plus/manifest.json` (the chosen Plus panel).
+The fake ECU sends the frames at their real rates (rpm and pressures 50 Hz, lambda and speed 20 Hz, the rest slower). Frames 0x360, 0x361, 0x368 and 0x370 match Haltech's broadcast as rusEFI implements it. Battery, temperatures, fuel level and gear are placeholders in `dash/src/haltech.rs` until they're checked against Haltech's CAN protocol document and the Haltech software's live view (milestone 5).
 
-```slint title="ui/needle.slint"
-export component Needle {
-    in property <image> sprite;
-    in property <image> shadow;
-    in property <image> cap;
-    in property <length> pivot-x;    // screen px, from manifest gauges.<slot>.pivot
-    in property <length> pivot-y;
-    in property <length> hinge-x;    // needle px, from manifest needles.<size>.hinge
-    in property <length> hinge-y;
-    in property <angle> a0;          // angle at min and max (manifest a0 / a1)
-    in property <angle> a1;
-    in property <float> t;           // 0..1 position on the scale
-    in property <bool> stale;        // no CAN data: fade the needle
-    property <angle> angle: a0 + (a1 - a0) * clamp(t, 0, 1);
+## The dash code
 
-    Image {
-        source: shadow;
-        x: pivot-x - hinge-x + 3px; y: pivot-y - hinge-y + 7px;    // manifest shadow_offset
-        width: shadow.width * 1px; height: shadow.height * 1px;
-        rotation-origin-x: hinge-x; rotation-origin-y: hinge-y;
-        rotation-angle: angle;
-        animate rotation-angle { duration: 60ms; easing: ease-out; }
-    }
-    Image {
-        source: sprite;
-        x: pivot-x - hinge-x; y: pivot-y - hinge-y;
-        width: sprite.width * 1px; height: sprite.height * 1px;
-        rotation-origin-x: hinge-x; rotation-origin-y: hinge-y;
-        rotation-angle: angle;
-        opacity: stale ? 0.35 : 1.0;
-        animate rotation-angle { duration: 60ms; easing: ease-out; }
-    }
-    Image {
-        source: cap;
-        x: pivot-x - cap.width * 0.5px; y: pivot-y - cap.height * 0.5px;
-        width: cap.width * 1px; height: cap.height * 1px;
-    }
-}
-```
+The app is in [`dash/`](https://github.com/HorvathDawson/garage/tree/main/dash) in this repo (Rust + Slint, GPLv3):
 
-```slint title="ui/dash.slint (tach and oil shown; the other three follow the same pattern)"
-import { Needle } from "needle.slint";
-import "Jost-Medium.ttf";    // OFL TTF of the font the art uses
+| File | What it does |
+|---|---|
+| `ui/layout.slint` | The screen: `faces.png`, five needles, number windows, lamps, glass. Generated from the art's `manifest.json` by `tools/gen_layout.py`, so it always lines up with the art. |
+| `ui/needle.slint` | One needle: shadow, needle, hub cap, turned about the pivot with a short ease. Fades when CAN data is stale. |
+| `ui/app.slint` | `DashWindow` (the car: just the 1920×720 screen) and `DemoWindow` (screen + test controls). |
+| `src/haltech.rs` | Haltech frame encode/decode, one table for both, with a round-trip test. |
+| `src/sim.rs` | The fake engine and drive cycle. |
+| `src/lib.rs` | Fake bus, key-on sweep, the CAN reader thread (`--features can`), and the 60 Hz timer that copies values into the UI. |
+| `src/bin/fake-can.rs` | Fake ECU: live on `vcan0`, or a candump log file. |
 
-export component Dash inherits Window {
-    width: 1920px; height: 720px;
-    background: black;
-    default-font-family: "Jost";
-    in property <float> rpm;
-    in property <float> oil-psi;
-    in property <string> speed: "0";
-    in property <string> gear: "N";
-    in property <string> volts: "--";
-    in property <bool> oil-lamp;
-    in property <bool> stale;
-
-    Image { source: @image-url("gauges/plus/faces.png"); width: 1920px; height: 720px; }
-
-    Needle {    // tach
-        sprite: @image-url("gauges/plus/needle_large.png");
-        shadow: @image-url("gauges/plus/shadow_large.png");
-        cap: @image-url("gauges/plus/cap_large.png");
-        pivot-x: 960px; pivot-y: 354px; hinge-x: 41px; hinge-y: 262px;
-        a0: -135deg; a1: 135deg; t: rpm / 9000; stale: root.stale;
-    }
-    Needle {    // oil pressure, 0-100 psi
-        sprite: @image-url("gauges/plus/needle_small.png");
-        shadow: @image-url("gauges/plus/shadow_small.png");
-        cap: @image-url("gauges/plus/cap_small.png");
-        pivot-x: 78.3px; pivot-y: 336.1px; hinge-x: 48px; hinge-y: 187.4px;
-        a0: 125deg; a1: 55deg; t: oil-psi / 100; stale: root.stale;
-    }
-
-    if oil-lamp: Image {
-        source: @image-url("gauges/plus/lamp_oil.png");
-        x: 929.7px - 48.5px; y: 561.9px - 48.5px; width: 97px; height: 97px;    // lamps.oil
-    }
-
-    // readouts: boxes from manifest gauges.<slot>.readout / centre.gear
-    Text { x: 884.9px; y: 449.3px; width: 150.2px; height: 46.2px; text: speed;
-           font-size: 33.3px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
-    Text { x: 935.5px; y: 237px; width: 49.1px; height: 49.1px; text: gear;
-           font-size: 35.3px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
-    Text { x: 102.7px; y: 464.9px; width: 126.1px; height: 39.2px; text: volts;
-           font-size: 27.5px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
-
-    Image { source: @image-url("gauges/plus/glass.png"); width: 1920px; height: 720px; }
-}
-```
-
-The key-on sweep is a `Timer` that drives `rpm` (and the side needles) 0 → full scale → 0 before live data takes over. Indicators flash by toggling their lamp property from the CAN state.
-
-**Reading CAN.** A thread reads `can0` with the `socketcan` crate into shared state, and a 60 Hz Slint `Timer` copies it into the window. If no frame has arrived for 500 ms, `stale` greys the needles.
-
-```rust title="src/main.rs (sketch: rpm only)"
-use socketcan::{CanSocket, EmbeddedFrame, Id, Socket};
-use std::{sync::{Arc, Mutex}, time::{Duration, Instant}};
-slint::include_modules!();
-
-#[derive(Default)]
-struct State { rpm: f32, last: Option<Instant> }
-
-fn main() {
-    let state = Arc::new(Mutex::new(State::default()));
-    let iface = std::env::var("DASH_CAN").unwrap_or("can0".into());   // vcan0 for replays
-    let st = state.clone();
-    std::thread::spawn(move || {
-        let sock = CanSocket::open(&iface).expect("open CAN");
-        loop {
-            let Ok(f) = sock.read_frame() else { continue };
-            if let Id::Standard(id) = f.id() {
-                let d = f.data();
-                let mut s = st.lock().unwrap();
-                match id.as_raw() {
-                    0x360 => s.rpm = u16::from_be_bytes([d[0], d[1]]) as f32, // 1 rpm/bit
-                    // 0x370 speed (0.1 km/h), MAP, temps... per the Haltech CAN protocol doc
-                    _ => {}
-                }
-                s.last = Some(Instant::now());
-            }
-        }
-    });
-
-    let dash = Dash::new().unwrap();
-    let weak = dash.as_weak();
-    let timer = slint::Timer::default();
-    timer.start(slint::TimerMode::Repeated, Duration::from_millis(16), move || {
-        let (Some(d), s) = (weak.upgrade(), state.lock().unwrap()) else { return };
-        d.set_rpm(s.rpm);
-        d.set_stale(s.last.map_or(true, |t| t.elapsed() > Duration::from_millis(500)));
-    });
-    dash.run().unwrap();
-}
-```
-
-On the Mac, `cargo run` opens a 1920×720 window. Replay a log into `vcan0` on the Pi with `canplayer` and run with `DASH_CAN=vcan0`.
+After changing the art, rerun `python3 scripts/a40-dash-render.py plus` and `python3 dash/tools/gen_layout.py`.
 
 ## Build on the Pi + autostart
 
-1. Install Rust and the KMS backend's libraries, then build on the Pi (a few minutes on a Pi 5). `Cargo.lock` pins every crate version:
+1. Install Rust and the KMS backend's libraries, copy the code and the art across, and build on the Pi (a few minutes on a Pi 5). `Cargo.lock` pins every crate version:
 
 ```bash
 sudo apt-get install -y libgbm-dev libinput-dev libudev-dev libxkbcommon-dev libfontconfig-dev
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-scp -r a40-dash sr20@dash.local:~      # from the Mac
-cd ~/a40-dash
-cargo build --release --features slint/backend-linuxkms-libinput,slint/renderer-femtovg
+# from the Mac, in the garage repo: the code plus the art it points at
+rsync -aR --exclude target dash public/assets/projects/a40-austin/blog/dash/gauges/plus sr20@dash.local:~/garage/
+cd ~/garage/dash
+cargo build --release --features can,slint/backend-linuxkms-libinput,slint/renderer-femtovg
 sudo usermod -aG video,render,input sr20
 ```
 
-`backend-linuxkms-libinput` runs without a seat manager, so the user only needs the `video`, `render` and `input` groups. `renderer-femtovg` draws with the GPU through OpenGL ES.
+`backend-linuxkms-libinput` runs without a seat manager, so the user only needs the `video`, `render` and `input` groups. `renderer-femtovg` draws with the GPU through OpenGL ES. `can` turns on the SocketCAN reader; without it the binary runs the simulator.
 
 2. Create `/etc/systemd/system/dash.service`:
 
@@ -492,7 +385,7 @@ User=sr20
 Environment=SLINT_BACKEND=linuxkms-femtovg
 Environment=SLINT_KMS_ROTATION=270
 ExecStartPre=+-/usr/bin/plymouth quit --retain-splash
-ExecStart=/home/sr20/a40-dash/target/release/a40-dash
+ExecStart=/home/sr20/garage/dash/target/release/a40-dash
 Restart=always
 RestartSec=1
 
@@ -547,7 +440,7 @@ Each milestone ends with a test that has to pass before the next one starts, so 
 
 | # | Milestone | Test that has to pass |
 |---|---|---|
-| 0 | **Dash on the Mac.** Slint app runs in a window with the Plus art and a slider or replay feeding values. | Every needle hits min, max and each printed number exactly. The key-on sweep runs. Stale data fades the needles. |
+| 0 | **Dash on the Mac.** `cargo run` in `dash/`, or the simulator above. | Every needle hits min, max and each printed number exactly. The key-on sweep runs. Stale data fades the needles. |
 | 1 | **Pi boots the screen.** Trixie on NVMe, panel overlay, `dash.service`. | Splash → needles in under 15 s, measured with a stopwatch from power-on. `systemd-analyze critical-chain` saved for later comparison. Kill the app 5 times (`kill -9`): it's back within 2 s each time. |
 | 2 | **CAN on the bench.** FD Duo fitted, `can0`/`can1` up. | Wire `can0` to `can1` with both HAT terminators on (both set to 500 kbit/s for this test) and send in both directions with `cansend`/`candump`: no errors in `ip -s -d link`. Replay a Haltech log into `vcan0`: the dash matches the log values. |
 | 3 | **Bench power.** DCDC-USB on a 12 V bench supply, a toggle switch as the ignition. | 5.0-5.25 V at the Pi under `stress-ng`, `vcgencmd get_throttled` = `0x0`. Key off → clean shutdown after 1 min → power cut 1 min later. Key off then on within the first minute: the dash stays up. Drop the supply to 9 V for 1 s (cranking): no reboot, or a clean recovery. |

@@ -15,6 +15,8 @@ gauge openings are visible. This script draws everything in screen pixels:
                                     readout boxes and lamp positions, all in
                                     screen pixels, for the Slint app.
   gauges/<layout>/preview.png      Screen with demo values.
+  gauges/<layout>/panel.png        Simulator only: the wood panel and trim as a
+                                    screen-sized overlay, clear in the openings.
   ../dash-option-<layout>.jpg      Mock-up: the screen seen through the panel
                                     (wood, chrome trim) at this layout.
 
@@ -700,11 +702,15 @@ def wood_and_trim(holes: dict, screen: Image.Image) -> Image.Image:
     sh = blur(shift(chrome_a, 0, int(1.2 * PX_PER_MM)), 4) * (1 - chrome_a)
     out *= (1 - 0.5 * sh)[..., None]
     out = out * (1 - chrome_a[..., None]) + chrome * chrome_a[..., None]
+    # panel overlay for the simulator: the screen-sized crop, transparent in the openings
+    crop = np.clip(out[oy:oy + H, ox:ox + W], 0, 255).astype(np.uint8)
+    alpha = np.clip((1 - open_m[oy:oy + H, ox:ox + W]) * 255, 0, 255).astype(np.uint8)
+    overlay = Image.fromarray(np.dstack([crop, alpha]), "RGBA")
     # screen through the openings
     scr = np.zeros((CH, CW, 3), np.float32)
     scr[oy:oy + H, ox:ox + W] = np.asarray(screen.convert("RGB"), np.float32)
     out = out * (1 - open_m[..., None]) + scr * open_m[..., None]
-    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB"), overlay
 
 
 # ---------------------------------------------------------------------------
@@ -779,7 +785,10 @@ def build(layout: str):
 
     screen = render_screen(faces, glass, sprites, meta)
     screen.convert("RGB").save(os.path.join(out, "preview.png"))
-    mock = wood_and_trim(holes, screen)
+    mock, overlay = wood_and_trim(holes, screen)
+    # simulator only: the panel drawn over the screen (palette PNG keeps it small)
+    overlay.quantize(colors=128, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(
+        os.path.join(out, "panel.png"), optimize=False)
     mock.save(os.path.join(DASH_DIR, f"dash-option-{layout}.jpg"), quality=88)
     c = holes["centre"]
     print(f"{layout}: centre {c['w'] * MM_PER_PX:.0f}x{c['h'] * MM_PER_PX:.0f} mm, "

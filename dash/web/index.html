@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A40 dash simulator</title>
+<style>
+  html, body { margin: 0; background: #15130f; color: #ccc; font: 14px system-ui, sans-serif; }
+  #wrap { width: 100%; max-width: 1920px; margin: 0 auto; }
+  canvas { display: block; width: 100% !important; height: auto !important; aspect-ratio: 1920 / 890; outline: none; }
+  #loading { padding: 2em; text-align: center; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="loading">Loading the dash…</div>
+  <canvas id="canvas" width="1920" height="890"></canvas>
+</div>
+<script type="module">
+  import init from "./a40_dash.js";
+  init().finally(() => document.getElementById("loading")?.remove());
+</script>
+</body>
+</html>
