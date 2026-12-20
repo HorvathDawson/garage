@@ -624,10 +624,9 @@
 .model-view.is-active:active { cursor: grabbing; }
 .model-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .model-status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--ink-3); font: 400 var(--t-ui) / 1.4 var(--f-mono); }
+.model-bar { position: absolute; right: var(--s-3); bottom: var(--s-3); display: flex; gap: var(--s-2); }
+.model-caption { position: absolute; left: var(--s-3); bottom: var(--s-3); margin: 0; color: var(--accent); font: 700 var(--t-micro) / 1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; }
 .model-hint {
-  position: absolute;
-  right: var(--s-3);
-  bottom: var(--s-3);
   padding: var(--s-1) var(--s-2);
   border: var(--bw) solid var(--line-3);
   border-radius: 5px;

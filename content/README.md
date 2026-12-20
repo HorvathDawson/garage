@@ -112,6 +112,8 @@ A 3D model (STL) the reader can turn; three.js is only loaded on posts that have
 </figure>
 ```
 
+For a stamping, `<div class="model-view" data-press="/garage/assets/…/press/">` plays a press animation from that folder (die-top.stl, die-bottom.stl, floor-patch.stl and press-hf.json); see `src/blog/pressViewer.ts`.
+
 Keep a figure's HTML free of blank lines, or Markdown splits it. Every figure gets a Zoom button (and clicking the image) to open it full screen. Put images under `public/assets/…` and always write alt text.
 
 ## Tables and status chips

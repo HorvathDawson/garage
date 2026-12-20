@@ -6,12 +6,12 @@ category: repair
 kind: log
 mileage_km:
 cost:
-parts: [sheet steel]
+parts: [1.1 mm sheet steel, PLA]
 service: []
-tags: [rust, floor, fabrication, 3d-scan, press]
+tags: [rust, floor, fabrication, 3d-scan, 3d-print, press, tig]
 ---
 
-The floor beside the tunnel had rusted through. Nobody sells this panel for an AZ-1, and the floor isn't flat: a raised rib runs along it and swings around in an S, and there are pressed drain-plug bosses either side. A flat patch with the rib faked by hand would have looked like a patch. Instead, I scanned the floor, modelled a two-piece die from the scan, and pressed a new panel that matches the original.
+The floor beside the tunnel had rusted through. Nobody sells this panel for an AZ-1, and the floor isn't flat: a raised rib runs along it and swings around in an S, and there are pressed drain-plug bosses either side. A flat patch with the rib faked by hand would have looked like a patch. Instead, I scanned the floor, modelled a two-piece die from the scan, 3D printed it, and pressed a new panel from 1.1 mm steel that matches the original.
 
 <figure>
   <img src="/garage/assets/garage/autozam/floor-repair/before.jpg" alt="The AZ-1 floor beside the tunnel with the seats out: bare metal around the S-shaped rib, rust pitting and holes rusted through along it, and three round drain plugs to the left." />
@@ -20,7 +20,7 @@ The floor beside the tunnel had rusted through. Nobody sells this panel for an A
 
 ## Scanning the floor
 
-The first step was a 3D scan of the floor in the car, so the new panel would follow the real shape rather than a drawing. The scan covers the damaged section and enough good floor around it to line the die up with the surfaces it has to meet. Drag the model to turn it.
+The first step was a 3D scan of the floor in the car with an Einstar 2 scanner, so the new panel would follow the real shape rather than a drawing. The scan covers the damaged section and enough good floor around it to line the die up with the surfaces it has to meet. Drag the model to turn it.
 
 <figure class="wide">
   <div class="model-view" data-stl="/garage/assets/garage/autozam/floor-repair/floor-scan.stl" role="img" aria-label="3D scan of the floor section: the S-shaped rib, the tunnel edge and the drain bosses."></div>
@@ -29,7 +29,14 @@ The first step was a 3D scan of the floor in the car, so the new panel would fol
 
 ## The clamshell die
 
-From the scan I modelled a clamshell die and 3D printed it: an upper and a lower half whose faces are the panel's top and bottom surfaces, with a gap between them for the sheet. Two pins through both halves keep them lined up while they close, and flat aluminium plates above and below spread the press's load over the whole die.
+From the scan I modelled a clamshell die: an upper and a lower half whose faces are the panel's top and bottom surfaces, 1.1 mm apart for the sheet. Two pins through both halves keep them lined up while they close, and flat aluminium plates above and below spread the press's load over the whole die.
+
+Both halves are printed in PLA at just 10% infill. That sounds far too weak for a press, but with the aluminium plates spreading the load the dies held their shape and formed the panel cleanly.
+
+<figure class="wide">
+  <div class="model-view" data-press="/garage/assets/garage/autozam/floor-repair/press/" role="img" aria-label="Animation: a flat steel blank slides between the white upper die and black lower die in a hydraulic press, the ram closes the dies and the blank takes the floor's shape, then the press opens and the pressed part comes out and is trimmed to the finished floor patch."></div>
+  <figcaption>The pressing, animated from the real die and patch models (the press frame is a stand-in). Drag to look around. Downloads: <a href="/garage/assets/garage/autozam/floor-repair/press/die-top.stl" download>upper die</a>, <a href="/garage/assets/garage/autozam/floor-repair/press/die-bottom.stl" download>lower die</a>, <a href="/garage/assets/garage/autozam/floor-repair/press/floor-patch.stl" download>floor patch</a> (STL).</figcaption>
+</figure>
 
 ## Pressing the panel
 
@@ -55,7 +62,7 @@ I cut the rusted section out, trimmed the new panel to fill the hole with a butt
   <figcaption>The new panel clamped in place, with the rusted piece it replaces laid in front of it.</figcaption>
 </figure>
 
-It was welded in with short stitches moved around the seam to keep the heat, and the warping, down. A second, smaller patch went in between the drain bosses, where the floor had also rusted through.
+It was TIG welded in, in short runs moved around the seam to keep the heat, and the warping, down. A second, smaller patch went in between the drain bosses, where the floor had also rusted through.
 
 <figure class="pair">
   <img src="/garage/assets/garage/autozam/floor-repair/welded.jpg" alt="The new panel welded into the floor, the rib running continuously from old metal into new." />
