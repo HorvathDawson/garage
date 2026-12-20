@@ -612,6 +612,36 @@
 .fig-no { margin-right: var(--s-2); color: var(--accent); font-size: var(--t-meta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 /* Small figures (no .wide in old posts) stay narrower. */
 .prose .fig:not(.fig--wide) .fig-card { max-width: 640px; }
+/* Two photos side by side (`<figure class="pair">`), stacked on phones. */
+.prose .fig--pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.prose .fig--pair .fig-card { max-width: none; }
+.prose .fig--pair figcaption { grid-column: 1 / -1; margin-top: var(--s-1); }
+
+/* 3D model (STL) figure: see modelViewer.ts. */
+.fig-card--model { padding: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #18213f 0%, var(--night-0) 70%); }
+.model-view { position: relative; aspect-ratio: 16 / 10; cursor: grab; }
+.model-view.is-active { cursor: grab; }
+.model-view.is-active:active { cursor: grabbing; }
+.model-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.model-status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--ink-3); font: 400 var(--t-ui) / 1.4 var(--f-mono); }
+.model-bar { position: absolute; right: var(--s-3); bottom: var(--s-3); display: flex; gap: var(--s-2); }
+.model-caption { position: absolute; left: var(--s-3); bottom: var(--s-3); margin: 0; color: var(--accent); font: 700 var(--t-micro) / 1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; }
+.model-hint {
+  padding: var(--s-1) var(--s-2);
+  border: var(--bw) solid var(--line-3);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--night-0) 80%, transparent);
+  color: var(--ink-2);
+  font: 700 var(--t-micro) / 1 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.model-hint:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 600px) {
+  .prose .fig--pair { grid-template-columns: 1fr; }
+  .model-view { aspect-ratio: 4 / 3; }
+}
 
 /* ── Lightbox ── */
 .lightbox-stage { display: flex; flex: 1; min-height: 0; overflow: auto; border-radius: var(--r-1); background: var(--night-0); }
