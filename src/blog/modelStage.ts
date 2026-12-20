@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
+import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -198,9 +199,9 @@ export function createStage(el: HTMLElement, onDispose: () => void = () => undef
   };
 }
 
-/** Loads an STL with smooth normals. */
+/**
+ * Loads an STL with smooth normals that stay sharp at real edges (STL
+ * triangles share no vertices, so plain vertex normals would look faceted).
+ */
 export const loadStl = (url: string) =>
-  new STLLoader().loadAsync(url).then((g) => {
-    g.computeVertexNormals();
-    return g;
-  });
+  new STLLoader().loadAsync(url).then((g) => toCreasedNormals(g, THREE.MathUtils.degToRad(35)));

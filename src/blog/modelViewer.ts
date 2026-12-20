@@ -25,7 +25,7 @@ export function mountModel(el: HTMLElement, url: string): () => void {
       geometry.computeBoundingSphere();
       const mesh = new THREE.Mesh(
         geometry,
-        new THREE.MeshStandardMaterial({ color: 0x9da3b4, metalness: 0.35, roughness: 0.5, side: THREE.DoubleSide }),
+        new THREE.MeshStandardMaterial({ color: 0x8890a4, metalness: 0.3, roughness: 0.55, side: THREE.DoubleSide }),
       );
       stage.scene.add(mesh);
       stage.status();
