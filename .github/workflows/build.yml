@@ -24,12 +24,18 @@ jobs:
       CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # vendor/hardpoint: the engine that builds the A40 plots. While Hardpoint is private this
+          # needs a read-only token in the HARDPOINT_READ_TOKEN secret; once public, none.
+          submodules: true
+          token: ${{ secrets.HARDPOINT_READ_TOKEN || github.token }}
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: pip install pyyaml
       - run: npm run lint
       - run: npm run build
 

@@ -16,5 +16,20 @@
     "width": 1279,
     "height": 873
   },
-  "roadmap": false
+  "roadmap": false,
+  "intro": "A 1990s Autozam AZ-1: mid-engine kei car, gullwing doors, 657 cc Suzuki F6A turbo. This one's a driver, so this is where I write down what I fix and change on it.",
+  "facts": [
+    [
+      "engine",
+      "Suzuki F6A, 657 cc turbo"
+    ],
+    [
+      "layout",
+      "mid-engine, rear drive"
+    ],
+    [
+      "doors",
+      "gullwing"
+    ]
+  ]
 }

@@ -1,0 +1,3 @@
+[submodule "vendor/hardpoint"]
+	path = vendor/hardpoint
+	url = https://github.com/HorvathDawson/hardpoint

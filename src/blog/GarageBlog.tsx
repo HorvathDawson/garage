@@ -6,37 +6,29 @@ import { usePageMeta } from '../utils/usePageMeta';
 import { SITE_NAME, SITE_URL, absoluteUrl } from '../data/site';
 import { loadPost, type BlogPost } from './blogData';
 import { carPath, getCar, postPath, type Car } from './cars';
-import { kindChipLabel } from './format';
+import { formatDate } from './format';
+import { a40Constants, hardpointCommit } from './a40Constants';
 import { rememberSheet } from './lastRead';
-import { TOC_MIN, decoratePost, useModelViewers, useOverflowHints, useScrollMemory } from './postDom';
-import { sheetFor, sheetsFor, sheetNo, type Sheet } from './postIndex';
-import { BottomBar } from './components/BottomBar';
-import { CarHome } from './components/CarHome';
-import { Dialog } from './components/Dialog';
-import { Gags } from './components/Gags';
+import { decoratePost, useModelViewers, useOverflowHints, useScrollMemory } from './postDom';
+import { readingOrder, sheetFor, type Sheet } from './postIndex';
 import { Lightbox, type LightboxImage } from './components/Lightbox';
-import { SheetIndex } from './components/SheetIndex';
-import { SheetRail } from './components/SheetRail';
-import { SheetTabs } from './components/SheetTabs';
-import { ShopBar, type Crumb } from './components/ShopBar';
-import { TitleBlock } from './components/TitleBlock';
-import { Toc, TocList } from './components/Toc';
-import { WorkOrder } from './components/WorkOrder';
+import { LogHome } from './components/LogHome';
+import { LogTop } from './components/LogTop';
 import './styles/garage.css';
+import './styles/log.css';
 import 'katex/dist/katex.min.css';
 
 /* ============================================================
    /garage/:car and /garage/:car/:slug
    ------------------------------------------------------------
-   Shop bar + sheet rail on top, then either the car home
-   (CarHome) or a post as a drafting sheet: title block, work
-   order, body with sticky TOC, prev/next sheet tabs. Phones get
-   the bottom bar instead of the rail and TOC. The sheet index
-   (drawer) is the same on every size.
+   A plain top line (LogTop), then either the car's page
+   (LogHome) or a post: title and date, the body, a side panel
+   (numbers from the post's `numbers:`, the post's sections,
+   the other posts in its group) and previous / next links in
+   reading order (car.json `sections`). On phones the side
+   panel follows the post.
    ============================================================ */
 
-/** "E5 Fabrication" for epics, "Reference" / "Maintenance" for garage-log groups. */
-const groupLabel = (s: Sheet) => (/^E\d+$/.test(s.group.short) ? `${s.group.short} ${s.group.title}` : s.group.title);
 
 /** The rendered post for `car/slug`, loaded lazily (undefined while loading). */
 function useLoadedPost(car: string, slug: string | undefined): BlogPost | undefined {
@@ -62,7 +54,6 @@ const CarLog: React.FC<{ car: Car }> = ({ car }) => {
   const sheet = slug ? sheetFor(car.id, slug) : undefined;
   const missing = Boolean(slug) && !sheet;
   const post = useLoadedPost(car.id, sheet?.post.slug);
-  const [indexOpen, setIndexOpen] = useState(false);
 
   const path = sheet ? postPath(car.id, sheet.post.slug) : carPath(car.id);
   usePageMeta(sheet ? {
@@ -91,30 +82,23 @@ const CarLog: React.FC<{ car: Car }> = ({ car }) => {
   // Scroll to top / #hash / remembered offset once the page content is in.
   useScrollMemory(sheet ? post : car.id);
 
-  const crumbs: Crumb[] = sheet
-    ? [{ label: car.logTitle, to: carPath(car.id) }, { label: groupLabel(sheet) }, { label: `Sheet ${sheetNo(sheet.no)} of ${sheetNo(sheet.of)}` }]
-    : [{ label: car.logTitle }];
-
   return (
-    <div className={`garage${sheet ? ' garage--sheet' : ''}`} style={{ '--car-accent': car.accent } as React.CSSProperties}>
+    <div className="log" style={{ '--car-accent': car.accent } as React.CSSProperties}>
       <a className="skip-link" href="#main">Skip to content</a>
-      <ShopBar car={car} crumbs={crumbs} onSheets={() => setIndexOpen(true)} />
-      <SheetRail car={car} current={sheet} />
-      <main className="bench" id="main" tabIndex={-1}>
+      <LogTop car={car} here={sheet ? 'post' : 'home'} />
+      <main id="main" tabIndex={-1}>
         {missing && slug ? <PostNotFound car={car} slug={slug} />
-          : sheet ? <PostSheet car={car} sheet={sheet} post={post} onSheets={() => setIndexOpen(true)} />
-            : <CarHome car={car} />}
+          : sheet ? <PostSheet car={car} sheet={sheet} post={post} />
+            : <LogHome car={car} />}
       </main>
-      <SheetIndex car={car} current={sheet} open={indexOpen} onClose={() => setIndexOpen(false)} />
     </div>
   );
 };
 
 /* ── A post as a drafting sheet ────────────────────── */
 
-const ZONES_X = ['8', '7', '6', '5', '4', '3', '2', '1'];
 
-const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost; onSheets: () => void }> = ({ car, sheet, post, onSheets }) => {
+const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost }> = ({ car, sheet, post }) => {
   const bodyRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const { search } = useLocation();
@@ -122,16 +106,18 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost; onSheets: (
   const shown = post?.slug === meta.slug ? post : undefined;
   const path = postPath(car.id, meta.slug);
   const decorated = useMemo(() => (shown ? decoratePost(shown.html, path) : undefined), [shown, path]);
-  const toc = decorated && decorated.toc.length >= TOC_MIN ? decorated.toc : [];
+  const toc = decorated && decorated.toc.filter((t) => t.level === 2).length >= 3 ? decorated.toc : [];
   const [notice, setNotice] = useState<string>();
-  const [contentsOpen, setContentsOpen] = useState(false);
   const [zoom, setZoom] = useState<LightboxImage | null>(null);
 
-  const sheets = sheetsFor(car.id);
-  const prev = sheets[sheet.no - 2];
-  const next = sheets[sheet.no];
+  const order = readingOrder(car.id);
+  const at = order.findIndex((o) => o.post.slug === meta.slug);
+  const prev = order[at - 1]?.post;
+  const next = order[at + 1]?.post;
+  const section = order[at]?.section;
 
   useOverflowHints(bodyRef, decorated?.html);
+  useModelViewers(bodyRef, decorated?.html);
   useModelViewers(bodyRef, decorated?.html);
   useEffect(() => { rememberSheet(car.id, meta.slug); }, [car.id, meta.slug]);
   useEffect(() => {
@@ -163,7 +149,8 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost; onSheets: (
     const a = target.closest('a');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
     const url = new URL(a.href, window.location.href);
-    if (url.origin !== window.location.origin) return;
+    // other apps on the same site (Hardpoint's theory links: /hardpoint/#theory=...) load normally
+    if (url.origin !== window.location.origin || !url.pathname.startsWith(import.meta.env.BASE_URL)) return;
     e.preventDefault();
     if (a.classList.contains('heading-anchor')) {
       navigate({ search, hash: url.hash }, { replace: true });
@@ -173,45 +160,81 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost; onSheets: (
     navigate(url.pathname === window.location.pathname ? { search, hash: url.hash } : url.pathname + url.search + url.hash);
   };
 
-  const kind = meta.kind && kindChipLabel[meta.kind];
+  const when = meta.updated ?? meta.date;
   return (
     <>
-      <article className="sheet">
-        <div className="sheet-zones" aria-hidden="true">{ZONES_X.map((z) => <span key={z}>{z}</span>)}</div>
-        <header className="sheet-head">
-          <div className="sheet-head-main">
-            <img className="sheet-art" src={car.art.outline} alt="" aria-hidden="true" />
-            <p className="kicker">Sheet {sheetNo(sheet.no)} <b>/</b> {groupLabel(sheet)}{kind && kind !== sheet.group.title && <> <b>/</b> {kind}</>}</p>
-            <h1 className="sheet-title">{meta.title}</h1>
-            {meta.tags.length > 0 && (
-              <ul className="tags" aria-label="Tags">{meta.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-            )}
-          </div>
-          <div className="sheet-head-side">
-            <TitleBlock sheet={sheet} />
-            <WorkOrder car={car.id} sheet={sheet} />
-          </div>
-        </header>
-
-        <div className={`sheet-body${toc.length ? ' sheet-body--toc' : ''}`}>
+      <div className="log-wrap">
+        <article className="log-post">
+          <h1>{meta.title}</h1>
+          {when && <p className="log-date"><time dateTime={when}>{formatDate(when)}</time></p>}
           {decorated ? (
             <div className="prose" ref={bodyRef} onClick={onBodyClick} dangerouslySetInnerHTML={{ __html: decorated.html }} />
           ) : (
             <SlimeLoader size={72} label="Loading post…" className="sheet-loading" />
           )}
-          {toc.length > 0 && <Toc toc={toc} body={bodyRef} />}
-        </div>
-
-        <SheetTabs car={car} prev={prev} next={next} />
-      </article>
-      <Gags count={sheets.length} badge={car.badge} />
-
-      <BottomBar car={car} current={sheet} prev={prev} next={next} onSheets={onSheets} onContents={toc.length ? () => setContentsOpen(true) : undefined} />
-      <Dialog open={contentsOpen} onClose={() => setContentsOpen(false)} label="On this sheet" className="dialog--contents">
-        <TocList toc={toc} onPick={() => setContentsOpen(false)} />
-      </Dialog>
+        </article>
+        <aside className="log-aside" aria-label="About this post">
+          <Numbers names={meta.numbers} />
+          {toc.length > 0 && (
+            <>
+              <p className="log-aside-h">On this page</p>
+              <ul>{toc.filter((t) => t.level === 2).map((t) => <li key={t.id}><Link to={{ search, hash: t.id }}>{t.text}</Link></li>)}</ul>
+            </>
+          )}
+          {section && section.posts.length > 1 && (
+            <>
+              <p className="log-aside-h">{section.title}</p>
+              <ul>
+                {section.posts.map((p) => (
+                  <li key={p.slug}>
+                    {p.slug === meta.slug ? <span aria-current="page">{p.title}</span> : <Link to={postPath(car.id, p.slug)}>{p.title}</Link>}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </aside>
+      </div>
+      <nav className="log-pn" aria-label="More posts">
+        {prev ? <Link to={postPath(car.id, prev.slug)} rel="prev">← {prev.title}</Link> : <span />}
+        {next ? <Link to={postPath(car.id, next.slug)} rel="next">{next.title} →</Link> : <span />}
+      </nav>
       <Lightbox image={zoom} onClose={() => setZoom(null)} />
       <p className="toast" role="status" aria-live="polite">{notice ?? ''}</p>
+    </>
+  );
+};
+
+/** Side-panel table of constants named in the post's `numbers:` frontmatter, each linked to its theory page when it has one. */
+const Numbers: React.FC<{ names: string[] }> = ({ names }) => {
+  const rows = names.flatMap((n) => {
+    const c = a40Constants[n];
+    return c ? [{ n, c }] : [];
+  });
+  if (!rows.length) return null;
+  const groups = new Map<string, typeof rows>();
+  for (const r of rows) {
+    const g = r.c.group ?? '';
+    groups.set(g, [...(groups.get(g) ?? []), r]);
+  }
+  return (
+    <>
+      {[...groups].map(([g, rs]) => (
+        <React.Fragment key={g}>
+          {g && <p className="log-aside-h">{g}</p>}
+          <table className="log-numbers">
+            <tbody>
+              {rs.map(({ n, c }) => (
+                <tr key={n}>
+                  <td>{c.theory ? <a href={`/hardpoint/#theory=${c.theory}`}>{c.short ?? c.label ?? n}</a> : (c.short ?? c.label ?? n)}</td>
+                  <td>{c.text}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </React.Fragment>
+      ))}
+      {rows.some((r) => r.c.status === 'engine') && <p className="log-aside-note">Numbers from <a href="/hardpoint/">Hardpoint</a>{hardpointCommit ? ` ${hardpointCommit}` : ''}.</p>}
     </>
   );
 };

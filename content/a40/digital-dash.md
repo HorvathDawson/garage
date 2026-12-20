@@ -1,10 +1,11 @@
 ---
-title: "Digital Dash"
+title: "Digital dash"
 date: 2026-04-16
 status: in-progress
 epic: fabrication
 kind: tutorial
 tags: [electronics, dash, raspberry-pi, haltech, can-bus]
+summary: A Raspberry Pi 5 dash on a 1920×720 screen: power, boot, the Slint gauges and the splash.
 ---
 
 The original A40 cluster is coming out. In its place, a Raspberry Pi 5 behind the original bezel runs a Slint dashboard that reads the Haltech Nexus S2 CAN broadcast. If EPAS is fitted, the same Pi also runs the [EPAS CAN gateway](./epas-can-gateway). Sensor wiring is covered in the [wiring overview](./wiring-overview).
@@ -19,55 +20,55 @@ The original A40 cluster is coming out. In its place, a Raspberry Pi 5 behind th
 | Component | Part | Notes |
 |---|---|---|
 | ECU | Haltech Nexus S2 | CAN broadcast source (`can0`, 1 Mbit/s) |
-| Computer | Raspberry Pi 5, **4 GB** | Official Active Cooler is required: it throttles fast in a closed dash pod |
+| Computer | Raspberry Pi 5, 4 GB | Official Active Cooler is required: it throttles fast in a closed dash pod |
 | Storage | Freenove M.2 adapter V2 + Crucial 256 GB NVMe | Boots from NVMe |
 | CAN | [PiCAN FD Duo Isolated (non-SMPS)](https://copperhilltech.com/pican-fd-duo-board-with-real-time-clock-for-raspberry-pi/) | `can0` Haltech 1 Mbit/s, `can1` Prius EPAS 500 kbit/s (only if EPAS is fitted). Two isolated channels on SPI0 CE0/CE1 |
-| Power manager / 5 V supply | Mini-Box DCDC-USB | Ignition-aware shutdown, V(out) jumpered to **5 V** (default is 12 V). Only 5 V source: Pi + display ([manual](/garage/assets/projects/a40-austin/blog/dash/PWR-DCDC-USB-manual.pdf)) |
+| Power manager / 5 V supply | Mini-Box DCDC-USB | Ignition-aware shutdown, V(out) jumpered to 5 V (default is 12 V). Only 5 V source: Pi + display ([manual](/garage/assets/projects/a40-austin/blog/dash/PWR-DCDC-USB-manual.pdf)) |
 | Display | [Waveshare 12.3-DSI-TOUCH-A](https://www.waveshare.com/wiki/12.3-DSI-TOUCH-A), 1920×720 | DSI ribbon; 5 V ≥ 1 A input |
 | Bench PSU | Official Pi 5 27 W USB-C | Desk testing only |
 
 ## Power and CAN wiring
 
-The DCDC-USB has **one** regulated output, V(out), which is set by jumper (12 V, 5 V and others). It also has an unregulated switched **Vaux** (unused). Its mini-USB port is a **configuration interface, not a power output**. V(out) is jumpered to **5 V** and feeds both the Pi 5 and the display directly.
+The DCDC-USB has one regulated output, V(out), which is set by jumper (12 V, 5 V and others). It also has an unregulated switched Vaux (unused). Its mini-USB port is a configuration interface, not a power output. V(out) is jumpered to 5 V and feeds both the Pi 5 and the display directly.
 
-Power budget at 5 V: Pi 5 at 5 A (25 W) + display ~1-1.5 A (~5-7.5 W) ≈ **33 W**. The manual rates the DCDC-USB at 100 W max (limited by its 10 A input fuse), with forced air needed above 40 W, so 33 W is inside the no-fan rating. Regulation is ±2.5%, so the output can sit as low as ~4.9 V, which is why the 5 V leads are short and heavy.
+Power budget at 5 V: Pi 5 at 5 A (25 W) + display ~1-1.5 A (~5-7.5 W) ≈ 33 W. The manual rates the DCDC-USB at 100 W max (limited by its 10 A input fuse), with forced air needed above 40 W, so 33 W is inside the no-fan rating. Regulation is ±2.5%, so the output can sit as low as ~4.9 V, which is why the 5 V leads are short and heavy.
 
 | Run | From → to | Wire / fuse |
 |---|---|---|
-| Supply | Fuse box **constant** +12 V → DCDC-USB V(in) | **5 A fuse at the source**, 18-14 AWG |
+| Supply | Fuse box constant +12 V → DCDC-USB V(in) | 5 A fuse at the source, 18-14 AWG |
 | Ignition sense | Ignition-switched fused circuit → DCDC-USB IGN | Sense line, any gauge |
 | Ground | DCDC-USB GND → chassis stud | Same gauge as the supply |
 | Pi | DCDC-USB V(out) 5 V → Pi 5 USB-C (pigtail rated for 5 A) | 18 AWG, ≤30 cm |
-| Display | DCDC-USB V(out) 5 V → display 5 V/GND (separate pair) | 18-20 AWG, short. **This is the display's only feed.** Not also from the Pi GPIO 5 V pins, and not 12 V. |
-| Shutdown | DCDC-USB PSW → Pi 5 **J2** power-button header | 2-wire, verify polarity |
-| `can0` | HAT ch0 → Haltech CAN (H, L, CAN ground) | Twisted pair. HAT terminator **off** (the bus already has two) |
-| `can1` (if EPAS) | HAT ch1 → Prius column (H, L, ground) | Twisted pair, ~1-1.5 m, 120 Ω **at each end** |
+| Display | DCDC-USB V(out) 5 V → display 5 V/GND (separate pair) | 18-20 AWG, short. This is the display's only feed. Not also from the Pi GPIO 5 V pins, and not 12 V. |
+| Shutdown | DCDC-USB PSW → Pi 5 J2 power-button header | 2-wire, verify polarity |
+| `can0` | HAT ch0 → Haltech CAN (H, L, CAN ground) | Twisted pair. HAT terminator off (the bus already has two) |
+| `can1` (if EPAS) | HAT ch1 → Prius column (H, L, ground) | Twisted pair, ~1-1.5 m, 120 Ω at each end |
 
 Rules:
 
-- **V(in) must be constant 12 V.** If V(in) is ignition-switched, power vanishes with the key and there's no delayed shutdown.
-- **Nothing from the 12 V side goes into the HAT.** The FD Duo's logic side is powered from the Pi header. Its bus sides are isolated and referenced only to their own bus.
-- **Fuse check:** 33 W at 5 V is about 3 A drawn from 12 V (≈3.3 A at 11.2 V with conversion losses). The 5 A source fuse covers that with margin, and the board's own 10 A fuse is never the limit. The 5 A fuse stays.
-- **Ventilation:** 33 W is under the 40 W forced-air threshold, but mount the DCDC-USB where air can move (open side of the dash, not sealed in a pocket behind it). The manual also requires forced air if the unit runs above 65 °C.
+- V(in) must be constant 12 V: if V(in) is ignition-switched, power vanishes with the key and there's no delayed shutdown.
+- Nothing from the 12 V side goes into the HAT: the FD Duo's logic side is powered from the Pi header. Its bus sides are isolated and referenced only to their own bus.
+- Fuse check: 33 W at 5 V is about 3 A drawn from 12 V (≈3.3 A at 11.2 V with conversion losses). The 5 A source fuse covers that with margin, and the board's own 10 A fuse is never the limit. The 5 A fuse stays.
+- Ventilation: 33 W is under the 40 W forced-air threshold, but mount the DCDC-USB where air can move (open side of the dash, not sealed in a pocket behind it). The manual also requires forced air if the unit runs above 65 °C.
 - The Pi sees the DCDC-USB as a non-PD supply, so set `usb_max_current_enable=1` in `config.txt` or `PSU_MAX_CURRENT=5000` in the bootloader EEPROM (provisioning step below). Without it, USB is capped at 600 mA and the Pi warns about the supply.
 
-**Shutdown timing.** DCDC-USB in **Automotive mode**, timing preset **OFFDELAY 1 min + HARDOFF 1 min**:
+Shutdown timing: DCDC-USB in Automotive mode, timing preset OFFDELAY 1 min + HARDOFF 1 min:
 1. Key off.
 2. 1 min later, PSW pulses J2 and the Pi starts a clean shutdown (logind handles the power key).
 3. 1 min after the pulse, the DCDC-USB cuts power.
 
-A short key-off (a fuel stop) inside the first minute doesn't reboot the dash. Below 11.2 V the DCDC-USB cuts power early to protect the battery. **Bench-test the key-on pulse:** if it arrives after the Pi has already booted and shuts it down, ignore the power key for the first ~30 s after boot.
+A short key-off (a fuel stop) inside the first minute doesn't reboot the dash. Below 11.2 V the DCDC-USB cuts power early to protect the battery. Bench-test the key-on pulse: if it arrives after the Pi has already booted and shuts it down, ignore the power key for the first ~30 s after boot.
 
-**Fallback:** if the Pi still reports undervoltage (`vcgencmd get_throttled` non-zero, or the low-voltage warning) with short heavy leads, jumper V(out) back to 12 V and add an automotive 12 → 5.1 V / 5 A buck for the Pi and display.
+Fallback: if the Pi still reports undervoltage (`vcgencmd get_throttled` non-zero, or the low-voltage warning) with short heavy leads, jumper V(out) back to 12 V and add an automotive 12 → 5.1 V / 5 A buck for the Pi and display.
 
 <figure class="wide">
   <img src="/garage/assets/projects/a40-austin/blog/dash/dash-wiring.svg" alt="Dash wiring: constant 12 V with 5 A fuse and ignition sense into the Mini-Box DCDC-USB, its V(out) jumpered to 5 V feeding the Raspberry Pi 5 USB-C and, on a separate pair, the Waveshare display, PSW to the Pi 5 J2 header, PiCAN FD Duo Isolated with can0 to the Haltech Nexus S2 and can1 to the Prius EPAS column" />
-  <figcaption>Dash + gateway wiring. Source: <a href="https://github.com/HorvathDawson/portfolio-website/blob/master/scripts/a40-dash-wiring.py">scripts/a40-dash-wiring.py</a> (WireViz).</figcaption>
+  <figcaption>Dash + gateway wiring. Source: <a href="https://github.com/HorvathDawson/garage/blob/main/scripts/a40-dash-wiring.py">scripts/a40-dash-wiring.py</a> (WireViz).</figcaption>
 </figure>
 
 ## Hardware assembly
 
-**Phase 1: bench** (official PSU)
+Phase 1: bench: (official PSU)
 
 1. Fit the NVMe to the Freenove adapter.
 2. Fit the Active Cooler (pads on the SoC + PMIC, spring pins, fan lead to the 4-pin JST).
@@ -77,19 +78,19 @@ A short key-off (a fuel stop) inside the first minute doesn't reboot the dash. B
 6. Power the display. On the bench it's fine to use Waveshare's GPIO-pin cable (5 V/GND). In the car it moves to the DCDC-USB 5 V output, so it has one feed only.
 7. Power on with the 27 W PSU.
 
-**Phase 2: car**
+Phase 2: car:
 
 1. Seat the FD Duo Isolated on the GPIO header.
 2. Wire the power and CAN runs from the table above.
-3. Set the DCDC-USB jumpers: Automotive mode, **V(out) 5 V** (the default is 12 V), OFFDELAY 1 min / HARDOFF 1 min. Power-cycle the DCDC-USB after changing jumpers so the setting takes effect.
-4. **Before connecting the Pi, measure V(out) with a meter: it must read ~5 V.** 12 V on the Pi's 5 V input kills it.
-5. Connect the Pi and display, run it under load (e.g. `stress-ng --cpu 4` with the dash up) and measure at the Pi end of the lead: **≥5.0 V**. Check `vcgencmd get_throttled` reports `0x0`. If not, shorten/thicken the leads or use the fallback above.
+3. Set the DCDC-USB jumpers: Automotive mode, V(out) 5 V (the default is 12 V), OFFDELAY 1 min / HARDOFF 1 min. Power-cycle the DCDC-USB after changing jumpers so the setting takes effect.
+4. Before connecting the Pi, measure V(out) with a meter: it must read ~5 V: 12 V on the Pi's 5 V input kills it.
+5. Connect the Pi and display, run it under load (e.g. `stress-ng --cpu 4` with the dash up) and measure at the Pi end of the lead: ≥5.0 V. Check `vcgencmd get_throttled` reports `0x0`. If not, shorten/thicken the leads or use the fallback above.
 6. With everything powered off, measure CAN_H-CAN_L on each bus: ~60 Ω.
 
 ## Flash the OS (Mac)
 
-1. Raspberry Pi Imager → **Raspberry Pi OS Lite (64-bit, Trixie)**. Trixie (Debian 13) replaced Bookworm in Oct 2025; Bookworm is now the legacy image.
-2. OS customisation: hostname `dash`, user `sr20`, Wi-Fi (set the **country code**, or the Wi-Fi stays disabled), SSH on.
+1. Raspberry Pi Imager → Raspberry Pi OS Lite (64-bit, Trixie). Trixie (Debian 13) replaced Bookworm in Oct 2025; Bookworm is now the legacy image.
+2. OS customisation: hostname `dash`, user `sr20`, Wi-Fi (set the country code, or the Wi-Fi stays disabled), SSH on.
 3. Flash a microSD, boot, and wait ~90 s.
 
 ## Provisioning script (Mac → Pi)
@@ -178,10 +179,10 @@ For a one-off `vcan0` without the networkd files: `sudo modprobe vcan && sudo ip
 
 ## Move the OS to NVMe
 
-**Never `dd` the running SD card**: it's a mounted, changing filesystem and the copy can come out corrupt. Use one of these instead:
+Never `dd` the running SD card: it's a mounted, changing filesystem and the copy can come out corrupt. Use one of these instead:
 
-- **Clone the live system safely** with `rpi-clone`, which rsyncs a mounted root (use a fork that supports the Pi 5 and NVMe, for example geerlingguy/rpi-clone, **verify** it's current): `sudo rpi-clone nvme0n1`.
-- **Or flash the NVMe directly** from the Mac (Imager + USB-M.2 adapter), then rerun the provisioning script.
+- Clone the live system safely: with `rpi-clone`, which rsyncs a mounted root (use a fork that supports the Pi 5 and NVMe, for example geerlingguy/rpi-clone, verify it's current): `sudo rpi-clone nvme0n1`.
+- Or flash the NVMe directly: from the Mac (Imager + USB-M.2 adapter), then rerun the provisioning script.
 
 Then:
 
@@ -223,31 +224,31 @@ The dash only reads `can0`. Steering traffic stays in the separate [gateway serv
 
 ## Gauge layout
 
-The bezel has five openings: a large centre hole and two equal small holes on each side. The small ones are **composite gauges**: an analog dial plus a digital window. This table matches what the generator script draws:
+The bezel has five openings: a large centre hole and two equal small holes on each side. The small ones are composite gauges: an analog dial plus a digital window. This table matches what the generator script draws:
 
 | Slot | Bezel hole | Analog | Digital window | Bands |
 |---|---|---|---|---|
-| 1 | Far left | Oil pressure, 0-100 psi | Battery V | **Red 0-15 psi** (low pressure is what kills the engine) |
+| 1 | Far left | Oil pressure, 0-100 psi | Battery V | Red 0-15 psi (low pressure is what kills the engine) |
 | 2 | Inner left | Coolant, 40-130 °C | Oil temp | Blue 40-60, red 110-130 |
 | 3 | Centre | Tach, 0-9000 rpm | km/h + gear | Red from 7500 |
 | 4 | Inner right | Boost, −15 to +30 psi | AFR (wideband) | Blue vacuum, red 25-30 psi |
-| 5 | Far right | Fuel, E-F | **IAT** | Amber below 10 % |
+| 5 | Far right | Fuel, E-F | IAT | Amber below 10 % |
 
 Warning icons sit as an overlay above the gauges: indicators, high beam, CEL, low oil pressure, overheat and high IAT.
 
-**Oil pressure warning.** Use an rpm-dependent threshold, not a fixed number. The rule of thumb is about 10 psi per 1000 rpm. Set the curve from this engine's measured warm baseline and mirror it in the Haltech engine protection.
+Oil pressure warning: use an rpm-dependent threshold, not a fixed number. The rule of thumb is about 10 psi per 1000 rpm. Set the curve from this engine's measured warm baseline and mirror it in the Haltech engine protection.
 
-**Boost scale.** The scale is linear psi gauge pressure, with no inHg/psi mix: `psi = MAP_kPa_abs / 6.895 − baro_psi` (baro from the ECU, or 14.7). The red band sits above the expected ~18-22 psi target for ~350 whp. Move it to the Haltech overboost cut once the turbo and target are chosen (verify).
+Boost scale: the scale is linear psi gauge pressure, with no inHg/psi mix: `psi = MAP_kPa_abs / 6.895 − baro_psi` (baro from the ECU, or 14.7). The red band sits above the expected ~18-22 psi target for ~350 whp. Move it to the Haltech overboost cut once the turbo and target are chosen (verify).
 
-**Wideband (LSU 4.9) mounting:**
+Wideband (LSU 4.9) mounting:
 - Post-turbo, pre-cat.
-- Tip down, **at least 10° above horizontal**, so condensate can't pool on the element.
-- Exhaust gas at the sensor within the LSU 4.9 limit (**about 930 °C**).
+- Tip down, at least 10° above horizontal, so condensate can't pool on the element.
+- Exhaust gas at the sensor within the LSU 4.9 limit (about 930 °C).
 - Heater powered whenever the engine runs.
 
 ## Generate gauge assets
 
-[scripts/a40-gauge-placeholders.py](https://github.com/HorvathDawson/portfolio-website/blob/master/scripts/a40-gauge-placeholders.py) draws the dial faces, the needles, a preview and `gauges_manifest.json` (pivots, sweeps, formulas, window anchors, panel placement), and prints the numbers used in the Slint code below.
+[scripts/a40-gauge-placeholders.py](https://github.com/HorvathDawson/garage/blob/main/scripts/a40-gauge-placeholders.py) draws the dial faces, the needles, a preview and `gauges_manifest.json` (pivots, sweeps, formulas, window anchors, panel placement), and prints the numbers used in the Slint code below.
 
 ```bash
 pip install pillow ezdxf
@@ -257,7 +258,7 @@ python3 scripts/a40-gauge-placeholders.py
 
 It runs on any machine: the fonts are bundled in `scripts/fonts` (Jost Medium for the Futura-style numerals, DejaVu Sans Mono for the Menlo-style readouts), so the output is the same everywhere.
 
-> **Art status:** the gauge PNGs and `gauges_manifest.json` were regenerated with the bundled fonts (Oct 2026) and match the layout table above: oil band at the low end, boost −15 to +30 psi, IAT in slot 5. The bezel fit-check below still shows the previous art revision.
+Art status: the gauge PNGs and `gauges_manifest.json` were regenerated with the bundled fonts (Oct 2026) and match the layout table above: oil band at the low end, boost −15 to +30 psi, IAT in slot 5. The bezel fit-check below still shows the previous art revision.
 
 <figure class="wide">
   <img src="/garage/assets/projects/a40-austin/blog/dash/gauges/dashboard_preview.png" alt="Mockup of the A40 digital cluster: centre tach flanked by four pill gauges" />
@@ -450,7 +451,7 @@ WantedBy=multi-user.target
 
 ## Silent boot with the A40 splash
 
-**1. Generate the splash (Mac).** [scripts/a40-splash-generator.py](https://github.com/HorvathDawson/portfolio-website/blob/master/scripts/a40-splash-generator.py) writes two files:
+1. Generate the splash (Mac): [scripts/a40-splash-generator.py](https://github.com/HorvathDawson/garage/blob/main/scripts/a40-splash-generator.py) writes two files:
 
 - `scripts/output/a40-dash/a40-boot-splash-portrait.png` (720×1920, pre-rotated for Plymouth)
 - the 1920×720 blog copy below
@@ -464,13 +465,13 @@ python3 scripts/a40-splash-generator.py      # --rotate 270 if it boots upside d
   <figcaption>Boot splash (landscape copy; the Pi gets the pre-rotated portrait file).</figcaption>
 </figure>
 
-**2. Quiet the kernel.** In `/boot/firmware/cmdline.txt` (it must stay **one line**), change `console=tty1` to `console=tty3`, then append:
+2. Quiet the kernel: in `/boot/firmware/cmdline.txt` (it must stay one line), change `console=tty1` to `console=tty3`, then append:
 
 ```text
 quiet splash plymouth.ignore-serial-consoles loglevel=3 logo.nologo vt.global_cursor_default=0
 ```
 
-**3. Install Plymouth and the splash:**
+3. Install Plymouth and the splash:
 
 ```bash
 sudo apt-get install -y plymouth plymouth-themes pix-plym-splash

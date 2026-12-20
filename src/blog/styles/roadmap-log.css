@@ -1,0 +1,93 @@
+/* ============================================================
+   Tree and map views in the build log look: the log's dark
+   page, plain text, no gold, no glow. Only re-points the shop
+   tokens and flattens the loudest pieces; layout stays in
+   roadmap.css.
+   ============================================================ */
+
+.rv-log {
+  --bench: #0f172a;
+  --night-0: #0b1222;
+  --night-1: #0f172a;
+  --surface: #131c33;
+  --surface-2: #19233d;
+  --ink: #fcf7f0;
+  --ink-2: #d4d3de;
+  --ink-3: #959db8;
+  --accent: #a9c8ff;
+  --accent-ink: #0f172a;
+  --accent-soft: rgba(169, 200, 255, 0.1);
+  --st-working: #8fb8ff;
+  --st-in-progress: #8fb8ff;
+  --st-complete: #8fd6a8;
+  --st-decided: #c4a7ff;
+  --st-purchase: #e8b86b;
+  --st-crit: #e0a3a3;
+  --st-upstream: #c4a7ff;
+  --st-blocker: #e0a3a3;
+  --rv-planning: var(--ink-3);
+  --rv-card-bg: transparent;
+  background: var(--bench);
+  background-image: none;
+  font-family: var(--lg-serif);
+}
+.rv-log .grid-bg, .rv-log::before { background-image: none; }
+.rv-log * { box-shadow: none !important; text-shadow: none !important; }
+
+/* Title row: plain heading and text links, like the posts. */
+.rv-log .rm-topbar { padding: 18px 28px 12px; border-bottom: 1px solid var(--lg-line); gap: 18px; align-items: baseline; }
+.rv-log .rm-topbar-title { color: var(--lg-ink); font: 700 22px/1.2 var(--lg-mono); letter-spacing: 0; text-transform: none; }
+.rv-log .rv-switch { border: 0; padding: 0; gap: 16px; }
+.rv-log .rv-switch-btn { padding: 0; border-radius: 0; background: none; color: var(--lg-ink-3); font: 13px var(--lg-mono); opacity: 1; }
+.rv-log .rv-switch-btn:hover { background: none; color: var(--lg-ink); text-decoration: underline; }
+.rv-log .rv-switch-btn--on, .rv-log .rv-switch-btn--on:hover { background: none; color: var(--lg-ink); font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Controls: quiet text, not pills. */
+.rv-log .rm-filter { border-color: var(--lg-line); background: none; color: var(--lg-ink-3); text-transform: none; letter-spacing: 0; }
+.rv-log .rm-filter--on { border-color: var(--lg-ink-3); color: var(--lg-ink); background: none; }
+.rv-log :is(.rv-picker-label, .rv-col-head) { color: var(--lg-ink-3); text-transform: none; letter-spacing: 0; font-weight: 400; }
+.rv-log .rv-picker-input, .rv-log select { background: var(--night-0); border-color: var(--lg-line); color: var(--lg-ink); }
+
+/* Nodes: a hairline box, serif title, no heavy borders. */
+.rv-log :is(.rv-node, .rm-card) { border: 1px solid var(--lg-line); border-radius: 3px; background: var(--surface); }
+.rv-log :is(.rv-node-title, .rm-card-title) { font-family: var(--lg-serif); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--lg-ink); }
+.rv-log .rv-col--focus .rv-node { border-color: var(--lg-ink-3); }
+.rv-log :is(.rv-crit-badge, .rm-card-defer) { border: 0; background: none; padding: 0; color: #e0a3a3; font-size: 12px; }
+.rv-log .rv-edge { stroke: rgba(252, 247, 240, 0.28); }
+.rv-log .rv-edge--near { stroke: rgba(252, 247, 240, 0.6); }
+.rv-log marker path { fill: rgba(252, 247, 240, 0.5); }
+
+/* The top bar's own padding on phones. */
+@media (max-width: 900px) {
+  .rv-log .rm-topbar { padding: 14px 18px 10px; }
+}
+
+/* Top line spans the full width here (the views are full-bleed). */
+.rv-log .log-top { max-width: none; }
+
+/* Map: grey edges, brighter when on the picked job's path. */
+.rv-log .rm-edge { stroke: rgba(252, 247, 240, 0.22) !important; color: rgba(252, 247, 240, 0.22) !important; }
+.rv-log .rm-edge--highlighted { stroke: rgba(252, 247, 240, 0.75) !important; color: rgba(252, 247, 240, 0.75) !important; }
+.rv-log :is(.rm-lane-title, .rm-legend, .rm-legend-item) { font-family: var(--lg-mono); text-transform: none; letter-spacing: 0; color: var(--lg-ink-3); }
+.rv-log .rm-lane-title { color: var(--lg-ink); }
+.rv-log .rm-exit-isolate { background: none; border: 1px solid var(--lg-line); color: var(--lg-ink-2); text-transform: none; letter-spacing: 0; font: 13px var(--lg-mono); border-radius: 3px; }
+.rv-log .rm-exit-isolate:hover { background: none; color: var(--lg-ink); border-color: var(--lg-ink-3); }
+.rv-log .rm-isolate-btn { text-transform: none; letter-spacing: 0; }
+
+/* Job panel: reads like a post. */
+.rv-log .rm-drawer { background: #0f172a; border-left: 1px solid var(--lg-line); font: 15px/1.6 var(--lg-serif); color: var(--lg-ink-2); }
+.rv-log .rm-drawer-title { color: var(--lg-ink); font: 700 19px/1.35 var(--lg-mono); letter-spacing: 0; text-transform: none; }
+.rv-log :is(.rm-drawer-summary, .rm-drawer-list, .rm-drawer-list li, .rm-drawer-decision-value, .rm-drawer-defer-note) { font-family: var(--lg-serif); font-size: 15px; line-height: 1.6; }
+.rv-log :is(.rm-drawer-h, .rm-drawer-meta, .rm-drawer-epic, .rm-drawer-decision-label) { font: 12.5px var(--lg-mono); color: var(--lg-ink-3); text-transform: none; letter-spacing: 0; }
+.rv-log .rm-drawer-close { border-color: var(--lg-line); background: none; color: var(--lg-ink-3); }
+.rv-log .rm-drawer-close:hover { color: var(--lg-ink); }
+.rv-log :is(.rm-drawer-link, .rm-drawer-tasklink) { color: var(--lg-link); }
+
+/* Tree: start columns at the top instead of centring them in tall space. */
+.rv-log .rv-col-nodes { justify-content: flex-start; padding-top: 12px; }
+.rv-log .rv-col--empty { justify-content: flex-start; padding-top: 12px; }
+.rv-log .log-top-row { max-width: none; }
+.rv-log .log-top { width: 100%; align-self: stretch; padding-bottom: 4px; }
+.rv-log .log-links { margin-left: auto; }
+.rv-log .rm-drawer-h3 { font: 12.5px var(--lg-mono); color: var(--lg-ink-3); text-transform: none; letter-spacing: 0; }
+.rv-log .rm-drawer :is(.status-pill, .rm-status, [class*="pill"]) { text-transform: none; letter-spacing: 0; }

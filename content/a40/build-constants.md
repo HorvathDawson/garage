@@ -1,18 +1,18 @@
 ---
-title: "Build Constants Reference"
+title: "Build constants"
 date: 2026-02-15
 status: in-progress
 epic: design
 kind: reference
 tags: [reference, constants, geometry, mass]
+summary: Every headline number for the build in one place, generated from one file.
 ---
 
 The headline numbers for the build, in one place. Other posts use these. If a post disagrees with this page, the post is out of date.
 
-> [!note]
-> **Status:** **locked** = committed, drives other dimensions. **working** = best current estimate, will change with measurement. **target** = design intent. **measure** = waiting on a measurement of the donor or the car. **open** = not decided.
+Status: locked = committed, drives other dimensions. working = best current estimate, will change with measurement. target = design intent. measure = waiting on a measurement of the donor or the car. open = not decided.
 
-The tables are generated from [`content/a40/constants.yaml`](https://github.com/HorvathDawson/portfolio-website/blob/master/content/a40/constants.yaml), the same file the other posts, the plots and the roadmap read their numbers from. To change a number, change it there.
+The tables are generated from [`content/a40/constants.yaml`](https://github.com/HorvathDawson/garage/blob/main/content/a40/constants.yaml), the same file the other posts, the plots and the roadmap read their numbers from. To change a number, change it there.
 
 ## Vehicle
 
@@ -40,7 +40,7 @@ Weight transfer scales directly with CG height and roll grows faster than linear
 |---|---|---|
 | Engine (SR20DET, dressed) | 150–185 | Largest single mass, low and forward. Weigh or use service data. |
 | Transmission (CD009 or Z32) | 50–70 | Low, in the tunnel. |
-| Body shell (stripped, painted) | 200–260 | Biggest effect on CG **height**. ±10 mm in its centroid moves the whole-car CG ~2–3 mm. Use the scan's volume centroid. |
+| Body shell (stripped, painted) | 200–260 | Biggest effect on CG height. ±10 mm in its centroid moves the whole-car CG ~2–3 mm. Use the scan's volume centroid. |
 | Ladder frame | 70–110 | Low. Take the centroid from the frame CAD. |
 | Fuel (full) | ~{{fuel_mass:raw}} | Assumes a stock-size ~30–35 L tank; update if the tank changes. Model full and empty. |
 | Driver | {{driver_mass:raw}} | Add a passenger for a second case. |
@@ -57,7 +57,7 @@ Weight transfer scales directly with CG height and roll grows faster than linear
 
 Mid values sum to ~{{operating_mass}} with the driver and a full tank.
 
-**Workflow:**
+Workflow:
 
 1. Place each item in the CAD assembly at its mounted position.
 2. Assign its mass (measured where possible).
