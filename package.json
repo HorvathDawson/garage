@@ -16,12 +16,14 @@
     "@fontsource/lora": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
     "@fontsource/space-mono": "^5.3.1",
+    "@types/three": "^0.187.0",
     "katex": "^0.16.44",
     "marked": "^17.0.5",
     "marked-katex-extension": "^5.1.7",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.13.2"
+    "react-router-dom": "^7.13.2",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

@@ -60,7 +60,8 @@ export function decoratePost(html: string, path: string): { html: string; toc: T
       const cls = attrs.match(/class="([^"]*)"/)?.[1];
       const body = inner
         .replace(/\sstyle="[^"]*"/g, '')
-        .replace(/(<img[^>]*>)/, `<span class="fig-card">$1<button type="button" class="fig-zoom" data-zoom aria-label="Enlarge figure ${fig}">Zoom</button></span>`)
+        .replace(/(<img[^>]*>)/g, `<span class="fig-card">$1<button type="button" class="fig-zoom" data-zoom aria-label="Enlarge figure ${fig}">Zoom</button></span>`)
+        .replace(/(<div class="model-view"[^>]*><\/div>)/, '<span class="fig-card fig-card--model">$1</span>')
         .replace(/<figcaption>/, `<figcaption><span class="fig-no">Fig. ${fig}</span> `);
       return `<figure class="fig${cls ? ` fig--${cls}` : ''}">${body}</figure>`;
     });
@@ -143,4 +144,35 @@ if (typeof window !== 'undefined') {
   window.addEventListener('beforeprint', () => {
     document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
   });
+}
+
+/**
+ * Mounts the 3D viewer in each `.model-view[data-stl]` of the post body once
+ * it comes near the screen. three.js is fetched only when a post has one.
+ */
+export function useModelViewers(root: React.RefObject<HTMLElement | null>, html: string | undefined) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !html) return;
+    const views = [...el.querySelectorAll<HTMLElement>('.model-view[data-stl]')];
+    if (!views.length) return;
+    const cleanups: (() => void)[] = [];
+    let cancelled = false;
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const view = entry.target as HTMLElement;
+        io.unobserve(view);
+        import('./modelViewer').then(({ mountModel }) => {
+          if (!cancelled) cleanups.push(mountModel(view, view.dataset.stl!));
+        }, () => { view.textContent = 'The 3D viewer could not be loaded.'; });
+      }
+    }, { rootMargin: '400px 0px' });
+    views.forEach((v) => io.observe(v));
+    return () => {
+      cancelled = true;
+      io.disconnect();
+      cleanups.forEach((c) => c());
+    };
+  }, [root, html]);
 }

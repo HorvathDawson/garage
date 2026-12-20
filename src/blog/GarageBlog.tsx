@@ -8,7 +8,7 @@ import { loadPost, type BlogPost } from './blogData';
 import { carPath, getCar, postPath, type Car } from './cars';
 import { kindChipLabel } from './format';
 import { rememberSheet } from './lastRead';
-import { TOC_MIN, decoratePost, useOverflowHints, useScrollMemory } from './postDom';
+import { TOC_MIN, decoratePost, useModelViewers, useOverflowHints, useScrollMemory } from './postDom';
 import { sheetFor, sheetsFor, sheetNo, type Sheet } from './postIndex';
 import { BottomBar } from './components/BottomBar';
 import { CarHome } from './components/CarHome';
@@ -132,6 +132,7 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost; onSheets: (
   const next = sheets[sheet.no];
 
   useOverflowHints(bodyRef, decorated?.html);
+  useModelViewers(bodyRef, decorated?.html);
   useEffect(() => { rememberSheet(car.id, meta.slug); }, [car.id, meta.slug]);
   useEffect(() => {
     if (!notice) return;
@@ -151,7 +152,8 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost; onSheets: (
     }
     const fig = target.closest('figure');
     if (fig && (target.closest('[data-zoom]') || target.tagName === 'IMG')) {
-      const img = fig.querySelector('img');
+      // Pair figures hold two cards: zoom the one that was clicked.
+      const img = target.closest('.fig-card')?.querySelector('img') ?? fig.querySelector('img');
       if (img) {
         const caption = fig.querySelector('figcaption')?.textContent?.trim() ?? '';
         setZoom({ src: img.currentSrc || img.src, alt: img.alt, caption });
