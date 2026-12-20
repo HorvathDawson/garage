@@ -1,7 +1,7 @@
 /* ============================================================
    The press animation for a stamping post: a flat blank slides
-   between the two die halves, the ram winds up and slams the
-   dies shut, the press opens and the pressed part comes out and
+   between the two die halves, the ram comes down and slowly
+   squeezes the dies shut, the press opens and the pressed part comes out and
    is trimmed to the finished patch.
    ------------------------------------------------------------
    `<div class="model-view" data-press="<folder>/">` loads from
@@ -22,33 +22,33 @@ import { createStage, loadStl, reducedMotion } from './modelStage';
 interface HeightField { x0: number; y0: number; step: number; nx: number; ny: number; th: number; bottom: number[]; top: number[] }
 
 const OPEN = 150; // ram lift when open, mm
-const WINDUP = 18; // extra lift before the stamp, mm
 const STEPS: [number, string][] = [
   [0, '01 Blank in'],
-  [1.4, '02 Stamp'],
-  [3.6, '03 Open'],
-  [5.0, '04 Out and trim'],
-  [7.0, '05 Floor patch'],
+  [1.4, '02 Press'],
+  [6.0, '03 Open'],
+  [7.6, '04 Out and trim'],
+  [9.2, '05 Floor patch'],
 ];
-const LOOP = 10.6;
-const IMPACT = 2.5; // the dies close
+const LOOP = 13.4;
+const CLOSED = 5.4; // the dies are shut
 /** Pin hole centres in the dies, mm. */
 const PINS: [number, number][] = [[314.9, 55.1], [-1.7, -4.4]];
 const INK = 0x0b1024;
 
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 const smooth = (t: number) => { t = clamp01(t); return t * t * (3 - 2 * t); };
-const easeIn = (t: number) => { t = clamp01(t); return t * t * t; };
 const backOut = (t: number) => { t = clamp01(t); const c = 1.9; return 1 + (c + 1) * (t - 1) ** 3 + c * (t - 1) ** 2; };
 const span = (t: number, a: number, b: number) => (t - a) / (b - a);
 
-/** Ram lift (mm) at time t: open, wind up, slam, dwell, open. */
+/**
+ * Ram lift (mm) at time t: one smooth stroke that comes down quickly and
+ * slows right down for the last ~18 mm, where the blank is being formed
+ * (about half the stroke's time), then a hold and a smooth opening.
+ */
 const ramLift = (t: number) => {
-  if (t < 1.4) return OPEN;
-  if (t < 1.9) return OPEN + WINDUP * smooth(span(t, 1.4, 1.9));
-  if (t < IMPACT) return (OPEN + WINDUP) * (1 - easeIn(span(t, 1.9, IMPACT)));
-  if (t < 3.6) return 0;
-  return OPEN * smooth(span(t, 3.6, 5.0));
+  if (t < CLOSED) return OPEN * (1 - smooth(span(t, 1.2, CLOSED))) ** 3;
+  if (t < 6.0) return 0;
+  return OPEN * smooth(span(t, 6.0, 7.6));
 };
 
 export function mountPress(el: HTMLElement, base: string): () => void {
@@ -215,27 +215,25 @@ export function mountPress(el: HTMLElement, base: string): () => void {
         const bottom = rodBottom + d;
         rod.scale.y = top - bottom;
         rod.position.set(cx, cy, (top + bottom) / 2);
-        form(t < IMPACT ? Math.min(OPEN, d) : t < LOOP - 0.6 ? 0 : OPEN);
+        form(t < CLOSED ? d : t < LOOP - 0.6 ? 0 : OPEN);
 
-        // Impact: a short shake of the whole press and the ring flash.
-        const hit = span(t, IMPACT, IMPACT + 0.45);
-        const shake = hit >= 0 && hit < 1 ? (1 - hit) ** 2 : 0;
-        world.position.set(Math.sin(t * 90) * 3 * shake, 0, Math.cos(t * 70) * 4 * shake);
-        flash.visible = shake > 0;
-        flash.scale.setScalar(150 + 260 * Math.sqrt(Math.max(hit, 0)));
-        mat.flash.opacity = 0.85 * shake;
+        // Shut: a soft gold ring spreads out once from the dies.
+        const ring = span(t, CLOSED, CLOSED + 1.2);
+        flash.visible = ring >= 0 && ring < 1;
+        flash.scale.setScalar(160 + 220 * smooth(ring));
+        mat.flash.opacity = 0.6 * (1 - clamp01(ring)) ** 2;
 
         // Out of the press: forward and up, then tilted to face the camera and swayed.
         const slide = 1 - smooth(span(t, 0, 1));
-        const out = smooth(span(t, 5.0, 6.0));
-        const show = smooth(span(t, 7.0, 9.6));
+        const out = smooth(span(t, 7.6, 8.8));
+        const show = smooth(span(t, 8.6, 12.0));
         part.position.set(-60 * out - 90 * show, -300 * slide - 200 * out - 180 * show, 120 * out + 70 * show);
         pivot.rotation.x = 0.55 * show;
         pivot.rotation.z = 0.3 * Math.sin(show * Math.PI * 1.5);
         // Trim: the blank fades as the patch pops in.
-        const trim = clamp01(span(t, 6.1, 6.9));
+        const trim = smooth(span(t, 8.3, 9.2));
         const fadeOut = clamp01(span(t, LOOP - 0.6, LOOP));
-        mat.steel.opacity = 1 - trim;
+        mat.steel.opacity = Math.min(1 - trim, smooth(span(t, 0, 0.5))); // fades in as it slides in
         mat.steel.depthWrite = trim < 0.5;
         sheet.visible = trim < 1;
         patch.visible = trim > 0 && fadeOut < 1;
@@ -251,18 +249,18 @@ export function mountPress(el: HTMLElement, base: string): () => void {
       let playing = !reducedMotion() && !fixedT;
       const toggle = stage.button(playing ? 'Pause' : 'Play', () => {
         playing = !playing;
-        if (playing && reducedMotion() && t >= 7) t = 0;
+        if (playing && reducedMotion() && t >= 9.4) t = 0;
         toggle.textContent = playing ? 'Pause' : 'Play';
         stage.kick();
       });
       toggle.hidden = false;
-      if (!playing && !fixedT) t = 8.6; // reduced motion: show the finished patch, still
+      if (!playing && !fixedT) t = 11; // reduced motion: show the finished patch, still
       pose(t);
       stage.onFrame((dt) => {
         if (!playing) return false;
         t += dt;
         if (t >= LOOP) {
-          if (reducedMotion()) { t = 8.6; playing = false; toggle.textContent = 'Play'; }
+          if (reducedMotion()) { t = 11; playing = false; toggle.textContent = 'Play'; }
           else t -= LOOP;
         }
         pose(t);
