@@ -269,11 +269,11 @@ Everything is drawn in screen pixels, in layers, so the Slint app only moves nee
 | `glass.png` | Faint glass sheen, the top layer. |
 | `manifest.json` | Pivots, hinges, needle angles, number-window boxes and lamp positions, all in screen pixels. |
 
-The fonts are bundled in `scripts/fonts` (Jost Medium, a Futura-style face), so the output is the same on any machine. The repo keeps the stock layout's set; run the script for the others.
+The fonts are bundled in `scripts/fonts` (Jost Medium, a Futura-style face), so the output is the same on any machine. The repo keeps the Plus layout's set (the chosen panel); run the script to regenerate it or render the others.
 
 <figure class="wide">
-  <img src="/garage/assets/projects/a40-austin/blog/dash/gauges/stock/preview.png" alt="The 1920 by 720 dash screen with demo values: cream period-style faces visible through five openings, black elsewhere" />
-  <figcaption>What the screen shows (stock openings, demo values). Everything outside the openings is hidden by the panel.</figcaption>
+  <img src="/garage/assets/projects/a40-austin/blog/dash/gauges/plus/preview.png" alt="The 1920 by 720 dash screen with demo values: cream period-style faces visible through five openings, black elsewhere" />
+  <figcaption>What the screen shows (Plus panel, demo values). Everything outside the openings is hidden by the panel.</figcaption>
 </figure>
 
 ## Panel options: bigger gauges, same look
@@ -301,7 +301,7 @@ The original openings are small: the side gauges are 23 × 39 mm, and their numb
   <figcaption>Max: biggest gauges. The wood between the openings drops to about 7 mm, so it reads more like a modern cluster.</figcaption>
 </figure>
 
-The mock-ups' wood and chrome are rendered and only give a sense of proportion. Making a printed panel:
+**Decision (Dec 2026): Plus.** A printed panel with the original layout and about 30 % bigger openings, and a new chrome trim loop. The mock-ups' wood and chrome are rendered and only give a sense of proportion. Making the printed panel:
 
 - **Material:** ASA, or PETG at the least. PLA softens at about 55-60 °C, and a dash top in the sun gets hotter than that.
 - **Wood finish:** real wood veneer glued over the print looks most like the original. Hand-grained paint with a clear coat is the cheaper option.
@@ -325,7 +325,7 @@ mkdir ui && cp -r <repo>/public/assets/projects/a40-austin/blog/dash/gauges ui/
 fn main() { slint_build::compile("ui/dash.slint").unwrap(); }
 ```
 
-**Layers.** The whole screen is one `faces.png`. On top of it go the needle shadows, the needles, the hub caps, the lit lamps, the readout text and finally `glass.png`. Each needle turns about its pivot. The numbers below are from `gauges/stock/manifest.json`; the other layouts have their own.
+**Layers.** The whole screen is one `faces.png`. On top of it go the needle shadows, the needles, the hub caps, the lit lamps, the readout text and finally `glass.png`. Each needle turns about its pivot. The numbers below are from `gauges/plus/manifest.json` (the chosen Plus panel).
 
 ```slint title="ui/needle.slint"
 export component Needle {
@@ -344,7 +344,7 @@ export component Needle {
 
     Image {
         source: shadow;
-        x: pivot-x - hinge-x + 3px; y: pivot-y - hinge-y + 6px;    // manifest shadow_offset
+        x: pivot-x - hinge-x + 3px; y: pivot-y - hinge-y + 7px;    // manifest shadow_offset
         width: shadow.width * 1px; height: shadow.height * 1px;
         rotation-origin-x: hinge-x; rotation-origin-y: hinge-y;
         rotation-angle: angle;
@@ -383,37 +383,37 @@ export component Dash inherits Window {
     in property <bool> oil-lamp;
     in property <bool> stale;
 
-    Image { source: @image-url("gauges/stock/faces.png"); width: 1920px; height: 720px; }
+    Image { source: @image-url("gauges/plus/faces.png"); width: 1920px; height: 720px; }
 
     Needle {    // tach
-        sprite: @image-url("gauges/stock/needle_large.png");
-        shadow: @image-url("gauges/stock/shadow_large.png");
-        cap: @image-url("gauges/stock/cap_large.png");
-        pivot-x: 960px; pivot-y: 354.7px; hinge-x: 34.5px; hinge-y: 220.3px;
+        sprite: @image-url("gauges/plus/needle_large.png");
+        shadow: @image-url("gauges/plus/shadow_large.png");
+        cap: @image-url("gauges/plus/cap_large.png");
+        pivot-x: 960px; pivot-y: 354px; hinge-x: 41px; hinge-y: 262px;
         a0: -135deg; a1: 135deg; t: rpm / 9000; stale: root.stale;
     }
     Needle {    // oil pressure, 0-100 psi
-        sprite: @image-url("gauges/stock/needle_small.png");
-        shadow: @image-url("gauges/stock/shadow_small.png");
-        cap: @image-url("gauges/stock/cap_small.png");
-        pivot-x: 100.9px; pivot-y: 342.1px; hinge-x: 36px; hinge-y: 139.3px;
+        sprite: @image-url("gauges/plus/needle_small.png");
+        shadow: @image-url("gauges/plus/shadow_small.png");
+        cap: @image-url("gauges/plus/cap_small.png");
+        pivot-x: 78.3px; pivot-y: 336.1px; hinge-x: 48px; hinge-y: 187.4px;
         a0: 125deg; a1: 55deg; t: oil-psi / 100; stale: root.stale;
     }
 
     if oil-lamp: Image {
-        source: @image-url("gauges/stock/lamp_oil.png");
-        x: 934.5px - 40.5px; y: 529.6px - 40.5px; width: 81px; height: 81px;    // lamps.oil
+        source: @image-url("gauges/plus/lamp_oil.png");
+        x: 929.7px - 48.5px; y: 561.9px - 48.5px; width: 97px; height: 97px;    // lamps.oil
     }
 
     // readouts: boxes from manifest gauges.<slot>.readout / centre.gear
-    Text { x: 896.9px; y: 434.9px; width: 126.3px; height: 38.9px; text: speed;
-           font-size: 28px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
-    Text { x: 939.4px; y: 256.4px; width: 41.3px; height: 41.3px; text: gear;
-           font-size: 29.7px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
-    Text { x: 119px; y: 438.7px; width: 93.6px; height: 29.4px; text: volts;
-           font-size: 20.6px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
+    Text { x: 884.9px; y: 449.3px; width: 150.2px; height: 46.2px; text: speed;
+           font-size: 33.3px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
+    Text { x: 935.5px; y: 237px; width: 49.1px; height: 49.1px; text: gear;
+           font-size: 35.3px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
+    Text { x: 102.7px; y: 464.9px; width: 126.1px; height: 39.2px; text: volts;
+           font-size: 27.5px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
 
-    Image { source: @image-url("gauges/stock/glass.png"); width: 1920px; height: 720px; }
+    Image { source: @image-url("gauges/plus/glass.png"); width: 1920px; height: 720px; }
 }
 ```
 
@@ -547,7 +547,7 @@ Each milestone ends with a test that has to pass before the next one starts, so 
 
 | # | Milestone | Test that has to pass |
 |---|---|---|
-| 0 | **Dash on the Mac.** Slint app runs in a window with the stock art and a slider or replay feeding values. | Every needle hits min, max and each printed number exactly. The key-on sweep runs. Stale data fades the needles. |
+| 0 | **Dash on the Mac.** Slint app runs in a window with the Plus art and a slider or replay feeding values. | Every needle hits min, max and each printed number exactly. The key-on sweep runs. Stale data fades the needles. |
 | 1 | **Pi boots the screen.** Trixie on NVMe, panel overlay, `dash.service`. | Splash → needles in under 15 s, measured with a stopwatch from power-on. `systemd-analyze critical-chain` saved for later comparison. Kill the app 5 times (`kill -9`): it's back within 2 s each time. |
 | 2 | **CAN on the bench.** FD Duo fitted, `can0`/`can1` up. | Wire `can0` to `can1` with both HAT terminators on (both set to 500 kbit/s for this test) and send in both directions with `cansend`/`candump`: no errors in `ip -s -d link`. Replay a Haltech log into `vcan0`: the dash matches the log values. |
 | 3 | **Bench power.** DCDC-USB on a 12 V bench supply, a toggle switch as the ignition. | 5.0-5.25 V at the Pi under `stress-ng`, `vcgencmd get_throttled` = `0x0`. Key off → clean shutdown after 1 min → power cut 1 min later. Key off then on within the first minute: the dash stays up. Drop the supply to 9 V for 1 s (cranking): no reboot, or a clean recovery. |

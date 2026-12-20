@@ -657,7 +657,7 @@ export const roadmap: Roadmap = {
       title: '3D-Print Dash Shroud',
       epic: 'fabrication',
       status: 'planning',
-      summary: 'Design and 3D-print the shroud that connects the Waveshare 12.3" screen + Pi stack to the original A40 dash bezel opening. Includes screen-mount features and clearance for the DSI ribbon and FD Duo stack.',
+      summary: 'Design and 3D-print the Plus dash panel (original A40 layout and outer size, openings ~30 % bigger, decided Dec 2026) with a new chrome trim loop, plus the cradle that clamps the Waveshare 12.3" screen + Pi stack to its back within ~1 mm of the glass. Includes screen-mount features and clearance for the DSI ribbon and FD Duo stack.',
       notes: [
         'Active area target ≥ 10.5" × 3.5" to fill the bezel cleanly',
         'Mount geometry pulled directly from the bezel scan',
