@@ -209,7 +209,7 @@ The target is an OEM-style cluster at 60 FPS, with eased needles, a key-on sweep
 - **Godot:** a 2D game engine with easy tweens and glow, but it needs a Wayland compositor (sway or cage) on the Pi, has no SocketCAN API, and a routine Mesa update in Dec 2026 stopped it starting on Pi 5s.
 - **Slint:** a declarative UI toolkit built for embedded dashboards. Its `linuxkms` backend draws straight to the display through DRM/KMS, so there's **no compositor**, and the app is one Rust binary that reads `can0` itself.
 
-Slint it is. It's open source ([GitHub](https://github.com/slint-ui/slint)), and the **Individual licence** is free for one person's own projects, embedded devices included (up to 100 a year, [pricing](https://slint.dev/pricing)). GPLv3 is the other free option.
+Slint it is. It's open source ([GitHub](https://github.com/slint-ui/slint)) and the dash code will be too, so it uses Slint under **GPLv3** (free; the dash source is published alongside). The free Individual licence ([pricing](https://slint.dev/pricing)) would be the option for closed code.
 
 What makes the graphics easy:
 
@@ -504,9 +504,9 @@ An independent review of this post found the items below. The bring-up steps abo
 | Pi OS Lite + sway + Godot (previous plan) | ~10-15 s | Lowest: tweens, glow, mock data on the Mac | Needs a compositor and a CAN sidecar; Mesa updates have broken it. |
 | Pi OS Lite + cage + Godot | ~same | Same | cage is a single-app kiosk compositor: simpler than sway. |
 | Pi OS Lite + Qt Quick on eglfs | ~5-8 s | Steeper (QML, shaders) | Draws straight to DRM/KMS with no compositor. What many production clusters use. LGPL. |
-| **Pi OS Lite + Slint (linuxkms)** (chosen) | ~5-8 s | Medium (Rust, declarative UI with live preview) | Direct KMS, one binary that reads CAN itself, built for embedded dashboards. Free: Individual licence or GPLv3. |
+| **Pi OS Lite + Slint (linuxkms)** (chosen) | ~5-8 s | Medium (Rust, declarative UI with live preview) | Direct KMS, one binary that reads CAN itself, built for embedded dashboards. Free under GPLv3 (the dash is open source). |
 | Buildroot / Yocto image + any of the above | ~3-5 s | High | Only worth it if boot time still matters after the steps above. |
 
 Boot times are rough estimates, not measured on this Pi.
 
-**Decision (Dec 2026):** Slint on linuxkms, with the EPAS gateway kept on the Pi as its own service.
+**Decision (Dec 2026):** Slint on linuxkms, with the EPAS gateway kept on the Pi as its own service, on Raspberry Pi OS Lite (64-bit, Trixie) made read-only. The dash code is open source under GPLv3.
