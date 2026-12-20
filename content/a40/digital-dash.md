@@ -224,17 +224,17 @@ The dash only reads `can0`. Steering traffic stays in the separate [gateway serv
 
 ## Gauge layout
 
-The bezel has five openings: a large centre hole and two equal small holes on each side. The small ones are composite gauges: an analog dial plus a digital window. This table matches what the generator script draws:
+The panel has five openings: a large centre one and two equal barrel-shaped ones each side. Each side gauge is an analog dial plus a drum-style number window. This table matches what the render script draws:
 
-| Slot | Bezel hole | Analog | Digital window | Bands |
+| Slot | Opening | Analog | Number window | Bands |
 |---|---|---|---|---|
-| 1 | Far left | Oil pressure, 0-100 psi | Battery V | Red 0-15 psi (low pressure is what kills the engine) |
-| 2 | Inner left | Coolant, 40-130 °C | Oil temp | Blue 40-60, red 110-130 |
-| 3 | Centre | Tach, 0-9000 rpm | km/h + gear | Red from 7500 |
-| 4 | Inner right | Boost, −15 to +30 psi | AFR (wideband) | Blue vacuum, red 25-30 psi |
-| 5 | Far right | Fuel, E-F | IAT | Amber below 10 % |
+| 1 | Far left | Oil pressure, 0-100 psi | Battery volts | Red 0-15 psi (low pressure is what kills the engine) |
+| 2 | Inner left | Water, 40-130 °C | Oil temp | Red 110-130 |
+| 3 | Centre | Tach, 0-9000 rpm | km/h, and gear above the hub | Red from 7500 |
+| 4 | Inner right | Boost, −15 to +30 psi | Air/fuel ratio (wideband) | Red 25-30 psi |
+| 5 | Far right | Fuel, E-F | Intake air temp | Amber below 10 % |
 
-Warning icons sit as an overlay above the gauges: indicators, high beam, CEL, low oil pressure, overheat and high IAT.
+Warning lamps are lenses printed on the centre face: indicator arrows either side of the hub, as on the original, and a row of four below the speed (high beam, oil, temperature, engine). The app lights them by drawing the lit lamp sprite over the lens.
 
 Oil pressure warning: use an rpm-dependent threshold, not a fixed number. The rule of thumb is about 10 psi per 1000 rpm. Set the curve from this engine's measured warm baseline and mirror it in the Haltech engine protection.
 
@@ -246,29 +246,68 @@ Wideband (LSU 4.9) mounting:
 - Exhaust gas at the sensor within the LSU 4.9 limit (about 930 °C).
 - Heater powered whenever the engine runs.
 
-## Generate gauge assets
+## Generate gauge art
 
-[scripts/a40-gauge-placeholders.py](https://github.com/HorvathDawson/garage/blob/main/scripts/a40-gauge-placeholders.py) draws the dial faces, the needles, a preview and `gauges_manifest.json` (pivots, sweeps, formulas, window anchors, panel placement), and prints the numbers used in the Slint code below.
+[scripts/a40-dash-render.py](https://github.com/HorvathDawson/garage/blob/main/scripts/a40-dash-render.py) draws the whole screen in the style of the original A40 instruments: cream faces with printed scales, a squared-off centre dial like the original speedometer, barrel-shaped side gauges with the needle hub at the edge, drum-style number windows like the odometer, and black pressed-steel needles.
 
 ```bash
-pip install pillow ezdxf
-python3 scripts/a40-gauge-placeholders.py
-# → public/assets/projects/a40-austin/blog/dash/gauges/
+pip install pillow numpy
+python3 scripts/a40-dash-render.py          # all three panel options
+python3 scripts/a40-dash-render.py plus     # one
+# → public/assets/projects/a40-austin/blog/dash/gauges/<layout>/
 ```
 
-It runs on any machine: the fonts are bundled in `scripts/fonts` (Jost Medium for the Futura-style numerals, DejaVu Sans Mono for the Menlo-style readouts), so the output is the same everywhere.
+Everything is drawn in screen pixels, in layers, so the Slint app only moves needles and writes numbers:
 
-Art status: the gauge PNGs and `gauges_manifest.json` were regenerated with the bundled fonts (Oct 2026) and match the layout table above: oil band at the low end, boost −15 to +30 psi, IAT in slot 5. The bezel fit-check below still shows the previous art revision.
+| File | What it is |
+|---|---|
+| `faces.png` | 1920×720 static layer: all five faces, scales, number windows, unlit warning lenses. The shadow the panel edge throws onto the faces is baked in. Black outside the openings. |
+| `needle_large.png`, `needle_small.png` | Needles pointing up. `manifest.json` gives the hinge point. |
+| `shadow_large.png`, `shadow_small.png` | Soft needle shadows, drawn under the needle offset by `shadow_offset`, so the needle looks raised off the face. |
+| `cap_large.png`, `cap_small.png` | Hub caps. They don't rotate, so their highlight stays put. |
+| `lamp_*.png` | Lit warning lamps (indicators, high beam, oil, temperature, engine) drawn over the lenses. |
+| `glass.png` | Faint glass sheen, the top layer. |
+| `manifest.json` | Pivots, hinges, needle angles, number-window boxes and lamp positions, all in screen pixels. |
+
+The fonts are bundled in `scripts/fonts` (Jost Medium, a Futura-style face), so the output is the same on any machine. The repo keeps the stock layout's set; run the script for the others.
 
 <figure class="wide">
-  <img src="/garage/assets/projects/a40-austin/blog/dash/gauges/dashboard_preview.png" alt="Mockup of the A40 digital cluster: centre tach flanked by four pill gauges" />
-  <figcaption>Cluster mockup with demo values (current art).</figcaption>
+  <img src="/garage/assets/projects/a40-austin/blog/dash/gauges/stock/preview.png" alt="The 1920 by 720 dash screen with demo values: cream period-style faces visible through five openings, black elsewhere" />
+  <figcaption>What the screen shows (stock openings, demo values). Everything outside the openings is hidden by the panel.</figcaption>
 </figure>
 
-<figure>
-  <img src="/garage/assets/projects/a40-austin/blog/dash/dash-gauge-layout.jpg" alt="Generated cluster artwork overlaid on the scanned A40 dash bezel for fit-check" />
-  <figcaption>Fit-check: generated artwork on the scanned bezel mesh (previous art revision).</figcaption>
+## Panel options: bigger gauges, same look
+
+The original openings are small: the side gauges are 23 × 39 mm, and their numbers come out about 2.6 mm tall. The screen's active area (292.5 × 109.7 mm) is bigger than the hole group, so a printed copy of the panel can open the holes up and keep the original shape and layout. The panel's outside stays the same size, so it fits the dash the same way.
+
+| Option | Centre opening | Side openings | Side numerals | Centre numerals | Readout digits |
+|---|---|---|---|---|---|
+| **Stock** (original panel and trim) | 74 × 80 mm | 23 × 39 mm | 2.6 mm | 7.8 mm | 3.1 mm |
+| **Plus** (printed panel, ~30 % bigger openings) | 88 × 92 mm (+37 % area) | 31 × 52 mm (+80 %) | 3.6 mm | 9.2 mm | 4.2 mm |
+| **Max** (printed panel, openings as big as the screen allows) | 94 × 100 mm (+59 %) | 40 × 66 mm (+194 %) | 4.6 mm | 9.9 mm | 5.3 mm |
+
+<figure class="wide">
+  <img src="/garage/assets/projects/a40-austin/blog/dash/dash-option-stock.jpg" alt="Mock-up: stock A40 openings, wood panel and chrome trim loop, with the new gauge art behind" />
+  <figcaption>Stock: the original panel and chrome trim. Most original look, smallest gauges.</figcaption>
 </figure>
+
+<figure class="wide">
+  <img src="/garage/assets/projects/a40-austin/blog/dash/dash-option-plus.jpg" alt="Mock-up: printed panel with openings about 30 percent larger, same layout and trim shape" />
+  <figcaption>Plus: same layout and proportions with about 30 % bigger openings. Still reads as the original at a glance.</figcaption>
+</figure>
+
+<figure class="wide">
+  <img src="/garage/assets/projects/a40-austin/blog/dash/dash-option-max.jpg" alt="Mock-up: printed panel with the largest openings the screen allows, thin webs between gauges" />
+  <figcaption>Max: biggest gauges. The wood between the openings drops to about 7 mm, so it reads more like a modern cluster.</figcaption>
+</figure>
+
+The mock-ups' wood and chrome are rendered and only give a sense of proportion. Making a printed panel:
+
+- **Material:** ASA, or PETG at the least. PLA softens at about 55-60 °C, and a dash top in the sun gets hotter than that.
+- **Wood finish:** real wood veneer glued over the print looks most like the original. Hand-grained paint with a clear coat is the cheaper option.
+- **Chrome trim:** Stock reuses the original trim. Plus and Max need a new trim loop, because its shape follows the openings. The most period-correct option is polished stainless or aluminium half-round bead bent around a printed former. A printed trim with chrome-effect paint, or a vacuum-metallizing service, also works.
+- **Fit to the screen:** the panel's back face should sit within about 1 mm of the screen glass. The baked edge shadow assumes the panel lip sits right over the face, and a bigger gap shows parallax at the edges of the openings.
+- **Mounting:** a printed cradle clamps the screen to the back of the panel, so the openings and the art can't drift apart. The art is drawn from the same outlines as the panel CAD, so print the panel from the layout the script used.
 
 ## Build the UI in Slint
 
@@ -279,88 +318,106 @@ cargo new a40-dash && cd a40-dash
 cargo add slint socketcan
 cargo add --build slint-build
 mkdir ui && cp -r <repo>/public/assets/projects/a40-austin/blog/dash/gauges ui/
+# plus Jost-Medium.ttf (OFL) into ui/
 ```
 
 ```rust title="build.rs"
 fn main() { slint_build::compile("ui/dash.slint").unwrap(); }
 ```
 
-**One gauge component.** Each dial is its face image plus a needle image turned about the dial pivot. `s` is the gauge's scale on the 1920×720 screen; the hinge is the needle's pivot inside its own PNG (the script prints it as a negative offset).
+**Layers.** The whole screen is one `faces.png`. On top of it go the needle shadows, the needles, the hub caps, the lit lamps, the readout text and finally `glass.png`. Each needle turns about its pivot. The numbers below are from `gauges/stock/manifest.json`; the other layouts have their own.
 
-```slint title="ui/gauge.slint"
-export component Gauge {
-    in property <image> face;
-    in property <image> needle;
-    in property <float> s: 1.0;
-    in property <length> pivot-x;   // dial pivot in the face PNG
+```slint title="ui/needle.slint"
+export component Needle {
+    in property <image> sprite;
+    in property <image> shadow;
+    in property <image> cap;
+    in property <length> pivot-x;    // screen px, from manifest gauges.<slot>.pivot
     in property <length> pivot-y;
-    in property <length> hinge-x;   // needle hinge in the needle PNG
+    in property <length> hinge-x;    // needle px, from manifest needles.<size>.hinge
     in property <length> hinge-y;
-    in property <angle> angle;      // 0 = up, clockwise positive
-    in property <bool> stale;       // no CAN data: grey the needle
-    width: face.width * 1px * s;
-    height: face.height * 1px * s;
+    in property <angle> a0;          // angle at min and max (manifest a0 / a1)
+    in property <angle> a1;
+    in property <float> t;           // 0..1 position on the scale
+    in property <bool> stale;        // no CAN data: fade the needle
+    property <angle> angle: a0 + (a1 - a0) * clamp(t, 0, 1);
 
-    Image { source: face; width: parent.width; height: parent.height; }
     Image {
-        source: needle;
-        x: (pivot-x - hinge-x) * s;
-        y: (pivot-y - hinge-y) * s;
-        width: needle.width * 1px * s;
-        height: needle.height * 1px * s;
-        rotation-origin-x: hinge-x * s;
-        rotation-origin-y: hinge-y * s;
+        source: shadow;
+        x: pivot-x - hinge-x + 3px; y: pivot-y - hinge-y + 6px;    // manifest shadow_offset
+        width: shadow.width * 1px; height: shadow.height * 1px;
+        rotation-origin-x: hinge-x; rotation-origin-y: hinge-y;
         rotation-angle: angle;
-        opacity: stale ? 0.3 : 1.0;
         animate rotation-angle { duration: 60ms; easing: ease-out; }
+    }
+    Image {
+        source: sprite;
+        x: pivot-x - hinge-x; y: pivot-y - hinge-y;
+        width: sprite.width * 1px; height: sprite.height * 1px;
+        rotation-origin-x: hinge-x; rotation-origin-y: hinge-y;
+        rotation-angle: angle;
+        opacity: stale ? 0.35 : 1.0;
+        animate rotation-angle { duration: 60ms; easing: ease-out; }
+    }
+    Image {
+        source: cap;
+        x: pivot-x - cap.width * 0.5px; y: pivot-y - cap.height * 0.5px;
+        width: cap.width * 1px; height: cap.height * 1px;
     }
 }
 ```
 
-**Numbers from the script:**
-
-| Gauge | Face | Pivot (in face) | Needle | Hinge (in needle) |
-|---|---|---|---|---|
-| Tach | center_tach.png 1200×1320 | (600, 660) | needle_long.png | (40, 561) |
-| Oil, Boost (side = right) | pill_*.png 520×900 | (130.4, 450) | needle_short.png | (16, 243) |
-| Coolant, Fuel (side = left) | pill_*.png 520×900 | (389.6, 450) | needle_short.png | (16, 243) |
-
-Angles, where `t = (v − min) / (max − min)`:
-- Tach: `-135 + 270 * (rpm / 9000)`
-- Oil, Boost: `108 - 66 * t`
-- Coolant, Fuel: `-108 + 66 * t`
-
-**Main window.** Top-left positions and scales on the 1920×720 screen:
-
-| Gauge | Position | Scale |
-|---|---|---|
-| Oil | (−54.5, 18) | 0.760 |
-| Coolant | (306.5, 18) | 0.760 |
-| Tach | (676.5, 48) | 0.472 |
-| Boost | (1218.5, 18) | 0.760 |
-| Fuel | (1579.5, 18) | 0.760 |
-
-```slint title="ui/dash.slint (tach shown; the four pills follow the same pattern)"
-import { Gauge } from "gauge.slint";
+```slint title="ui/dash.slint (tach and oil shown; the other three follow the same pattern)"
+import { Needle } from "needle.slint";
+import "Jost-Medium.ttf";    // OFL TTF of the font the art uses
 
 export component Dash inherits Window {
     width: 1920px; height: 720px;
     background: black;
+    default-font-family: "Jost";
     in property <float> rpm;
+    in property <float> oil-psi;
+    in property <string> speed: "0";
+    in property <string> gear: "N";
+    in property <string> volts: "--";
+    in property <bool> oil-lamp;
     in property <bool> stale;
 
-    Gauge {
-        x: 676.5px; y: 48px; s: 0.472;
-        face: @image-url("gauges/center_tach.png");
-        needle: @image-url("gauges/needle_long.png");
-        pivot-x: 600px; pivot-y: 660px; hinge-x: 40px; hinge-y: 561px;
-        angle: (-135 + 270 * rpm / 9000) * 1deg;
-        stale: root.stale;
+    Image { source: @image-url("gauges/stock/faces.png"); width: 1920px; height: 720px; }
+
+    Needle {    // tach
+        sprite: @image-url("gauges/stock/needle_large.png");
+        shadow: @image-url("gauges/stock/shadow_large.png");
+        cap: @image-url("gauges/stock/cap_large.png");
+        pivot-x: 960px; pivot-y: 354.7px; hinge-x: 34.5px; hinge-y: 220.3px;
+        a0: -135deg; a1: 135deg; t: rpm / 9000; stale: root.stale;
     }
+    Needle {    // oil pressure, 0-100 psi
+        sprite: @image-url("gauges/stock/needle_small.png");
+        shadow: @image-url("gauges/stock/shadow_small.png");
+        cap: @image-url("gauges/stock/cap_small.png");
+        pivot-x: 100.9px; pivot-y: 342.1px; hinge-x: 36px; hinge-y: 139.3px;
+        a0: 125deg; a1: 55deg; t: oil-psi / 100; stale: root.stale;
+    }
+
+    if oil-lamp: Image {
+        source: @image-url("gauges/stock/lamp_oil.png");
+        x: 934.5px - 40.5px; y: 529.6px - 40.5px; width: 81px; height: 81px;    // lamps.oil
+    }
+
+    // readouts: boxes from manifest gauges.<slot>.readout / centre.gear
+    Text { x: 896.9px; y: 434.9px; width: 126.3px; height: 38.9px; text: speed;
+           font-size: 28px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
+    Text { x: 939.4px; y: 256.4px; width: 41.3px; height: 41.3px; text: gear;
+           font-size: 29.7px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
+    Text { x: 119px; y: 438.7px; width: 93.6px; height: 29.4px; text: volts;
+           font-size: 20.6px; color: #eee8d6; horizontal-alignment: center; vertical-alignment: center; }
+
+    Image { source: @image-url("gauges/stock/glass.png"); width: 1920px; height: 720px; }
 }
 ```
 
-Check the image names against `gauges_manifest.json`. The key-on sweep is a `Timer` (or a state with `animate`) that drives `rpm` 0 → 9000 → 0 before live data takes over.
+The key-on sweep is a `Timer` that drives `rpm` (and the side needles) 0 → full scale → 0 before live data takes over. Indicators flash by toggling their lamp property from the CAN state.
 
 **Reading CAN.** A thread reads `can0` with the `socketcan` crate into shared state, and a 60 Hz Slint `Timer` copies it into the window. If no frame has arrived for 500 ms, `stale` greys the needles.
 
@@ -483,6 +540,22 @@ sudo reboot
 ```
 
 Expected boot: black → A40 crest → Plymouth quits → dash needle sweep. To change the splash later, repeat step 3 with the new portrait PNG.
+
+## Build milestones and tests
+
+Each milestone ends with a test that has to pass before the next one starts, so a fault shows up where it was introduced, not in the car.
+
+| # | Milestone | Test that has to pass |
+|---|---|---|
+| 0 | **Dash on the Mac.** Slint app runs in a window with the stock art and a slider or replay feeding values. | Every needle hits min, max and each printed number exactly. The key-on sweep runs. Stale data fades the needles. |
+| 1 | **Pi boots the screen.** Trixie on NVMe, panel overlay, `dash.service`. | Splash → needles in under 15 s, measured with a stopwatch from power-on. `systemd-analyze critical-chain` saved for later comparison. Kill the app 5 times (`kill -9`): it's back within 2 s each time. |
+| 2 | **CAN on the bench.** FD Duo fitted, `can0`/`can1` up. | Wire `can0` to `can1` with both HAT terminators on (both set to 500 kbit/s for this test) and send in both directions with `cansend`/`candump`: no errors in `ip -s -d link`. Replay a Haltech log into `vcan0`: the dash matches the log values. |
+| 3 | **Bench power.** DCDC-USB on a 12 V bench supply, a toggle switch as the ignition. | 5.0-5.25 V at the Pi under `stress-ng`, `vcgencmd get_throttled` = `0x0`. Key off → clean shutdown after 1 min → power cut 1 min later. Key off then on within the first minute: the dash stays up. Drop the supply to 9 V for 1 s (cranking): no reboot, or a clean recovery. |
+| 4 | **Read-only root.** Overlay file system on. | Pull the 12 V feed mid-run 20 times: it boots clean every time and no logs are lost from the rw partition. |
+| 5 | **Haltech on the bench.** Nexus S2 on a bench harness, CAN broadcast on. | Every value on the dash matches the Haltech software's live view (rpm, oil pressure, coolant, MAP, AFR, IAT, battery, speed). Unplug `can0`: needles fade within 0.5 s, and recover when it's plugged back in. |
+| 6 | **Gateway on the bench** (if EPAS). Column on its own 12 V supply and IG wake. | Assist changes with spoofed speed. With no frames for the first 20 s after IG on, the column gives fixed assist and logs no latched fault. Pull `can1` at simulated speed: no latched fault, and it fails to manual. |
+| 7 | **In the car, parked.** Panel and screen fitted, harness connected. | 50 key cycles, including short ones: dash up every time. Daylight: readable at noon with the sun on the dash. Night: dims with the headlight switch. Lamps match the real indicators and beam. |
+| 8 | **Driving.** | Speed within 2 % of a phone GPS at a steady 50 and 100 km/h. Oil pressure warning curve checked against the warm baseline. 1 h in summer sun: no thermal throttling (`vcgencmd get_throttled`), panel and DCDC-USB under their limits. |
 
 ## Hardening for the car (Dec 2026 review)
 
