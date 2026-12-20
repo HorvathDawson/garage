@@ -88,13 +88,13 @@ A short key-off (a fuel stop) inside the first minute doesn't reboot the dash. B
 
 ## Flash the OS (Mac)
 
-1. Raspberry Pi Imager → **Raspberry Pi OS Lite (64-bit, Bookworm)**.
+1. Raspberry Pi Imager → **Raspberry Pi OS Lite (64-bit, Trixie)**. Trixie (Debian 13) replaced Bookworm in Oct 2025; Bookworm is now the legacy image.
 2. OS customisation: hostname `dash`, user `sr20`, Wi-Fi (set the **country code**, or the Wi-Fi stays disabled), SSH on.
 3. Flash a microSD, boot, and wait ~90 s.
 
 ## Provisioning script (Mac → Pi)
 
-This sets up the overlays, CAN with automatic bus-off restart, a persistent `vcan0` for mock data, and the 5 A supply flag. Bookworm uses NetworkManager and ships without `ifupdown`, so `/etc/network/interfaces.d` is ignored. The CAN interfaces are configured with systemd-networkd instead (NetworkManager leaves CAN alone).
+This sets up the overlays, CAN with automatic bus-off restart, a persistent `vcan0` for mock data, and the 5 A supply flag. Pi OS (Bookworm and Trixie) uses NetworkManager and ships without `ifupdown`, so `/etc/network/interfaces.d` is ignored. The CAN interfaces are configured with systemd-networkd instead (NetworkManager leaves CAN alone).
 
 ```bash
 #!/bin/bash
@@ -107,7 +107,7 @@ set -e
 sudo apt-get update
 sudo apt-get -y install can-utils
 
-# Overlays: DSI panel, NVMe, PiCAN FD Duo (SPI0 CE0 = can0 IRQ GPIO25, CE1 = can1 IRQ GPIO24, verify)
+# Overlays: DSI panel, NVMe, PiCAN FD Duo (SPI0 CE0 = can0 IRQ GPIO25, CE1 = can1 IRQ GPIO5, per the Copperhill FD Duo ISO user guide)
 CFG=/boot/firmware/config.txt
 sudo cp $CFG $CFG.bak
 for line in \
@@ -116,7 +116,7 @@ for line in \
   'dtparam=nvme' \
   'dtparam=spi=on' \
   'dtoverlay=mcp251xfd,spi0-0,interrupt=25' \
-  'dtoverlay=mcp251xfd,spi0-1,interrupt=24' \
+  'dtoverlay=mcp251xfd,spi0-1,interrupt=5' \
   'usb_max_current_enable=1'
 do
   sudo grep -qxF "$line" $CFG || echo "$line" | sudo tee -a $CFG
@@ -126,6 +126,8 @@ done
 sudo tee /etc/systemd/network/80-can0.network > /dev/null << 'NET'
 [Match]
 Name=can0
+[Link]
+RequiredForOnline=no
 [CAN]
 BitRate=1000000
 RestartSec=100ms
@@ -133,6 +135,8 @@ NET
 sudo tee /etc/systemd/network/80-can1.network > /dev/null << 'NET'
 [Match]
 Name=can1
+[Link]
+RequiredForOnline=no
 [CAN]
 BitRate=500000
 RestartSec=100ms
@@ -147,6 +151,8 @@ NET
 sudo tee /etc/systemd/network/80-vcan0.network > /dev/null << 'NET'
 [Match]
 Name=vcan0
+[Link]
+RequiredForOnline=no
 NET
 
 sudo systemctl enable systemd-networkd
@@ -301,7 +307,7 @@ It runs on any machine: the fonts are bundled in `scripts/fonts` (Jost Medium fo
 scp ~/Desktop/dash_app.arm64 sr20@dash.local:~
 ssh sr20@dash.local
 sudo apt-get install -y sway
-sudo usermod -aG video,render,input,tty sr20
+sudo usermod -aG video,render,input sr20
 ```
 
 2. Create `~/.config/sway/config`:
@@ -312,8 +318,18 @@ seat * hide_cursor 1
 default_border none
 default_floating_border none
 smart_borders on
-exec /home/sr20/dash_app.arm64 --display-driver wayland
+exec /home/sr20/run_dash.sh
 ```
+
+`run_dash.sh` runs Godot and closes sway when Godot exits, so a crash restarts the whole `dash.service` instead of leaving sway up on a black screen:
+
+```bash title="~/run_dash.sh (chmod +x)"
+#!/bin/sh
+/home/sr20/dash_app.arm64 --display-driver wayland --rendering-driver opengl3_es
+swaymsg exit
+```
+
+The Compatibility renderer (`opengl3_es`) is the safer choice for a 2D cluster on the Pi 5's V3D GPU. If the panel or touch comes out rotated wrong, try `transform 90`, and map touch with `input type:touch map_to_output DSI-1`.
 
 3. Create `/etc/systemd/system/dash.service`:
 
@@ -329,7 +345,7 @@ PAMName=login
 TTYPath=/dev/tty1
 StandardInput=tty
 Environment="WLR_LIBINPUT_NO_DEVICES=1"
-ExecStartPre=-/usr/bin/plymouth quit
+ExecStartPre=-/usr/bin/plymouth quit --retain-splash
 ExecStart=/usr/bin/sway
 Restart=always
 RestartSec=1
@@ -338,7 +354,7 @@ RestartSec=1
 WantedBy=multi-user.target
 ```
 
-`plymouth quit` releases the framebuffer to sway. The `-` prefix ignores the exit code if Plymouth has already gone.
+`plymouth quit --retain-splash` releases the framebuffer to sway and leaves the crest on screen until sway draws, so there's no black flash. The `-` prefix ignores the exit code if Plymouth has already gone.
 
 4. `sudo systemctl daemon-reload && sudo systemctl enable --now dash.service`
 
@@ -361,7 +377,7 @@ python3 scripts/a40-splash-generator.py      # --rotate 270 if it boots upside d
 **2. Quiet the kernel.** In `/boot/firmware/cmdline.txt` (it must stay **one line**), change `console=tty1` to `console=tty3`, then append:
 
 ```text
-quiet splash plymouth.ignore-serial-consoles loglevel=0 logo.nologo vt.global_cursor_default=0
+quiet splash plymouth.ignore-serial-consoles loglevel=3 logo.nologo vt.global_cursor_default=0
 ```
 
 **3. Install Plymouth and the splash:**
@@ -376,3 +392,31 @@ sudo reboot
 ```
 
 Expected boot: black → A40 crest → Plymouth quits → sway → Godot needle sweep. To change the splash later, repeat step 3 with the new portrait PNG.
+
+## Hardening for the car (Dec 2026 review)
+
+An independent review of this post found the items below. The bring-up steps above already include the quick fixes (can1 interrupt on GPIO5, Trixie, `RequiredForOnline=no`, the Godot wrapper, `--retain-splash`). These are the bigger ones, in priority order:
+
+1. **Read-only root.** A master-switch cut, a cranking brown-out or the DCDC-USB's 11.2 V cut-off all drop power with no shutdown. Turn on raspi-config → Performance → **Overlay File System** once the dash works, and keep logs on a separate rw partition or in RAM.
+2. **Freeze the software.** A routine Mesa 26.2 update on 4 Dec 2026 stopped Godot 4.7.2 starting on Pi 5s ([forum thread](https://forum.godotengine.org/t/godot-4-7-2-stopped-working-on-raspberry-pi-5-after-standard-pi-software-updates/148084)). Pin the Godot version, `apt-mark hold` the Mesa packages, never `apt upgrade` in the car, and test updates on the bench against a backup image.
+3. **Know the real key state.** If the key comes back on between the shutdown pulse and the halt, the Pi halts anyway and the dash stays dark until the next key cycle. Wire IGN to a GPIO through an opto, set `HandlePowerKey=ignore` in logind, and have a small service shut down only when IGN is off (and reboot instead if it came back on). This also covers the "ignore the power key for 30 s after boot" case.
+4. **Stale-data indicator.** If no Haltech frame arrives for 500 ms, grey the needles so a dead bus can't look like a dead engine.
+5. **Heat and light.** The panel is rated 0-60 °C and the DCDC-USB wants to stay under 65 °C; a sunny dash pod exceeds both. Vent the pod, log `vcgencmd measure_temp` and the throttle flags, and soak-test at 50 °C. Waveshare gives no brightness figure, so check daylight readability in the bezel, and dim at night from the headlight switch or a light sensor via `/sys/class/backlight/*`.
+6. **Supply margin.** ±2.5 % regulation means "5 V" can be 4.875 V before cable drop. The DCDC-USB output can be set over USB in 0.25 V steps: set **5.25 V** (the top of the display's 4.75-5.25 V range) and confirm ≥5.0 V at the Pi under load.
+7. **Logging.** `candump -l` (or the sidecar) to the rw partition with rotation, plus a battery on the Pi 5's RTC header (J5) so log timestamps are right.
+8. **Boot time.** NVMe-first `BOOT_ORDER=0xf416`, `disable_splash=1`, disable cloud-init and the wait-online services, Wi-Fi off in the car. Measure with `systemd-analyze critical-chain`.
+9. **Steering gateway.** The Pi takes 10-20 s to boot, so the EPAS column sees no frames right after every key-on. That argues for building the small MCU gateway from the start (see the [gateway post](./epas-can-gateway)) and leaving the Pi as display and logger.
+
+## Software stack options (same hardware)
+
+| Stack | Boot to needles | Effort for one person | Notes |
+|---|---|---|---|
+| **Pi OS Lite + sway + Godot** (current) | ~10-15 s | Lowest: tweens, glow, mock data on the Mac | Needs a compositor; Mesa updates have broken it. Fine once frozen and read-only. |
+| Pi OS Lite + **cage** + Godot | ~same | Same | cage is a single-app kiosk compositor: no config file, the app is the session, cage exits when it does. Simpler than sway. |
+| Pi OS Lite + **Qt Quick on eglfs** | ~5-8 s | Steeper (QML, shaders) | Draws straight to DRM/KMS with no compositor. What many production clusters use. LGPL. |
+| Pi OS Lite + **Slint (linuxkms)** | ~5-8 s | Medium (Rust or C++, declarative UI) | Direct KMS, small and fast, designed for embedded dashboards. Licensed GPLv3 or commercial (its royalty-free licence doesn't cover embedded devices). |
+| **Buildroot / Yocto** image + any of the above | ~3-5 s | High | Only worth it if boot time turns out to matter after the steps above. |
+
+Boot times are rough estimates, not measured on this Pi.
+
+**Recommendation:** keep Godot, since no dash code is written yet and it's the quickest way to an OEM-looking cluster. Swap sway for cage, make the root read-only, pin the versions, and move the EPAS gateway to an MCU. Revisit Qt or Slint only if measured boot time is still too long.

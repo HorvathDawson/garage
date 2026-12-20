@@ -111,7 +111,7 @@ connectors:
       - ch1 CAN_H
       - ch1 CAN_L
       - ch1 GND (iso)
-    notes: can0 IRQ GPIO25, can1 IRQ GPIO24 (verify). ch0 120R OFF, ch1 120R ON. No 12 V into the HAT.
+    notes: can0 IRQ GPIO25, can1 IRQ GPIO5. ch0 120R OFF, ch1 120R ON. No 12 V into the HAT.
     bgcolor: '#e3f0ff'
   ECU:
     type: Haltech Nexus S2 CAN

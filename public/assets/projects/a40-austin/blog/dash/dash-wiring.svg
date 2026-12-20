@@ -521,7 +521,7 @@
 <polygon fill="none" stroke="black" points="3517,-104 3517,-127 3714,-127 3714,-104 3517,-104"/>
 <text text-anchor="start" x="3610.5" y="-111.8" font-family="Helvetica,sans-Serif" font-size="14.00">7</text>
 <polygon fill="none" stroke="black" points="3034,-81 3034,-104 3714,-104 3714,-81 3034,-81"/>
-<text text-anchor="start" x="3038" y="-88.8" font-family="Helvetica,sans-Serif" font-size="14.00">can0 IRQ GPIO25, can1 IRQ GPIO24 (verify). ch0 120R OFF, ch1 120R ON. No 12 V into the HAT.</text>
+<text text-anchor="start" x="3038" y="-88.8" font-family="Helvetica,sans-Serif" font-size="14.00">can0 IRQ GPIO25, can1 IRQ GPIO5. ch0 120R OFF, ch1 120R ON. No 12 V into the HAT.</text>
 </g>
 <!-- W_CAN0 -->
 <g id="node16" class="node">

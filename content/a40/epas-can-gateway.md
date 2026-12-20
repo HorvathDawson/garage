@@ -22,7 +22,7 @@ The dash is a UI and the gateway is part of the steering, so they share a Pi and
 | Bus | Bitrate | Node(s) | Pi role | Termination |
 |---|---|---|---|---|
 | `can0` | 1 Mbit/s | Haltech Nexus S2 (+ any Haltech devices) | Listen: rpm (0x360), vehicle speed (0x370) | The Haltech bus already has two terminators. **Don't add a third**: HAT ch0 jumper off, ~60 Ω measured across CAN_H/L with power off. |
-| `can1` | 500 kbit/s | Prius EPAS column only | Transmit: 0x1C4 rpm, 0xB4 speed | 120 Ω at the HAT (ch1 jumper on) **and** 120 Ω at the column, unless its ECU already has one. Measure: ~60 Ω total with power off. |
+| `can1` | 500 kbit/s | Prius EPAS column only | Transmit: 0x1C4 rpm, 0xB4 speed | 120 Ω at the HAT (ch1 jumper on; solder a 2-pin header to JP2 first, the board ships without one) **and** 120 Ω at the column, unless its ECU already has one. Measure: ~60 Ω total with power off. |
 
 Hardware: a **PiCAN FD Duo Isolated (non-SMPS)**, with two MCP2518FD controllers on SPI0 CE0/CE1, each channel galvanically isolated. Power and the wiring diagram are in the [digital dash post](./digital-dash).
 

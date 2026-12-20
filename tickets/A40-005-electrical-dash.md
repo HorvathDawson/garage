@@ -53,7 +53,8 @@ Reviewer, 2026-10-24. Read digital-dash.md, epas-can-gateway.md, wiring-overview
 ## Open for the owner
 - [x] Gauge PNGs + gauges_manifest.json regenerated with bundled fonts (scripts/fonts: Jost Medium, DejaVu Sans Mono), same output on any machine. digital-dash.md "Art status" note to be updated (A40-009).
 - [ ] Battery location (boot assumed for cable sizing).
-- Unverified, marked in posts: PiCAN FD Duo IRQ GPIOs 25/24, Pi 5 J2 pinout, Haltech 0x370 scaling, Prius 0x1C4 scale/checksum, Prius EPS fuse, Nexus S2 output specs, rpi-clone on Pi 5 NVMe.
+- Dec 2026: FD Duo IRQs confirmed 25/5 from the Copperhill user guide (was 25/24).
+- Unverified, marked in posts: Pi 5 J2 pinout, Haltech 0x370 scaling, Prius 0x1C4 scale/checksum, Prius EPS fuse, Nexus S2 output specs, rpi-clone on Pi 5 NVMe.
 
 ## Owner decision (Oct 2026): Gen 4 Prius column
 - Column is a Gen 4 Prius (2016–2022), chosen for its opendbc decoding (openpilot supports all of them; one DBC, `toyota_nodsu_pt_generated`).

@@ -1162,7 +1162,7 @@ export const roadmap: Roadmap = {
       summary: 'Bring up both CAN channels on the PiCAN FD Duo Isolated: device-tree overlays for the two MCP251xFD controllers on SPI0 CS0 / CS1, can0 @ 1 Mbps for the Haltech side, can1 @ 500 kbps for the Toyota EPAS side. Validate with loopback + a recorded Haltech log.',
       posts: ['epas-can-gateway'],
       notes: [
-        'Overlays: mcp251xfd on spi0-0 (CS0 → can0, interrupt 25) and spi0-1 (CS1 → can1, interrupt 24) — see the digital-dash provisioning script',
+        'Overlays: mcp251xfd on spi0-0 (CS0 → can0, interrupt 25) and spi0-1 (CS1 → can1, interrupt 5) — see the digital-dash provisioning script',
         'Validate: `ip -details link show can0 / can1` reports correct bitrates and ERROR-ACTIVE',
         'Pi power topology: HAT does NOT feed Pi over GPIO — 5 V comes from the DCDC-USB V(out), jumpered to 5 V',
         'CAN: restart-ms via networkd RestartSec on can0 + can1; can0 HAT terminator off (Haltech bus already has two); can1 120 Ω at each end (~60 Ω measured)',
