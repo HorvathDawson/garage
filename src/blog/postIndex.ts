@@ -155,3 +155,53 @@ export const sheetFor = (carId: string, slug: string): Sheet | undefined => shee
 
 /** Two-digit sheet number: `07`. */
 export const sheetNo = (n: number) => String(n).padStart(2, '0');
+
+/* ── Reading order (the plain log layout) ──────────── */
+
+export interface LogSection {
+  title: string;
+  posts: PostMeta[];
+}
+
+const sectionCache = new Map<string, LogSection[]>();
+
+/**
+ * A car's posts in sections, in reading order: car.json `sections` when it
+ * has them (unlisted posts go in a last "Other" section), otherwise the
+ * sheet groups.
+ */
+export function logSections(carId: string): LogSection[] {
+  const hit = sectionCache.get(carId);
+  if (hit) return hit;
+  const car = getCar(carId);
+  if (!car) return [];
+  let out: LogSection[];
+  if (car.sections?.length) {
+    const bySlug = new Map(postsFor(carId).map((p) => [p.slug, p]));
+    const used = new Set<string>();
+    out = car.sections.map((s) => ({
+      title: s.title,
+      posts: s.posts.flatMap((slug) => {
+        const p = bySlug.get(slug);
+        if (!p) return [];
+        used.add(slug);
+        return [p];
+      }),
+    }));
+    const rest = postsFor(carId).filter((p) => !used.has(p.slug));
+    if (rest.length) out.push({ title: 'Other', posts: rest });
+  } else {
+    out = sheetGroups(carId).map((g) => ({ title: g.title, posts: g.sheets.map((s) => s.post) }));
+  }
+  out = out.filter((s) => s.posts.length);
+  sectionCache.set(carId, out);
+  return out;
+}
+
+/** Every post of a car in reading order, with the section it sits in. */
+export const readingOrder = (carId: string): { post: PostMeta; section: LogSection }[] =>
+  logSections(carId).flatMap((section) => section.posts.map((post) => ({ post, section })));
+
+/** Most recently written or updated posts first. */
+export const latestPosts = (carId: string, n: number): PostMeta[] =>
+  postsFor(carId).slice().sort((a, b) => (b.updated ?? b.date).localeCompare(a.updated ?? a.date)).slice(0, n);

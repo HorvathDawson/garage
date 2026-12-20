@@ -41,7 +41,7 @@
      half-shaft     Drive axle from diff output flange to rear hub
      coilover       Combined coil spring + damper unit
      narrowing      Moving every inboard pickup inboard by the same
-                    amount to reduce track (front 95 mm/side,
+                    amount to reduce track (front ~80 mm/side, from the CAD,
                     rear ~42–47 mm/side)
      tubbing        Enlarging wheel-wells for wider tyres
      T3 / T4        Garrett turbo flange sizes
@@ -234,7 +234,7 @@ export const roadmap: Roadmap = {
         'Tool: Einstar 2',
         'Findings: UCA pickups wrong, LCA inner-pivot width wrong',
         'Unchanged: LCA arm geometry (lca_fa_span, lca_bj_fa, lca_z_rise)',
-        'Done: SUSP constants updated in scripts/plot_geometry_reference.py',
+        'Done: SUSP constants updated in the old geometry script (replaced by Hardpoint, Dec 2026)',
         'Narrowed front pivots: LCA 234.5 mm, UCA 273 mm from CL (UCA inner pivot 38.5 mm outboard of the LCA pivot)',
       ],
     },
@@ -307,17 +307,17 @@ export const roadmap: Roadmap = {
       id: 't-narrowing-analysis',
       title: 'Narrowing & Geometry Analysis',
       epic: 'narrowing',
-      status: 'in-progress',
+      status: 'complete',
       posts: ['narrowing-analysis', 'geometry-design-reference'],
-      summary: `Front: track, tyre, ${k('front_narrowing')}/side narrowing and ${k('rack_narrowing')} rack cut locked. Still open: verify the donor baseline track (1405 published vs ${raw('front_track_miata')} used) by measuring hub-face width, and set the rear narrowing amount from t-measure-donor-rear. Suspension-geometry validation (RC, camber, Ackermann, MR sweeps) lives in t-sa-v2.`,
+      summary: `Done Dec 2026: the CAD model is final. Track, ${k('front_narrowing')}/side front narrowing and the ${k('rack_narrowing')} rack cut all come from it; the donor numbers in the posts are history. Suspension numbers live in t-sa-v2.`,
     },
     {
       id: 't-sa-v2',
-      title: 'SA V2 Output Pack: RC, Camber, Ackermann, MR + Tuning Targets',
+      title: 'Hardpoint Numbers: RC, Camber, Ackermann, MR + Tuning Targets',
       epic: 'narrowing',
       status: 'in-progress',
       posts: ['geometry-design-reference', 'suspension-tuning'],
-      summary: 'Run SA V2 with donor-verified pickup coords. Done = numbers in hand for: front RC height + migration cloud, camber curve, anti-dive/squat, Ackermann error vs lock, motion ratio, ARB stiffness split, plus the on-paper tuning targets (ride frequency, wheel rate, damper-stroke envelope) that feed coilover + ARB purchasing. Covers the narrowed Miata rear too. NOT track tuning — corner weights / damper clicks / ride height live post-build under t-alignment.',
+      summary: 'Geometry runs in Hardpoint from the CAD points: RC, camber, Ackermann, bump steer and motion ratio are in hand. Still open: ride frequency, wheel rate and ARB split, which wait on real weights and CG. Done = numbers in hand for: front RC height + migration cloud, camber curve, anti-dive/squat, Ackermann error vs lock, motion ratio, ARB stiffness split, plus the on-paper tuning targets (ride frequency, wheel rate, damper-stroke envelope) that feed coilover + ARB purchasing. Covers the narrowed Miata rear too. NOT track tuning — corner weights / damper clicks / ride height live post-build under t-alignment.',
       notes: [
         'Tool runs but inputs are mix of real + placeholder estimates',
         'Main blocker: time',
@@ -326,10 +326,9 @@ export const roadmap: Roadmap = {
         'Done = each row of the SA V2 expected-outputs table in the geometry design reference has a number',
         'Tuning-targets sub-output (was t-susp-tuning): ride frequency front/rear, motion ratio, wheel rate, damper stroke envelope, anti-dive, anti-squat — these are what coilover + ARB orders quote against',
         'Blocks frame finalization, coilover spec, and ARB sizing',
-        'Done: SUSP constants in scripts/plot_geometry_reference.py carry the scanned UCA pickups + lca_from_cl',
-        `Front MR ≈ ${k('front_mr', '2')} (wheel moves about the front-view instant centre; the old 0.621/0.63 treated the contact patch as fixed to the LCA) — verify by perturbing the script four-bar`,
-        'Rear: model the narrowed Miata rear for RC (assume 80–150 mm until then); rear MR from t-measure-donor-rear',
-        `Spring targets as wheel rates: front ${k('kw_front')} (${k('ride_freq_front')}), rear ${k('kw_rear')} (${k('ride_freq_rear')}); spring = wheel rate ÷ MR²`,
+        'Dec 2026: geometry now runs in Hardpoint (/hardpoint/) from the Onshape ride-height points; the garage posts show its snapshots (npm run snapshots)',
+        `Front spring MR ${k('hp_front_mr')}, rear ${k('hp_rear_mr')}; front RC ${k('hp_rc_front')}, rear ${k('hp_rc_rear')} (Hardpoint)`,
+        'Still needs real corner weights + CG for ride frequency, roll and bar sizing',
       ],
     },
     {
@@ -342,8 +341,8 @@ export const roadmap: Roadmap = {
       notes: [
         'Frame CAD currently uses placeholder shock dims — must reconcile before frame finalization',
         'Working idea: Bilstein Miata-fit coilover front (~5" stroke target)',
-        `Stroke = wheel travel × MR: ~${raw('stroke_for_stock_travel_lo')}–${k('stroke_for_stock_travel_hi')} total at MR ≈ ${k('front_mr', '2')} (${raw('miata_wheel_travel_lo')}–${k('miata_wheel_travel_hi')} wheel travel)`,
-        `Spring ≈ ${k('spring_front', '0')} (~${k('spring_front_lbin', 'r10')}) for ${k('kw_front')} wheel rate at MR ${k('front_mr', '2')}`,
+        'Proposed: Bilstein 24-014885 (NA/NB front) at 400 mm ride length; 12 kgf/mm, 2.5" ID 6" spring',
+        `Front spring MR ${k('hp_front_mr')} from Hardpoint`,
         'Constraint: front clearance with UCA horseshoe',
         'Front + rear dynamics should match (ideally double-eyelet ends both ends)',
         'Vendors: Bilstein / Ridetech / Fox — monotube preferred, steel body OK',
@@ -360,7 +359,7 @@ export const roadmap: Roadmap = {
       summary: 'Pick rear shocks. Output: vendor + part numbers, ordered length + stroke, mount-end specs.',
       notes: [
         'Rear is the narrowed Miata IRS: coilover from the Miata rear corner (stock lower mount) to a frame-side tower (Miata-fit coilover is a candidate)',
-        `Rear MR: TBD — measure on the donor (t-measure-donor-rear); spring = ${k('kw_rear')} wheel rate ÷ MR²`,
+        `Proposed: Bilstein 24-014892 (NA/NB rear) at 305 mm ride length; 7 kgf/mm, 2.5" ID 7" spring; rear spring MR ${k('hp_rear_mr')} from Hardpoint`,
         'Critical damping at the wheel ≈ 3.4 kN·s/m rear (4.1 front); ride ζ 0.3–0.4, roll ζ 0.4–0.5 — adjustable dampers',
         'Unsprung ~33 kg per rear corner (diff, subframe and inner half-shaft are sprung)',
         'Match front damping character so F/R dynamics align',
@@ -373,11 +372,11 @@ export const roadmap: Roadmap = {
     /* ─────────── Epic: design (CAD, decisions, subsystem layout) ─────────── */
     {
       id: 't-design-overview',
-      title: 'Basic CAD Mockup',
+      title: 'CAD Model',
       epic: 'design',
       status: 'in-progress',
       posts: ['design-overview'],
-      summary: 'Rough CAD assembly tying body (scanned), frame, drivetrain, and suspension together. Re-opened Oct 2026 to swap the Ford 9″ / four-link for the narrowed Miata IRS + RX-8 diff (pickups, diff mounts, half-shaft clearance).',
+      summary: 'One CAD model of the whole car: scanned body, frame, drivetrain, suspension (points from Hardpoint) and the jig fixturing. Being redone in Onshape; redoing it is still this one job.',
     },
     {
       id: 't-decide-tubbing',
@@ -584,7 +583,7 @@ export const roadmap: Roadmap = {
       epic: 'design',
       status: 'planning',
       posts: ['steering'],
-      summary: 'Cut and re-weld the donor rack to match the narrowed track.',
+      summary: 'Cut and re-weld the donor rack to match the narrowed track. Rack sits 95 mm back and ~8 mm up (one-piece rear-sump pan, engine +20 mm); the cut length comes from the model\'s inner tie-rod points.',
     },
     {
       id: 't-design-finalization',
@@ -769,11 +768,11 @@ export const roadmap: Roadmap = {
     },
     {
       id: 't-buy-miata-rear',
-      title: 'Buy: Miata NA Rear Suspension',
+      title: 'Buy: Miata NA Rear Arms and Knuckles',
       epic: 'fabrication',
       status: 'planning',
       kind: 'purchase',
-      summary: 'Donor NA rear: subframe (for measurement / possible narrowing), upper + lower arms, toe links, uprights with hubs. Rear calipers/rotors are already on hand (t-buy-calipers).',
+      summary: 'Still to buy: NA rear upper + lower control arms, toe links and knuckles (uprights with hubs). Rear calipers/rotors are already on hand (t-buy-calipers).',
     },
     {
       id: 't-buy-rx8-diff',
@@ -1509,9 +1508,7 @@ export const roadmap: Roadmap = {
       status: 'planning',
       summary: 'Size the bars to the roll-stiffness target, then pick arm length and end-link attachment. Weld mount provisions front and rear; the rear bar is final-sized at the rolling-chassis roll-balance test.',
       notes: [
-        `Springs-only roll at ${k('lateral_accel')} ≈ ${raw('roll_springs_rc_hi')}–${k('roll_springs_rc_lo', '0')} (rear RC ${raw('rear_rc_hi')}–${k('rear_rc_lo')}); spring roll stiffness ≈ ${k('roll_stiffness_total', '0')} total (${raw('roll_stiffness_front')} front / ${raw('roll_stiffness_rear')} rear)`,
-        'For 3–4° the bars must add ~15.5–33 kN·m/rad (≈24 kN·m/rad for 3.5° at rear RC 100 mm)',
-        'Bar diameter: TBD from that target; solid bar; stiffness scales with D⁴',
+        'Bar sizes come from Hardpoint once real corner weights and CG are in the A40 file',
         'LLTD: start ~3–5% above the front static weight fraction',
         'Rear: IRS at both ends, so a rear ARB is a normal tuning part — provisions now, bar sized at the roll-balance test',
       ],

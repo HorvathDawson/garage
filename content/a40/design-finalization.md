@@ -1,60 +1,52 @@
 ---
-title: "Design Finalization & Materials"
+title: "Cut list and build order"
 date: 2026-03-05
 status: planning
 epic: design
 kind: log
 tags: [frame, planning, materials]
+summary: What has to be settled before I buy metal, what the frame is made of, and the order it goes together.
 ---
 
-The last design pass before buying metal: cut list, material spec, and the order the frame goes together on the [jig](./frame-jig). It follows [frame design](./frame-design) and the [design overview](./design-overview) clearance checks. Numbers come from [build constants](./build-constants).
+This is the last pass before I buy metal. It follows the [frame design](./frame-design) and the [design overview](./design-overview). The frame goes together on the [jig](./frame-jig).
 
-## Done means
+The cut list is the parts list. Each line gets the section and wall, the cut length with weld and mitre allowance, the quantity, and the CAD number for the notch.
 
-A signed-off cut list I can order from. The cut list **is** the BOM. Each line has:
+## Still open before I order
 
-- material grade and section (tube OD or rectangle size, wall thickness)
-- cut length including weld and mitre allowance
-- quantity
-- CAD callout number for the cut/notch profile
-
-## Inputs that must be locked first
-
-| Input | Status |
+| Input | Where it stands |
 |---|---|
-| SA V2 outputs: front roll centre, camber curve, motion ratio at the chosen shock angle, anti-dive/squat, ARB stiffness split | in progress, see the [geometry reference](./geometry-design-reference) |
-| Front donor pickups confirmed against the actual donor, not only the scan (everything marked "verify") | in progress |
-| Rear donor measured: hub-face half-width (sets the ~{{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}}/side narrowing), every inboard pickup incl. toe links, rear motion ratio | to do, see [rear suspension](./rear-suspension) |
-| Rear pickups built into the frame vs a narrowed Miata rear subframe | open |
-| RX-8 diff on hand, for the mount design | to buy |
-| Gearbox: CD009 or Z32. The tunnel fits either; only the crossmember position moves with case length. | decided: either, whichever turns up first |
-| Body mounting: welded, rubber or hybrid. Sets weld tabs vs bushing pockets. | open |
-| Rear fenders: widened by shrinking, no tubs | decided |
+| Front and rear geometry: roll centres, camber curve, motion ratios, anti-dive and anti-squat | in Hardpoint, see [suspension geometry](./geometry-design-reference) |
+| Front pickups checked on the real parts, not only the scan | in progress |
+| Rear hub-face width (sets the ~{{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}} per side narrowing), inner pickups, rear motion ratio | to do, see [rear suspension](./rear-suspension) |
+| Rear pickups on the frame, or a narrowed Miata rear subframe | open |
+| RX-8 diff in hand for the mounts | to buy |
+| Gearbox | CD009 or Z32, whichever turns up first. Only the crossmember moves. |
+| Body mounting: welded, rubber or both | open |
+| Rear fenders | widened by shrinking, no tubs |
 
 ## Materials
 
-| Part | Spec |
+| Part | Material |
 |---|---|
-| Main rails | Rectangular mild-steel tube (A500 or A513). Size waits on the SA V2 loads and a check of the UCA mount. |
-| Crossmembers | Round DOM or rectangular A500/A513, depending on packaging. Round where bend access matters (around the tunnel). |
-| Suspension brackets and diff mounts | Thick mild-steel plate, gusseted into the rails, with turned-steel or DOM tube inserts at each pivot ([geometry reference](./geometry-design-reference#structural-loads-and-compliance)). Not 4130: on mild-steel rails it adds cost and weld-procedure risk and gains nothing. |
+| Main rails | Mild-steel rectangular tube (A500 or A513). Size waits on the loads and the UCA mount check. |
+| Crossmembers | Round DOM or rectangular tube. Round where it has to bend around the tunnel. |
+| Suspension and diff brackets | Mild-steel plate gusseted into the rails, with tube inserts at each pivot. No 4130: on mild-steel rails it costs more and gains nothing. |
 | Shock towers | Plate, tied into the firewall crossmember and the UCA mount. No bolted joints in the main load path. |
-| Body mount tabs | Positions from the stock body mounts; type (weld-in stud, threaded boss, bushing pocket) waits on the body-mounting decision. |
+| Body mount tabs | At the stock body mount positions. Type waits on the body mounting decision. |
 
-## Engine, gearbox and diff mounting
+## Engine, gearbox and diff mounts
 
-- Frame pads for the **stock SR20 engine mounts**; no custom engine mounts.
-- Gearbox crossmember bolt-in, sized for the CD009 envelope; a Z32 only moves its position.
-- Engine/gearbox **{{engine_angle}} down at the rear (tail-down)**; RX-8 pinion set parallel ({{pinion_angle}} nose-up). Shaft angle {{shaft_angle}}, both joints {{ujoint_front}}. Detail in [rear suspension](./rear-suspension#driveshaft-and-u-joint-angles).
+The SR20 sits on its stock mounts on frame pads. The gearbox crossmember bolts in and is sized for the CD009. The engine and box sit {{engine_angle}} tail-down and the RX-8 pinion is set parallel at {{pinion_angle}} nose-up, so the shaft runs at {{shaft_angle}} and both joints see {{ujoint_front}}. More on that in [rear suspension](./rear-suspension#driveshaft-and-u-joint-angles).
 
-## Build sequence
+## Build order
 
 1. Sign off the cut list and order metal.
-2. Cut and notch tubes to the CAD callouts.
+2. Cut and notch the tubes.
 3. Set the rails in the jig and tack them.
-4. Fit and tack the crossmembers. Check the frame diagonals and flatness before going on.
-5. Locate the brackets with the real parts bolted in: front arms and knuckles, rear arms, toe links and uprights, RX-8 diff, rack. Measure from centreline to each pickup and check left-right symmetry (pickups ±1 mm, UCA inner mounts ±0.5 mm), then tack.
-6. Weld out **on the jig**: short stitched passes, alternating left/right and top/bottom so the heat is balanced; let it cool between passes. Re-check the pickups and diagonals after each stage.
-7. Scan the finished frame and compare it to CAD before it comes off the jig.
+4. Tack the crossmembers in. Check the diagonals and flatness before going further.
+5. Bolt the real parts in (arms, knuckles, rear arms and uprights, diff, rack) and tack their brackets. Pickups within 1 mm side to side, UCA inner mounts within 0.5 mm.
+6. Weld it out on the jig in short stitches, alternating left and right, top and bottom, and let it cool in between. Re-check pickups and diagonals after each round.
+7. Scan the frame and compare it to the CAD before it comes off the jig.
 
-Photos, the actual cut list and any differences between CAD and metal go in this post as they happen.
+Photos, the real cut list and anything that changed from the CAD will go here as it happens.

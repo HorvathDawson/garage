@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { carPath, postPath, roadmapCar, roadmapPath } from './cars';
+import { postPath, roadmapCar, roadmapPath } from './cars';
 import type { Status } from './frontmatter';
 import { postsFor } from './postIndex';
 import {
@@ -19,9 +19,11 @@ import {
 import { computeLayout } from './roadmapLayout';
 import { useBreakpoint } from '../utils/useBreakpoint';
 import { usePageMeta } from '../utils/usePageMeta';
-import { ShopBar } from './components/ShopBar';
+import { LogTop } from './components/LogTop';
 import './styles/garage.css';
 import './styles/roadmap.css';
+import './styles/log.css';
+import './styles/roadmap-log.css';
 
 const statusLabel: Record<Status, string> = {
   planning: 'Planning',
@@ -1055,12 +1057,14 @@ export const RoadmapMap: React.FC<{ toolbar?: React.ReactNode }> = ({ toolbar })
     <div
       className={[
         'garage',
+        'log',
+        'rv-log',
         'rm-page',
         isMobile ? 'rm-page--mobile' : '',
         activeTask && !isMobile ? 'rm-page--drawer-open' : '',
       ].join(' ').trim()}
     >
-      <ShopBar car={roadmapCar} crumbs={[{ label: roadmapCar.logTitle, to: carPath(roadmapCar.id) }, { label: 'Roadmap' }]} />
+      <LogTop car={roadmapCar} here="roadmap" />
       <header className="rm-topbar">
         <h1 className="rm-topbar-title">Roadmap</h1>
         {toolbar}

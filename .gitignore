@@ -41,3 +41,8 @@ __pycache__/
 
 
 record-demos-debug/
+
+# Built from content/a40/hardpoint by scripts/hardpoint/snapshots.ts (npm run build runs it)
+public/assets/projects/a40-austin/blog/plots/hardpoint/
+src/blog/a40-hardpoint.generated.json
+src/blog/a40-constants.generated.json

@@ -1,30 +1,30 @@
 ---
-title: "Frame Jig Build"
+title: "Frame jig"
 date: 2025-06-22
 status: complete
 epic: fabrication
 kind: log
 tags: [frame, fabrication, jig]
+summary: An I-beam jig to hold the frame flat and square while it gets welded.
 ---
 
-Built a jig to hold the frame square and flat while it's welded: an I-beam base with two parallel rails running the length of the frame, tied together by three cross members. If the jig is off, the frame is off, and so is everything that bolts to it.
+The frame gets welded on this, so if the jig is off the frame is off. It's an I-beam base with two rails running the length of the frame, tied together by three cross members.
 
-![Frame jig layout](/garage/assets/projects/a40-austin/blog/frame-jig-1.jpg)
+![The jig laid out](/garage/assets/projects/a40-austin/blog/frame-jig-1.jpg)
 
-![Frame jig detail](/garage/assets/projects/a40-austin/blog/frame-jig-2.jpg)
+![Detail of a cross member](/garage/assets/projects/a40-austin/blog/frame-jig-2.jpg)
 
-Tacked the cross members first, levelled and checked everything with several bubble levels, then welded it out.
+I tacked the cross members first, levelled everything with a few bubble levels, then welded it out.
 
-![Frame jig welded](/garage/assets/projects/a40-austin/blog/frame-jig-3.jpg)
+![Welded](/garage/assets/projects/a40-austin/blog/frame-jig-3.jpg)
 
-![Completed frame jig](/garage/assets/projects/a40-austin/blog/frame-jig-4.jpg)
+![Finished jig](/garage/assets/projects/a40-austin/blog/frame-jig-4.jpg)
 
-## Checks before the frame goes on
+## Checking it
 
-Bubble levels only read level where they sit; twist and bow between those spots need a reference line. Before any frame work, and again whenever the jig has been moved:
+A bubble level only tells you about the spot it sits on. Twist and bow in between need a reference line, and the welds pull the jig, so I check after welding and again any time it gets moved:
 
-1. **Flat:** run a taut string line, laser or long straightedge along each rail and across both diagonals. Shim out any twist.
-2. **Square:** measure both corner-to-corner diagonals; they must match within 1–2 mm.
-3. The jig's own welds pull it, so these checks count only if they were done after it was welded. Correct anything found before the frame rails go on.
+1. Run a string line or laser along each rail and across both diagonals, and shim out any twist.
+2. Measure both corner-to-corner diagonals. They should match within 1 to 2 mm.
 
-The frame weld-out sequence is in [design finalization](./design-finalization#build-sequence).
+The frame's own weld order is in [cut list and build order](./design-finalization#build-order).

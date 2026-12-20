@@ -1,48 +1,19 @@
 ---
-title: "Build Log"
+title: "About the build"
 date: 2026-01-15
 status: in-progress
 epic: project
 kind: log
 tags: [overview, planning]
+summary: The plan in one paragraph, and what has changed along the way.
 ---
 
-This is my working log for the A40 build: a 1950 Austin A40 Devon body on a custom ladder frame, with a narrowed Mazda NA Miata front suspension, a narrowed NA Miata independent rear with a Mazda RX-8 diff and custom half-shafts, an SR20DET on a CD009 or Z32 gearbox, and Miata disc brakes on a 4x100 bolt pattern all round. How the body attaches to the frame (welded, rubber-mounted or a mix) is still open.
+The plan, in one paragraph: a 1950 Austin A40 Devon body on a ladder frame I'm building, with a narrowed Miata NA front end, a narrowed Miata rear with an RX-8 diff and custom half-shafts, an SR20DET on a CD009 or Z32 gearbox, and Miata disc brakes on 4x100 all round. I still haven't decided how the body attaches to the frame (welded, rubber-mounted, or some of each).
 
-> Headline numbers (mass, track, wheelbase, tyres, drivetrain) live in [build constants](./build-constants). If another post disagrees, the constants page wins. Task status lives on the roadmap.
+The headline numbers (mass, track, wheelbase, tyres) are on [build constants](./build-constants). If another post disagrees with that page, that page wins. What's left to do is on the [roadmap](/garage/a40/roadmap).
 
-## Changes to the plan
+## What's changed
 
-| Date | Change | Detail |
-|---|---|---|
-| Oct 2026 | Rear: Ford 9" four-link live axle → narrowed Miata NA IRS + RX-8 diff + custom half-shafts. Rear track stays {{rear_track}}. | [rear suspension](./rear-suspension) |
-| Earlier | Gearbox: OEM SR20 5-speed rejected (weak 3rd gear); CD009 or Z32, whichever clean unit turns up first. | roadmap: Decide Transmission |
+In October 2026 the rear changed from a Ford 9" on a four-link to a narrowed Miata independent rear with an RX-8 diff and custom half-shafts. The rear track stayed at {{rear_track}}. That's in [rear suspension](./rear-suspension).
 
-## Reading order
-
-1. [Teardown](./teardown): what came off the original car.
-2. [Front suspension options](./suspension-options): why a custom frame and not a Mustang II splice.
-3. [Motor selection](./motor-selection): why the SR20DET.
-4. [Steering](./steering): narrowed Miata rack; manual steering or a Prius EPAS column (open).
-5. [Dimensions, tyre choice and narrowing](./narrowing-analysis): front track and how far to narrow the donor.
-6. [Donor geometry dimensions](./donor-geometry-dimensions): measured donor pickup points.
-7. [Geometry design reference](./geometry-design-reference): roll centre, scrub, motion ratio, what narrowing changes.
-8. [Suspension tuning reference](./suspension-tuning): wheel rates, anti-roll bars, dampers, alignment.
-9. [Rear suspension](./rear-suspension): narrowed Miata IRS, RX-8 diff, half-shafts, driveshaft angles.
-10. [Frame jig](./frame-jig).
-11. [Ladder frame design](./frame-design), then the [design overview](./design-overview) (integration and clearance checks), then [design finalization and cut list](./design-finalization).
-12. [Wiring overview](./wiring-overview): Haltech Nexus S2 and the harness decisions.
-13. [Digital dash](./digital-dash): Godot dash on a Pi over CAN.
-14. [EPAS CAN gateway](./epas-can-gateway): the same Pi as a dual-bus gateway so the Prius column gets speed-sensitive assist (only if EPAS is chosen).
-
-## By system
-
-| System | Posts |
-|---|---|
-| Reference | [build constants](./build-constants) |
-| Front suspension | [options](./suspension-options) → [narrowing](./narrowing-analysis) → [donor dimensions](./donor-geometry-dimensions) → [geometry reference](./geometry-design-reference) → [tuning](./suspension-tuning) |
-| Rear suspension and driveline | [rear suspension](./rear-suspension) |
-| Steering | [steering](./steering) |
-| Frame | [jig](./frame-jig) → [frame design](./frame-design) → [design overview](./design-overview) → [design finalization](./design-finalization) |
-| Engine | [motor selection](./motor-selection) |
-| Electrical | [wiring overview](./wiring-overview) · [digital dash](./digital-dash) · [EPAS CAN gateway](./epas-can-gateway) |
+Before that, the SR20's own 5-speed got dropped because its third gear is weak behind real boost. It'll be a CD009 or a Z32 box, whichever clean one shows up first.

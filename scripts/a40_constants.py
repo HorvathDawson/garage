@@ -5,11 +5,9 @@
     python3 scripts/a40_constants.py --test    # self-tests against A40-000 only
 
 Inputs live in content/a40/constants.yaml (see its header). This module
-adds the values computed from them (derive()) and merges the kinematic
-results written by scripts/plot_geometry_reference.py
-(scripts/a40_geometry_results.json). Those results carry a hash of the
-inputs they were computed from; if the inputs changed since, generation
-stops and asks for the geometry script to be rerun.
+adds the values computed from them (derive()). Suspension geometry is
+not computed here: those numbers come from the Hardpoint engine
+(scripts/hardpoint/snapshots.ts, `npm run snapshots`).
 
 Plot scripts import the values:
 
@@ -32,9 +30,9 @@ import yaml
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 YAML_PATH = os.path.join(ROOT, "content", "a40", "constants.yaml")
-GEOMETRY_PATH = os.path.join(ROOT, "scripts", "a40_geometry_results.json")
-GEOMETRY_SCRIPT = os.path.join(ROOT, "scripts", "plot_geometry_reference.py")
 OUT_PATH = os.path.join(ROOT, "src", "blog", "a40-constants.generated.json")
+# Hardpoint numbers ({{hp_...}}), written by scripts/hardpoint/snapshots.ts; tables may use them.
+HARDPOINT_PATH = os.path.join(ROOT, "src", "blog", "a40-hardpoint.generated.json")
 STATUSES = ("locked", "working", "target", "open", "measure")
 LB_IN = 0.17513  # N/mm per lb/in
 G_ACC = 9.81
@@ -112,13 +110,6 @@ def load_yaml(path=YAML_PATH):
     return inputs, doc.get("tables", {})
 
 
-def inputs_hash(inputs):
-    """Hash of the input values only (notes and labels don't affect results)."""
-    payload = json.dumps({k: [e["value"], e["unit"]] for k, e in sorted(inputs.items())},
-                         sort_keys=True, ensure_ascii=False)
-    return hashlib.sha256(payload.encode()).hexdigest()[:16]
-
-
 # ── Derived values ───────────────────────────────────────────
 def derive(i):
     """Values computed from the inputs `i` (dict of name -> value). Pure."""
@@ -148,16 +139,24 @@ def derive(i):
     # Front track from hub face and ET
     hf_m = put("front_hub_face_miata", i["front_track_miata"] / 2 + i["et_miata"], "mm", "measure",
                "Donor hub face from CL = half-track + ET.")
-    hf = put("front_hub_face", hf_m - i["front_narrowing"], "mm", "locked",
-             "Build reference plane: donor hub face − narrowing.")
-    ht = put("front_half_track", hf - i["wheel_et"], "mm", "locked", "Hub face − ET.", decimals=0)
+    # The model drives the build: the wheel centre comes from the Hardpoint A40 design
+    # (content/a40/hardpoint/hardpoints.csv), and the hub face is that plus the wheel offset.
+    ht = put("front_half_track", i["hp_front_half_track"], "mm", "engine",
+             "Front wheel centre from the centreline, from the A40 design (Hardpoint).", decimals=0)
+    hf = put("front_hub_face", ht + i["wheel_et"], "mm", "engine",
+             "Build reference plane: model wheel centre + ET.", decimals=0)
+    put("front_hub_face_shift", hf_m - hf, "mm", "engine",
+        "How far the hub face moved in from the donor's, in the model.", decimals=0)
+    # Narrowing is whatever the model does: the hub face (and with it the knuckle and upper arm) moves in by this.
+    nar = put("front_narrowing", hf_m - hf, "mm", "engine",
+              "Front narrowing per side from the model: donor hub face − model hub face.", decimals=0)
     t = put("front_track", 2 * ht, "mm", "locked", "2 × (hub face − ET).", decimals=0)
     tn = put("front_track_nominal", 10 * math.floor(t / 10 + 0.5), "mm", "locked",
              "Front track rounded to 10 mm; used for vehicle-level ratios.")
     put("front_track_change", i["front_track_miata"] - t, "mm", "locked")
     put("half_track_miata", i["front_track_miata"] / 2, "mm", "measure", decimals=0)
-    put("rack_narrowing", 2 * i["front_narrowing"], "mm", "locked", "Same as the track change: 2 × narrowing.")
-    put("rack_narrowing_in", 2 * i["front_narrowing"] / 25.4, "in", "locked", decimals=1)
+    put("rack_narrowing", 2 * nar, "mm", "engine", "2 × narrowing (first estimate; confirm against the model's inner tie-rod points).", decimals=0)
+    put("rack_narrowing_in", 2 * nar / 25.4, "in", "engine", decimals=1)
 
     # Tyres
     od = put("tyre_od", i["wheel_diameter"] * 25.4 + 2 * i["tyre_width"] * i["tyre_aspect"] / 100, "mm", "locked",
@@ -188,12 +187,20 @@ def derive(i):
         "Exact-track outer-to-outer minus stock A40.", decimals=0, signed=True)
     put("tyre_poke_rounding", abs(t - tn) / 2, "mm", "working",
         "Per-side poke difference between the exact and nominal track.", decimals=0)
+    # Fitment table for the narrowing post: track and outer-to-outer gain vs stock for other offsets/widths
+    for e in (25, 30, 38, 45):
+        put(f"track_et{e}", 2 * (hf - e), "mm", "engine", f"Front track at ET{e} on the model hub face.", decimals=0)
+        for w in (175, 185, 195, 205):
+            put(f"outer_gain_w{w}_et{e}", 2 * (hf - e) + w - a40_out, "mm", "engine",
+                f"{w} mm tyre at ET{e}: outer-to-outer minus stock A40.", decimals=0, signed=True)
     put("tyre_inner_shift", (i["a40_stock_track"] - i["a40_stock_tyre_width"]) / 2 - (ht - i["tyre_width"] / 2),
         "mm", "working", "How much further inboard the inner tyre edge sits than stock.", decimals=0)
 
     # Rear
-    rht = put("rear_half_track", i["rear_track"] / 2, "mm", "locked")
-    rhf = put("rear_hub_face", rht + i["wheel_et"], "mm", "locked", "Half-track + ET.")
+    rht = put("rear_half_track", i["hp_rear_half_track"], "mm", "engine",
+              "Rear wheel centre from the centreline, from the A40 design (Hardpoint).", decimals=0)
+    put("rear_track", 2 * rht, "mm", "engine", "2 × model rear half track.", decimals=0)
+    rhf = put("rear_hub_face", rht + i["wheel_et"], "mm", "engine", "Model wheel centre + ET.", decimals=0)
     put("rear_hub_face_miata_lo", i["rear_track_miata"] / 2 + i["rear_et_miata_lo"], "mm", "measure")
     put("rear_hub_face_miata_hi", i["rear_track_miata"] / 2 + i["rear_et_miata_hi"], "mm", "measure")
     put("rear_narrowing_lo", i["rear_track_miata"] / 2 + i["rear_et_miata_lo"] - rhf, "mm", "measure",
@@ -218,7 +225,7 @@ def derive(i):
     # Roll stiffness from springs: K = Kw T² / 2 (N/mm × m² → kN·m/rad)
     kpf = put("roll_stiffness_front", kwf * (tn / 1000) ** 2 / 2, "kN·m/rad", note="Kw T²/2 at the nominal track.",
               decimals=1)
-    kpr = put("roll_stiffness_rear", kwr * (i["rear_track"] / 1000) ** 2 / 2, "kN·m/rad", note="Kw T²/2.", decimals=1)
+    kpr = put("roll_stiffness_rear", kwr * ((2 * i["hp_rear_half_track"]) / 1000) ** 2 / 2, "kN·m/rad", note="Kw T²/2.", decimals=1)
     put("roll_stiffness_total", kpf + kpr, "kN·m/rad", decimals=1)
 
     # Critical damping at the wheel: 2√(k m)  (k in N/m → kN·s/m)
@@ -249,67 +256,12 @@ def derive(i):
     return d
 
 
-def derive_geometry(i, g):
-    """Values that need both the inputs and the geometry results. Pure."""
-    d = {}
-
-    def put(name, value, unit="", status="working", note="", decimals=None, **kw):
-        d[name] = entry(value, unit, status, note, decimals, kind="derived", **kw)
-        return value
-
-    base = derive(i)
-    mr = g["front_mr"]["value"]
-    ks = put("spring_front", base["kw_front"]["value"] / mr ** 2, "N/mm", note="Front wheel rate / MR².",
-             decimals=1)
-    put("spring_front_lbin", ks / LB_IN, "lb/in", decimals=0)
-    put("damping_crit_front_damper", base["damping_crit_front"]["value"] / mr ** 2, "kN·s/m",
-        note="Critical damping at the damper: wheel value / MR².", decimals=1)
-    put("stroke_for_stock_travel_lo", i["miata_wheel_travel_lo"] * mr, "mm", decimals=0)
-    put("stroke_for_stock_travel_hi", i["miata_wheel_travel_hi"] * mr, "mm", decimals=0)
-    # Front bump-travel budget: roll travel plus a road input amplified at
-    # resonance by 1/(2ζ) (relative motion, base excitation).
-    amp_lo = put("travel_road_lo", i["road_input"] / (2 * i["damping_ride_hi"]), "mm", decimals=0,
-                 note="Road input / (2ζ) at the high end of the ride damping band.")
-    amp_hi = put("travel_road_hi", i["road_input"] / (2 * i["damping_ride_lo"]), "mm", decimals=0,
-                 note="Road input / (2ζ) at the low end of the ride damping band.")
-    put("travel_budget_lo", g["roll_travel_wheel"]["value"] + amp_lo, "mm", decimals=0,
-        note="Roll travel at the nominal roll target + amplified road input.")
-    put("travel_budget_hi", g["roll_travel_wheel"]["value"] + amp_hi, "mm", decimals=0,
-        note="Roll travel at the nominal roll target + amplified road input.")
-    half = g["uca_cant_offset"]["value"] / 2
-    put("uca_cant_half", half, "mm", decimals=1,
-        note="Half the plan-cant offset: each UCA pivot sits this far either side of the pivot-line midpoint.")
-    put("uca_pivot_front", g["uca_pivot"]["value"] + half, "mm", decimals=0,
-        note="Front UCA pivot from CL (midpoint + half the cant offset).")
-    put("uca_pivot_rear", g["uca_pivot"]["value"] - half, "mm", decimals=0,
-        note="Rear UCA pivot from CL (midpoint − half the cant offset).")
-    put("roll_arm_lo", i["cg_height"] - g["roll_axis_rc_hi"]["value"], "mm", decimals=0,
-        note="CG height − roll-axis height (rear RC high end).")
-    put("roll_arm_hi", i["cg_height"] - g["roll_axis_rc_lo"]["value"], "mm", decimals=0,
-        note="CG height − roll-axis height (rear RC low end).")
-    return d
-
-
-# ── Assemble ─────────────────────────────────────────────────
-def load_geometry(inputs):
-    """Geometry results, or None if missing or computed from other inputs."""
-    if not os.path.exists(GEOMETRY_PATH):
-        return None, "missing"
-    with open(GEOMETRY_PATH, encoding="utf-8") as f:
-        g = json.load(f)
-    if g.get("inputs_hash") != inputs_hash(inputs):
-        return None, "computed from different inputs"
-    return {k: entry(v["value"], v["unit"], v["status"], v.get("note", ""), v["decimals"], kind="geometry",
-                     signed=v.get("signed")) for k, v in g["results"].items()}, None
-
-
 class Constants:
     """Attribute access gives the number: C.front_track. C.entry(name) gives the record."""
 
-    def __init__(self, entries, tables, geometry_ok):
+    def __init__(self, entries, tables):
         self._e = entries
         self._tables = tables
-        self.geometry_ok = geometry_ok
 
     def __getattr__(self, name):
         if name.startswith("_"):
@@ -332,30 +284,24 @@ class Constants:
         return self._e.items()
 
 
-def build(geometry=None):
-    """Return (entries, tables_spec, geometry_error). geometry: results dict to use instead of the file."""
+def build():
+    """Return (entries, tables_spec)."""
     inputs, tables = load_yaml()
     values = {k: e["value"] for k, e in inputs.items()}
+    # the model's numbers (Hardpoint) feed the derived track and hub-face values
+    if os.path.exists(HARDPOINT_PATH):
+        with open(HARDPOINT_PATH, encoding="utf-8") as f:
+            values.update({k: v["value"] for k, v in json.load(f)["constants"].items()})
     entries = dict(inputs)
     for k, e in derive(values).items():
         if k in entries:
             raise ValueError(f"derived value {k} clashes with an input")
         entries[k] = e
-    err = None
-    if geometry is None:
-        geometry, err = load_geometry(inputs)
-    if geometry is not None:
-        for k, e in geometry.items():
-            if k in entries:
-                raise ValueError(f"geometry result {k} clashes with a constant")
-            entries[k] = e
-        for k, e in derive_geometry(values, geometry).items():
-            entries[k] = e
-    return entries, tables, err
+    return entries, tables
 
 
-_entries, _tables, _geom_err = build()
-C = Constants(_entries, _tables, _geom_err is None)
+_entries, _tables = build()
+C = Constants(_entries, _tables)
 
 
 # ── Templates (same syntax and modifiers as src/blog/a40Constants.ts) ──
@@ -392,7 +338,25 @@ def first_status(entries, template):
     return entries[m.group(1)]["status"] if m and m.group(1) in entries else ""
 
 
+class EngineEntry(Entry):
+    """A Hardpoint number: shown exactly as snapshots.ts formatted it."""
+
+    def raw(self, decimals=None, round_to=None):
+        return self["raw"]
+
+    def text(self, decimals=None, round_to=None):
+        return self["text"]
+
+
+def hardpoint_entries():
+    if not os.path.exists(HARDPOINT_PATH):
+        return {}
+    with open(HARDPOINT_PATH, encoding="utf-8") as f:
+        return {k: EngineEntry(v) for k, v in json.load(f)["constants"].items()}
+
+
 def render_tables(entries, tables):
+    entries = {**hardpoint_entries(), **entries}
     out = {}
     for name, rows in tables.items():
         lines = ["| Parameter | Value | Status | Notes |", "|---|---|---|---|"]
@@ -409,7 +373,7 @@ def render_tables(entries, tables):
 # ── Output ───────────────────────────────────────────────────
 def source_hash():
     h = hashlib.sha256()
-    for p in (YAML_PATH, os.path.abspath(__file__), GEOMETRY_PATH):
+    for p in (YAML_PATH, os.path.abspath(__file__), HARDPOINT_PATH):
         h.update(os.path.relpath(p, ROOT).replace(os.sep, "/").encode() + b"\0")
         if os.path.exists(p):
             with open(p, "rb") as f:
@@ -445,11 +409,8 @@ def generated_json(entries, tables_spec):
     return json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
 
 
-def write_generated(geometry=None):
-    entries, tables, err = build(geometry)
-    if err:
-        raise SystemExit(f"Geometry results {err}: run `python3 scripts/plot_geometry_reference.py` "
-                         "(or `npm run constants`) first.")
+def write_generated():
+    entries, tables = build()
     run_self_tests()
     text = generated_json(entries, tables)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
@@ -461,16 +422,16 @@ def write_generated(geometry=None):
 A40_000_INPUTS = dict(
     operating_mass=950, driver_mass=75, front_weight_fraction=55, unsprung_front=30, unsprung_rear=33,
     cg_height=575, cg_height_tol=50, cg_height_miata=460, front_track_miata=1420, et_miata=40,
-    front_narrowing=95, wheel_et=38, wheel_diameter=15, tyre_width=205, tyre_aspect=65,
+    wheel_et=38, wheel_diameter=15, tyre_width=205, tyre_aspect=65,
     wheel_diameter_miata=14, tyre_width_miata=185, tyre_aspect_miata=60, hub_z_miata=265,
-    a40_stock_track=1232, a40_stock_tyre_width=133, rear_track=1340, rear_track_miata=1420,
+    a40_stock_track=1232, a40_stock_tyre_width=133, rear_track_miata=1420,
     rear_et_miata_lo=40, rear_et_miata_hi=45, ride_freq_front=1.4, ride_freq_rear=1.5,
     ride_freq_front_lo=1.2, ride_freq_front_hi=1.6, ride_freq_rear_lo=1.3, ride_freq_rear_hi=1.7,
     rear_mr_lo=0.65, rear_mr_mid=0.75, rear_mr_hi=0.85, lltd_offset_lo=3, lltd_offset_hi=5,
     final_drive=4.44, final_drive_alt1=4.10, final_drive_alt2=3.91, gear_5th=1.0, gear_6th=0.794,
     gear_z32_top=0.759,
     reference_speed=100, engine_angle=3, pinion_angle=3, shaft_drop=3.5, shaft_length=37,
-    wheelbase_miata=2265,
+    wheelbase_miata=2265, hp_front_half_track=617, hp_rear_half_track=670,
 )
 
 
@@ -518,9 +479,7 @@ def main():
         print(f"ok: {run_self_tests()} self-tests")
         return
     if a.check:
-        entries, tables, err = build()
-        if err:
-            sys.exit(f"STALE: geometry results {err}; run `npm run constants`.")
+        entries, tables = build()
         want = generated_json(entries, tables)
         have = open(OUT_PATH, encoding="utf-8").read() if os.path.exists(OUT_PATH) else ""
         if want != have:

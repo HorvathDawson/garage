@@ -36,6 +36,10 @@ export interface PostMeta {
   sheet?: number;
   /** Optional override for the drawing number shown in the title block (e.g. `A40-FAB-02`). */
   drawing?: string;
+  /** Constants listed in the post's side panel (`numbers: [hp_rc_front, hp_caster]`). */
+  numbers: string[];
+  /** One line for lists (`summary:`). */
+  summary?: string;
 }
 
 /** Parse YAML-ish frontmatter (one `key: value` per line) from a Markdown string. */
@@ -83,6 +87,8 @@ export function toPostMeta(meta: Record<string, string>, car: string, slug: stri
     service: parseList(meta.service),
     sheet: /^\d+$/.test(meta.sheet ?? '') ? Number(meta.sheet) : undefined,
     drawing: meta.drawing || undefined,
+    numbers: parseList(meta.numbers),
+    summary: meta.summary || undefined,
   };
 }
 

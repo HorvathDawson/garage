@@ -18,23 +18,170 @@
   },
   "roadmap": true,
   "epics": [
-    { "id": "project", "title": "Project Overview", "status": "in-progress", "order": 0},
-    { "id": "research", "title": "Research & Initial Decisions", "status": "complete", "order": 1},
-    { "id": "narrowing", "title": "Narrowing & Geometry Analysis", "status": "in-progress", "order": 2},
-    { "id": "design", "title": "Pre-Build Design", "status": "in-progress", "order": 3},
-    { "id": "fabrication", "title": "Fabrication", "status": "in-progress", "order": 4},
-    { "id": "finishing", "title": "Finishing & Interior", "status": "planning", "order": 5}
+    {
+      "id": "project",
+      "title": "Project Overview",
+      "status": "in-progress",
+      "order": 0
+    },
+    {
+      "id": "research",
+      "title": "Research & Initial Decisions",
+      "status": "complete",
+      "order": 1
+    },
+    {
+      "id": "narrowing",
+      "title": "Narrowing & Geometry Analysis",
+      "status": "in-progress",
+      "order": 2
+    },
+    {
+      "id": "design",
+      "title": "Pre-Build Design",
+      "status": "in-progress",
+      "order": 3
+    },
+    {
+      "id": "fabrication",
+      "title": "Fabrication",
+      "status": "in-progress",
+      "order": 4
+    },
+    {
+      "id": "finishing",
+      "title": "Finishing & Interior",
+      "status": "planning",
+      "order": 5
+    }
   ],
   "badge": "SR20 powered",
   "constantsPost": "build-constants",
   "keyNumbers": [
-    { "label": "Wheelbase", "constants": ["wheelbase"] },
-    { "label": "Track F / R", "constants": ["front_track", "rear_track"] },
-    { "label": "Operating mass", "constants": ["operating_mass"] },
-    { "label": "Weight F / R", "constants": ["front_weight_fraction", "rear_weight_fraction"] },
-    { "label": "CG height", "constants": ["cg_height"] },
-    { "label": "Tyres", "constants": ["tyre_size"] },
-    { "label": "Narrowing / side", "constants": ["front_narrowing"] },
-    { "label": "Final drive", "constants": ["final_drive"] }
+    {
+      "label": "Wheelbase",
+      "constants": [
+        "wheelbase"
+      ]
+    },
+    {
+      "label": "Track F / R",
+      "constants": [
+        "front_track",
+        "rear_track"
+      ]
+    },
+    {
+      "label": "Operating mass",
+      "constants": [
+        "operating_mass"
+      ]
+    },
+    {
+      "label": "Weight F / R",
+      "constants": [
+        "front_weight_fraction",
+        "rear_weight_fraction"
+      ]
+    },
+    {
+      "label": "CG height",
+      "constants": [
+        "cg_height"
+      ]
+    },
+    {
+      "label": "Tyres",
+      "constants": [
+        "tyre_size"
+      ]
+    },
+    {
+      "label": "Narrowing / side",
+      "constants": [
+        "front_narrowing"
+      ]
+    },
+    {
+      "label": "Final drive",
+      "constants": [
+        "final_drive"
+      ]
+    }
+  ],
+  "intro": "1950 A40 Devon. I'm putting the body on a ladder frame I'm making myself, with an SR20DET and Miata suspension front and rear. Started in 2022. Right now I'm finishing the frame design so I can order steel.",
+  "facts": [
+    [
+      "engine",
+      "SR20DET, CD009 or Z32 box"
+    ],
+    [
+      "suspension",
+      "Miata NA, narrowed"
+    ],
+    [
+      "diff",
+      "RX-8"
+    ],
+    [
+      "frame",
+      "2x3 rectangular tube, on the jig"
+    ]
+  ],
+  "links": [
+    {
+      "label": "hardpoint",
+      "href": "/hardpoint/"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Start",
+      "posts": [
+        "overview",
+        "teardown",
+        "suspension-options",
+        "motor-selection"
+      ]
+    },
+    {
+      "title": "Suspension",
+      "posts": [
+        "narrowing-analysis",
+        "donor-geometry-dimensions",
+        "geometry-design-reference",
+        "suspension-tuning",
+        "rear-suspension"
+      ]
+    },
+    {
+      "title": "Steering",
+      "posts": [
+        "steering",
+        "epas-can-gateway"
+      ]
+    },
+    {
+      "title": "Frame",
+      "posts": [
+        "frame-jig",
+        "frame-design",
+        "design-overview",
+        "design-finalization"
+      ]
+    },
+    {
+      "title": "Electrics",
+      "posts": [
+        "wiring-overview",
+        "digital-dash"
+      ]
+    },
+    {
+      "title": "Reference",
+      "posts": [
+        "build-constants"
+      ]
+    }
   ]
 }

@@ -50,6 +50,14 @@ interface CarFile {
   constantsPost?: string;
   /** Text of the car's 88x31 footer badge, e.g. "SR20 powered" (first word bold). */
   badge?: string;
+  /** Car home: a first-person paragraph under the name. Falls back to `description`. */
+  intro?: string;
+  /** Car home: short `[label, value]` facts under the intro. */
+  facts?: [string, string][];
+  /** Extra links in the top bar, e.g. Hardpoint. */
+  links?: { label: string; href: string }[];
+  /** Reading order, grouped: each section lists post slugs. Posts not listed go in a last "Other" section. Without it, posts are grouped like the sheet index. */
+  sections?: { title: string; posts: string[] }[];
 }
 
 export interface KeyNumber {

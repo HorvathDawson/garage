@@ -7,6 +7,10 @@
    regenerates it, `node scripts/check-constants.mjs` fails the
    build when it is stale or a post names an unknown constant).
 
+   Suspension numbers ({{hp_...}}) and plots come from the
+   Hardpoint engine instead: `npm run snapshots` writes
+   a40-hardpoint.generated.json (scripts/hardpoint/snapshots.ts).
+
    Posts:   {{name}}        formatted value with unit ("1234 mm")
             {{name:raw}}    number only ("1234")
             {{name:1}}      1 decimal;  {{name:r10}} nearest 10
@@ -15,6 +19,7 @@
    ============================================================ */
 
 import generated from './a40-constants.generated.json';
+import hardpoint from './a40-hardpoint.generated.json';
 
 export interface A40Constant {
   value: number | string;
@@ -29,9 +34,16 @@ export interface A40Constant {
   signed?: boolean;
   label?: string;
   note: string;
+  /** Hardpoint numbers: short name for side panels, panel group, and Hardpoint theory topic id. */
+  short?: string;
+  group?: string;
+  theory?: string;
 }
 
-export const a40Constants = generated.constants as Record<string, A40Constant>;
+// Suspension numbers ({{hp_...}}) come from the Hardpoint engine: scripts/hardpoint/snapshots.ts.
+export const a40Constants = { ...generated.constants, ...hardpoint.constants } as Record<string, A40Constant>;
+/** The Hardpoint commit the suspension numbers and plots came from. */
+export const hardpointCommit = hardpoint.hardpoint;
 const tables = generated.tables as Record<string, string>;
 
 /** Same rounding as format_number() in scripts/a40_constants.py: half-up, U+2212 minus. */

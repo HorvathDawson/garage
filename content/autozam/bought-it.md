@@ -9,28 +9,20 @@ cost:
 parts: []
 service: []
 tags: [purchase, to-do]
+summary: Picked it up. What I need to check and what gets done first.
 ---
 
-> **Template, owner to fill in.** Nothing below is a measurement or an observation yet. Replace each placeholder with what you see on the car, and fill `mileage_km` and `cost` in the frontmatter if you want them shown. In later posts, list the jobs done in `service: [oil and filter, brake fluid]` and they appear in the service table on the car's page.
+I'll write up how it looked on the day once I've been over it properly: odometer, rust in the sills, floor and door hinges, the gas struts, cold start, gearbox, brakes, tyres and whatever paperwork came with it.
 
-## Condition on the day
+## First service
 
-- Odometer: _(owner to fill in)_
-- Body and rust (sills, floor, door hinges and gas struts): _(owner to fill in)_
-- Engine (cold start, smoke, leaks, boost): _(owner to fill in)_
-- Gearbox and clutch: _(owner to fill in)_
-- Brakes and tyres: _(owner to fill in)_
-- Paperwork and service history: _(owner to fill in)_
-
-## First-service to-do
-
-Until there are receipts, assume nothing has been done. Specs and capacities go in [Car facts](./car-facts).
+Until I find receipts I'm assuming nothing has been done. Specs and capacities are in [car facts](./car-facts).
 
 - [ ] Engine oil and filter
 - [ ] Gearbox oil
-- [ ] Coolant flush; inspect every coolant hose for age and cracks
-- [ ] Brake fluid flush
-- [ ] Timing belt (cambelt) and tensioner: find out the age; replace if unknown
-- [ ] Tyres: read the date codes; replace if old, whatever the tread
-- [ ] Spark plugs and air filter
-- [ ] Check the door gas struts hold the gullwing doors up
+- [ ] Coolant flush, and look at every hose
+- [ ] Brake fluid
+- [ ] Timing belt and tensioner. Find out how old it is, replace it if I can't.
+- [ ] Tyres: read the date codes and replace them if they're old, whatever the tread looks like
+- [ ] Plugs and air filter
+- [ ] Check the gas struts hold the doors up

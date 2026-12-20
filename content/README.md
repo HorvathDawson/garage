@@ -54,6 +54,8 @@ A40 posts never type a build number by hand. Write a placeholder and it is fille
 
 `npm run check-constants` fails on an unknown name. After editing `constants.yaml`, run `npm run constants` and commit the regenerated JSON.
 
+Suspension numbers and plots are not computed here. `{{hp_...}}` names (for example `{{hp_rc_front}}`) and the SVGs in `plots/hardpoint/` come from the [Hardpoint](/hardpoint/) engine run on the A40 design in `content/a40/hardpoint/` (`hardpoints.csv`: ride-height points in Onshape `name,mm` form; `setup.json`: springs, alignment, weights). That design is the source of truth: change it there (Hardpoint's File › Onshape link exports the CSV) and commit. `npm run build` regenerates every plot and number; they are not committed. The engine is the `vendor/hardpoint` git submodule (`git submodule update --init`), pinned to a Hardpoint commit; bump the pin to pick up engine changes. Explain a quantity by linking Hardpoint's theory page, `/hardpoint/#theory=<topic-id>`, not by deriving it in the post.
+
 ## Callouts
 
 A blockquote whose first line is `[!type]` becomes a callout with a sticker label. An optional title follows the marker.

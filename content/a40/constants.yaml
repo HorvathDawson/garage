@@ -3,12 +3,11 @@
 # ------------------------------------------------------------
 # INPUTS ONLY. Everything computed from these (track from hub face
 # and ET, tyre OD, corner masses, wheel/spring rates, roll stiffness,
-# damping, rpm table, U-joint angles, ...) lives in
-# scripts/a40_constants.py; the kinematic results (motion ratio,
-# roll centre, roll angles, scrub/trail, ...) come from
-# scripts/plot_geometry_reference.py. Both end up in
-# src/blog/a40-constants.generated.json, which the posts and the
-# roadmap read.
+# rpm table, U-joint angles, ...) lives in scripts/a40_constants.py
+# and ends up in src/blog/a40-constants.generated.json. Suspension
+# geometry (motion ratio, roll centre, scrub/trail, ...) is not
+# computed here: it comes from Hardpoint via `npm run snapshots`
+# ({{hp_...}} names, src/blog/a40-hardpoint.generated.json).
 #
 # Each entry:
 #   key:                  # snake_case, used in posts as {{key}}
@@ -23,9 +22,8 @@
 #   1. Add the entry below (inputs only; if it can be computed from
 #      other entries, add the formula to derive() in
 #      scripts/a40_constants.py instead).
-#   2. Run `npm run constants` (regenerates the JSON, ~10 s;
-#      `python3 scripts/plot_geometry_reference.py` also redraws the
-#      plots, ~1 min). Commit the YAML, the JSON and any plots together.
+#   2. Run `npm run constants` (regenerates the JSON). Commit the
+#      YAML and the JSON together.
 #   3. Use it in a post: {{key}} gives the formatted value with unit
 #      ("1234 mm"), {{key:raw}} the number alone ("1234"). Modifiers:
 #      {{key:1}} = 1 decimal, {{key:r10}} = rounded to the nearest 10;
@@ -123,11 +121,6 @@ constants:
     unit: mm
     status: locked
     note: NA Miata wheel offset (published). Hub face sits ET outboard of the wheel centreline.
-  front_narrowing:
-    value: 95
-    unit: mm
-    status: locked
-    note: Every front inboard pickup moves this far inboard per side; hub face moves by the same amount.
   hub_z_miata:
     value: 265
     unit: mm
@@ -172,11 +165,6 @@ constants:
     note: Donor tyre 185/60R14.
 
   # ── Rear ────────────────────────────────────────────────
-  rear_track:
-    value: 1340
-    unit: mm
-    status: locked
-    note: Tyre CL to tyre CL, from the rear scan with the ET38 wheels.
   rear_track_miata:
     value: 1420
     unit: mm
@@ -482,13 +470,13 @@ tables:
   wheels:
     - label: Front narrowing
       value: "{{front_narrowing:raw}} mm per side"
-      note: Hub face moves from {{front_hub_face_miata:raw}} to {{front_hub_face}} from centreline. Rack cut {{rack_narrowing}} total.
+      note: Hub face {{front_hub_face_miata:raw}} on the donor, {{front_hub_face}} in the model ({{front_hub_face_shift}} in). Rack cut {{rack_narrowing}} total.
     - label: Front track
       value: "~{{front_track_nominal}} ({{front_track:raw}} at ET{{wheel_et:raw}})"
       note: "Track = 2 × (hub face − ET). Stock A40 is {{a40_stock_track}}. Donor baseline (1405 published vs {{front_track_miata:raw}} used) is unverified: measure the donor hub faces."
     - label: Rear track
       value: "{{rear_track}}"
-      note: Narrowed Miata rear, hub face {{rear_hub_face}} from centreline.
+      note: From the model, hub face {{rear_hub_face}} from centreline.
     - label: Rear narrowing
       value: "~{{rear_narrowing_lo:raw}}–{{rear_narrowing_hi:raw}} mm per side"
       note: Stock rear hub-face distance − {{rear_hub_face}}. See [rear suspension](./rear-suspension).
@@ -505,39 +493,23 @@ tables:
     - label: Front
       value: Narrowed Miata NA double wishbone
       status: locked
-      note: "Narrowed pivots: LCA {{lca_pivot}}, UCA {{uca_pivot:0}} from centreline."
+      note: "Narrowed pivots: lower arm {{hp_lca_pivot}}, upper arm {{hp_uca_pivot}} from centreline (Onshape ride-height points)."
     - label: Rear
       value: Narrowed Miata NA independent rear
       status: decided
       note: Replaces the Ford 9" / four-link plan (Oct 2026).
-    - label: Front motion ratio
-      value: "{{front_mr}}"
-      note: "{{shock_angle}} shock ({{front_mr_vertical}} vertical), from the front-view instant centre. See the [geometry reference](./geometry-design-reference)."
-    - label: Rear motion ratio
-      value: TBD
-      status: measure
-      note: "Measure on the donor. Rear spring = {{kw_rear:raw}} / MR²: {{spring_rear_lo:raw:0}} / {{spring_rear_mid:raw:0}} / {{spring_rear_hi:0}} at MR {{rear_mr_lo}} / {{rear_mr_mid}} / {{rear_mr_hi}}."
-    - label: Wheel rate target, front
-      value: "{{kw_front}} ({{ride_freq_front}}), range {{kw_front_lo:raw}}–{{kw_front_hi:raw}}"
-      note: Spring rate = wheel rate ÷ MR² = ≈{{spring_front:0}} ({{spring_front:raw}}, ~{{spring_front_lbin:r10}}) at MR {{front_mr}}.
-    - label: Wheel rate target, rear
-      value: "{{kw_rear}} ({{ride_freq_rear}}), range {{kw_rear_lo:raw}}–{{kw_rear_hi:raw}}"
-      note: Rear ~0.1 Hz above front.
-    - label: Front wheel travel
-      value: "{{travel_bump:raw}} mm bump / {{travel_droop}} droop"
-      note: "{{shock_stroke}} stroke, {{shock_bump_fraction}} in bump (assumed). Stock Miata travel needs a ~{{stroke_for_stock_travel_lo:raw}}–{{stroke_for_stock_travel_hi}} stroke."
-    - label: Front roll centre
-      value: "{{rc_front}}"
-      note: Kinematic, static ride height (Miata {{rc_miata:raw}}).
-    - label: Rear roll centre
-      value: "{{rear_rc_lo:raw}}–{{rear_rc_hi}} assumed"
-      note: Narrowed Miata rear; model or measure.
-    - label: Spring roll stiffness
-      value: "{{roll_stiffness_front:raw}} F + {{roll_stiffness_rear:raw}} R = {{roll_stiffness_total}}"
-      note: $K_w T^2/2$.
-    - label: Springs-only roll at {{lateral_accel}}
-      value: "{{roll_springs_rc_hi:raw}} / {{roll_springs_rc_nom:raw}} / {{roll_springs_rc_lo}}"
-      note: "At rear RC {{rear_rc_hi:raw}} / {{rear_rc_nom:raw}} / {{rear_rc_lo}}. Anti-roll bars must add {{arb_add_min:raw}}–{{arb_add_max:raw:0}} kN·m/rad for {{roll_target_lo:raw}}–{{roll_target_hi}} ({{arb_add_rc_nom_nom:raw}} for {{roll_target_nom}} at rear RC {{rear_rc_nom:raw}}). See [suspension tuning](./suspension-tuning)."
+    - label: Geometry
+      value: "From [Hardpoint](/hardpoint/)"
+      status: engine
+      note: "Roll centre {{hp_rc_front}} F / {{hp_rc_rear}} R, spring motion ratio {{hp_front_mr}} F / {{hp_rear_mr}} R, caster {{hp_caster}}, KPI {{hp_kpi}}. See [suspension geometry](./geometry-design-reference)."
+    - label: Springs
+      value: 12 kgf/mm F, 7 kgf/mm R
+      status: working
+      note: 2.5" ID, 6" front / 7" rear. See [springs, bars, dampers & alignment](./suspension-tuning).
+    - label: Dampers
+      value: Bilstein NA/NB front and rear
+      status: working
+      note: 24-014885 front at 400 mm ride length, 24-014892 rear at 305 mm.
   drivetrain:
     - label: Engine
       value: SR20DET

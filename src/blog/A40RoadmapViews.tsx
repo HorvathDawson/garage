@@ -1,38 +1,40 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { NotFound } from '../components/NotFound';
-import { carPath, roadmapCar, roadmapPath } from './cars';
+import { roadmapCar, roadmapPath } from './cars';
 import { getTask, type TaskId } from './roadmapData';
 import { readyTasks } from './roadmapPlan';
 import { RoadmapMap, TaskDrawer } from './A40Roadmap';
-import { NextUpView } from './RoadmapNextUp';
+import { RoadmapPage } from './RoadmapPage';
+import { LogTop } from './components/LogTop';
 import { TreeView } from './RoadmapTree';
 import { useBreakpoint } from '../utils/useBreakpoint';
 import { usePageMeta } from '../utils/usePageMeta';
-import { ShopBar } from './components/ShopBar';
 import './styles/garage.css';
 import './styles/roadmap.css';
+import './styles/log.css';
+import './styles/roadmap-log.css';
 
 /* ============================================================
-   /garage/<car>/roadmap — view switcher
-   ?view=next (default) | tree | map, &task=<id>
-     next: task = drawer open on that task
-     tree: task = focused task (defaults to the top ready task)
-     map:  task = isolated on mount (the map's own deep link)
+   /garage/<car>/roadmap
+     default:    the plain page (RoadmapPage)
+     ?view=tree: one job with what it needs and what it opens, &task=<id>
+     ?view=map:  every job and edge, &task=<id> isolates a job
    ============================================================ */
 
-type View = 'next' | 'tree' | 'map';
+type View = 'list' | 'tree' | 'map';
 const VIEWS: { id: View; label: string }[] = [
-  { id: 'next', label: 'Next up' },
+  { id: 'list', label: 'List' },
   { id: 'tree', label: 'Tree' },
   { id: 'map', label: 'Map' },
 ];
 
 function parseView(v: string | null): View {
-  return v === 'tree' || v === 'map' ? v : 'next';
+  return v === 'map' ? 'map' : 'tree';
 }
 
 function hrefFor(view: View, task: TaskId | null): string {
+  if (view === 'list') return '?';
   const p = new URLSearchParams();
   p.set('view', view);
   if (task) p.set('task', task);
@@ -54,7 +56,7 @@ const ViewSwitcher: React.FC<{ view: View; task: TaskId | null }> = ({ view, tas
   </nav>
 );
 
-export const A40Roadmap: React.FC = () => {
+const DependencyViews: React.FC = () => {
   usePageMeta({ title: `Roadmap · ${roadmapCar.logTitle}`, description: roadmapCar.description, path: roadmapPath(roadmapCar.id) });
   const bp = useBreakpoint();
   const isMobile = bp === 'mobile' || bp === 'tablet';
@@ -64,7 +66,7 @@ export const A40Roadmap: React.FC = () => {
   const taskId = rawTask && getTask(rawTask) ? rawTask : null;
   // Tree drawer is separate from the focus so it can be opened on any node.
   const drawerParam = params.get('info');
-  const drawerId = view === 'next' ? taskId : drawerParam && getTask(drawerParam) ? drawerParam : null;
+  const drawerId = drawerParam && getTask(drawerParam) ? drawerParam : null;
 
   const topReady = useMemo(() => readyTasks()[0]?.id ?? null, []);
   const treeFocus = taskId ?? topReady;
@@ -82,7 +84,6 @@ export const A40Roadmap: React.FC = () => {
           if (next.info) p.set('info', next.info);
           else p.delete('info');
         }
-        if (!p.get('view')) p.set('view', 'next');
         return p;
       }, { replace });
     },
@@ -93,16 +94,14 @@ export const A40Roadmap: React.FC = () => {
   const opener = useRef<HTMLElement | null>(null);
   const openInfo = useCallback((id: TaskId) => {
     opener.current = document.activeElement as HTMLElement | null;
-    if (view === 'next') go({ task: id });
-    else go({ info: id });
-  }, [go, view]);
+    go({ info: id });
+  }, [go]);
   const closeInfo = useCallback(() => {
-    if (view === 'next') go({ task: null }, true);
-    else go({ info: null }, true);
+    go({ info: null }, true);
     const el = opener.current;
     opener.current = null;
     requestAnimationFrame(() => el?.isConnected && el.focus());
-  }, [go, view]);
+  }, [go]);
   const showTree = useCallback((id: TaskId) => go({ view: 'tree', task: id, info: null }), [go]);
 
   // Lock html scroll like the map does; re-apply after the map unmounts
@@ -130,21 +129,20 @@ export const A40Roadmap: React.FC = () => {
     <div
       className={[
         'garage',
+        'log',
+        'rv-log',
         'rm-page',
         'rv-root',
         isMobile ? 'rm-page--mobile' : '',
         drawerTask && !isMobile ? 'rm-page--drawer-open' : '',
       ].join(' ').trim()}
     >
-      <ShopBar car={roadmapCar} crumbs={[{ label: roadmapCar.logTitle, to: carPath(roadmapCar.id) }, { label: 'Roadmap' }]} />
+      <LogTop car={roadmapCar} here="roadmap" />
       <header className="rm-topbar">
         <h1 className="rm-topbar-title">Roadmap</h1>
         {switcher}
       </header>
 
-      {view === 'next' && (
-        <NextUpView onOpen={openInfo} onShowTree={showTree} activeId={drawerId} />
-      )}
       {view === 'tree' && treeFocus && (
         <TreeView
           focusId={treeFocus}
@@ -173,8 +171,25 @@ export const A40Roadmap: React.FC = () => {
   );
 };
 
+/** The plain roadmap page, in the same look as the posts. */
+const PlainRoadmap: React.FC = () => {
+  usePageMeta({ title: `Roadmap · ${roadmapCar.logTitle}`, description: roadmapCar.description, path: roadmapPath(roadmapCar.id) });
+  return (
+    <div className="log" style={{ '--car-accent': roadmapCar.accent } as React.CSSProperties}>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <LogTop car={roadmapCar} here="roadmap" />
+      <main id="main" tabIndex={-1}>
+        <RoadmapPage car={roadmapCar} />
+      </main>
+    </div>
+  );
+};
+
 /** /garage/:car/roadmap: the roadmap belongs to the car with `roadmap: true`. */
 export const CarRoadmap: React.FC = () => {
   const { car } = useParams<{ car: string }>();
-  return car === roadmapCar.id ? <A40Roadmap /> : <NotFound />;
+  const [params] = useSearchParams();
+  if (car !== roadmapCar.id) return <NotFound />;
+  const v = params.get('view');
+  return v === 'tree' || v === 'map' ? <DependencyViews /> : <PlainRoadmap />;
 };
