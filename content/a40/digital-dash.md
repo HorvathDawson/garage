@@ -5,10 +5,10 @@ status: in-progress
 epic: fabrication
 kind: tutorial
 tags: [electronics, dash, raspberry-pi, haltech, can-bus]
-summary: A Raspberry Pi 5 dash on a 1920×720 screen: power, boot, the Godot gauges and the splash.
+summary: A Raspberry Pi 5 dash on a 1920×720 screen: power, boot, the Slint gauges and the splash.
 ---
 
-The original A40 cluster is coming out. In its place, a Raspberry Pi 5 behind the original bezel runs a Godot dashboard that reads the Haltech Nexus S2 CAN broadcast. If EPAS is fitted, the same Pi also runs the [EPAS CAN gateway](./epas-can-gateway). Sensor wiring is covered in the [wiring overview](./wiring-overview).
+The original A40 cluster is coming out. In its place, a Raspberry Pi 5 behind the original bezel runs a Slint dashboard that reads the Haltech Nexus S2 CAN broadcast. If EPAS is fitted, the same Pi also runs the [EPAS CAN gateway](./epas-can-gateway). Sensor wiring is covered in the [wiring overview](./wiring-overview).
 
 <figure>
   <img src="/garage/assets/projects/a40-austin/blog/dash/dash-reference.jpeg" alt="A40 Austin Devon dash bezel with dimension reference" />
@@ -89,13 +89,13 @@ Phase 2: car:
 
 ## Flash the OS (Mac)
 
-1. Raspberry Pi Imager → Raspberry Pi OS Lite (64-bit, Bookworm).
+1. Raspberry Pi Imager → Raspberry Pi OS Lite (64-bit, Trixie). Trixie (Debian 13) replaced Bookworm in Oct 2025; Bookworm is now the legacy image.
 2. OS customisation: hostname `dash`, user `sr20`, Wi-Fi (set the country code, or the Wi-Fi stays disabled), SSH on.
 3. Flash a microSD, boot, and wait ~90 s.
 
 ## Provisioning script (Mac → Pi)
 
-This sets up the overlays, CAN with automatic bus-off restart, a persistent `vcan0` for mock data, and the 5 A supply flag. Bookworm uses NetworkManager and ships without `ifupdown`, so `/etc/network/interfaces.d` is ignored. The CAN interfaces are configured with systemd-networkd instead (NetworkManager leaves CAN alone).
+This sets up the overlays, CAN with automatic bus-off restart, a persistent `vcan0` for mock data, and the 5 A supply flag. Pi OS (Bookworm and Trixie) uses NetworkManager and ships without `ifupdown`, so `/etc/network/interfaces.d` is ignored. The CAN interfaces are configured with systemd-networkd instead (NetworkManager leaves CAN alone).
 
 ```bash
 #!/bin/bash
@@ -108,7 +108,7 @@ set -e
 sudo apt-get update
 sudo apt-get -y install can-utils
 
-# Overlays: DSI panel, NVMe, PiCAN FD Duo (SPI0 CE0 = can0 IRQ GPIO25, CE1 = can1 IRQ GPIO24, verify)
+# Overlays: DSI panel, NVMe, PiCAN FD Duo (SPI0 CE0 = can0 IRQ GPIO25, CE1 = can1 IRQ GPIO5, per the Copperhill FD Duo ISO user guide)
 CFG=/boot/firmware/config.txt
 sudo cp $CFG $CFG.bak
 for line in \
@@ -117,7 +117,7 @@ for line in \
   'dtparam=nvme' \
   'dtparam=spi=on' \
   'dtoverlay=mcp251xfd,spi0-0,interrupt=25' \
-  'dtoverlay=mcp251xfd,spi0-1,interrupt=24' \
+  'dtoverlay=mcp251xfd,spi0-1,interrupt=5' \
   'usb_max_current_enable=1'
 do
   sudo grep -qxF "$line" $CFG || echo "$line" | sudo tee -a $CFG
@@ -127,6 +127,8 @@ done
 sudo tee /etc/systemd/network/80-can0.network > /dev/null << 'NET'
 [Match]
 Name=can0
+[Link]
+RequiredForOnline=no
 [CAN]
 BitRate=1000000
 RestartSec=100ms
@@ -134,6 +136,8 @@ NET
 sudo tee /etc/systemd/network/80-can1.network > /dev/null << 'NET'
 [Match]
 Name=can1
+[Link]
+RequiredForOnline=no
 [CAN]
 BitRate=500000
 RestartSec=100ms
@@ -148,6 +152,8 @@ NET
 sudo tee /etc/systemd/network/80-vcan0.network > /dev/null << 'NET'
 [Match]
 Name=vcan0
+[Link]
+RequiredForOnline=no
 NET
 
 sudo systemctl enable systemd-networkd
@@ -196,19 +202,25 @@ cat /dev/zero    > /dev/fb0   # back to black
 
 `No space left on device` is the expected result: the stream filled the framebuffer.
 
-## UI framework: Godot
+## UI framework: Slint
 
-The target is an OEM-style cluster at 60 FPS, with eased needles, a key-on sweep, glow on warnings and shaded bezels. I compared two stacks:
+The target is an OEM-style cluster at 60 FPS, with eased needles, a key-on sweep, warning lights and shaded bezels. I compared three stacks:
 
-- Qt/QML: the industry standard, but custom shaders and animation are a steep learning curve for one person.
-- Godot: a 2D engine where Tweens, AnimationPlayer, glow and particles are each one node, GDScript is close to Python, and the cluster can run on the Mac with mocked data.
+- **Qt/QML:** the industry standard, but custom shaders and animation are a steep learning curve for one person.
+- **Godot:** a 2D game engine with easy tweens and glow, but it needs a Wayland compositor (sway or cage) on the Pi, has no SocketCAN API, and a routine Mesa update in Dec 2026 stopped it starting on Pi 5s.
+- **Slint:** a declarative UI toolkit built for embedded dashboards. Its `linuxkms` backend draws straight to the display through DRM/KMS, so there's **no compositor**, and the app is one Rust binary that reads `can0` itself.
 
-Godot it is. One gap: Godot has no SocketCAN API. The options:
+Slint it is. It's open source ([GitHub](https://github.com/slint-ui/slint)) and the dash code will be too, so it uses Slint under **GPLv3** (free; the dash source is published alongside). The free Individual licence ([pricing](https://slint.dev/pricing)) would be the option for closed code.
 
-- A GDExtension (C++) that reads `can0`.
-- A sidecar (for example python-can) that decodes the Haltech frames and sends values to Godot over UDP (`PacketPeerUDP`).
+What makes the graphics easy:
 
-The sidecar is simpler, and it can be tested against `vcan0` without Godot. Either way the dash only reads, and steering-related traffic stays in the separate [gateway service](./epas-can-gateway).
+- The gauge script's PNG dials and needles drop straight in as `Image` elements; the needle turns with `rotation-angle`, and a one-line `animate` gives the easing.
+- The VS Code extension shows a **live preview** of the `.slint` file as you edit.
+- The same code runs on the Mac in a normal window (fed from a replay or a slider), and on the Pi full-screen through KMS.
+
+The trade-off: there are no custom shaders, so glows and soft shading are drawn into the PNGs (or use Slint's built-in drop shadows).
+
+The dash only reads `can0`. Steering traffic stays in the separate [gateway service](./epas-can-gateway), a different process, so a dash crash never touches the assist.
 
 ## Gauge layout
 
@@ -236,7 +248,7 @@ Wideband (LSU 4.9) mounting:
 
 ## Generate gauge assets
 
-[scripts/a40-gauge-placeholders.py](https://github.com/HorvathDawson/garage/blob/main/scripts/a40-gauge-placeholders.py) draws the dial faces, the needles, a preview and `gauges_manifest.json` (pivots, sweeps, formulas, window anchors, panel placement), and prints the Godot numbers below.
+[scripts/a40-gauge-placeholders.py](https://github.com/HorvathDawson/garage/blob/main/scripts/a40-gauge-placeholders.py) draws the dial faces, the needles, a preview and `gauges_manifest.json` (pivots, sweeps, formulas, window anchors, panel placement), and prints the numbers used in the Slint code below.
 
 ```bash
 pip install pillow ezdxf
@@ -258,28 +270,67 @@ Art status: the gauge PNGs and `gauges_manifest.json` were regenerated with the 
   <figcaption>Fit-check: generated artwork on the scanned bezel mesh (previous art revision).</figcaption>
 </figure>
 
-## Build the UI in Godot
+## Build the UI in Slint
 
-Project settings: 1920×720, Window mode Windowed (Exclusive Fullscreen gives a black screen under the Pi's Wayland driver, and sway removes the borders instead), V-Sync on, Stretch `canvas_items` / `keep`.
+**Project** (Rust, on the Mac first):
 
-Per gauge scene: (Node2D root):
+```bash
+cargo new a40-dash && cd a40-dash
+cargo add slint socketcan
+cargo add --build slint-build
+mkdir ui && cp -r <repo>/public/assets/projects/a40-austin/blog/dash/gauges ui/
+```
 
-1. Add a `Background` Sprite2D with Centered off, at position (0, 0).
-2. Add a `Needle` Sprite2D as a child of the root, with Centered off. Set its Offset to minus the needle hinge and its Position to the dial pivot:
+```rust title="build.rs"
+fn main() { slint_build::compile("ui/dash.slint").unwrap(); }
+```
 
-| Gauge | Image | Dial pivot (Needle position) | Needle sprite | Offset |
+**One gauge component.** Each dial is its face image plus a needle image turned about the dial pivot. `s` is the gauge's scale on the 1920×720 screen; the hinge is the needle's pivot inside its own PNG (the script prints it as a negative offset).
+
+```slint title="ui/gauge.slint"
+export component Gauge {
+    in property <image> face;
+    in property <image> needle;
+    in property <float> s: 1.0;
+    in property <length> pivot-x;   // dial pivot in the face PNG
+    in property <length> pivot-y;
+    in property <length> hinge-x;   // needle hinge in the needle PNG
+    in property <length> hinge-y;
+    in property <angle> angle;      // 0 = up, clockwise positive
+    in property <bool> stale;       // no CAN data: grey the needle
+    width: face.width * 1px * s;
+    height: face.height * 1px * s;
+
+    Image { source: face; width: parent.width; height: parent.height; }
+    Image {
+        source: needle;
+        x: (pivot-x - hinge-x) * s;
+        y: (pivot-y - hinge-y) * s;
+        width: needle.width * 1px * s;
+        height: needle.height * 1px * s;
+        rotation-origin-x: hinge-x * s;
+        rotation-origin-y: hinge-y * s;
+        rotation-angle: angle;
+        opacity: stale ? 0.3 : 1.0;
+        animate rotation-angle { duration: 60ms; easing: ease-out; }
+    }
+}
+```
+
+**Numbers from the script:**
+
+| Gauge | Face | Pivot (in face) | Needle | Hinge (in needle) |
 |---|---|---|---|---|
-| Tach | center_tach.png 1200×1320 | (600, 660) | needle_long.png | (−40, −561) |
-| Oil, Boost (side = right) | pill_*.png 520×900 | (130.4, 450) | needle_short.png | (−16, −243) |
-| Coolant, Fuel (side = left) | pill_*.png 520×900 | (389.6, 450) | needle_short.png | (−16, −243) |
+| Tach | center_tach.png 1200×1320 | (600, 660) | needle_long.png | (40, 561) |
+| Oil, Boost (side = right) | pill_*.png 520×900 | (130.4, 450) | needle_short.png | (16, 243) |
+| Coolant, Fuel (side = left) | pill_*.png 520×900 | (389.6, 450) | needle_short.png | (16, 243) |
 
-3. Drive `Needle.rotation_degrees` (clockwise-positive, 0 = needle pointing up), where `t = (v − min) / (max − min)`:
-   - Tach: `-135 + 270 * (rpm / 9000)`
-   - Oil, Boost: `108 - 66 * t`
-   - Coolant, Fuel: `-108 + 66 * t`
-4. Save each gauge as its own `.tscn`.
+Angles, where `t = (v − min) / (max − min)`:
+- Tach: `-135 + 270 * (rpm / 9000)`
+- Oil, Boost: `108 - 66 * t`
+- Coolant, Fuel: `-108 + 66 * t`
 
-Main scene: instance the five gauge scenes and place them at the positions the script prints. These are the top-left corners on the 1920×720 screen:
+**Main window.** Top-left positions and scales on the 1920×720 screen:
 
 | Gauge | Position | Scale |
 |---|---|---|
@@ -289,49 +340,102 @@ Main scene: instance the five gauge scenes and place them at the positions the s
 | Boost | (1218.5, 18) | 0.760 |
 | Fuel | (1579.5, 18) | 0.760 |
 
-Export:
-1. Linux preset, arm64.
-2. Uncheck Export With Debug: (this removes the `(DEBUG)` title text and the overhead).
-3. Save as `dash_app.arm64`.
+```slint title="ui/dash.slint (tach shown; the four pills follow the same pattern)"
+import { Gauge } from "gauge.slint";
 
-## Sway + autostart
+export component Dash inherits Window {
+    width: 1920px; height: 720px;
+    background: black;
+    in property <float> rpm;
+    in property <bool> stale;
 
-1. Copy the app across and install sway:
+    Gauge {
+        x: 676.5px; y: 48px; s: 0.472;
+        face: @image-url("gauges/center_tach.png");
+        needle: @image-url("gauges/needle_long.png");
+        pivot-x: 600px; pivot-y: 660px; hinge-x: 40px; hinge-y: 561px;
+        angle: (-135 + 270 * rpm / 9000) * 1deg;
+        stale: root.stale;
+    }
+}
+```
+
+Check the image names against `gauges_manifest.json`. The key-on sweep is a `Timer` (or a state with `animate`) that drives `rpm` 0 → 9000 → 0 before live data takes over.
+
+**Reading CAN.** A thread reads `can0` with the `socketcan` crate into shared state, and a 60 Hz Slint `Timer` copies it into the window. If no frame has arrived for 500 ms, `stale` greys the needles.
+
+```rust title="src/main.rs (sketch: rpm only)"
+use socketcan::{CanSocket, EmbeddedFrame, Id, Socket};
+use std::{sync::{Arc, Mutex}, time::{Duration, Instant}};
+slint::include_modules!();
+
+#[derive(Default)]
+struct State { rpm: f32, last: Option<Instant> }
+
+fn main() {
+    let state = Arc::new(Mutex::new(State::default()));
+    let iface = std::env::var("DASH_CAN").unwrap_or("can0".into());   // vcan0 for replays
+    let st = state.clone();
+    std::thread::spawn(move || {
+        let sock = CanSocket::open(&iface).expect("open CAN");
+        loop {
+            let Ok(f) = sock.read_frame() else { continue };
+            if let Id::Standard(id) = f.id() {
+                let d = f.data();
+                let mut s = st.lock().unwrap();
+                match id.as_raw() {
+                    0x360 => s.rpm = u16::from_be_bytes([d[0], d[1]]) as f32, // 1 rpm/bit
+                    // 0x370 speed (0.1 km/h), MAP, temps... per the Haltech CAN protocol doc
+                    _ => {}
+                }
+                s.last = Some(Instant::now());
+            }
+        }
+    });
+
+    let dash = Dash::new().unwrap();
+    let weak = dash.as_weak();
+    let timer = slint::Timer::default();
+    timer.start(slint::TimerMode::Repeated, Duration::from_millis(16), move || {
+        let (Some(d), s) = (weak.upgrade(), state.lock().unwrap()) else { return };
+        d.set_rpm(s.rpm);
+        d.set_stale(s.last.map_or(true, |t| t.elapsed() > Duration::from_millis(500)));
+    });
+    dash.run().unwrap();
+}
+```
+
+On the Mac, `cargo run` opens a 1920×720 window. Replay a log into `vcan0` on the Pi with `canplayer` and run with `DASH_CAN=vcan0`.
+
+## Build on the Pi + autostart
+
+1. Install Rust and the KMS backend's libraries, then build on the Pi (a few minutes on a Pi 5). `Cargo.lock` pins every crate version:
 
 ```bash
-scp ~/Desktop/dash_app.arm64 sr20@dash.local:~
-ssh sr20@dash.local
-sudo apt-get install -y sway
-sudo usermod -aG video,render,input,tty sr20
+sudo apt-get install -y libgbm-dev libinput-dev libudev-dev libxkbcommon-dev libfontconfig-dev
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+scp -r a40-dash sr20@dash.local:~      # from the Mac
+cd ~/a40-dash
+cargo build --release --features slint/backend-linuxkms-libinput,slint/renderer-femtovg
+sudo usermod -aG video,render,input sr20
 ```
 
-2. Create `~/.config/sway/config`:
+`backend-linuxkms-libinput` runs without a seat manager, so the user only needs the `video`, `render` and `input` groups. `renderer-femtovg` draws with the GPU through OpenGL ES.
 
-```text title="~/.config/sway/config"
-output * transform 270          # portrait-native panel → landscape
-seat * hide_cursor 1
-default_border none
-default_floating_border none
-smart_borders on
-exec /home/sr20/dash_app.arm64 --display-driver wayland
-```
-
-3. Create `/etc/systemd/system/dash.service`:
+2. Create `/etc/systemd/system/dash.service`:
 
 ```ini title="/etc/systemd/system/dash.service"
 [Unit]
-Description=SR20 Digital Dash
-After=systemd-user-sessions.service systemd-logind.service
+Description=A40 Digital Dash
+After=systemd-udev-settle.service plymouth-start.service
 Conflicts=getty@tty1.service
 
 [Service]
 User=sr20
-PAMName=login
-TTYPath=/dev/tty1
-StandardInput=tty
-Environment="WLR_LIBINPUT_NO_DEVICES=1"
-ExecStartPre=-/usr/bin/plymouth quit
-ExecStart=/usr/bin/sway
+Environment=SLINT_BACKEND=linuxkms-femtovg
+Environment=SLINT_KMS_ROTATION=270
+ExecStartPre=+-/usr/bin/plymouth quit --retain-splash
+ExecStart=/home/sr20/a40-dash/target/release/a40-dash
 Restart=always
 RestartSec=1
 
@@ -339,9 +443,11 @@ RestartSec=1
 WantedBy=multi-user.target
 ```
 
-`plymouth quit` releases the framebuffer to sway. The `-` prefix ignores the exit code if Plymouth has already gone.
+- `SLINT_KMS_ROTATION=270` turns the portrait-native panel to landscape. If it comes out upside down, use `90`. Touch, if ever used, needs a `LIBINPUT_CALIBRATION_MATRIX` udev rule to match.
+- `plymouth quit --retain-splash` hands the display over and keeps the crest up until the dash draws, so there's no black flash. `+` runs it as root, and `-` ignores the exit code if Plymouth has already gone.
+- A crash or a panic restarts the service after 1 s. Over SSH, `sudo chvt 2` recovers the console if the app was killed with `SIGKILL`.
 
-4. `sudo systemctl daemon-reload && sudo systemctl enable --now dash.service`
+3. `sudo systemctl daemon-reload && sudo systemctl enable --now dash.service`
 
 ## Silent boot with the A40 splash
 
@@ -362,7 +468,7 @@ python3 scripts/a40-splash-generator.py      # --rotate 270 if it boots upside d
 2. Quiet the kernel: in `/boot/firmware/cmdline.txt` (it must stay one line), change `console=tty1` to `console=tty3`, then append:
 
 ```text
-quiet splash plymouth.ignore-serial-consoles loglevel=0 logo.nologo vt.global_cursor_default=0
+quiet splash plymouth.ignore-serial-consoles loglevel=3 logo.nologo vt.global_cursor_default=0
 ```
 
 3. Install Plymouth and the splash:
@@ -376,4 +482,32 @@ sudo plymouth-set-default-theme -R pix     # 1-2 min
 sudo reboot
 ```
 
-Expected boot: black → A40 crest → Plymouth quits → sway → Godot needle sweep. To change the splash later, repeat step 3 with the new portrait PNG.
+Expected boot: black → A40 crest → Plymouth quits → dash needle sweep. To change the splash later, repeat step 3 with the new portrait PNG.
+
+## Hardening for the car (Dec 2026 review)
+
+An independent review of this post found the items below. The bring-up steps above already include the quick fixes (can1 interrupt on GPIO5, Trixie, `RequiredForOnline=no`, `--retain-splash`, and the move from Godot + sway to Slint on KMS, below). These are the bigger ones, in priority order:
+
+1. **Read-only root.** A master-switch cut, a cranking brown-out or the DCDC-USB's 11.2 V cut-off all drop power with no shutdown. Turn on raspi-config → Performance → **Overlay File System** once the dash works, and keep logs on a separate rw partition or in RAM.
+2. **Freeze the software.** A routine Mesa 26.2 update on 4 Dec 2026 stopped Godot 4.7.2 starting on Pi 5s ([forum thread](https://forum.godotengine.org/t/godot-4-7-2-stopped-working-on-raspberry-pi-5-after-standard-pi-software-updates/148084)), and Slint's GPU renderer uses the same Mesa. Commit `Cargo.lock`, `apt-mark hold` the Mesa packages, never `apt upgrade` in the car, and test updates on the bench against a backup image.
+3. **Know the real key state.** If the key comes back on between the shutdown pulse and the halt, the Pi halts anyway and the dash stays dark until the next key cycle. Wire IGN to a GPIO through an opto, set `HandlePowerKey=ignore` in logind, and have a small service shut down only when IGN is off (and reboot instead if it came back on). This also covers the "ignore the power key for 30 s after boot" case.
+4. **Stale-data indicator.** If no Haltech frame arrives for 500 ms, grey the needles so a dead bus can't look like a dead engine.
+5. **Heat and light.** The panel is rated 0-60 °C and the DCDC-USB wants to stay under 65 °C; a sunny dash pod exceeds both. Vent the pod, log `vcgencmd measure_temp` and the throttle flags, and soak-test at 50 °C. Waveshare gives no brightness figure, so check daylight readability in the bezel, and dim at night from the headlight switch or a light sensor via `/sys/class/backlight/*`.
+6. **Supply margin.** ±2.5 % regulation means "5 V" can be 4.875 V before cable drop. The DCDC-USB output can be set over USB in 0.25 V steps: set **5.25 V** (the top of the display's 4.75-5.25 V range) and confirm ≥5.0 V at the Pi under load.
+7. **Logging.** `candump -l` (or the sidecar) to the rw partition with rotation, plus a battery on the Pi 5's RTC header (J5) so log timestamps are right.
+8. **Boot time.** NVMe-first `BOOT_ORDER=0xf416`, `disable_splash=1`, disable cloud-init and the wait-online services, Wi-Fi off in the car. Measure with `systemd-analyze critical-chain`.
+9. **Steering gateway stays on the Pi.** The FD Duo's second channel is all it needs. The Pi takes 10-20 s to boot, so the column sees no frames for that long after key-on: with no frames it gives fixed assist, which is fine at parking speed. Bench-test that it doesn't latch a fault. Keep the gateway out of the dash's way: its own service started early, a CPU core to itself and real-time priority (see the [gateway post](./epas-can-gateway)).
+
+## Software stack options (same hardware)
+
+| Stack | Boot to needles | Effort for one person | Notes |
+|---|---|---|---|
+| Pi OS Lite + sway + Godot (previous plan) | ~10-15 s | Lowest: tweens, glow, mock data on the Mac | Needs a compositor and a CAN sidecar; Mesa updates have broken it. |
+| Pi OS Lite + cage + Godot | ~same | Same | cage is a single-app kiosk compositor: simpler than sway. |
+| Pi OS Lite + Qt Quick on eglfs | ~5-8 s | Steeper (QML, shaders) | Draws straight to DRM/KMS with no compositor. What many production clusters use. LGPL. |
+| **Pi OS Lite + Slint (linuxkms)** (chosen) | ~5-8 s | Medium (Rust, declarative UI with live preview) | Direct KMS, one binary that reads CAN itself, built for embedded dashboards. Free under GPLv3 (the dash is open source). |
+| Buildroot / Yocto image + any of the above | ~3-5 s | High | Only worth it if boot time still matters after the steps above. |
+
+Boot times are rough estimates, not measured on this Pi.
+
+**Decision (Dec 2026):** Slint on linuxkms, with the EPAS gateway kept on the Pi as its own service, on Raspberry Pi OS Lite (64-bit, Trixie) made read-only. The dash code is open source under GPLv3.

@@ -27,7 +27,7 @@ This is the starting point for the engine harness: the ECU choice, the decisions
 ### Why the Nexus S2
 
 - ECU plus power outputs in one sealed box, so fewer external relays and fuses. Verify the S2's output count and per-channel current against the Haltech spec sheet before assigning loads.
-- Native CAN broadcast for the dash and the gateway. Godot can't read SocketCAN by itself, so the dash needs a GDExtension or a small sidecar process. That's a dash-side job, not a harness one ([digital dash](./digital-dash)).
+- Native CAN broadcast for the dash and the gateway. The Slint dash reads SocketCAN directly from Rust. That's a dash-side job, not a harness one ([digital dash](./digital-dash)).
 - DBW pedal and throttle body handled natively, with no external module.
 - The Elite 2500 was the alternative, but it needs a separate fuse/relay block and harness.
 
