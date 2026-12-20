@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { NotFound } from '../components/NotFound';
-import { carPath, roadmapCar, roadmapPath } from './cars';
+import { roadmapCar, roadmapPath } from './cars';
 import { getTask, type TaskId } from './roadmapData';
 import { readyTasks } from './roadmapPlan';
 import { RoadmapMap, TaskDrawer } from './A40Roadmap';
@@ -10,10 +10,10 @@ import { LogTop } from './components/LogTop';
 import { TreeView } from './RoadmapTree';
 import { useBreakpoint } from '../utils/useBreakpoint';
 import { usePageMeta } from '../utils/usePageMeta';
-import { ShopBar } from './components/ShopBar';
 import './styles/garage.css';
 import './styles/roadmap.css';
 import './styles/log.css';
+import './styles/roadmap-log.css';
 
 /* ============================================================
    /garage/<car>/roadmap
@@ -129,13 +129,15 @@ const DependencyViews: React.FC = () => {
     <div
       className={[
         'garage',
+        'log',
+        'rv-log',
         'rm-page',
         'rv-root',
         isMobile ? 'rm-page--mobile' : '',
         drawerTask && !isMobile ? 'rm-page--drawer-open' : '',
       ].join(' ').trim()}
     >
-      <ShopBar car={roadmapCar} crumbs={[{ label: roadmapCar.logTitle, to: carPath(roadmapCar.id) }, { label: 'Roadmap' }]} />
+      <LogTop car={roadmapCar} here="roadmap" />
       <header className="rm-topbar">
         <h1 className="rm-topbar-title">Roadmap</h1>
         {switcher}
