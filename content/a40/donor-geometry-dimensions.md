@@ -10,7 +10,7 @@ summary: What I measured on the donor Miata front end: the subframe and knuckle 
 
 What I measured on the donor Miata front end. What it means for the car is in [suspension geometry](./geometry-design-reference), and tyre and offset are in [narrowing and tyre fit](./narrowing-analysis).
 
-The car itself is modelled in Onshape now, and [Hardpoint](/hardpoint/) runs the ride-height points from that model. This page is the measured data the model was checked against. The two agree on the ball joints: 228.8 mm apart on the scan, 228.7 mm in the model. One thing doesn't agree yet: the model has the lower arm bushings 335 mm apart and the scan has 322.5 mm.
+The car itself is modelled in Onshape now, and [Hardpoint](/hardpoint/) runs the ride-height points from that model. This page is the measured data the model was checked against. The two agree on the ball joints: 228.8 mm apart on the scan, 228.7 mm in the model. Where the scan and the CAD differ (the lower arm pivots), the CAD is right: its arms and pivots were checked against the real parts.
 
 ## How it's measured
 
