@@ -5,121 +5,89 @@ status: in-progress
 epic: design
 kind: reference
 tags: [steering, safety, fabrication]
+numbers: [hp_trail, hp_caster, hp_kpi]
+summary: Collapsible column, narrowed Miata rack, maybe a Prius EPAS column, and where the rack should sit.
 ---
 
-The stock A40 steering is unassisted, and the column is a solid shaft pointed at your chest. The column changes; assist is still open.
+The stock A40 steering has no assist, and the column is a solid shaft pointed at your chest. The column is changing. Assist is still open.
 
-## Decisions
+## Where it stands
 
 | Item | Choice | Status |
 |---|---|---|
-| Assist | Open: manual (Miata NA manual/depowered rack) or Toyota Prius Gen 4 (2016–2022) EPAS | open |
-| Assist control | Only with EPAS: Pi CAN gateway (see [EPAS CAN gateway](./epas-can-gateway)) | only with EPAS |
-| Column | Collapsible (the Prius column if EPAS), adapted to the A40 dash | required |
-| Rack | Miata NA manual (or depowered) rack, **narrowed {{rack_narrowing}} total ({{rack_narrowing_in}}, {{front_narrowing}} per side)** | locked with the {{front_narrowing}}/side suspension narrowing |
-| Steering arms | Stock Miata knuckle arms | keep, pending linkage solve |
-| Steering stops | Adjustable hard stops | **mandatory** |
-
----
+| Assist | Manual Miata rack, or a Gen 4 Prius (2016–2022) EPAS column | open |
+| Assist control | Pi CAN gateway, only with EPAS ([EPAS CAN gateway](./epas-can-gateway)) | only with EPAS |
+| Column | Collapsible (the Prius one if EPAS), adapted to the A40 dash | required |
+| Rack | Miata NA manual or depowered, narrowed {{rack_narrowing}} total ({{rack_narrowing_in}}, {{front_narrowing}} per side) | locked with the suspension narrowing |
+| Steering arms | Stock Miata knuckle arms | keeping them |
+| Steering stops | Adjustable hard stops | required |
 
 ## Manual or EPAS
 
-Manual is a realistic option:
+Manual is a real option. The front axle carries about {{axle_load_front:r10}} ({{operating_mass}} × {{front_weight_ratio}}), roughly what an NA Miata does, and those were sold with manual racks. It'll be heavier than a stock Miata when parking because of the wider {{tyre_size}} tyres and {{hp_caster}} of caster, and the {{hp_trail}} of trail adds a bit of weight on centre. The best test is to drive a manual-rack NA on 205s. A 14 to 15 inch wheel is the main thing I can change.
 
-- **Load.** Front axle load is ≈ {{axle_load_front:r10}} ({{operating_mass}} × {{front_weight_ratio}}), about the same as an NA Miata, which was sold with a manual rack.
-- **Effort.** Heavier than a stock Miata at parking speed: wider {{tyre_size}} tyres and more caster (target {{caster_target_lo:raw}}–{{caster_target_hi}}). The {{hp_trail}} trail adds a little on-centre weight at speed. Judge it by feel: drive a manual-rack NA Miata on 205-width tyres.
-- **Main knob:** steering wheel diameter (14–15 in / 350–380 mm).
-- **What manual removes:** the column motor, the CAN gateway, its bench tests, and a safety-critical failure mode.
-- **Keep EPAS possible.** It can be added later if parking effort is too much. Keep space and mounting for the Prius column.
-
-Decide before buying the column (roadmap task `t-decide-steering-assist`).
-
----
+Going manual drops the column motor, the CAN gateway, its bench tests and a safety-critical failure. I'll leave room for the Prius column so EPAS can go in later if parking is too much. This gets decided before I buy a column.
 
 ## EPAS
 
-### Why the Prius column
+If I do want assist, the Prius column is the cheapest and simplest way. The motor and torque sensor are on the column, so it doesn't care what rack is underneath, and there's no pump, lines or fluid. Older Prius columns go for $35 to $50 at the wrecker; a Gen 4 will be more.
 
-If assist is chosen, this is the cheapest and simplest EPAS path. The motor and torque sensor sit on the column, so it does not care which rack is underneath, and there are no pumps, lines or fluid. Junkyard columns are cheap (forum prices for older Prius columns are $35–50; a Gen 4 column will cost more, verify).
+I'd pick a Gen 4 because openpilot supports every 2016–2022 Prius, so the powertrain CAN messages the column listens to are already decoded in [opendbc](https://github.com/commaai/opendbc) (`toyota_nodsu_pt_generated.dbc`). That gives tested IDs, scaling and checksums instead of guesses from forum posts. Which frames the column actually needs still has to be checked against a donor log on the bench.
 
-**Why Gen 4.** openpilot supports every 2016–2022 Prius, so the powertrain CAN messages the column sees are decoded in [opendbc](https://github.com/commaai/opendbc) (`toyota_nodsu_pt_generated.dbc` for all of them). That gives tested IDs, scaling and checksum to spoof for proper speed-sensitive assist, instead of guessing from forum posts. Which frames the column actually needs still has to be confirmed with a donor log and on the bench.
+How it would be wired:
 
-### How it is powered and controlled
+1. Fused 12 V and ground in heavy cable.
+2. The column's ignition wake line wired straight to switched ignition, not left to the gateway.
+3. The Pi sends the two frames the column expects, `0x1C4` engine rpm and `0xB4` vehicle speed, and the column gives speed-sensitive assist. IDs, checksums and the safety side are in the [gateway post](./epas-can-gateway).
+4. Any fault leaves manual steering, since the column keeps its shaft. I'll check the unpowered column turns freely.
+5. What the column does when the gateway stops talking (hold, drop to a fixed level, or latch a fault until a key cycle) I don't know until the bench test. The gateway's own plan for that is in its post.
 
-1. **Power:** fused 12 V and ground with heavy-gauge cable.
-2. **Wake:** the column's IG wake line is **hard-wired to switched ignition**. Do not rely on the gateway to wake it.
-3. **Assist curve:** the Pi gateway sends the two Toyota frames the column expects (`0x1C4` engine RPM, `0xB4` vehicle speed). With these the column gives speed-sensitive assist. Frame IDs, checksums and the safety reasoning are in the [EPAS CAN gateway](./epas-can-gateway) post.
-4. **Any fault fails to manual:** the column keeps its mechanical shaft, so losing power, CAN or the gateway leaves unassisted steering (bench-check that the unpowered column turns freely).
-5. **If the gateway stops:** unknown until bench-tested. The column may hold, drop to fixed or no assist, or latch a fault until a key cycle. The gateway's loss policy (hold the last speed, ramp to low assist, never to 0) is in the gateway post.
+I'm not counting on assist with the engine off. A Prius steers with the engine stopped, so it probably doesn't need rpm above zero, but it may look at `ENGINE_RUNNING` or something else. That's a bench check too.
 
-> [!verify]
-> **Engine-off assist is not promised.** A Prius steers with its engine stopped, so the column probably doesn't need rpm > 0, but it may use `ENGINE_RUNNING` or other frames. Check on the bench what it does with ignition on and the engine off.
-
-### Options I ruled out
+Things I looked at and didn't pick:
 
 | Option | Why not |
 |---|---|
-| Saturn Vue column | Common donor, usually run with an aftermarket controller for adjustable assist. Different connector from the Prius (forum reports the same terminal sizes; verify). |
-| Kia Soul column | Reported to work in default mode with no controller. Forum tips: heavy power/ground cables, replace the motor's rubber coupling. Fewer write-ups than the Prius. |
-| Electro-hydraulic pump (MR2 Spyder, Volvo S40/V50) | A separate system: an electric pump driving a conventional hydraulic rack. Still has lines and fluid; some pumps (especially Volvo) are low-flow. |
-| Aftermarket kit (EPAS Performance, via Silver Sport Transmissions) | Adjustable controller, universal mounting, but around $1,500+ (verify). Defeats the junkyard budget. |
+| Saturn Vue column | Common, usually run with an aftermarket controller. Different connector from the Prius. |
+| Kia Soul column | Said to work with no controller. Fewer write-ups than the Prius. |
+| Electric-hydraulic pump (MR2 Spyder, Volvo S40/V50) | Still lines and fluid, and some of the pumps are low-flow. |
+| EPAS Performance kit | Adjustable and universal, but $1,500 or more. |
 
----
+## Narrowing the rack
 
-## Rack narrowing
+The rack comes in by exactly the suspension narrowing, {{front_narrowing}} per side or {{rack_narrowing}} ({{rack_narrowing_in}}) total, so the inner tie-rod joints stay in line with the arm pivots. The old 175 mm figure came from the 1405 mm donor track. A stock NA housing is about 578 mm long (to check on the rack).
 
-The rack is narrowed by exactly the suspension narrowing ({{front_narrowing}} per side, **{{rack_narrowing}} / {{rack_narrowing_in}} total**) so the tie-rod inner joints stay on the same line as the control-arm pivots and bump steer is preserved. (The old 175 mm figure came from the 1405 mm donor-track baseline.) Stock NA housing length is ~578 mm (verify on the rack).
+From builder numbers on [LocostUSA](https://www.locostusa.com/forums/viewtopic.php?t=2773), under 6" (152 mm) is routine, 6 to 8" is moderate and 10 to 11" is about the limit, so {{rack_narrowing}} is moderate.
 
-{{rack_narrowing}} sits in the "moderate" zone of builder data from [LocostUSA](https://www.locostusa.com/forums/viewtopic.php?t=2773): routine < 6" (152 mm), moderate 6-8", practical limit ~10-11".
+![Rack narrowing needed against front track, from the {{front_track_miata}} donor. The build needs {{rack_narrowing}}. Matching the stock A40 tyre width would need 260 mm, past the limit.](/garage/assets/projects/a40-austin/blog/plots/rack_narrowing.png "Rack narrowing needed against front track, from the {{front_track_miata}} donor. The build needs {{rack_narrowing}}. Matching the stock A40 tyre width would need 260 mm, past the limit.")
 
-### Procedure
+How I'll do it, leaving the toothed part of the bar alone:
 
-The usual route keeps the toothed section of the bar untouched:
+1. Measure the stock rack: housing, bar, lock-to-lock travel, inner tie-rod thread.
+2. Mark the pinion centre and keep the toothed section and its travel intact.
+3. Take {{front_narrowing}} off each end to keep the pinion where it is, or all {{rack_narrowing}} off one end, which moves the pinion {{front_narrowing}} sideways (check the column route first).
+4. Shorten the plain end of the bar and re-cut the tie-rod thread.
+5. Shorten the housing the same amount at the same end, welded or sleeved in a V-block so it stays straight.
+6. Clamp a copper heat sink along the bar if welding anywhere near it. A bent bar binds.
+7. Check travel and smoothness lock to lock before fitting.
 
-1. Measure and record the stock rack: housing length, bar length, travel lock-to-lock, inner tie-rod thread.
-2. Mark the pinion centre and keep the toothed section and its full travel intact.
-3. Decide where the {{rack_narrowing}} comes from. {{front_narrowing}} off each end keeps the pinion where it was relative to the car centreline; {{rack_narrowing}} off one end moves the pinion {{front_narrowing}} sideways (check column routing first).
-4. Shorten the **non-toothed end(s)** of the bar and re-cut the tie-rod thread (drill and tap, or turn and thread) to match the inner tie-rod joint.
-5. Shorten the housing by the same amount at the same end(s). Weld or sleeve it in a V-block fixture so it stays straight.
-6. If any welding is near the bar, clamp a copper heat sink along it. A warped bar binds.
-7. Re-check travel lock-to-lock and smoothness through the full stroke before fitting.
+A new bar from billet is the fallback if the stock one won't shorten cleanly.
 
-Machining a new bar from billet is the fallback if the stock bar cannot be shortened cleanly; it is not the default.
+## Ackermann and rack position
 
-<figure>
-  <img src="/garage/assets/projects/a40-austin/blog/plots/rack_narrowing.png" alt="Rack narrowing required vs front track width with difficulty zones" />
-  <figcaption>Rack narrowing vs front track ({{front_track_miata}} donor baseline), with difficulty zones from LocostUSA builder data. The build (~{{front_track_nominal}} track, tyres {{tyre_outer_front}} outer-to-outer, +{{tyre_poke}}/side) needs {{rack_narrowing}} ({{rack_narrowing_in}}), in the moderate zone. Pulling the tyres in to 1400 mm would need 225 mm; matching the stock A40's {{a40_stock_outer}} would need 260 mm, past the practical limit.</figcaption>
-</figure>
+I'm keeping the stock Miata steering arms on the A40's narrower track and longer wheelbase. [Hardpoint](/hardpoint/) solves the real linkage from the Onshape points ([Ackermann](/hardpoint/#theory=ackermann-turn-radius)):
 
----
+![Ackermann across the steering range, from Hardpoint](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-ackermann.svg "Ackermann across the steering range, from Hardpoint")
 
-## Ackermann
-
-Stock Miata steering arms on the A40's narrower track and longer wheelbase. [Hardpoint](/hardpoint/) solves the real rack, tie-rod and arm linkage from the Onshape points ([Ackermann theory](/hardpoint/#theory=ackermann-turn-radius)):
-
-![Ackermann error across the rack](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-ackermann.svg "Ackermann error from lock to lock, from Hardpoint")
-
-I'm keeping the stock arms for now. The car is mostly street with some autocross, so the next step is optimising the rack position for Ackermann and bump steer together in Hardpoint, then building the rack mount to that.
-
-### Rack position
-
-- Moving the rack 10-15 mm fore-aft changes Ackermann noticeably. Use this before considering custom arms.
-- Keep the inner tie-rod angle within 10-12° of horizontal to avoid binding and wear.
-- Build at least ±15 mm of vertical rack adjustment for bump steer (see [suspension geometry](./geometry-design-reference)).
-
----
+With the rack where the model has it now, the car has a bit of anti-Ackermann. The car's mostly street with some autocross, so I'm using Hardpoint's optimiser to place the rack for Ackermann and bump steer together, then building the mount to that. A rack 10 to 15 mm further forward or back changes Ackermann a lot, which is why I'd try that before custom arms. Inner tie rods stay within about 10° of horizontal, and the mount gets ±15 mm of height adjustment for bump steer.
 
 ## Lock and turning circle
 
-Body clearance, not the rack, limits lock. Expect to lose **{{lock_loss_lo:raw}}-{{lock_loss_hi}} of lock** compared with the Miata (the tyre sits further out and further in than the stock A40 tyre; see [narrowing analysis](./narrowing-analysis)). The Miata turns a ~{{turning_circle_miata}} circle; the A40's will be bigger.
+The body limits lock, not the rack. I expect {{lock_loss_lo:raw}}–{{lock_loss_hi}} less lock than a Miata because the tyre sits further out and further in than the stock A40 one ([narrowing and tyre fit](./narrowing-analysis)). The Miata turns about a {{turning_circle_miata}} circle, so the A40 will need more three-point turns. The stops get set on the jig where the tyre clears the scanned body at full lock and full bump, and then I'll measure the real turning circle.
 
-That is a real drivability cost (three-point turns, parking). Steering stops are **mandatory**: set them on the jig where the tyre clears the scanned body at full lock and full bump, with margin. Then measure the actual turning circle.
+## Reading
 
----
-
-## References
-
-- [GRM - Junkyard Electric Power Steering Assist](https://grassrootsmotorsports.com/forum/grm/have-we-talked-about-the-junkyard-electric-power-steering-assist-stuff/257657/page1/) - Prius, Vue, Kia Soul and electro-hydraulic installs.
-- [ChevyHardcore - Add Electronic Power Steering To Your Classic](https://www.chevyhardcore.com/news/add-electronic-power-steering-to-your-classic/) - EPAS Performance kit and column-mount EPS on vintage cars.
-- [Vintage Mustang - Rack and Pinion Plus EPAS Options](https://www.vintage-mustang.com/threads/rack-and-pinion-plus-epas-options.1183512/) - aftermarket rack plus EPAS on classic platforms.
-- [LocostUSA - Rack shortening thread](https://www.locostusa.com/forums/viewtopic.php?t=2773) - shortening process, pitfalls and builder data on shortening ranges.
+- [GRM: junkyard electric power steering](https://grassrootsmotorsports.com/forum/grm/have-we-talked-about-the-junkyard-electric-power-steering-assist-stuff/257657/page1/), Prius, Vue, Soul and pump installs.
+- [ChevyHardcore: EPS on a classic](https://www.chevyhardcore.com/news/add-electronic-power-steering-to-your-classic/).
+- [Vintage Mustang: rack and EPAS options](https://www.vintage-mustang.com/threads/rack-and-pinion-plus-epas-options.1183512/).
+- [LocostUSA: rack shortening](https://www.locostusa.com/forums/viewtopic.php?t=2773).

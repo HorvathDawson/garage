@@ -34,6 +34,10 @@ export interface A40Constant {
   signed?: boolean;
   label?: string;
   note: string;
+  /** Hardpoint numbers: short name for side panels, panel group, and Hardpoint theory topic id. */
+  short?: string;
+  group?: string;
+  theory?: string;
 }
 
 // Suspension numbers ({{hp_...}}) come from the Hardpoint engine: scripts/hardpoint/snapshots.ts.

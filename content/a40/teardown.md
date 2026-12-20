@@ -5,18 +5,19 @@ status: complete
 epic: project
 kind: log
 tags: [teardown]
+summary: Engine out, body off the frame, and what the shell looks like.
 ---
 
-Pulled the motor and trans first. Disconnected everything, unbolted the mounts, and lifted it out with a cherry picker. The old motor and drivetrain will be sold, none of it is being reused.
+Pulled the motor and trans first: disconnected everything, unbolted the mounts and lifted it out with a cherry picker. None of the old drivetrain is going back in, so it's getting sold.
 
-After that, separated the body from the frame. Unbolted all the body mounts, disconnected the remaining wiring and brake lines, then lifted the body using two chain hoists attached to the ceiling joists. Worked it up slowly and kept it level. Once it was high enough the frame rolled out underneath on dollies.
+Then the body came off the frame. I unbolted the body mounts, cut the last of the wiring and brake lines, and lifted the body on two chain hoists off the ceiling joists, slowly and keeping it level. Once it was high enough the frame rolled out underneath on dollies.
 
-The frame is only being kept for measurements. All the body mount locations, bolt patterns, and key dimensions got recorded before anything else happened. The frame itself is done, it's not being modified or reused.
+I'm only keeping the old frame to measure. I recorded every body mount, bolt pattern and key dimension before doing anything else with it. It won't be reused.
 
-## Body condition
+## The body
 
-With the body up on the hoists I went over the whole thing. Visible condition is decent overall — one rocker panel has obvious rust that needs cutting out and patching, and there's surface rust in the usual A40 spots, but nothing has fallen through. Before any final scope is set, the shell is going to be media-blasted to expose what's actually under the paint and seam sealer (floors, sills, A-pillar bases, dogleg, boot floor, inner fender / wheelhouse seams). Separate-chassis cars of this era tend to hide rust in those areas, so I'm assuming there's more than what's visible until proven otherwise.
+With it hanging on the hoists I went over the whole shell. It's decent. One rocker has obvious rust that needs cutting out and patching, and there's surface rust in the usual A40 spots, but nothing has fallen through. It's getting media-blasted before I decide how much metal work there is, because cars like this hide rust under the paint and seam sealer in the floors, sills, A-pillar bases, doglegs, boot floor and wheelhouse seams. I'm assuming there's more than I can see.
 
-The rubber seals and gaskets are all shot. Decades old, melted and cracked. Finding replacements for A40-specific rubbers is going to be a challenge since most of this stuff isn't reproduced anymore. That'll be its own project.
+Every rubber seal and gasket is shot, melted and cracked. Most A40 rubber isn't made any more, so finding replacements will be its own project.
 
-Glass is all intact. Trim and chrome need cleaning but they're usable.
+All the glass is fine. The trim and chrome need cleaning but they're usable.

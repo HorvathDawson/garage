@@ -1,56 +1,41 @@
 ---
-title: "Ladder Frame Design"
+title: "Ladder frame design"
 date: 2026-02-20
 status: in-progress
 epic: design
 kind: log
 tags: [frame, cad, fabrication]
+summary: Rails, crossmembers and towers, laid out around the pickups.
 ---
 
-The frame is a ladder (two main rails plus crossmembers) designed from scratch in CAD around the suspension and drivetrain mounting points, instead of splicing modern subframes into the original A40 chassis. Why a custom frame at all is in [front suspension options](./suspension-options). Numbers come from [build constants](./build-constants).
+The frame is a ladder: two main rails and a set of crossmembers, drawn from scratch in CAD around the suspension and drivetrain mounting points. Why I didn't just splice subframes into the old A40 chassis is in [front suspension options](./suspension-options).
 
-## Inputs
+## What it has to fit
 
-| Input | Value | Source |
-|---|---|---|
-| Wheelbase | {{wheelbase}} (locked, stock A40) | [constants](./build-constants) |
-| Front track | ~{{front_track_nominal}}: hub face {{front_hub_face}} from CL ({{front_narrowing}}/side narrowing) | [narrowing](./narrowing-analysis) |
-| Rear track | {{rear_track}}: hub face {{rear_hub_face}} from CL | [rear suspension](./rear-suspension) |
-| Front inner pivots | Lower arm {{hp_lca_pivot}}, upper arm {{hp_uca_pivot}} from CL, from the Onshape ride-height points; fore/aft spacing and heights kept from the donor | [donor dimensions](./donor-geometry-dimensions) |
-| Rear inner pivots | Every Miata rear inboard pickup (toe links included) moved inboard by ~{{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}}/side (measure the donor) | [rear suspension](./rear-suspension) |
-| Diff | RX-8, on custom frame mounts, pinion parallel to the gearbox | [rear suspension](./rear-suspension) |
-| Engine + gearbox | SR20DET, CD009 or Z32; tunnel sized to the CD009; {{engine_angle}} tail-down | [motor selection](./motor-selection) |
-| Steering rack | Narrowed Miata rack, mount with at least ±15 mm vertical adjustment (bump steer) | [steering](./steering) |
-| Body mounts | Measured off the original A40 frame. Welded / rubber / hybrid still open, so the rails must accept either. | [teardown](./teardown) |
+| | |
+|---|---|
+| Wheelbase | {{wheelbase}}, stock A40 |
+| Front track | about {{front_track_nominal}}, hub face {{front_hub_face}} from the centreline |
+| Rear track | {{rear_track}}, hub face {{rear_hub_face}} from the centreline |
+| Front inner pivots | lower arm {{hp_lca_pivot}}, upper arm {{hp_uca_pivot}} from the centreline, from the Onshape ride-height points |
+| Rear inner pivots | every Miata rear pickup moved in about {{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}} a side (still to measure on the donor) |
+| Engine and gearbox | SR20DET, CD009 or Z32, sitting {{engine_angle}} tail-down |
+| Diff | RX-8, pinion parallel to the gearbox |
+| Rack | narrowed Miata, mounted with ±15 mm of height adjustment for bump steer |
+| Body mounts | measured off the old A40 frame |
 
 ## Layout
 
-The two rails run full length, parallel and at constant height through the centre section so the body sits flat. Crossmembers, front to back:
+The rails run full length, parallel and at the same height through the middle so the body sits flat. Going front to back, the crossmembers are: one behind the bumper for the radiator support and front body mounts; the front suspension crossmember carrying the arm brackets and the bottom of the shock towers; a boxed firewall member tied into the towers, which also takes the upper steering column mount; a bolt-in gearbox crossmember, so the box drops out from underneath without lifting the body; a mid-floor member for body support and stiffness; the rear suspension crossmember with the Miata rear pickups and the diff mounts; and one at the very back for the rear body mounts and bumper.
 
-1. **Front:** behind the bumper; radiator support and front body mounts.
-2. **Front suspension:** carries the LCA and UCA pickup brackets and the base of the shock towers.
-3. **Firewall:** structural box tying into the shock towers; carries the upper steering column mount.
-4. **Gearbox:** bolt-in and removable. The gearbox drops out from below without lifting the body or cutting the frame (the driveshaft has to come out first).
-5. **Mid floor:** body support and torsional stiffness.
-6. **Rear suspension:** carries the narrowed Miata rear pickups (or a narrowed Miata rear subframe, whichever CAD settles on) and the RX-8 diff mounts.
-7. **Rear:** behind the rear suspension; rear body mounts and bumper.
+The rear rails have to leave room for the diff, the half-shafts through full travel, and the rear coilover towers.
 
-The rear rails have to leave room for the diff and for the half-shafts through full bump and droop, and for the rear coilover towers.
+The front shock towers are part of the frame, not bolted-on plates. They tie into the upper arm mount and the firewall crossmember, so the upper arm and the shock load the same structure.
 
-Shock towers are part of the frame, not bolted plates. The front towers tie into both the UCA mount and the firewall crossmember, so the UCA load path and the shock load path share one structure instead of splitting through a bolted joint.
-
-## Loads
-
-The CG sits higher than the donor Miata's (~{{cg_height}} vs ~{{cg_height_miata}}), so weight transfer is higher too. Hardpoint works out the load transfer once the car is weighed ([lateral load transfer](/hardpoint/#theory=lateral-load-transfer)). That loads the UCA mount, the shock tower tops and the rear pickups hardest. Rail and crossmember sizes go in the cut list in [design finalization](./design-finalization).
+The CG sits higher than a Miata's (about {{cg_height}} against {{cg_height_miata}}), so there's more weight transfer, and the upper arm mounts, tower tops and rear pickups see the most of it. Hardpoint will put numbers on that once the car's been weighed. Tube sizes are in the cut list in [design finalization](./design-finalization).
 
 ## Still open
 
-| Item | What it affects |
-|---|---|
-| Body mounting (welded / rubber / hybrid) | Weld tabs vs bushing pockets at each body mount. |
-| Rear pickups: built into the frame vs narrowed Miata subframe | Rear crossmember layout. Needs the donor rear measured first. |
-| Front shock tower position | Proposed Bilstein coilover top hat on a plate tower; front spring motion ratio {{hp_front_mr}} ([suspension geometry](./geometry-design-reference)). Confirm once the shocks are bought. |
-| Rear shock towers | Rear motion ratio, to be measured on the donor. |
-| Gearbox (CD009 vs Z32) | Only the crossmember position and shifter hole; the tunnel fits either. |
+How the body mounts: welded, rubber or a mix, so the rails have to take either. Whether the rear pickups are built into the frame or go on a narrowed Miata subframe, which needs the donor rear measured first. The rear tower position, which waits on the rear shocks. The gearbox choice only moves the crossmember and the shifter hole, since the tunnel fits either box.
 
-Body-to-frame clearance is checked against the laser scan of the shell. The [design overview](./design-overview) has the cross-system clearance list.
+Body-to-frame clearance gets checked against the laser scan of the shell. The rest of the clearance list is in the [design overview](./design-overview).

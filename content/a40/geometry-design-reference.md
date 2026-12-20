@@ -1,90 +1,71 @@
 ---
-title: "Suspension Geometry"
+title: "Suspension geometry"
 date: 2026-02-16
+updated: 2026-12-20
 status: in-progress
 epic: narrowing
 kind: reference
 tags: [suspension, geometry, hardpoint]
+numbers: [hp_rc_front, hp_caster, hp_kpi, hp_scrub, hp_trail, hp_front_mr, hp_anti_dive, hp_rc_rear, hp_rear_mr]
+summary: Front and rear geometry from Hardpoint, and what I've decided from it.
 ---
 
-Both ends are narrowed NA Miata double wishbones: front pickups {{front_narrowing}}/side inboard, rear at a {{rear_track}} track. Every plot and number on this sheet comes from [Hardpoint](/hardpoint/), my suspension app, running the A40's hardpoints at ride height. Each heading links to Hardpoint's theory page for that quantity, so the maths lives in one place. Change a hardpoint, run `npm run snapshots`, and this sheet redraws.
+Both ends are Miata NA double wishbones. The A40 is much narrower than a Miata, so the front inner pickups come in {{front_narrowing}} a side and the rear goes to a {{rear_track}} track. I want the geometry to end up as close to stock Miata as I can get it.
 
-> [!note] Where the points come from
-> Front: measured from the Onshape model, lower arm about level at ride height. The ball-joint centres are the ball spheres in the STEP, 228.7 mm apart, which matches the donor scan to 0.1 mm. Coilovers are the proposed Bilstein NA/NB units. Rear: the Miata rear corner from the same model, with the proposed rear Bilsteins. Corner weights and CG are placeholders until the rolling chassis is weighed, so this sheet shows geometry only: no roll, load transfer or ride-frequency plots yet.
+These plots come from [Hardpoint](/hardpoint/), the suspension program I've been writing, run on the ride-height points from my Onshape model. When I move a point I run `npm run snapshots` and this page updates. The numbers on the side link to Hardpoint's explanation of each one.
 
-## Front at a glance
+![Front suspension seen from the front at ride height](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-view.svg "Front at ride height. Roll centre {{hp_rc_front}} up.")
 
-![Front suspension seen from the front at ride height, with instant-centre lines and the roll centre](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-view.svg "Front view at ride height. Hardpoint's front view of the same points.")
+## Ball joints
 
-| | Value | Theory |
-|---|---:|---|
-| Roll centre height | {{hp_rc_front}} | [roll centre](/hardpoint/#theory=roll-center-kinematic) |
-| Caster | {{hp_caster}} | [caster](/hardpoint/#theory=caster) |
-| Kingpin inclination | {{hp_kpi}} | [KPI](/hardpoint/#theory=kingpin-inclination) |
-| Scrub radius | {{hp_scrub}} | [scrub radius](/hardpoint/#theory=scrub-radius) |
-| Mechanical trail | {{hp_trail}} | [trail](/hardpoint/#theory=caster-trail) |
-| Spring motion ratio | {{hp_front_mr}} | [motion ratio](/hardpoint/#theory=motion-ratio) |
-| Anti-dive | {{hp_anti_dive}} | [anti-dive](/hardpoint/#theory=anti-dive) |
+I had the front ball joints wrong for a while. I'd estimated them at 194 mm apart and they're actually 229, which put the roll centre down around 40 mm and made the caster look low. I measured the ball centres in the CAD and they agree with my scan of the knuckle within 0.1 mm.
 
-## Front through the travel
+Caster is now {{hp_caster}} (Mazda spec 4.4°) and KPI {{hp_kpi}} (Mazda says 11.3°). The KPI is a bit higher because the knuckle sits with more negative camber than factory, and the two move together. Scrub radius is basically zero.
 
-Plotted over {{hp_travel_droop}} droop to {{hp_travel_bump}} bump.
+## Through the travel
 
-[Camber](/hardpoint/#theory=camber) goes from {{hp_camber_front_droop}} at full droop to {{hp_camber_front_bump}} at full bump.
+Plotted over {{hp_travel_droop}} of droop and {{hp_travel_bump}} of bump. Camber goes from {{hp_camber_front_droop}} at full droop to {{hp_camber_front_bump}} at full bump. That's more gain than stock, since the narrowed arms are closer to the same length. Fine for how I'll use the car.
 
-![Front camber through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-camber-bump.svg "Front camber through wheel travel")
+![Front camber through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-camber-bump.svg "Front camber through the travel.")
 
-![Front camber in body roll](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-camber-roll.svg "Front camber in body roll, both sides")
+![Front camber in body roll](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-camber-roll.svg "Front camber in roll, both sides.")
 
-[Bump steer](/hardpoint/#theory=toe-bump-steer):
+There's a bit of bump steer. The rack mount will have ±15 mm of height adjustment and I'll set it on the car. Before I weld that mount I want to move the rack around in Hardpoint and see what it does to Ackermann as well.
 
-![Front bump steer](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-bump-steer.svg "Front toe through wheel travel")
+![Front bump steer](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-bump-steer.svg "Front toe through the travel.")
 
-[Roll centre](/hardpoint/#theory=roll-center-kinematic):
+![Ackermann error across the rack](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-ackermann.svg "Ackermann error from lock to lock, stock Miata steering arms.")
 
-![Front roll centre height through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-rc-height.svg "Front roll centre height through wheel travel")
+The roll centre doesn't wander much:
 
-![Front roll centre migration](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-rc-migration.svg "Where the front roll centre can go: every heave and roll pose, with the heave, roll and steer paths")
+![Front roll centre height through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-rc-height.svg "Front roll centre height through the travel.")
 
-[Motion ratio](/hardpoint/#theory=motion-ratio): the coilover runs from the lower arm to a top hat on the tower, so the ratio barely changes.
+![Front roll centre migration](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-rc-migration.svg "Everywhere the front roll centre goes in heave and roll.")
 
-![Front spring motion ratio through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-motion-ratio.svg "Front spring motion ratio through wheel travel")
+Spring motion ratio is {{hp_front_mr}} and hardly moves, since the coilover goes straight from the lower arm to the tower. Anti-dive is about {{hp_anti_dive}}.
 
-[Anti-dive](/hardpoint/#theory=anti-dive):
+![Front spring motion ratio through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-motion-ratio.svg "Front spring motion ratio.")
 
-![Front anti-dive through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-anti-dive.svg "Front anti-dive through wheel travel")
-
-[Ackermann](/hardpoint/#theory=ackermann-turn-radius): the Miata steering arms on the shorter A40 track. More in [steering](./steering).
-
-![Ackermann error across the rack](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-ackermann.svg "Ackermann error from lock to lock")
+![Front anti-dive through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-anti-dive.svg "Front anti-dive.")
 
 ## Rear
 
-Roll centre {{hp_rc_rear}}, spring motion ratio {{hp_rear_mr}}. Camber goes from {{hp_camber_rear_droop}} at full droop to {{hp_camber_rear_bump}} at full bump. The rear is covered by Hardpoint's [independent rear](/hardpoint/#theory=independent-rear) page. Diff, half-shafts and brakes are in [rear suspension](./rear-suspension).
+Narrowed Miata rear. No ball joints back there, just bushings. I'd put the wheel centre in the middle of the rotor at first, which is 25 mm further out than the wheel actually sits. Fixed that. Roll centre {{hp_rc_rear}}, motion ratio {{hp_rear_mr}}, and camber goes from {{hp_camber_rear_droop}} at full droop to {{hp_camber_rear_bump}} at full bump. The diff and half-shafts are in [rear suspension](./rear-suspension).
 
-![Rear suspension at ride height](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-view.svg "Rear view at ride height")
+![Rear suspension at ride height](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-view.svg "Rear at ride height.")
 
-![Rear camber through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-camber-bump.svg "Rear camber through wheel travel")
+![Rear camber through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-camber-bump.svg "Rear camber through the travel.")
 
-![Rear bump steer](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-bump-steer.svg "Rear toe through wheel travel")
+![Rear bump steer](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-bump-steer.svg "Rear toe through the travel.")
 
-![Rear roll centre height through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-rc-height.svg "Rear roll centre height through wheel travel")
+![Rear roll centre migration](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-rc-migration.svg "Where the rear roll centre goes.")
 
-![Rear roll centre migration](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-rc-migration.svg "Where the rear roll centre can go")
+![Rear spring motion ratio through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-motion-ratio.svg "Rear spring motion ratio.")
 
-![Rear spring motion ratio through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-motion-ratio.svg "Rear spring motion ratio through wheel travel")
+## Decided so far
 
-## Build decisions
+Pickups go in to ±1 mm and the upper inner mounts to ±0.5 mm. Left matching right matters more than the absolute numbers. Camber is set with shims at the upper inner mounts and caster with slotted mounts, about ±2° each. Starting alignment is Flyin' Miata's street setting: −1.0° front, −1.5° rear, 1/16" toe-in. Bar mounts go in at both ends, with sizes once the car's been weighed. Steering stops are a must, because the body runs out of room before the rack does.
 
-- **Pickups:** ±1 mm, upper inner mounts ±0.5 mm. Left-right symmetry matters more than absolute position.
-- **Alignment:** camber by shims at the upper inner mounts (±2°), caster by slotted upper mounts (±2°), toe at the tie-rod ends, bump steer by a rack mount with ±15 mm of height adjustment.
-- **Anti-roll bars:** mounts on both axles. Bar sizes wait for the weighed CG; Hardpoint sizes them once real weights are in the file.
-- **Steering stops:** mandatory. Body clearance limits lock before the rack does.
-- **Clearance checks on the tacked frame:** tyre to body at full lock and full bump together, lower arm to rail, coilover to rail, rack to engine, steering shaft U-joints at full lock, exhaust, brake lines.
+## Still open
 
-## Still to do
-
-1. Weigh the rolling chassis and measure the CG, put them in Hardpoint, then add roll, load-transfer and bar-sizing plots here.
-2. Move the ground to the loaded tyre radius (decided; Hardpoint is adding it). The plots use the free radius until then.
-3. Settle the front track: the model's wheel centre is {{hp_front_half_track}} from the centreline, the locked hub face gives {{front_half_track}}. Rear: {{hp_rear_half_track}} vs {{rear_half_track}}.
-4. Optimise the rack position for Ackermann and bump steer together.
+The Onshape model puts the front wheel centre {{hp_front_half_track}} from the centreline, and my older hub-face number gives {{front_half_track}} ({{hp_rear_half_track}} vs {{rear_half_track}} at the rear). I'll measure the donor hubs before cutting brackets. After that, the rolling chassis goes on scales so I can put real weights in Hardpoint and look at roll and bar sizes.

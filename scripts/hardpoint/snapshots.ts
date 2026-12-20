@@ -133,7 +133,7 @@ const point = (k: string): number => {
   return csv[k];
 };
 const values: Record<string, [number, string, number, string]> = {
-  // name: [value, unit, decimals, label]
+  // name: [value, unit, decimals, label]  (side-panel name, group and theory link: PANEL below)
   hp_rc_front: [at0('dive', 4, toMm), 'mm', 0, 'Front roll centre height (geometric)'],
   hp_rc_rear: [at0('rearSquat', 4, toMm), 'mm', 0, 'Rear roll centre height (geometric)'],
   hp_caster: [fo.caster.static, '°', 1, 'Caster'],
@@ -154,6 +154,29 @@ const values: Record<string, [number, string, number, string]> = {
   hp_front_half_track: [point('fwc_x'), 'mm', 0, 'Front wheel centre from the centreline'],
   hp_rear_half_track: [point('rwc_x'), 'mm', 0, 'Rear wheel centre from the centreline'],
 };
+// how the post side panel shows a number: [short name, group, Hardpoint theory topic]
+const PANEL: Record<string, [string, string, string?]> = {
+  hp_rc_front: ['roll centre', 'Front', 'roll-center-kinematic'],
+  hp_caster: ['caster', 'Front', 'caster'],
+  hp_kpi: ['KPI', 'Front', 'kingpin-inclination'],
+  hp_scrub: ['scrub radius', 'Front', 'scrub-radius'],
+  hp_trail: ['trail', 'Front', 'caster-trail'],
+  hp_front_mr: ['motion ratio', 'Front', 'motion-ratio'],
+  hp_anti_dive: ['anti-dive', 'Front', 'anti-dive'],
+  hp_camber_front_droop: ['camber, full droop', 'Front', 'camber'],
+  hp_camber_front_bump: ['camber, full bump', 'Front', 'camber'],
+  hp_rc_rear: ['roll centre', 'Rear', 'roll-center-kinematic'],
+  hp_rear_mr: ['motion ratio', 'Rear', 'motion-ratio'],
+  hp_camber_rear_droop: ['camber, full droop', 'Rear', 'camber'],
+  hp_camber_rear_bump: ['camber, full bump', 'Rear', 'camber'],
+  hp_travel_bump: ['bump travel', 'Travel'],
+  hp_travel_droop: ['droop travel', 'Travel'],
+  hp_lca_pivot: ['lower arm pivots', 'Pickups'],
+  hp_uca_pivot: ['upper arm pivots', 'Pickups'],
+  hp_front_half_track: ['front wheel centre', 'Pickups'],
+  hp_rear_half_track: ['rear wheel centre', 'Pickups'],
+};
+for (const [k, [, , t]] of Object.entries(PANEL)) if (t && !getTopic(t)) throw new Error(`${k}: Hardpoint has no theory topic "${t}"`);
 const fmt = (v: number, d: number) => {
   if (typeof v !== "number") throw new Error(`not a number: ${JSON.stringify(v)}`);
   const s = v.toFixed(d);
@@ -163,7 +186,7 @@ const constants = Object.fromEntries(
   Object.entries(values).map(([k, [v, unit, d, label]]) => {
     const raw = fmt(v, d);
     const suffix = unit === '' ? '' : unit === '°' || unit === '%' ? unit : ` ${unit}`;
-    return [k, { value: Math.round(v * 10 ** d) / 10 ** d, unit, text: raw + suffix, raw, suffix, decimals: d, status: 'engine', kind: 'geometry', label, note: `Hardpoint ${commit}, Austin A40 file, ${day}.` }];
+    return [k, { value: Math.round(v * 10 ** d) / 10 ** d, unit, text: raw + suffix, raw, suffix, decimals: d, status: 'engine', kind: 'geometry', label, note: `Hardpoint ${commit}, Austin A40 file, ${day}.`, ...(PANEL[k] ? { short: PANEL[k][0], group: PANEL[k][1], ...(PANEL[k][2] ? { theory: PANEL[k][2] } : {}) } : {}) }];
   }),
 );
 

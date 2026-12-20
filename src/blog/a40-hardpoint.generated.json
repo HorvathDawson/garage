@@ -13,7 +13,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Front roll centre height (geometric)",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "roll centre",
+      "group": "Front",
+      "theory": "roll-center-kinematic"
     },
     "hp_rc_rear": {
       "value": 110,
@@ -25,7 +28,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Rear roll centre height (geometric)",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "roll centre",
+      "group": "Rear",
+      "theory": "roll-center-kinematic"
     },
     "hp_caster": {
       "value": 4.8,
@@ -37,7 +43,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Caster",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "caster",
+      "group": "Front",
+      "theory": "caster"
     },
     "hp_kpi": {
       "value": 12.4,
@@ -49,7 +58,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Kingpin inclination",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "KPI",
+      "group": "Front",
+      "theory": "kingpin-inclination"
     },
     "hp_scrub": {
       "value": -1,
@@ -61,7 +73,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Scrub radius",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "scrub radius",
+      "group": "Front",
+      "theory": "scrub-radius"
     },
     "hp_trail": {
       "value": 20,
@@ -73,7 +88,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Mechanical trail",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "trail",
+      "group": "Front",
+      "theory": "caster-trail"
     },
     "hp_front_mr": {
       "value": 0.65,
@@ -85,7 +103,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Front spring motion ratio",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "motion ratio",
+      "group": "Front",
+      "theory": "motion-ratio"
     },
     "hp_rear_mr": {
       "value": 0.72,
@@ -97,7 +118,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Rear spring motion ratio",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "motion ratio",
+      "group": "Rear",
+      "theory": "motion-ratio"
     },
     "hp_anti_dive": {
       "value": 30,
@@ -109,7 +133,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Front anti-dive",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "anti-dive",
+      "group": "Front",
+      "theory": "anti-dive"
     },
     "hp_camber_front_droop": {
       "value": 1.1,
@@ -121,7 +148,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Front camber at full droop",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "camber, full droop",
+      "group": "Front",
+      "theory": "camber"
     },
     "hp_camber_front_bump": {
       "value": -3.3,
@@ -133,7 +163,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Front camber at full bump",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "camber, full bump",
+      "group": "Front",
+      "theory": "camber"
     },
     "hp_camber_rear_droop": {
       "value": -0.6,
@@ -145,7 +178,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Rear camber at full droop",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "camber, full droop",
+      "group": "Rear",
+      "theory": "camber"
     },
     "hp_camber_rear_bump": {
       "value": -3.5,
@@ -157,7 +193,10 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Rear camber at full bump",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "camber, full bump",
+      "group": "Rear",
+      "theory": "camber"
     },
     "hp_travel_bump": {
       "value": 50,
@@ -169,7 +208,9 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Wheel travel plotted, bump",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "bump travel",
+      "group": "Travel"
     },
     "hp_travel_droop": {
       "value": 60,
@@ -181,7 +222,9 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Wheel travel plotted, droop",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "droop travel",
+      "group": "Travel"
     },
     "hp_lca_pivot": {
       "value": 242,
@@ -193,7 +236,9 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Front lower arm inner pivots from the centreline",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "lower arm pivots",
+      "group": "Pickups"
     },
     "hp_uca_pivot": {
       "value": 289,
@@ -205,7 +250,9 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Front upper arm inner pivots from the centreline",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "upper arm pivots",
+      "group": "Pickups"
     },
     "hp_front_half_track": {
       "value": 632,
@@ -217,7 +264,9 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Front wheel centre from the centreline",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "front wheel centre",
+      "group": "Pickups"
     },
     "hp_rear_half_track": {
       "value": 665,
@@ -229,7 +278,9 @@
       "status": "engine",
       "kind": "geometry",
       "label": "Rear wheel centre from the centreline",
-      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20."
+      "note": "Hardpoint a9a6b42, Austin A40 file, 2026-12-20.",
+      "short": "rear wheel centre",
+      "group": "Pickups"
     }
   },
   "snapshots": [

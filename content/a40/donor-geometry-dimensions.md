@@ -1,95 +1,82 @@
 ---
-title: "Narrowing: Donor Geometry Dimensions"
+title: "Donor dimensions"
 date: 2026-05-29
 status: in-progress
 epic: narrowing
 kind: reference
 tags: [suspension, geometry, dimensions, fabrication]
+summary: What I measured on the donor Miata front end: the subframe and knuckle scan, photos and factory drawings.
 ---
 
-Dimensional source of truth for the donor Miata NA front suspension: scanned pickup and ball-joint coordinates, and the stock-vs-narrowed positions I build the frame to. What the numbers mean for the car is in [suspension geometry](./geometry-design-reference); tyre, ET and fitment are in the [narrowing analysis](./narrowing-analysis).
+What I measured on the donor Miata front end. What it means for the car is in [suspension geometry](./geometry-design-reference), and tyre and offset are in [narrowing and tyre fit](./narrowing-analysis).
 
-> [!note] What this page is for
-> The measured donor data: the scan of the Miata subframe and knuckle, the photos and the factory drawings. The car itself is now modelled in Onshape, and the ride-height points that [Hardpoint](/hardpoint/) runs are taken from that model. The scan and the model agree: ball-joint centres 228.8 mm apart on the scan, 228.7 mm in the model. Kingpin angle, caster, scrub, trail and motion ratio are worked out by Hardpoint and listed in [suspension geometry](./geometry-design-reference).
+The car itself is modelled in Onshape now, and [Hardpoint](/hardpoint/) runs the ride-height points from that model. This page is the measured data the model was checked against. The two agree on the ball joints: 228.8 mm apart on the scan, 228.7 mm in the model. One thing doesn't agree yet: the model has the lower arm bushings 335 mm apart and the scan has 322.5 mm.
 
----
+## How it's measured
 
-## Conventions
+Side to side is from the car's centreline. The ball joints are measured inboard from the hub face, which on the donor is {{front_hub_face_miata}} from the centreline ({{half_track_miata}} half track plus {{et_miata}} offset). Fore and aft is from the hub centre, forward positive. Heights are from the hub centre for the ball joints and from the lower arm pivot line for the pivots.
 
-- **Lateral:** car-frame values are from the vehicle centreline (CL). Ball-joint lateral offsets are measured **inboard from the hub-face plane** (the wheel mounting face). On the donor that plane is {{front_hub_face_miata}} from CL ({{half_track_miata}} half-track + {{et_miata}} ET).
-- **Fore-aft:** forward positive. Ball-joint values are from the hub centre (spin axis).
-- **Height:** up positive. Ball-joint values are from the hub centre; pivot heights are from the LCA pivot line.
+I scanned the subframe with an Einstar 2 because the forum CAD gave about 11.5° of caster, which can't be right. The forum numbers are kept below only where the scan measured the same thing.
 
-## Measured
+## Baseline
 
-The donor front subframe was scanned (Einstar 2) because the forum CAD gave an implausible ~11.5° static caster. **Forum CAD** is the old online/photo-CAD estimate, kept only where the scan measured the same thing.
+| Item | Value | Where from |
+|---|---|---|
+| Miata front track | {{front_track_miata}} | published (1405 to 1425 depending on source; I still need to measure the donor) |
+| Miata wheel offset | {{et_miata}} | published, hub face {{front_hub_face_miata}} from centreline |
+| A40 hub face | {{front_hub_face}} from centreline | donor hub face moved in {{front_narrowing}}, locked |
+| A40 tyre | {{tyre_size}} on 15×6 ET{{wheel_et:raw}} | chosen |
 
-### Baseline
+## Knuckle
 
-| Item | Value | Source | Notes |
-|---|---|---|---|
-| Front track, Miata stock | **{{front_track_miata}}** | published | Published NA figures range 1405-1425. **Unverified: measure the donor hub-face-to-hub-face width.** |
-| Wheel offset, Miata stock | {{et_miata}} | published | Hub face {{front_hub_face_miata}} from CL |
-| Hub face, A40 | **{{front_hub_face}} from CL** | build | Donor hub face moved {{front_narrowing}} inboard. Locked. |
-| Tyre, A40 | **{{tyre_size}}** on 15×6 ET{{wheel_et:raw}} | build | |
+The casting sets the ball joints relative to the hub, so narrowing doesn't change them.
 
-### Knuckle
+| Point | Forum CAD | Scan |
+|---|---|---|
+| Lower ball joint (in from hub face, fore-aft, height) | 74.9 in, 8.8 aft, 93.6 down | 84.25 in, 3.75 aft, 86.0 down |
+| Upper ball joint | 124.7 in, 8.8 aft, 139.4 up | 132.0 in, 17.9 aft, 137.75 up |
+| Steering arm outer point | 66.0 in, 97.2 fwd, 75.7 down | from the Onshape model now |
 
-The casting fixes the ball-joint positions relative to the hub, so narrowing doesn't change them.
+The upper joint sits 14.15 mm behind the lower one.
 
-| Item | Forum CAD | Scanned | Notes |
-|---|---|---|---|
-| LBJ (in from hub face / fore-aft / z from hub centre) | 74.9 in, 8.8 aft, 93.6 down | **84.25 in, 3.75 aft, 86.0 down** | |
-| UBJ (in from hub face / fore-aft / z from hub centre) | 124.7 in, 8.8 aft, 139.4 up | **132.0 in, 17.9 aft, 137.75 up** | UBJ 14.15 mm aft of LBJ |
-| Steering arm outer point | 66.0 in, 97.2 fwd, 75.7 down | - | Now taken from the Onshape model. |
+## Lower arm (donor arm, reused)
 
-### Lower control arm (donor arm reused)
+| Item | Forum CAD | Scan |
+|---|---|---|
+| Inner pivots from centreline, stock | 328.0 mm | 329.5 mm, front and rear |
+| Pivot span, front to rear | 323.5 mm | 322.5 mm; ball joint 25 mm ahead of the front pivot |
+| Pivot height above the ball joint | 25 mm | 25 mm |
+| Anti-roll bar end link | | about 185 mm out from the pivot line, 35 mm ahead of the ball joint (check on the arm) |
+| Bushing length, front and rear | 73 and 60 mm | 71 and 60 mm |
 
-| Item | Forum CAD | Scanned | Notes |
-|---|---|---|---|
-| Inner pivots from CL, stock | 328.0 mm | **329.5 mm** | Front and rear share this lateral. |
-| Pivot fore-aft span | 323.5 mm | **322.5 mm** | c-to-c. BJ 25 mm forward of the front pivot. |
-| Pivot height vs LBJ | +25 mm | +25 mm | Pivot line 25 mm above LBJ |
-| ARB end link | - | 185 mm outboard of the pivot line, 35 mm fwd of BJ | Estimate. Verify on the arm. |
-| Bushing length, front / rear | 73 / 60 mm | 71 / 60 mm | |
+## Upper arm
 
-### Upper control arm
+| Item | Forum CAD | Scan |
+|---|---|---|
+| Pivot line in from the hub face | | 382 mm |
+| Shape | uneven (+113.5 / −143.5) | even, ±110 mm from the middle, 220 mm centre to centre |
+| Front pivot above the lower pivot line | 192 mm | 181.78 mm |
+| Rear pivot above the lower pivot line | 170 mm | 168.22 mm, so about 3.5° front-high from the side |
+| Bushing length | 56 mm | 57 mm |
 
-| Item | Forum CAD | Scanned | Notes |
-|---|---|---|---|
-| Pivot line in from the hub face | - | **382 mm** | |
-| Arm symmetry | asymmetric (+113.5 / −143.5) | **symmetric, ±110 mm from the pivot-line midpoint** | 220 mm c-to-c along the bushing axis |
-| Front pivot height above LCA pivot | 192 mm | **181.78 mm** | |
-| Rear pivot height above LCA pivot | 170 mm | **168.22 mm** | About 3.5° front-high in side view. |
-| Bushing length | 56 mm | **57 mm** | Both pivots |
+## Photos
 
-## Donor reference visuals
+![The donor lower arm. Both inner pivots 329.5 mm from the centreline, ball joint 25 mm ahead of the front pivot.](/garage/assets/projects/a40-austin/blog/reference/lower-control-arm.png "The donor lower arm. Both inner pivots 329.5 mm from the centreline, ball joint 25 mm ahead of the front pivot.")
 
-<figure style="margin:1rem 0">
-  <img src="/garage/assets/projects/a40-austin/blog/reference/lower-control-arm.png" alt="Miata NA lower control arm photo" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
-  <figcaption>Lower control arm (LCA) - donor photo. Both inner pivots are 329.5 mm from car CL on the donor. BJ is 25 mm forward of the front pivot; rear pivot is 322.5 mm rearward of the front pivot. Coilover lower mount and ARB end-link visible along the rear blade.</figcaption>
+![The upper arm. The ball joint sits halfway between the two pivots, 250 mm out from the pivot line.](/garage/assets/projects/a40-austin/blog/reference/upper-control-arm.png "The upper arm. The ball joint sits halfway between the two pivots, 250 mm out from the pivot line.")
+
+![The knuckle. It sets the kingpin angle and ball joint positions, so narrowing doesn't touch them.](/garage/assets/projects/a40-austin/blog/reference/miata-spindle.jpg "The knuckle. It sets the kingpin angle and ball joint positions, so narrowing doesn't touch them.")
+
+## Factory drawings
+
+These are the published Miata drawings the forum CAD came from. The scan disagreed with the upper arm pickups and the lower pivot width on the second one, so I treat it as a picture, not a dimension source.
+
+<figure class="wide">
+  <img src="/garage/assets/projects/a40-austin/blog/reference/arms-p0.png" alt="Miata NA front control arm drawing" />
+  <figcaption>Front control arm dimensions.</figcaption>
 </figure>
 
-<figure style="margin:1rem 0">
-  <img src="/garage/assets/projects/a40-austin/blog/reference/upper-control-arm.png" alt="Miata NA upper control arm photo" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
-  <figcaption>Upper control arm (UCA) - donor photo. Symmetric arm: BJ midway between the two inner pivots, +/-110 mm along the bushing axis (220 mm c-to-c). Lateral arm length 250 mm (UBJ to inner pivot line).</figcaption>
-</figure>
-
-<figure style="margin:1rem 0">
-  <img src="/garage/assets/projects/a40-austin/blog/reference/miata-spindle.jpg" alt="Miata NA front spindle and knuckle photo" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
-  <figcaption>Front spindle (knuckle) - donor photo. The casting fixes KPI and the ball-joint positions relative to the hub, so narrowing does not change them. Scrub and trail still change with tyre height and wheel ET; Hardpoint works them out (see [suspension geometry](./geometry-design-reference)).</figcaption>
-</figure>
-
-## Donor engineering drawings
-
-The two scans below are the published Miata reference drawings (factory documentation, photographed). They were the source of the forum-CAD estimates. Where the scan disagrees, the scan wins (Forum CAD vs Value columns in the tables above).
-
-<figure class="wide" style="margin:1rem 0">
-  <img src="/garage/assets/projects/a40-austin/blog/reference/arms-p0.png" alt="Miata front control arm key dimensions technical drawing" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
-  <figcaption>frontcontrolarms.pdf - Miata NA front control arm key dimensions. Published reference.</figcaption>
-</figure>
-
-<figure class="wide" style="margin:1rem 0">
-  <img src="/garage/assets/projects/a40-austin/blog/reference/pickups-p0.png" alt="Miata front suspension pickup points technical drawing" style="width:100%;border-radius:4px;display:block;margin-bottom:6px" />
-  <figcaption>frontcontrolpickups.pdf - Miata NA front suspension pickup point reference. Published reference, but the donor subframe scan disagreed materially with the UCA pickup positions and the LCA inner-pivot lateral shown here. Treat this drawing as illustrative; the scanned values above override it.</figcaption>
+<figure class="wide">
+  <img src="/garage/assets/projects/a40-austin/blog/reference/pickups-p0.png" alt="Miata NA front pickup point drawing" />
+  <figcaption>Front pickup points. The scan overrides this.</figcaption>
 </figure>

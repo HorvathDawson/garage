@@ -1,56 +1,35 @@
 ---
-title: "Design Overview"
+title: "Design overview"
 date: 2026-04-12
 status: in-progress
 epic: design
 kind: reference
 tags: [design, cad, clearance, planning, integration]
+summary: Everything that could hit everything else, before any metal gets cut.
 ---
 
-The integration view: one line per system, then the clearance problems I have to solve in CAD before any metal is cut. Numbers come from [build constants](./build-constants); detail lives in the linked posts.
+This is where everything has to fit together. Each system has its own post; this one is the list of things that could hit each other, which I need to sort out in CAD before cutting any metal.
 
-## Systems
+The engine and gearbox are the big one. It's a long package for a {{wheelbase}} wheelbase, so the firewall, tunnel and floor are drawn around the bellhousing, and the shifter has to be remote because in CAD the CD009's own lever ends up behind my hip.
 
-| System | Plan | Detail |
-|---|---|---|
-| Frame | Custom ladder: two main rails plus crossmembers, built around the suspension and drivetrain pickups. Body mount positions measured off the original A40 frame. | [frame design](./frame-design) · [finalization](./design-finalization) · [jig](./frame-jig) |
-| Front suspension | Narrowed Miata NA double wishbone, inboard pickups moved {{front_narrowing}} per side (lower arm pivots {{hp_lca_pivot}}, upper {{hp_uca_pivot}} from the centreline). | [narrowing](./narrowing-analysis) · [geometry](./geometry-design-reference) · [tuning](./suspension-tuning) |
-| Rear suspension | Narrowed Miata NA IRS, every inboard pickup moved ~{{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}} per side (measure the donor) for the locked {{rear_track}} track. RX-8 diff on custom chassis mounts, custom half-shafts. | [rear suspension](./rear-suspension) |
-| Engine + gearbox | SR20DET on a CD009 or Z32 (OEM 5-speed rejected). Tunnel sized to the CD009. Engine/gearbox {{engine_angle}} down at the rear (tail-down), RX-8 pinion parallel. | [motor selection](./motor-selection) |
-| Driveshaft | One-piece, {{shaft_drop}} drop over {{shaft_length}}: shaft {{shaft_angle}}, both U-joints {{ujoint_front}}. The diff is sprung, so the angles don't change with travel. | [rear suspension](./rear-suspension#driveshaft-and-u-joint-angles) |
-| Steering | Narrowed Miata NA rack ({{rack_narrowing}} total), manual steering or a Prius Gen 4 (2016–2022) EPAS column on a Pi CAN gateway (open). | [steering](./steering) |
-| Body | Original A40 shell, laser-scanned (done). Mount style (welded / rubber / hybrid) still open. | this post |
-| Electronics | Haltech Nexus S2; Godot digital dash on a Pi behind the original bezel. | [wiring](./wiring-overview) · [dash](./digital-dash) |
+The sump hangs down near the rack and tie rods, so I'll overlay the engine and rack at their real heights and modify or baffle the sump if they meet. The pedal box is tight too. The firewall is close to the front axle and the brakes are manual, so I'm looking at an engine-bay box, an underfloor one, or one recessed into the bulkhead. The throttle will be drive-by-wire, so it only needs a wire through.
 
-| Ancillary | Plan |
-|---|---|
-| Radiator | Custom aluminium, stock location, electric fan (small grille). |
-| Intercooler | FMIC, ahead of or below the radiator depending on grille fit. |
-| Shock mounts | Front towers part of the frame. Rear coilovers from the Miata rear corners to frame-side towers. |
-| Fuel tank | Stock location under the boot floor if it clears the half-shafts, diff and exhaust; custom cell otherwise. |
-| Shifter | Remote. In CAD the native CD009 lever lands behind my hip. Linkage style (solid rod vs short-throw kit) TBD. |
+## Exhaust and intake
 
-## Clearance checks
+The downpipe is 3", which needs about 90 to 100 mm with hangers and shielding. With the forward top-mount manifold the turbo sits high and ahead of the head, and the downpipe drops on the driver's side between cylinders 3 and 4, runs under the pedal box and along the driver's rail to a single exit at the back. That path clears every crossmember, so none need notches. I still need to check it against the half-shafts and diff now the rear is independent.
 
-| Issue | Constraint | Approach |
-|---|---|---|
-| Engine + gearbox length | Long package for a {{wheelbase}} wheelbase. The biggest packaging constraint. | Firewall, tunnel and floor drawn around the bellhousing. Remote shifter. |
-| Oil pan vs steering rack | Sump hangs below the block near the rack and tie rods. | Overlay engine + rack in CAD at mounting height; baffled or modified sump if needed. |
-| Pedal box | Firewall close to the front axle. Manual brakes (locked). | Three candidates: engine-bay side, underfloor, or bulkhead-recessed. The SR20DET is cable throttle stock; I'm planning a DBW conversion, so only a wiring path is needed. |
-| Shock selection | No single kit covers both ends; the front tower geometry locks early. | Options: a Miata coilover kit at both ends (possible now the rear is Miata too), monotubes in custom sleeves, or full custom (QA1, Viking). Decide before the frame is final. |
-| Exhaust | 3" downpipe, ~90–100 mm envelope with hangers and shielding. | Routed: driver side between cylinders 3 and 4, under the pedal box, along the driver-side rail. Clears the crossmembers, no notches (see below). Re-check against the half-shafts and diff. |
-| Charge piping | Turbo (driver side) → across the front → IC → back to the intake (passenger side). | Silicone couplers, clamp clearance budgeted in CAD. |
-| Radiator airflow | Small grille, FMIC ahead of the radiator. | Largest core the opening allows, shrouded electric fan. |
-| Driveshaft | Runs in the tunnel; angles fixed because the diff is sprung. | Tunnel sized for the shaft plus engine movement and vibration margin. Safety loop at a crossmember. |
-| Half-shafts + diff | New with the IRS: the diff and inner half-shafts sit between the rear rails. | Check half-shaft sweep through full bump/droop against rails, crossmembers, exhaust, fuel tank and brake/parking-brake lines. |
-| Steering lock | Expect less lock than the Miata. Tyre-to-body clearance sets it, not the rack: the wider tyres sit further out and further in than the stock A40 tyres in the same wells ([steering](./steering#lock-and-turning-circle)). | Steering stops are mandatory. Check tie rods against rail, LCA and brackets at full lock. |
-| Tyre fitment | Front tyres sit ~{{tyre_poke}}/side further out than stock, and the inner edge further inboard. Main fitment risk. | Check full lock + full bump against the scanned body and the shock bodies. |
-| Body-to-frame | Mount style still open. Panels must clear tyres, arms and shocks at full travel and roll. | Check against the body scan. |
-| Brake lines | Four discs, braided flex at each corner, hard lines on the rails. | Rear flex runs frame → upright; it must take full droop without tension and full bump without kinking. |
-| Wiring | Nexus S2 standalone; engine harness through a bulkhead connector, body harness along the rails. | Away from exhaust and moving parts; dedicated frame ground bus. |
+![SR20DET with the forward top-mount turbo and the downpipe dropping down the driver's side](/garage/assets/projects/a40-austin/blog/reference/sr20-downpipe-routing.png "Downpipe route between cylinders 3 and 4.")
 
-### Downpipe routing
+Charge piping goes from the turbo on the driver's side, across the front to the intercooler, and back to the intake on the passenger side, on silicone couplers with room left for the clamps. The radiator is a custom aluminium one in the stock spot with a shrouded electric fan, as big as the small grille opening allows.
 
-![SR20DET assembly with forward top-mount turbo and downpipe routing down the driver side between cylinders 3 and 4](/garage/assets/projects/a40-austin/blog/reference/sr20-downpipe-routing.png)
+## Wheels and suspension
 
-Forward top-mount manifold, turbo high and ahead of the head. The downpipe drops on the driver side between cylinders 3 and 4, runs under the pedal box and along the driver-side frame rail to a single rear exit. The path clears every crossmember, so none need relief notches.
+The front tyres sit about {{tyre_poke}} a side further out than the stock tyres, and the inner edge sits further in. That's the biggest fitment risk, so I'll check full lock and full bump together against the body scan and the shock bodies. The body runs out of room before the rack does, so the steering stops are mandatory, and I'll check the tie rods against the rail, arm and brackets at full lock ([steering](./steering)).
+
+At the back, the diff and inner half-shafts now sit between the rails, so the half-shafts need checking through full travel against the rails, crossmembers, exhaust, tank and brake lines. The driveshaft angle is fixed because the diff is sprung: {{shaft_drop}} of drop over {{shaft_length}} gives {{shaft_angle}}, about {{ujoint_front}} per joint. The tunnel leaves room for engine movement, and there's a safety loop at a crossmember.
+
+The shocks have to be picked before the frame is final because the front towers lock in early. With Miata at both ends, a Miata coilover kit front and rear is an option now, alongside monotubes in custom sleeves or something fully custom.
+
+## Everything else
+
+The tank stays under the boot floor if it clears the half-shafts, diff and exhaust, otherwise it's a fuel cell. Brake lines are hard lines along the rails with braided flex at each corner, and the rear flex lines have to take full droop and full bump. The engine harness goes through a bulkhead connector and the body harness runs along the rails, away from the exhaust, with a ground bus on the frame. The ECU is a Haltech Nexus S2 and the dash is a Pi behind the original bezel ([wiring](./wiring-overview), [dash](./digital-dash)).
