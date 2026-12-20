@@ -121,11 +121,6 @@ constants:
     unit: mm
     status: locked
     note: NA Miata wheel offset (published). Hub face sits ET outboard of the wheel centreline.
-  front_narrowing:
-    value: 95
-    unit: mm
-    status: locked
-    note: Planned inboard move of every front pickup per side. The hub face now comes from the model (front_hub_face).
   hub_z_miata:
     value: 265
     unit: mm

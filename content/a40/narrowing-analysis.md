@@ -15,13 +15,13 @@ How far the Miata front comes in, what wheel and tyre go on it, and where that p
 
 | Item | Value | Status |
 |---|---|---|
-| Front pickups moved in | {{front_narrowing:raw}} mm per side | locked |
+| Front narrowing | {{front_narrowing:raw}} mm per side | from the model |
 | Hub face from centreline | {{front_hub_face_miata:raw}} on the donor, {{front_hub_face}} in the model | the model is what I build to |
 | Wheel and tyre | 15×6 ET{{wheel_et:raw}}, 4×100, {{tyre_size}} (OD {{tyre_od}}) | chosen |
 | Front track | 2 × ({{front_hub_face:raw}} − {{wheel_et:raw}}) = {{front_track}} (about {{front_track_nominal}}) | follows from hub face and ET |
 | Rack narrowing | {{rack_narrowing}} total | see [steering](./steering) |
 
-The model sets the pickups and the hub face; track is whatever the wheel offset makes it. The hub face comes in {{front_hub_face_shift}} from the donor's, which is less than the {{front_narrowing}} the pickups move. I still need to work out why before cutting brackets.
+The CAD model sets the pickups and the hub face, and the narrowing is whatever it does: the whole corner comes in {{front_narrowing}} from the donor. Track is whatever the wheel offset then makes it. An older plan said 95 mm; the model never did that.
 
 The donor baseline ({{front_track_miata}} track at ET{{et_miata:raw}}, so hub face at {{front_hub_face_miata}}) comes from the scan. Published NA numbers run 1405 to 1425 mm, so I need to measure the donor hub face to hub face before cutting anything.
 

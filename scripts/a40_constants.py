@@ -147,13 +147,16 @@ def derive(i):
              "Build reference plane: model wheel centre + ET.", decimals=0)
     put("front_hub_face_shift", hf_m - hf, "mm", "engine",
         "How far the hub face moved in from the donor's, in the model.", decimals=0)
+    # Narrowing is whatever the model does: the hub face (and with it the knuckle and upper arm) moves in by this.
+    nar = put("front_narrowing", hf_m - hf, "mm", "engine",
+              "Front narrowing per side from the model: donor hub face − model hub face.", decimals=0)
     t = put("front_track", 2 * ht, "mm", "locked", "2 × (hub face − ET).", decimals=0)
     tn = put("front_track_nominal", 10 * math.floor(t / 10 + 0.5), "mm", "locked",
              "Front track rounded to 10 mm; used for vehicle-level ratios.")
     put("front_track_change", i["front_track_miata"] - t, "mm", "locked")
     put("half_track_miata", i["front_track_miata"] / 2, "mm", "measure", decimals=0)
-    put("rack_narrowing", 2 * i["front_narrowing"], "mm", "locked", "Same as the track change: 2 × narrowing.")
-    put("rack_narrowing_in", 2 * i["front_narrowing"] / 25.4, "in", "locked", decimals=1)
+    put("rack_narrowing", 2 * nar, "mm", "engine", "2 × narrowing (first estimate; confirm against the model's inner tie-rod points).", decimals=0)
+    put("rack_narrowing_in", 2 * nar / 25.4, "in", "engine", decimals=1)
 
     # Tyres
     od = put("tyre_od", i["wheel_diameter"] * 25.4 + 2 * i["tyre_width"] * i["tyre_aspect"] / 100, "mm", "locked",
@@ -419,7 +422,7 @@ def write_generated():
 A40_000_INPUTS = dict(
     operating_mass=950, driver_mass=75, front_weight_fraction=55, unsprung_front=30, unsprung_rear=33,
     cg_height=575, cg_height_tol=50, cg_height_miata=460, front_track_miata=1420, et_miata=40,
-    front_narrowing=95, wheel_et=38, wheel_diameter=15, tyre_width=205, tyre_aspect=65,
+    wheel_et=38, wheel_diameter=15, tyre_width=205, tyre_aspect=65,
     wheel_diameter_miata=14, tyre_width_miata=185, tyre_aspect_miata=60, hub_z_miata=265,
     a40_stock_track=1232, a40_stock_tyre_width=133, rear_track_miata=1420,
     rear_et_miata_lo=40, rear_et_miata_hi=45, ride_freq_front=1.4, ride_freq_rear=1.5,

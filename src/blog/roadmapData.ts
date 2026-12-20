@@ -41,7 +41,7 @@
      half-shaft     Drive axle from diff output flange to rear hub
      coilover       Combined coil spring + damper unit
      narrowing      Moving every inboard pickup inboard by the same
-                    amount to reduce track (front 95 mm/side,
+                    amount to reduce track (front ~80 mm/side, from the CAD,
                     rear ~42–47 mm/side)
      tubbing        Enlarging wheel-wells for wider tyres
      T3 / T4        Garrett turbo flange sizes

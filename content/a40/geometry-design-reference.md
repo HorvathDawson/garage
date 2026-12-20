@@ -70,4 +70,4 @@ Pickups go in to ±1 mm and the upper inner mounts to ±0.5 mm. Left matching ri
 
 ## Still open
 
-The model is final, so the wheel centres ({{hp_front_half_track}} front, {{hp_rear_half_track}} rear) now set the track everywhere on this site. In the model the front hub face comes in {{front_hub_face_shift}} from the donor's while the pickups move {{front_narrowing}}, and I want to understand that before cutting brackets. After that, the rolling chassis goes on scales so I can put real weights in Hardpoint and look at roll and bar sizes.
+The model is final, so the wheel centres ({{hp_front_half_track}} front, {{hp_rear_half_track}} rear) now set the track everywhere on this site. One thing to check in Onshape before cutting brackets: the lower arm's inner pivots sit about 8 mm further in than on the donor scan, so the arm reads a little longer side to side than the real one. After that, the rolling chassis goes on scales so I can put real weights in Hardpoint and look at roll and bar sizes.
