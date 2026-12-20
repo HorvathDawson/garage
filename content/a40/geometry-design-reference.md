@@ -12,7 +12,7 @@ summary: Front and rear geometry from Hardpoint, and what I've decided from it.
 
 Both ends are Miata NA double wishbones. The A40 is much narrower than a Miata, so the front inner pickups come in {{front_narrowing}} a side and the rear goes to a {{rear_track}} track. I want the geometry to end up as close to stock Miata as I can get it.
 
-These plots come from [Hardpoint](/hardpoint/), the suspension program I've been writing, run on the ride-height points from my Onshape model. When I move a point I run `npm run snapshots` and this page updates. The numbers on the side link to Hardpoint's explanation of each one.
+These plots come from [Hardpoint](/hardpoint/), the suspension program I've been writing, run on the ride-height points from my Onshape model. Ride height means the lower arms flat. The points live in this site's repo, and the plots get rebuilt from them every time it's published, so they can't go stale. The numbers on the side link to Hardpoint's explanation of each one.
 
 ![Front suspension seen from the front at ride height](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-view.svg "Front at ride height. Roll centre {{hp_rc_front}} up.")
 
@@ -20,7 +20,9 @@ These plots come from [Hardpoint](/hardpoint/), the suspension program I've been
 
 I had the front ball joints wrong for a while. I'd estimated them at 194 mm apart and they're actually 229, which put the roll centre down around 40 mm and made the caster look low. I measured the ball centres in the CAD and they agree with my scan of the knuckle within 0.1 mm.
 
-Caster is now {{hp_caster}} (Mazda spec 4.4°) and KPI {{hp_kpi}} (Mazda says 11.3°). The KPI is a bit higher because the knuckle sits with more negative camber than factory, and the two move together. Scrub radius is basically zero.
+Caster is now {{hp_caster}} (Mazda spec 4.4° ±0.75, from the [miata.net](https://www.miata.net/) alignment specs) and KPI {{hp_kpi}} (the workshop manual says 11⅓°). The KPI is a bit higher because the knuckle sits with more negative camber than factory, and the two move together. Scrub radius is basically zero.
+
+The rear has no ball joints, only bushings, so there was nothing to get wrong in the same way. The rear points match the bushing centres in the CAD and are the same side to side. The rear wheel centre was 25 mm too far out (I'd taken it at the middle of the rotor instead of the hub face), which I've fixed.
 
 ## Through the travel
 
@@ -68,4 +70,4 @@ Pickups go in to ±1 mm and the upper inner mounts to ±0.5 mm. Left matching ri
 
 ## Still open
 
-The Onshape model puts the front wheel centre {{hp_front_half_track}} from the centreline, and my older hub-face number gives {{front_half_track}} ({{hp_rear_half_track}} vs {{rear_half_track}} at the rear). I'll measure the donor hubs before cutting brackets. After that, the rolling chassis goes on scales so I can put real weights in Hardpoint and look at roll and bar sizes.
+The model is final, so the wheel centres ({{hp_front_half_track}} front, {{hp_rear_half_track}} rear) now set the track everywhere on this site. In the model the front hub face comes in {{front_hub_face_shift}} from the donor's while the pickups move {{front_narrowing}}, and I want to understand that before cutting brackets. After that, the rolling chassis goes on scales so I can put real weights in Hardpoint and look at roll and bar sizes.
