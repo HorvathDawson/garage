@@ -5,7 +5,7 @@ status: in-progress
 epic: narrowing
 kind: reference
 tags: [suspension, geometry, dimensions, fabrication]
-summary: The reference numbers for the Miata front end from before the CAD model: old measurements, photos and factory drawings.
+summary: The reference numbers for the Miata front end that led to the CAD model: online numbers, my scan, photos and drawings.
 ---
 
 The reference numbers I had for the Miata front end before the CAD model was finished. What it means for the car is in [suspension geometry](./geometry-design-reference), and tyre and offset are in [narrowing and tyre fit](./narrowing-analysis).
@@ -16,7 +16,7 @@ The car itself is modelled in Onshape now, and [Hardpoint](/hardpoint/) runs the
 
 Side to side is from the car's centreline. The ball joints are measured inboard from the hub face, which on the donor is {{front_hub_face_miata}} from the centreline ({{half_track_miata}} half track plus {{et_miata}} offset). Fore and aft is from the hub centre, forward positive. Heights are from the hub centre for the ball joints and from the lower arm pivot line for the pivots.
 
-The "forum CAD" column is an early online model built from photos; it gave about 11.5° of caster, which can't be right. The "old measurements" column is what replaced it, from my earlier CAD model and measurements published online.
+The "forum CAD" column is an early online model built from photos; it gave about 11.5° of caster, which can't be right. The "old measurements" column is what replaced it, from my earlier CAD model and measurements published online. Then I scanned the donor parts, and the scan is what corrected those numbers into the current 3D model. The model is the final word now; these tables are history.
 
 ## Baseline
 
