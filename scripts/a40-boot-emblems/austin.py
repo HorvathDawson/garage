@@ -49,7 +49,9 @@ def outline(mask):
         if len(c) < 30:
             continue
         c = c[:, ::-1] - 4
-        c = smooth_loop(c, sigma=3.0, corner_deg=70, win=6)
+        # the script came from a small picture: its edges wobble at a longer wavelength
+        script = c[:, 1].mean() > 365
+        c = smooth_loop(c, sigma=6.0 if script else 3.0, corner_deg=70 if script else 70, win=10 if script else 6)
         polys.append(shapely.Polygon(c * [1, -1]).buffer(0))
     polys.sort(key=lambda p: -p.area)
     geom = shapely.Polygon()
