@@ -20,7 +20,7 @@ The cut list is the parts list. Each line gets the section and wall, the cut len
 | Front pickups checked on the real parts, not only the scan | in progress |
 | Rear hub-face width on the real knuckles | to do once I have them, see [rear suspension](./rear-suspension) |
 | Rear pickups | built onto the frame, no subframe. Brackets still being drawn. |
-| Brackets checked for strength | front done, rear in progress |
+| Frame and brackets checked for strength | brackets done, rear rail kick-up still open |
 | RX-8 diff in hand for the mounts | to buy |
 | Gearbox | CD009 or Z32, whichever turns up first. Only the crossmember moves. |
 | Body mounting: welded, rubber or both | open |
@@ -32,7 +32,7 @@ The cut list is the parts list. Each line gets the section and wall, the cut len
 |---|---|
 | Main rails | Mild-steel rectangular tube (A500 or A513), 51 × 76 × 3 mm in the CAD. Final once the bracket loads are checked. |
 | Crossmembers | Round DOM or rectangular tube. Round where it has to bend around the tunnel. |
-| Suspension and diff brackets | 3/16 in plate, laser cut and bent, notched to fit the rails and welded on. The front plates need 50 ksi steel or 4130: the strength check peaks around 340 MPa in the rear plate of the shock tower, and plain mild steel yields at about 250. The front also gets a brace tube and a corner gusset on each side. |
+| Suspension and diff brackets | 3/16 in plate, laser cut and bent, notched to fit the rails and welded on. The plates need 50 ksi steel or 4130, front and rear: the strength check peaks around 340 MPa in the front shock tower and 270 at the diff nose mount, and plain mild steel yields at about 250. The front also gets a brace tube and a corner gusset on each side. |
 | Shock towers | Same plate as the front brackets, welded to the rail. The same plates hold the upper arm. No bolted joints in the main load path. |
 | Body mount tabs | At the stock body mount positions. Type waits on the body mounting decision. |
 
