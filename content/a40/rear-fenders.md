@@ -53,7 +53,7 @@ The stock arch peaks about 44 mm ahead of the Miata wheel centre, so I tried mov
 
 ## Clean body for CAD
 
-The body scan is heavy and full of holes, with no doors, bonnet or boot lid. I rebuilt it as 15 smooth surfaces for the CAD model: shell, doors, boot lid, bonnet, front wings, bumper, grille and rear wings. The shell is 0.8 mm from the scan on average. The doors, bonnet, boot lid and nose panel weren't in the scan, so those are guesses.
+The body scan is heavy and full of holes, with no doors, bonnet or boot lid. I rebuilt it as 15 smooth surfaces for the CAD model: shell, doors, boot lid, bonnet, front wings, bumper, grille and rear wings. The shell is within about 3 mm of the scan on most of its area. The doors, bonnet, boot lid and nose panel weren't in the scan, so those are guesses.
 
 ![The rebuilt body](/garage/assets/projects/a40-austin/blog/fenders/clean-body.jpg)
 
