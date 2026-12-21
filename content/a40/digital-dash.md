@@ -430,16 +430,30 @@ WantedBy=multi-user.target
 
 1. Generate the splash (Mac): [scripts/a40-splash-generator.py](https://github.com/HorvathDawson/garage/blob/main/scripts/a40-splash-generator.py) writes two files:
 
-- `scripts/output/a40-dash/a40-boot-splash-portrait.png` (720×1920, pre-rotated for Plymouth)
+- `scripts/output/a40-dash/a40-boot-splash-portrait.png` (720×1920, pre-rotated for Plymouth; the other styles add `-flying-a` / `-winged` to the name)
 - the 1920×720 blog copy below
 
 ```bash
-python3 scripts/a40-splash-generator.py      # --rotate 270 if it boots upside down
+python3 scripts/a40-splash-generator.py                    # the grille badge; --rotate 270 if it boots upside down
+python3 scripts/a40-splash-generator.py --style flying-a   # or the bonnet mascot
+python3 scripts/a40-splash-generator.py --style winged     # or the classic winged wheel + script
 ```
+
+Copy whichever portrait PNG you pick to the Plymouth theme in step 3.
 
 <figure>
   <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-splash-landscape.png" alt="Boot splash: the A40 Devon grille badge, red 40 fields, blue band and chrome Austin script in a chrome rim" />
-  <figcaption>Boot splash (landscape copy; the Pi gets the pre-rotated portrait file).</figcaption>
+  <figcaption>Boot splash, default: the Devon grille badge (landscape copy; the Pi gets the pre-rotated portrait file).</figcaption>
+</figure>
+
+<figure>
+  <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-splash-flying-a.png" alt="Boot splash option: the chrome Flying A bonnet mascot" />
+  <figcaption>Option: the Flying A bonnet mascot (<code>--style flying-a</code>).</figcaption>
+</figure>
+
+<figure>
+  <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-splash-winged.png" alt="Boot splash option: chrome winged wheel over the Austin script" />
+  <figcaption>Option: the classic Austin winged wheel and script (<code>--style winged</code>).</figcaption>
 </figure>
 
 2. Quiet the kernel: in `/boot/firmware/cmdline.txt` (it must stay one line), change `console=tty1` to `console=tty3`, then append:
