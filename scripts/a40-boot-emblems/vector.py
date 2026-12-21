@@ -118,8 +118,13 @@ def rounded_solid(d2, top, back, r, zs):
     return np.minimum(np.maximum(wx, wy), 0) + np.hypot(np.maximum(wx, 0), np.maximum(wy, 0)) - r
 
 
-def mesh_solid(xs, ys, d2, top, back, r, out, scale=1.0, chunk=240):
-    """Marching cubes over rounded_solid in x slabs; writes pos/nrm/idx.bin (units * scale)."""
+def mesh_solid(xs, ys, d2, top, back, r, out, scale=1.0, chunk=240, refine=None):
+    """Marching cubes over rounded_solid in x slabs; writes pos/nrm/idx.bin (units * scale).
+
+    refine(pos, normals) -> (pos, normals), if given, replaces the grid's estimates with exact
+    values (vertices on the true surface, normals from the exact field): marching
+    cubes normals are off by a degree or two here and there, which a mirror shows as
+    shimmer when it moves."""
     from skimage.measure import marching_cubes
     G = xs[1] - xs[0]
     back = np.asarray(back, np.float32)
@@ -134,7 +139,10 @@ def mesh_solid(xs, ys, d2, top, back, r, out, scale=1.0, chunk=240):
         v += [xs[i0], ys[0], zs[0]]
         P.append(v), Nn.append(-n), F.append(t + base)
         base += len(v)
-    pos, nrm, idx = np.vstack(P) * scale, np.vstack(Nn), np.vstack(F)
+    pos, nrm, idx = np.vstack(P), np.vstack(Nn), np.vstack(F)
+    if refine is not None:
+        pos, nrm = refine(pos, nrm)
+    pos = pos * scale
     pos[:, 0] -= (pos[:, 0].min() + pos[:, 0].max()) / 2
     pos[:, 1] -= (pos[:, 1].min() + pos[:, 1].max()) / 2
     out = Path(out)

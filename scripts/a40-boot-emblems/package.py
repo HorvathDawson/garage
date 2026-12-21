@@ -81,7 +81,7 @@ def main():
     print(f"Plymouth theme: {theme} ({len(frames)} frames, {size[0]}x{size[1]})")
     # post + simulator: the same frames as an animated WebP, same speed as the Pi
     fit[0].save(BLOG / "a40-boot-flying-a.webp", save_all=True, append_images=fit[1:],
-                duration=int(1000 * args.step / 50), loop=0, quality=85, method=4)
+                duration=int(1000 * args.step / 50), loop=0, quality=92, method=4)
     print(f"Blog: {BLOG / 'a40-boot-flying-a.webp'}")
 
     still = Image.open(OUT / "austin" / "frames" / "frame-000.png").convert("RGB")

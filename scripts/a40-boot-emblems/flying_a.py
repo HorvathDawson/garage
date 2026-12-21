@@ -90,7 +90,43 @@ def main():
     X, Y = np.meshgrid(xs, ys, indexing="ij")
     d2 = signed_distance(geom, X, Y, band=EDGE + 1)
     face = HALF + CROWN * np.sin(np.pi / 2 * np.clip(-d2 / 5, 0, 1))    # crowned both sides
-    mesh_solid(xs, ys, d2, face, face, EDGE, OUT)
+    mesh_solid(xs, ys, d2, face, face, EDGE, OUT, refine=lambda p, n: exact_surface(geom, p, n))
+
+
+def field(d, z):
+    """The solid's signed distance from the outline distance d and height z (mm)."""
+    top = HALF + CROWN * np.sin(np.pi / 2 * np.clip(-d / 5, 0, 1))
+    wx, wy = d + EDGE, np.maximum(z - top, -top - z) + EDGE
+    return np.minimum(np.maximum(wx, wy), 0) + np.hypot(np.maximum(wx, 0), np.maximum(wy, 0)) - EDGE
+
+
+def exact_surface(geom, p0, n0):
+    """Move vertices onto the exact surface and give them exact normals (keeps the
+    grid's values for the odd vertex where the exact gradient is undefined)."""
+    p = p0.copy()
+    bd = geom.boundary
+    shapely.prepare(geom)
+    shapely.prepare(bd)
+    for _ in range(1):     # one step: the field is a true distance, and a second would land
+                           # wall vertices exactly on the outline, where its direction is undefined
+        pts = shapely.points(p[:, 0], p[:, 1])
+        near = shapely.get_coordinates(shapely.shortest_line(pts, bd))[1::2]
+        v = p[:, :2] - near
+        dist = np.linalg.norm(v, axis=1)
+        sign = np.where(shapely.contains_xy(geom, p[:, 0], p[:, 1]), -1.0, 1.0)
+        d = sign * dist
+        gd = sign[:, None] * v / np.maximum(dist, 1e-9)[:, None]      # gradient of d in x, y
+        e = 1e-3
+        fd = (field(d + e, p[:, 2]) - field(d - e, p[:, 2])) / (2 * e)
+        fz = (field(d, p[:, 2] + e) - field(d, p[:, 2] - e)) / (2 * e)
+        g = np.column_stack([fd[:, None] * gd, fz])
+        gn = np.linalg.norm(g, axis=1, keepdims=True)
+        ok = (gn[:, 0] > 0.5) & np.isfinite(gn[:, 0])
+        g = np.where(ok[:, None], g / np.where(ok[:, None], gn, 1), n0)
+        step = np.where(ok, field(d, p[:, 2]), 0)
+        p = p - np.clip(step, -0.05, 0.05)[:, None] * g               # Newton step onto f = 0
+    print(f"exact normals for {ok.mean():.4%} of vertices")
+    return p, g
 
 
 if __name__ == "__main__":
