@@ -33,7 +33,7 @@ const { DEFAULT_PREFS, ZERO_MOTION, analyze, buildScene, getTopic, readDocument,
 const headless: any = await import(pathToFileURL(join(hp, 'packages/core/src/headless.ts')).href);
 
 // Build the A40 from this repo's design files (the double A-arm template ships with Hardpoint).
-const SOURCE = 'Austin A40.susp';
+const SOURCE = 'Austin Miat-A40.susp';
 const csvText = readFileSync(join(design, 'hardpoints.csv'), 'utf8');
 const setup = JSON.parse(readFileSync(join(design, 'setup.json'), 'utf8'));
 // Weights: content/a40/hardpoint/mass.json (parts with positions) gives the CG height and unsprung weight, and the
