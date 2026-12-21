@@ -34,7 +34,7 @@
   {"name": "Downpipe, 3 in (route D, 1.36 m) with flanges and flex", "kg": 6.4, "at": [208, 408, 178], "group": "powertrain", "source": "1.36 m x 2.84 kg/m (3 in 16 ga stainless) + flanges/flex 2.5; route D centroid"},
   {"name": "Mid pipe and resonator, 3 in", "kg": 7.4, "at": [190, 1500, 40], "group": "powertrain", "source": "1.2 m pipe 3.4 + resonator 4; under the floor on the left"},
   {"name": "Muffler and tailpipe, 3 in", "kg": 9.8, "at": [150, 2000, 60], "group": "powertrain", "source": "muffler 7 + 1 m pipe 2.8; position guessed until the exit route is chosen"},
-  {"name": "Radiator, Mishimoto MMRAD-EVO-01H half rad, with coolant", "kg": 6.5, "at": [0, -293, 431], "group": "powertrain", "source": "estimate (no published weight): ~4.5 dry + 2 coolant; placed cooling model"},
+  {"name": "Radiator, Mishimoto MMRAD-CIV-92 Civic half rad, with coolant", "kg": 6.5, "at": [0, -299, 440], "group": "powertrain", "source": "estimate (no published weight): ~4.5 dry + 2 coolant; placed cooling model"},
   {"name": "Fan, SPAL 30102038 12 in puller, and 3 mm shroud", "kg": 3.5, "at": [0, -210, 431], "group": "powertrain", "source": "estimate; placed cooling model"},
   {"name": "Intercooler, Vibrant 12800", "kg": 5, "at": [0, -428, 60], "group": "powertrain", "source": "estimate (no published weight); placed cooling model, under the nose"},
   {"name": "Intercooler pipes 2.5 in, couplers, clamps", "kg": 2.5, "at": [4, -236, 220], "group": "powertrain", "source": "CAD pipe volume x aluminium 1.5 kg + couplers 1; placed cooling model"},

@@ -22,7 +22,7 @@ The downpipe is 3". The turbo sits high on the forward top-mount manifold, on th
 
 The rest of the exhaust stays on the driver's side, past the diff to an exit at the back. That half isn't final until the tank position is.
 
-Charge piping goes from the turbo on the driver's side, down to the intercooler under the nose, and back up to the intake on the passenger side, on silicone couplers with room left for the clamps. The radiator is an off-the-shelf half-size aluminium one behind the grille, with a shrouded 12 in puller fan.
+Charge piping goes from the turbo on the driver's side, down to the intercooler under the nose, and back up to the intake on the passenger side, on silicone couplers with room left for the clamps. The radiator is a Civic half-size aluminium one behind the grille, with a shrouded 12 in puller fan.
 
 ## Wheels and suspension
 
