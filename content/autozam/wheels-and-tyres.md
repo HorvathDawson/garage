@@ -20,33 +20,42 @@ The AZ-1 hub is 4x114.3, 60.1 mm centre bore, M10x1.25 studs. Factory wheels wer
 
 I want them to look like the Ferrari F40's wheels: a five-spoke star, a flat face and a stepped lip. The F40's own wheels are 17 in, five-stud and centre-lock, so they're out. The F40-tribute wheels on sale now start at 20 in. What I need is that shape in 14 in on 4x114.3, with a positive offset.
 
-What I found in 14 in on 4x114.3 (checked against the makers' photos, December 2026):
+The ones I like (all from the 80s, all discontinued, so used only):
+
+| Wheel | Face | Notes |
+|---|---|---|
+| Hasemi Sport S'5 (made by SSR) | five curved spokes, two-piece | The closest to the F40. Made in 14–16 in. A used 15x6.5 +24 4x114.3 set was listed in Belgium for €630. |
+| Heroes Racing CX Mesh | mesh | A single 14x6 +38 4x114.3 has been listed at UpGarage in Japan. That's exactly the flush size. |
+| Spalding Message V | near-mesh "shuttlecock" face, 1983 | The first Message wheel made in 15 in, built for front-drive cars. |
+| Daishin Shoji Zest G-2 | two-piece, welded cast centre | Very rare. New old stock turned up from a Japanese seller in 2016. |
+
+Wheels still made new in 14 in on 4x114.3, checked against the makers' photos:
 
 | Wheel | Face | 14 in on 4x114.3 | Price a wheel |
 |---|---|---|---|
-| Focus Racing Five | five spokes, the closest shape | 8x14 -13, 9x14 -25 | about $450–470 US |
+| Focus Racing Five | five spokes | 8x14 -13, 9x14 -25 | about $450–470 US |
 | SSR Speed Star Mk-III | eight spokes | 7x14 0 or +12, 6.5x14 +7 or +19, 7.5x14 +6 | about $590 US |
 | SSR Speed Star Mk-II | four spokes | 6x14 +13, 7x14 0 or +12 | about $580 US |
 | SSR Speed Star Mk-I | flat disc | 7x14 0, +12 or +25 | about $580 US |
 | SSR Star Shark (Colin Project remake) | six-point star | 7x14 0 | about $295 US |
 | Hayashi Racing Street / Type ST | eight spokes | 6x14 +20, 6.5x14 +13, 7x14 +7 | about $270–300 US |
-| Work Equip 01 | four spokes | 15 in only | |
+| Volk TE37V | six spokes | 7x14 +18, +5 or 0 | about $600–620 US |
 
-Nobody sells a new five-spoke F40-style wheel in 14 in at an offset that suits this car. Focus Racing Five has the right shape, but at -13 it sits about 45 mm further out than a 14x7 +18, which only works if the current rears turn out to be low offset too.
-
-So the realistic route is a custom centre: draw an F40-style five-spoke face, have it machined from billet, and bolt it into a 14 in three-piece barrel at the offset I need. Second-hand period wheels from Japan are worth watching too, but that depends on luck.
+None of the new ones has both the F40 shape and an offset near +38. That leaves a used Hasemi S'5 in 14 in, or a custom F40-style centre machined and bolted into a 14x6 three-piece barrel at +38.
 
 ## Getting it flush
 
-The outer lip is what has to match the arch. If the 15x8 rears sit right today, a 14x7 lines up at the same lip when its offset is 12.7 mm lower than the 15x8's. Half of the 1 in of width you lose comes off the outside. So:
+The factory baseline is a 13x4 or 13x5 at +45 with 155/65 R13. From AZ-1 owners: a 14x6 at +38 sits flush on a mostly stock car, with a 165 tyre so the front tucks in. I'm using that as the flush line.
 
-- a 15x8 at +25 would want a 14x7 at about +12
-- a 15x8 at +20 would want a 14x7 at about +7
-- a 15x8 at +13 would want a 14x7 at about 0
+The calculator compares any wheel with that line. Positions are measured from the hub face: the outer rim sits at half the width minus the offset, and the tyre is centred at minus the offset. The rim flange adds about the same on every wheel, so it cancels out in the comparison.
 
-I need to read the offset stamped on the back of the current rears, or measure from the hub face to the arch lip, and then pick from the table.
+<div class="flush-calc" data-flush='{"ref":{"label":"Flush","d":14,"w":6,"et":38,"tyre":"165/55R14"},"stock":{"label":"Stock","d":13,"w":4,"et":45,"tyre":"155/65R13"},"presets":[{"label":"14x6 +38 (flush)","d":14,"w":6,"et":38,"tyre":"165/55R14"},{"label":"14x6.5 +38","d":14,"w":6.5,"et":38,"tyre":"175/55R14"},{"label":"14x7 +18 TE37V","d":14,"w":7,"et":18,"tyre":"175/55R14"},{"label":"14x8 -13 Focus Five","d":14,"w":8,"et":-13,"tyre":"185/55R14"},{"label":"15x6.5 +24 Hasemi S5","d":15,"w":6.5,"et":24,"tyre":"165/50R15"},{"label":"13x4 +45 stock","d":13,"w":4,"et":45,"tyre":"155/65R13"}]}'></div>
 
-Next to the stock 13x4 ET45, a 14x7 +12 sits about 17 mm further in at the inner lip and 71 mm further out at the outer lip. A 14x7 +18 sits about 11 mm further in at the inner lip and 65 mm further out at the outer lip. Check the inner side against the strut and the arms before buying.
+What it shows:
+
+- At the same +38, each extra half inch of width puts the lip about 6 mm further out and 6 mm further in.
+- A 14x7 +18 sits about 33 mm past the flush line, and a 14x8 -13 about 76 mm past it. Both need arch work or a very low current offset.
+- Going wider than 6 in and staying flush means more offset. That moves the inside of the rim toward the strut, so check that clearance before ordering.
 
 ## Tyres
 

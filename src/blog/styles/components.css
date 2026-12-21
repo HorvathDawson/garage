@@ -666,3 +666,23 @@
 @media (prefers-reduced-motion: reduce) {
   .garage *, .garage *::before, .garage *::after { transition-duration: 0s !important; animation: none !important; }
 }
+
+/* Wheel fitment calculator (src/blog/flushCalc.ts) */
+.flush-calc { max-width: 100%; min-width: 0; overflow: hidden; margin: 1.5rem 0; padding: 1rem 0; border-top: 1px solid var(--lg-line, rgba(252,247,240,.12)); border-bottom: 1px solid var(--lg-line, rgba(252,247,240,.12)); font-family: var(--lg-mono, monospace); font-size: .85rem; }
+.flush-calc .fc-presets { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+.flush-calc .fc-presets button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--lg-line, rgba(252,247,240,.2)); border-radius: 4px; padding: .3rem .6rem; cursor: pointer; }
+.flush-calc .fc-presets button:hover { border-color: var(--lg-link, #a9c8ff); color: var(--lg-link, #a9c8ff); }
+.flush-calc .fc-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+.flush-calc label { min-width: 0; display: flex; flex-direction: column; gap: .25rem; opacity: .85; }
+.flush-calc input { min-width: 0; font: inherit; color: inherit; background: rgba(252,247,240,.05); border: 1px solid var(--lg-line, rgba(252,247,240,.2)); border-radius: 4px; padding: .35rem .5rem; width: 100%; box-sizing: border-box; }
+.flush-calc .fc-svg { display: block; width: 100%; height: auto; margin: 1rem 0 .6rem; }
+.flush-calc .fc-hub { stroke: rgba(252,247,240,.5); stroke-width: 1.5; }
+.flush-calc .fc-ref { stroke: #f9a8d4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.flush-calc .fc-t { fill: rgba(252,247,240,.6); font-size: 12px; font-family: var(--lg-mono, monospace); }
+.flush-calc .fc-t--ref { fill: #f9a8d4; }
+.flush-calc .fc-stock-rim, .flush-calc .fc-stock-tyre { fill: none; stroke: rgba(252,247,240,.35); stroke-dasharray: 3 3; }
+.flush-calc .fc-cur-rim { fill: rgba(169,200,255,.35); stroke: #a9c8ff; }
+.flush-calc .fc-cur-tyre { fill: rgba(252,247,240,.12); stroke: rgba(252,247,240,.7); }
+.flush-calc .fc-out p { display: flex; justify-content: space-between; margin: .2rem 0; border-bottom: 1px dotted rgba(252,247,240,.12); }
+.flush-calc .fc-out b { font-weight: 700; }
+@media (max-width: 560px) { .flush-calc .fc-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
