@@ -208,6 +208,9 @@ def derive(i):
     put("tyre_inner_shift", (i["a40_stock_track"] - i["a40_stock_tyre_width"]) / 2 - (ht - i["tyre_width"] / 2),
         "mm", "working", "How much further inboard the inner tyre edge sits than stock.", decimals=0)
 
+    # Wheelbase
+    put("wheelbase", i["hp_wheelbase"], "mm", "engine", "From the A40 design (Hardpoint).", decimals=0)
+
     # Rear
     rht = put("rear_half_track", i["hp_rear_half_track"], "mm", "engine",
               "Rear wheel centre from the centreline, from the A40 design (Hardpoint).", decimals=0)
@@ -219,36 +222,8 @@ def derive(i):
         "Donor rear hub face (ET40 case) − build hub face.")
     put("rear_narrowing_hi", i["rear_track_miata"] / 2 + i["rear_et_miata_hi"] - rhf, "mm", "measure",
         "Donor rear hub face (ET45 case) − build hub face.")
-
-    # Wheel rates from ride frequency (N/mm = N/m / 1000)
-    def kw(f, m):
-        return (2 * math.pi * f) ** 2 * m / 1000
-
-    kwf = put("kw_front", kw(i["ride_freq_front"], mcf), "N/mm", note="(2π f)² × front sprung corner.", decimals=1)
-    kwr = put("kw_rear", kw(i["ride_freq_rear"], mcr), "N/mm", note="(2π f)² × rear sprung corner.", decimals=1)
-    put("kw_front_lo", kw(i["ride_freq_front_lo"], mcf), "N/mm", decimals=0)
-    put("kw_front_hi", kw(i["ride_freq_front_hi"], mcf), "N/mm", decimals=0)
-    put("kw_rear_lo", kw(i["ride_freq_rear_lo"], mcr), "N/mm", decimals=0)
-    put("kw_rear_hi", kw(i["ride_freq_rear_hi"], mcr), "N/mm", decimals=0)
-    for tag in ("lo", "mid", "hi"):
-        put(f"spring_rear_{tag}", kwr / i[f"rear_mr_{tag}"] ** 2, "N/mm", "measure",
-            "Rear wheel rate / MR² for this rear MR case.", decimals=1)
-
-    # Roll stiffness from springs: K = Kw T² / 2 (N/mm × m² → kN·m/rad)
-    kpf = put("roll_stiffness_front", kwf * (tn / 1000) ** 2 / 2, "kN·m/rad", note="Kw T²/2 at the nominal track.",
-              decimals=1)
-    kpr = put("roll_stiffness_rear", kwr * ((2 * i["hp_rear_half_track"]) / 1000) ** 2 / 2, "kN·m/rad", note="Kw T²/2.", decimals=1)
-    put("roll_stiffness_total", kpf + kpr, "kN·m/rad", decimals=1)
-
-    # Critical damping at the wheel: 2√(k m)  (k in N/m → kN·s/m)
-    put("damping_crit_front", 2 * math.sqrt(kwf * 1000 * mcf) / 1000, "kN·s/m", note="2√(Kw m) at the wheel.",
-        decimals=1)
-    put("damping_crit_rear", 2 * math.sqrt(kwr * 1000 * mcr) / 1000, "kN·s/m", note="2√(Kw m) at the wheel.",
-        decimals=1)
-
-    # LLTD start
-    put("lltd_start_lo", i["front_weight_fraction"] + i["lltd_offset_lo"], "%", "target")
-    put("lltd_start_hi", i["front_weight_fraction"] + i["lltd_offset_hi"], "%", "target")
+    put("rear_pickup_shift", i["rear_lca_pivot_miata"] - i["hp_rear_lca_pivot"], "mm", "engine",
+        "How far each rear inner pickup moved in: lower arm pivots in the Miata subframe scan − model.", decimals=0)
 
     # Drivetrain: rpm at the reference speed, U-joint angles
     wheel_rpm = put("wheel_rpm_ref", i["reference_speed"] / 3.6 / circ * 60, "rpm", decimals=0)
@@ -437,9 +412,7 @@ A40_000_INPUTS = dict(
     wheel_et=38, wheel_diameter=15, tyre_width=205, tyre_aspect=65,
     wheel_diameter_miata=14, tyre_width_miata=185, tyre_aspect_miata=60, hub_z_miata=265,
     a40_stock_track=1232, a40_stock_tyre_width=133, rear_track_miata=1420,
-    rear_et_miata_lo=40, rear_et_miata_hi=45, ride_freq_front=1.4, ride_freq_rear=1.5,
-    ride_freq_front_lo=1.2, ride_freq_front_hi=1.6, ride_freq_rear_lo=1.3, ride_freq_rear_hi=1.7,
-    rear_mr_lo=0.65, rear_mr_mid=0.75, rear_mr_hi=0.85, lltd_offset_lo=3, lltd_offset_hi=5,
+    rear_et_miata_lo=40, rear_et_miata_hi=45, rear_lca_pivot_miata=249.5, hp_rear_lca_pivot=198, hp_wheelbase=2374,
     final_drive=4.44, final_drive_alt1=4.10, final_drive_alt2=3.91, gear_5th=1.0, gear_6th=0.794,
     gear_z32_top=0.759,
     reference_speed=100, engine_angle=3, pinion_angle=3, shaft_drop=3.5, shaft_length=37,
@@ -457,15 +430,13 @@ def run_self_tests():
         ("tyre OD 647.5", abs(v("tyre_od") - 647.5) < 1e-9),
         ("corners 231/181", round(v("corner_mass_front")) == 231 and round(v("corner_mass_rear")) == 181),
         ("curb 875, sprung ~825", v("curb_mass") == 875 and abs(v("sprung_mass") - 825) <= 1),
-        ("wheel rates 17.9/16.1", d["kw_front"].raw() == "17.9" and d["kw_rear"].raw() == "16.1"),
-        ("roll stiffness 13.5/14.4", d["roll_stiffness_front"].raw() == "13.5"
-         and d["roll_stiffness_rear"].raw() == "14.4" and d["roll_stiffness_total"].raw() == "28.0"),
-        ("damping 4.1/3.4", d["damping_crit_front"].raw() == "4.1" and d["damping_crit_rear"].raw() == "3.4"),
         ("rpm 2890 in 6th at 4.44", d["rpm_fd_6th"].raw() == "2890"),
         ("rpm table 3640/3360/3200", [d[f"rpm_{t}_5th"].raw() for t in ("fd", "alt1", "alt2")]
          == ["3640", "3360", "3200"]),
         ("rear hub face 708, narrowing 42/47", v("rear_hub_face") == 708 and v("rear_narrowing_lo") == 42
          and v("rear_narrowing_hi") == 47),
+        ("wheelbase 2374", v("wheelbase") == 2374),
+        ("rear pickups in 51.5", v("rear_pickup_shift") == 51.5),
         ("rack 190", v("rack_narrowing") == 190),
         ("shaft 5.4, joints 2.4", d["shaft_angle"].raw() == "5.4" and d["ujoint_front"].raw() == "2.4"),
         ("Ackermann 17.40", d["ackermann_knuckle"].raw() == "17.40"),

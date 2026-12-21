@@ -19,12 +19,13 @@ It's the same idea as the front: keep the Miata geometry and move every inner pi
 |---|---|---|
 | Rear track | {{rear_track}} | from the model |
 | Hub face from centreline | {{rear_hub_face}} ({{rear_half_track:raw}} half track + ET{{wheel_et:raw}}) | from the model |
-| Narrowing per side | about {{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}} | measure the donor |
+| Inner pickups moved in | about {{rear_pickup_shift}} a side | model against the subframe scan |
+| Hub face moved in | about {{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}} a side | check on the real knuckles |
 | Diff | RX-8 | decided |
 | Final drive | about {{final_drive}}, stock RX-8 6-speed | check on the unit |
 | Half-shafts | custom, RX-8 flanges to Miata hubs | to order |
 
-The narrowing depends on which offset the published Miata rear track ({{rear_track_miata}}) was quoted at: {{rear_narrowing_lo}} per side at ET{{rear_et_miata_lo:raw}}, {{rear_narrowing_hi}} at ET{{rear_et_miata_hi:raw}}. I'll measure hub face to hub face on the donor rather than trust either.
+The pickup number is solid: I scanned a Miata rear subframe and compared it to my model. The hub-face one depends on which offset the published Miata rear track ({{rear_track_miata}}) was quoted at: {{rear_narrowing_lo}} per side at ET{{rear_et_miata_lo:raw}}, {{rear_narrowing_hi}} at ET{{rear_et_miata_hi:raw}}. I still need to buy the rear arms and knuckles, and I'll measure hub face to hub face on those.
 
 ## Why I changed it
 
@@ -32,12 +33,12 @@ An independent rear rides and grips better on real roads, and unsprung mass drop
 
 ## Plan
 
-1. Measure the donor rear: hub-face width, every inner pickup (upper arm, lower arm, toe link, shock top) from the subframe centreline, and shock travel against wheel travel.
-2. Decide whether to section the NA subframe or build the pickups into the frame. Either way every inner pickup moves in the same amount, toe links too, so bump steer doesn't change.
+1. Buy the rear arms and knuckles and measure the hub-face width. The inner pickups are done, from the [subframe scan](./geometry-design-reference#checked-against-miata-subframes).
+2. Build the pickups onto the frame. A Miata subframe won't fit, even narrowed, because my rails run through where its side boxes go. Each arm pivot gets its own bracket, located on the jig and welded to the rail. Every pickup moves in the same amount. There are no toe links on this rear: the lower arm cam bolts set toe.
 3. Make diff mounts. The RX-8 diff doesn't bolt into an NA subframe, so the front and rear mounts are custom, centred on the car, with the pinion at the angle below.
 4. With the diff and pickups set, measure flange to hub at ride, full bump and full droop, and order half-shafts with enough plunge for all three. The shop needs the RX-8 output flange and Miata hub spline specs.
 5. Miata NA rear calipers and rotors on the Miata uprights, with their cable parking brake. Gentle bends in the cables and the equalizer reachable from underneath.
-6. Set thrust angle and toe on an alignment rack. Rear toe and camber adjust on the Miata arms.
+6. Set thrust angle and toe on an alignment rack. Rear toe and camber adjust with the lower arm cam bolts.
 
 ## Brake split (open)
 
@@ -80,8 +81,8 @@ When the engine, box and diff are in their final spots on the jig, I'll measure 
 
 ## Left to do
 
-1. Measure the donor rear.
-2. Section the subframe or build pickups into the frame.
+1. Buy the rear arms and knuckles, and measure the hub-face width.
+2. Finish the pickup brackets.
 3. Buy and weigh the diff, check its ratio and LSD.
 4. Design the diff mounts.
 5. Order half-shafts.

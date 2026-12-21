@@ -18,21 +18,22 @@ The cut list is the parts list. Each line gets the section and wall, the cut len
 |---|---|
 | Front and rear geometry: roll centres, camber curve, motion ratios, anti-dive and anti-squat | in Hardpoint, see [suspension geometry](./geometry-design-reference) |
 | Front pickups checked on the real parts, not only the scan | in progress |
-| Rear hub-face width (sets the ~{{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}} per side narrowing), inner pickups, rear motion ratio | to do, see [rear suspension](./rear-suspension) |
-| Rear pickups on the frame, or a narrowed Miata rear subframe | open |
+| Rear hub-face width on the real knuckles | to do once I have them, see [rear suspension](./rear-suspension) |
+| Rear pickups | built onto the frame, no subframe. Brackets still being drawn. |
+| Front and rear brackets checked for strength | to do on the current design |
 | RX-8 diff in hand for the mounts | to buy |
 | Gearbox | CD009 or Z32, whichever turns up first. Only the crossmember moves. |
 | Body mounting: welded, rubber or both | open |
-| Rear fenders | widened by shrinking, no tubs |
+| Rear fenders | wider ones, no tubs. Style not picked. |
 
 ## Materials
 
 | Part | Material |
 |---|---|
-| Main rails | Mild-steel rectangular tube (A500 or A513). Size waits on the loads and the UCA mount check. |
+| Main rails | Mild-steel rectangular tube (A500 or A513), 51 × 76 × 3 mm in the CAD. Final once the bracket loads are checked. |
 | Crossmembers | Round DOM or rectangular tube. Round where it has to bend around the tunnel. |
-| Suspension and diff brackets | Mild-steel plate gusseted into the rails, with tube inserts at each pivot. No 4130: on mild-steel rails it costs more and gains nothing. |
-| Shock towers | Plate, tied into the firewall crossmember and the UCA mount. No bolted joints in the main load path. |
+| Suspension and diff brackets | Mild-steel plate, laser cut and bent, notched to fit the rails and welded on. No 4130: on mild-steel rails it costs more and gains nothing. |
+| Shock towers | Plate, welded to the rail. The same plates hold the upper arm. No bolted joints in the main load path. |
 | Body mount tabs | At the stock body mount positions. Type waits on the body mounting decision. |
 
 ## Engine, gearbox and diff mounts

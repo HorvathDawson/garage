@@ -10,17 +10,19 @@ summary: Everything that could hit everything else, before any metal gets cut.
 
 This is where everything has to fit together. Each system has its own post; this one is the list of things that could hit each other, which I need to sort out in CAD before cutting any metal.
 
-The engine and gearbox are the big one. It's a long package for a {{wheelbase}} wheelbase, so the firewall, tunnel and floor are drawn around the bellhousing, and the shifter has to be remote because in CAD the CD009's own lever ends up behind my hip.
+The engine and gearbox are the big one. It's a long package for a {{wheelbase}} wheelbase. In CAD the back of the engine and the front of the gearbox go right through the stock firewall and tunnel, so the firewall gets a recess and the tunnel gets bigger. The shifter has to be remote because the CD009's own lever ends up behind my hip.
 
-The sump hangs down near the rack and tie rods, so I'll overlay the engine and rack at their real heights and modify or baffle the sump if they meet. The pedal box is tight too. The firewall is close to the front axle and the brakes are manual, so I'm looking at an engine-bay box, an underfloor one, or one recessed into the bulkhead. The throttle will be drive-by-wire, so it only needs a wire through.
+The steering rack sits 95 mm further back than I first drew it ([steering](./steering#ackermann-and-rack-position)), which puts it right under the front of the engine. The stock SR20 pan won't clear it. So the engine goes up 20 mm and gets a one-piece pan: shallow at the front to pass over the rack, with the sump at the back.
+
+The pedal box is tight too. The firewall is close to the front axle and the brakes are manual, so I'm looking at an engine-bay box, an underfloor one, or one recessed into the bulkhead. The throttle will be drive-by-wire, so it only needs a wire through.
 
 ## Exhaust and intake
 
-The downpipe is 3", which needs about 90 to 100 mm with hangers and shielding. With the forward top-mount manifold the turbo sits high and ahead of the head, and the downpipe drops on the driver's side between cylinders 3 and 4, runs under the pedal box and along the driver's rail to a single exit at the back. That path clears every crossmember, so none need notches. I still need to check it against the half-shafts and diff now the rear is independent.
+The downpipe is 3". The turbo sits high on the forward top-mount manifold, on the driver's side. The pipe turns straight down off it with a tight elbow, drops through the frame inside the lower tube, and runs beside the oil pan and bellhousing before it heads back under the floor. To make room, the X diagonals in the front of the frame come out and a straight cross tube goes in. It's a close fit: about 4 mm to the scanned firewall, 6 to the manifold and 10 to the gearbox and pan. I'll check those on the real parts before welding the pipe.
 
-![SR20DET with the forward top-mount turbo and the downpipe dropping down the driver's side](/garage/assets/projects/a40-austin/blog/reference/sr20-downpipe-routing.png "Downpipe route between cylinders 3 and 4.")
+The rest of the exhaust stays on the driver's side, past the diff to an exit at the back. That half isn't final until the tank position is.
 
-Charge piping goes from the turbo on the driver's side, across the front to the intercooler, and back to the intake on the passenger side, on silicone couplers with room left for the clamps. The radiator is a custom aluminium one in the stock spot with a shrouded electric fan, as big as the small grille opening allows.
+Charge piping goes from the turbo on the driver's side, down to the intercooler under the nose, and back up to the intake on the passenger side, on silicone couplers with room left for the clamps. The radiator is an off-the-shelf half-size aluminium one behind the grille, with a shrouded 12 in puller fan.
 
 ## Wheels and suspension
 
@@ -28,7 +30,7 @@ The front tyres sit about {{tyre_poke}} a side further out than the stock tyres,
 
 At the back, the diff and inner half-shafts now sit between the rails, so the half-shafts need checking through full travel against the rails, crossmembers, exhaust, tank and brake lines. The driveshaft angle is fixed because the diff is sprung: {{shaft_drop}} of drop over {{shaft_length}} gives {{shaft_angle}}, about {{ujoint_front}} per joint. The tunnel leaves room for engine movement, and there's a safety loop at a crossmember.
 
-The shocks have to be picked before the frame is final because the front towers lock in early. With Miata at both ends, a Miata coilover kit front and rear is an option now, alongside monotubes in custom sleeves or something fully custom.
+The shocks are picked: Bilstein Miata coilovers front and rear ([springs and dampers](./suspension-tuning)). The tower heights come from their ride length.
 
 ## Seating
 

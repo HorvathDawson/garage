@@ -13,7 +13,7 @@ These are the parts and settings I'm starting with. The geometry behind them is 
 
 ## Springs
 
-12 kgf/mm front and 7 kgf/mm rear, 2.5" ID coilover springs, 6" front and 7" rear. It's a casual-track starting point on the Bilstein coilovers. Tender springs keep them seated at full droop. Front motion ratio is {{hp_front_mr}} and rear is {{hp_rear_mr}}, which Hardpoint turns into [wheel rates](/hardpoint/#theory=wheel-rate). [Ride frequencies](/hardpoint/#theory=natural-frequency) wait for real corner weights.
+12 kgf/mm front and 7 kgf/mm rear, 2.5" ID coilover springs, 6" front and 7" rear. It's a casual-track starting point on the Bilstein coilovers. Tender springs keep them seated at full droop. Front motion ratio is {{hp_front_mr}} and rear is {{hp_rear_mr}}, which Hardpoint turns into [wheel rates](/hardpoint/#theory=wheel-rate). With the weights from the [parts list](./build-constants), the [ride frequencies](/hardpoint/#theory=natural-frequency) come out at {{hp_ride_freq_front}} front and {{hp_ride_freq_rear}} rear. That's firm for the street, so they're worth another look once the car's been weighed.
 
 ## Dampers
 
@@ -35,10 +35,10 @@ Starting from [Flyin' Miata](https://help.flyinmiata.com/)'s NA/NB street number
 
 Lower arm cam bolts set camber and tie-rod ends set toe. Caster is fixed by the upper mount position.
 
-The rear has toe adjustment, so thrust angle gets set on the rack. I'll still check the rear pickups are symmetric before welding them. A 0.1° skew is about 4 mm over the {{wheelbase}} wheelbase, and that's enough to make it pull.
+The rear lower arm cams set toe as well as camber, so thrust angle gets set on the rack. I'll still check the rear pickups are symmetric before welding them. A 0.1° skew is about 4 mm over the {{wheelbase}} wheelbase, and that's enough to make it pull.
 
 ## Still to do
 
 1. Corner-weigh the rolling chassis, measure the CG and put it in Hardpoint.
-2. Size the bars and check ride frequencies. Look at the spring split again: 12k/7k makes the front a bit stiffer than the rear in ride frequency, and something like 9k front may ride better.
+2. Size the bars and check ride frequencies. Look at the spring split again: the front is stiffer than the rear in ride frequency, and something like 9k front may ride better.
 3. Set damper valving on the road.

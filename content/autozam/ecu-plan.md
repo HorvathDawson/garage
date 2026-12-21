@@ -49,9 +49,11 @@ I'm not buying the ECU first. Every sensor goes on the car and gets checked agai
 - Flex fuel sensor: only if I want E85. Not planned.
 - Speed: the stock speed sensor into a Nexus input so boost and launch can use it.
 - Fuel pump and fan relays switched by the ECU.
-- A new engine harness. The old one has been cut up by the tuner parts I took out, so I'd rather start clean than trust it.
+- A new engine harness, so I'm not trusting thirty-year-old wiring.
 
 ## Order
+
+The [new hoses](./seals-and-hoses) go on first, since the engine has to run for most of this.
 
 1. Wideband in, reading on its own gauge.
 2. Crank wheel, crank sensor and cam sync fitted. Check the signals on a scope with the engine cranking.

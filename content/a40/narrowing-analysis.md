@@ -29,7 +29,7 @@ The donor baseline ({{front_track_miata}} track at ET{{et_miata:raw}}, so hub fa
 
 | | A40 Devon | Miata NA | A40 − Miata |
 |---|---|---|---|
-| Wheelbase | {{wheelbase}} | {{wheelbase_miata}} | +85 mm |
+| Wheelbase | {{a40_stock_wheelbase}} (mine is {{wheelbase}} in the model) | {{wheelbase_miata}} | +85 mm |
 | Front track | {{a40_stock_track}} | {{front_track_miata}} | −188 mm |
 | Stock tyre | 5.25-16 ({{a40_stock_tyre_width:raw}} × 646 mm) | {{tyre_size_miata}} ({{tyre_width_miata:raw}} × {{tyre_od_miata}}) | 52 mm narrower, 68 mm taller |
 | Outside to outside | {{a40_stock_outer}} | 1605 mm | −240 mm |

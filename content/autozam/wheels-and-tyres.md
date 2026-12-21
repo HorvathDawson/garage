@@ -18,7 +18,7 @@ The AZ-1 hub is 4x114.3, 60.1 mm centre bore, M10x1.25 studs. Factory wheels wer
 
 ## The look
 
-I want them to look like the Ferrari F40's wheels: a five-spoke star, a flat face and a stepped lip. The F40's own wheels are 17 in, five-stud and centre-lock, so they're out. The F40-tribute wheels on sale now start at 20 in. What I need is that shape in 14 in on 4x114.3, with a positive offset.
+I want them to look like the Ferrari F40's wheels: a five-spoke star, a flat face and a stepped lip. The F40's own wheels are 17 in and centre-lock, so they're out. The F40-tribute wheels on sale now start at 20 in. What I need is that shape in 14x6 on 4x114.3, at about +38.
 
 The ones I like (all from the 80s, all discontinued, so used only):
 

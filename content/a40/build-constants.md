@@ -44,7 +44,7 @@ Where the numbers come from:
 - **Placed cooling model** for the radiator, fan, intercooler and pipes: Mishimoto MMRAD-EVO-01H half rad, SPAL 12 in puller, Vibrant 12800 under the nose. None of them has a published weight, so those are estimates.
 - **Fuel**: a 50 L tank, full ({{fuel_mass}}), plus the cell.
 - **Published weights** for bought parts: SR20DET about 450 lb with its gearbox (HybridZ forum owners), split into the engine, the T28 turbo and the manifold at their CAD positions, with the engine raised 20 mm. CD009 134 lb with the adapter bellhousing and shifter (MotoIQ's FD RX-7 build). I couldn't find a published RX-8 diff weight, so it's 30 kg until I weigh mine.
-- **Exhaust** along the 3 in downpipe route, plus a mid pipe and a muffler under the floor. The muffler position is a guess until the exit is picked.
+- **Exhaust** along the 3 in downpipe route, plus a mid pipe and a muffler under the floor. The muffler position is a guess until the rear half is drawn.
 - **Driveshaft, coil-overs, wheels and tyres** from their sizes: a 1 m steel tube with yokes, Bilstein B6 bodies with springs and sleeves, steel wheels and {{tyre_size}} tyres.
 
 The result: {{hp_mass_total}} with me and fuel, {{hp_mass_front_pct}} on the front, CG {{hp_mass_cg}} off the ground. Per corner that's {{hp_corner_lf}} left front, {{hp_corner_rf}} right front, {{hp_corner_lr}} left rear and {{hp_corner_rr}} right rear. Of that, {{hp_unsprung_front}} front and {{hp_unsprung_rear}} rear moves with the wheel, which leaves {{hp_sprung_front}} sprung per front corner and {{hp_sprung_rear}} per rear corner ({{hp_sprung_total}} in all). Half of each arm, coil-over and half-shaft counts as unsprung. The full list, with where each number came from, is in the file.
