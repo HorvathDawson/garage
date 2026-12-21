@@ -9,7 +9,7 @@ cost:
 parts: []
 service: []
 tags: [body, rust, paint, laser-welder, panels]
-summary: Broken panels are off. Rust on the monocoque gets laser welded, then paint.
+summary: Broken panels are off. The rest of the rust still has to be laser welded, then paint.
 ---
 
 ## Panels
@@ -18,7 +18,7 @@ A few of the body panels are broken. They're off the car and waiting to be repai
 
 ## Rust
 
-The steel monocoque has rust beyond the floor I've [already fixed](./floor-repair). I'm borrowing a laser welder for it. Its small heat-affected zone means thin panels warp less than with MIG or TIG, which matters on a shell this light. Each spot gets cut back to clean metal, patched and welded. If a patch has a shape to it, I'll make it the same way I made the floor patch.
+The steel monocoque has rust beyond the floor I've [already fixed](./floor-repair). I haven't started on it yet. I'm borrowing a laser welder for it. Its small heat-affected zone means thin panels warp less than with MIG or TIG, which matters on a shell this light. Each spot gets cut back to clean metal, patched and welded. If a patch has a shape to it, I'll make it the same way I made the floor patch.
 
 ## Paint
 

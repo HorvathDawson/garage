@@ -25,4 +25,4 @@ It'll run a standalone ECU, a Haltech Nexus S2, from the start (see [wiring](./w
 5. Standalone ECU and a new engine harness.
 6. Drive-by-wire throttle run by the Nexus, in place of the stock cable.
 
-Cooling is a custom aluminium radiator in the stock spot. The A40's grille opening is small, so there'll be a slim electric fan behind it.
+Cooling is a Civic half-size aluminium radiator behind the grille, because the A40's opening is small, with a 12 in electric puller fan.

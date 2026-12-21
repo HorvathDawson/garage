@@ -179,6 +179,17 @@ const point = (k: string): number => {
   if (!(k in csv)) throw new Error(`content/a40/hardpoint/hardpoints.csv has no ${k}`);
   return csv[k];
 };
+// Ackermann % the way the app's steering tool shows it (inside wheel against the ideal for the outside wheel's angle)
+const ACK_AT = 20; // outside-wheel angle, deg
+const ackermann: number | null | undefined = core.ackermannAt(headless.ackermannCurve(file, prefs), ACK_AT)?.ackPct;
+if (typeof ackermann !== 'number') throw new Error(`Hardpoint gave no Ackermann % at ${ACK_AT}° of steer`);
+// ride frequency per end, mean of left and right (Hz)
+const vehicle = core.engineVehicle(file, { front: null, rear: null });
+const rideFreq = (end: 'front' | 'rear'): number => {
+  const f = vehicle.static?.[end].natFreq;
+  if (!f || !Number.isFinite(f.L + f.R)) throw new Error(`Hardpoint gave no ${end} ride frequency: ${vehicle.reason ?? 'no weights'}`);
+  return (f.L + f.R) / 2;
+};
 const values: Record<string, [number, string, number, string]> = {
   // name: [value, unit, decimals, label]  (side-panel name, group and theory link: PANEL below)
   hp_rc_front: [at0('dive', 4, toMm), 'mm', 0, 'Front roll centre height (geometric)'],
@@ -198,6 +209,11 @@ const values: Record<string, [number, string, number, string]> = {
   hp_travel_droop: [travel.droop, 'mm', 0, 'Wheel travel plotted, droop'],
   hp_lca_pivot: [point('fl1_x'), 'mm', 0, 'Front lower arm inner pivots from the centreline'],
   hp_uca_pivot: [point('fu1_x'), 'mm', 0, 'Front upper arm inner pivots from the centreline'],
+  hp_rear_lca_pivot: [point('rl1_x'), 'mm', 0, 'Rear lower arm inner pivots from the centreline'],
+  hp_wheelbase: [point('wb'), 'mm', 0, 'Wheelbase'],
+  hp_ackermann: [ackermann, '%', 0, `Ackermann with the outside wheel at ${ACK_AT}°`],
+  hp_ride_freq_front: [rideFreq('front'), 'Hz', 1, 'Front ride frequency, with the weights from the parts list'],
+  hp_ride_freq_rear: [rideFreq('rear'), 'Hz', 1, 'Rear ride frequency, with the weights from the parts list'],
   hp_front_half_track: [point('fwc_x'), 'mm', 0, 'Front wheel centre from the centreline'],
   ...(mass
     ? {
@@ -233,6 +249,9 @@ const PANEL: Record<string, [string, string, string?]> = {
   hp_trail: ['trail', 'Front', 'caster-trail'],
   hp_front_mr: ['motion ratio', 'Front', 'motion-ratio'],
   hp_anti_dive: ['anti-dive', 'Front', 'anti-dive'],
+  hp_ackermann: ['Ackermann, 20° of steer', 'Front', 'ackermann-turn-radius'],
+  hp_ride_freq_front: ['ride frequency', 'Front', 'natural-frequency'],
+  hp_ride_freq_rear: ['ride frequency', 'Rear', 'natural-frequency'],
   hp_camber_front_droop: ['camber, full droop', 'Front', 'camber'],
   hp_camber_front_bump: ['camber, full bump', 'Front', 'camber'],
   hp_rc_rear: ['roll centre', 'Rear', 'roll-center-kinematic'],
@@ -243,6 +262,8 @@ const PANEL: Record<string, [string, string, string?]> = {
   hp_travel_droop: ['droop travel', 'Travel'],
   hp_lca_pivot: ['lower arm pivots', 'Pickups'],
   hp_uca_pivot: ['upper arm pivots', 'Pickups'],
+  hp_rear_lca_pivot: ['rear lower arm pivots', 'Pickups'],
+  hp_wheelbase: ['wheelbase', 'Car'],
   hp_front_half_track: ['front wheel centre', 'Pickups'],
   hp_rear_half_track: ['rear wheel centre', 'Pickups'],
   hp_roll_gradient: ['roll per g', 'Car', 'roll-stiffness'],
