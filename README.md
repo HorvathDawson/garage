@@ -3,8 +3,8 @@
 Build and maintenance logs for Dawson Horvath's cars, published at
 **[dawsonhorvath.com/garage](https://dawsonhorvath.com/garage)**:
 
-- **[Austin A40 Devon](https://dawsonhorvath.com/garage/a40)**: an ongoing restomod of a 1950
-  Austin A40 on a custom ladder frame with narrowed Miata suspension and an SR20DET. Design
+- **[Austin Miat-A40](https://dawsonhorvath.com/garage/a40)**: an ongoing restomod of a 1950
+  Austin A40 Devon on a custom ladder frame with narrowed Miata suspension and an SR20DET. Design
   sheets, a build constants file shared by the posts, suspension plots from Hardpoint, and a roadmap.
 - **[Autozam AZ-1](https://dawsonhorvath.com/garage/autozam)**: maintenance and mods log for a
   mid-engine kei car.
