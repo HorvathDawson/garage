@@ -452,6 +452,18 @@ jobs:
     summary: Check every gauge against a running ECU.
     deferrable: "Can start on a friend's Haltech."
 
+  - id: t-dash-tank-size
+    title: Set the dash tank size
+    type: build
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-fuel-design]
+    after: [t-prep-fuel-tank]
+    posts: [digital-dash]
+    summary: "Dash assumes 50 L; change TANK_L if the real tank differs."
+    deferrable: "Only matters if the ECU sends fuel in litres."
+
   - id: t-dash-bezel-scan
     title: Scan the dash bezel
     type: design

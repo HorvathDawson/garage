@@ -7,9 +7,9 @@
 use crate::haltech::{Channels, ATM_KPA, KELVIN};
 use crate::sim::Values;
 
-/// A40 tank in litres, for the "Fuel Level" (L) fallback. build-constants
-/// assumes a stock-size 30-35 L tank; set this once the tank is known.
-pub const TANK_L: f64 = 32.0;
+/// A40 tank in litres, for the "Fuel Level" (L) fallback. 50 L is an
+/// assumed size (Dawson, Dec 2026); set this once the real tank is measured.
+pub const TANK_L: f64 = 50.0;
 pub const PSI_PER_KPA: f64 = 1.0 / 6.894_76;
 pub const STOICH_AFR: f64 = 14.7;
 /// Dash-side lamp thresholds (used on top of the ECU's own lights).
@@ -126,7 +126,7 @@ mod tests {
     #[test]
     fn fallbacks_when_the_ecu_sends_less() {
         let mut c = Channels::default();
-        c.set("Fuel Level", 16.0); // litres only, no percentage
+        c.set("Fuel Level", 25.0); // litres only, no percentage
         c.set("Combined Gear", (0x0400 | 0xFF) as f64); // selector D, gear reverse (-1)
         c.set("RPM", 2000.0);
         c.set("Oil Pressure", 20.0); // ~2.9 psi while running
