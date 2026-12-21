@@ -6,6 +6,7 @@
  * (git submodule vendor/hardpoint, pinned) and writes, uncommitted:
  *
  *   public/assets/projects/a40-austin/blog/plots/hardpoint/<id>.svg   the plots
+ *   public/assets/projects/a40-austin/hardpoint/Austin Miat-A40.susp   the design as a Hardpoint file (Hardpoint's example)
  *   src/blog/a40-hardpoint.generated.json                              numbers for posts ({{hp_...}}) + plot index
  * then regenerates src/blog/a40-constants.generated.json (its tables quote some hp_ numbers).
  *
@@ -277,6 +278,14 @@ const snapshots = SNAPS.map((s) => {
   });
   return { id: s.id, title: s.title, theory };
 });
+// The design as a Hardpoint file: Hardpoint opens this as its "Austin Miat-A40" example (served at
+// /garage/assets/projects/a40-austin/hardpoint/), so the app always shows the garage's current car.
+const suspDir = join(garage, 'public/assets/projects/a40-austin/hardpoint');
+mkdirSync(suspDir, { recursive: true });
+writeFileSync(
+  join(suspDir, SOURCE),
+  headless.buildFromOnshapeCsv(csvText, { ...setup, generator: `garage A40 design ${design_} (${day}), Hardpoint ${commit} (scripts/hardpoint/snapshots.ts)` }, template).text,
+);
 const json = { _comment: 'Written by scripts/hardpoint/snapshots.ts (npm run snapshots). Do not edit.', hardpoint: commit, design: design_, designDate: day, constants, snapshots };
 writeFileSync(join(garage, 'src/blog/a40-hardpoint.generated.json'), JSON.stringify(json, null, 2) + '\n');
 // the build-constants tables quote some of these numbers
