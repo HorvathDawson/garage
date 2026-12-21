@@ -3,13 +3,17 @@
 
 phases:
   - { id: checks, title: Look it over, status: in-progress }
-  - { id: service, title: First service, status: planning }
+  - { id: service, title: Service, status: planning }
   - { id: fixes, title: Fixes, status: in-progress }
+  - { id: body, title: Paint, status: planning }
+  - { id: upgrades, title: Upgrades, status: planning }
 
 streams:
   - { id: service, name: Service }
-  - { id: wheels, name: Wheels and brakes }
-  - { id: body, name: Body and rust }
+  - { id: body, name: "Body, rust and rubber" }
+  - { id: cabin, name: Cabin }
+  - { id: chassis, name: Wheels and suspension }
+  - { id: engine, name: ECU }
 
 jobs:
   - id: az-look-over
@@ -19,7 +23,7 @@ jobs:
     phase: checks
     status: planning
     posts: [bought-it]
-    summary: Odometer, sills, floor, door hinges, cold start, gearbox, brakes, paperwork.
+    summary: Odometer, sills, door hinges, cold start, gearbox, brakes, paperwork.
 
   - id: az-facts
     title: Check the car facts against the manual
@@ -28,7 +32,7 @@ jobs:
     phase: checks
     status: in-progress
     posts: [car-facts]
-    summary: Confirm every "verify" line against the PG6SA and F6A manuals.
+    summary: "Confirm every \"verify\" line against the PG6SA and F6A manuals."
 
   - id: az-service-parts
     title: First service parts
@@ -58,12 +62,12 @@ jobs:
     posts: [bought-it]
 
   - id: az-coolant
-    title: Coolant flush and hoses
+    title: Coolant flush
     type: build
     stream: service
     phase: service
     status: planning
-    needs: [az-service-parts, az-look-over]
+    needs: [az-service-parts, az-fit-hoses]
     posts: [bought-it]
 
   - id: az-plugs
@@ -76,13 +80,13 @@ jobs:
     posts: [bought-it]
 
   - id: az-belt-age
-    title: Find out the timing belt's age
+    title: "Find out the timing belt's age"
     type: decide
     stream: service
     phase: checks
     status: planning
     posts: [bought-it]
-    summary: Replace it unless there's a receipt.
+    summary: "Replace it unless there's a receipt."
 
   - id: az-belt-kit
     title: Timing belt and tensioner
@@ -104,36 +108,37 @@ jobs:
   - id: az-brake-fluid
     title: Brake fluid
     type: build
-    stream: wheels
+    stream: service
     phase: service
     status: planning
     needs: [az-service-parts]
     posts: [bought-it]
 
-  - id: az-tyre-dates
-    title: Read the tyre date codes
-    type: decide
-    stream: wheels
+  - id: az-struts
+    title: Check the door gas struts
+    type: build
+    stream: service
     phase: checks
     status: planning
     posts: [bought-it]
-    summary: Old tyres get replaced whatever the tread looks like.
+    summary: They should hold the doors up on their own.
 
-  - id: az-tyres
-    title: Tyres
+  - id: az-shift-parts
+    title: Shifter bushings and clutch cable
     type: buy
-    stream: wheels
-    phase: fixes
+    stream: service
+    phase: service
     status: planning
-    needs: [az-tyre-dates]
+    posts: [cabin]
 
-  - id: az-fit-tyres
-    title: Fit the tyres
+  - id: az-shift
+    title: Fit the shifter bushings and clutch cable
     type: build
-    stream: wheels
-    phase: fixes
+    stream: service
+    phase: service
     status: planning
-    needs: [az-tyres]
+    needs: [az-shift-parts]
+    posts: [cabin]
 
   - id: az-floor
     title: Floor pan repair
@@ -143,11 +148,365 @@ jobs:
     status: complete
     posts: [floor-repair]
 
-  - id: az-struts
-    title: Check the door gas struts
+  - id: az-panels
+    title: Repair the broken body panels
     type: build
     stream: body
+    phase: fixes
+    status: in-progress
+    posts: [body-and-paint]
+    summary: Off the car, not fixed yet.
+
+  - id: az-rust
+    title: Rust on the monocoque
+    type: build
+    stream: body
+    phase: fixes
+    status: planning
+    posts: [body-and-paint]
+    summary: Borrowing a laser welder.
+
+  - id: az-deaden-strip
+    title: Strip the old sound deadening
+    type: build
+    stream: cabin
+    phase: fixes
+    status: planning
+    posts: [cabin]
+    summary: It holds water on the floor.
+
+  - id: az-paint-prep
+    title: Paint prep
+    type: build
+    stream: body
+    phase: body
+    status: planning
+    needs: [az-rust, az-panels, az-deaden-strip]
+    posts: [body-and-paint]
+    summary: Strip, epoxy primer, filler, block.
+
+  - id: az-paint-mat
+    title: Paint and primer
+    type: buy
+    stream: body
+    phase: body
+    status: planning
+    needs: [az-rust]
+    posts: [body-and-paint]
+
+  - id: az-paint
+    title: Paint the car
+    type: build
+    stream: body
+    phase: body
+    status: planning
+    needs: [az-paint-prep, az-paint-mat]
+    posts: [body-and-paint]
+
+  - id: az-seal-source
+    title: Find door and window rubbers
+    type: design
+    stream: body
+    phase: fixes
+    status: in-progress
+    posts: [seals-and-hoses]
+    summary: Japan part numbers, used, or universal profiles.
+
+  - id: az-seals
+    title: Door and window rubbers
+    type: buy
+    stream: body
+    phase: body
+    status: planning
+    needs: [az-seal-source]
+    posts: [seals-and-hoses]
+
+  - id: az-fit-seals
+    title: Fit the new rubbers
+    type: build
+    stream: body
+    phase: body
+    status: planning
+    needs: [az-seals, az-paint]
+    posts: [seals-and-hoses]
+
+  - id: az-hoses-out
+    title: Old rubber hoses removed
+    type: build
+    stream: body
+    phase: fixes
+    status: complete
+    posts: [seals-and-hoses]
+
+  - id: az-hose-moulds
+    title: Moulds for the shaped hoses
+    type: design
+    stream: body
+    phase: fixes
+    status: planning
+    needs: [az-hoses-out]
+    posts: [seals-and-hoses]
+    summary: Printed moulds, silicone.
+
+  - id: az-hose-stock
+    title: Hose stock and silicone
+    type: buy
+    stream: body
+    phase: fixes
+    status: planning
+    needs: [az-hoses-out]
+    posts: [seals-and-hoses]
+
+  - id: az-fit-hoses
+    title: Make and fit the new hoses
+    type: build
+    stream: body
+    phase: fixes
+    status: planning
+    needs: [az-hose-moulds, az-hose-stock]
+    posts: [seals-and-hoses]
+
+  - id: az-strip-elec
+    title: Strip the old tuner electronics
+    type: build
+    stream: cabin
+    phase: fixes
+    status: complete
+    posts: [cabin]
+
+  - id: az-deaden-mat
+    title: Sound deadening mat
+    type: buy
+    stream: cabin
+    phase: body
+    status: planning
+    posts: [cabin]
+
+  - id: az-deaden
+    title: Lay new floor sound deadening
+    type: build
+    stream: cabin
+    phase: body
+    status: planning
+    needs: [az-deaden-mat, az-paint]
+    posts: [cabin]
+
+  - id: az-radio-pick
+    title: Pick a retro Bluetooth radio
+    type: decide
+    stream: cabin
+    phase: fixes
+    status: planning
+    posts: [cabin]
+    summary: Must fit behind the dash.
+
+  - id: az-radio
+    title: Radio
+    type: buy
+    stream: cabin
+    phase: fixes
+    status: planning
+    needs: [az-radio-pick]
+    posts: [cabin]
+
+  - id: az-fit-radio
+    title: Fit the radio
+    type: build
+    stream: cabin
+    phase: body
+    status: planning
+    needs: [az-radio]
+    after: [az-strip-elec]
+    posts: [cabin]
+
+  - id: az-offset
+    title: Read the current wheel offsets
+    type: decide
+    stream: chassis
     phase: checks
     status: planning
-    posts: [bought-it]
-    summary: They should hold the doors up on their own.
+    posts: [wheels-and-tyres]
+    summary: Sets the 14x7 offset for flush.
+
+  - id: az-wheels
+    title: 14 in TE37V wheels
+    type: buy
+    stream: chassis
+    phase: upgrades
+    status: planning
+    needs: [az-offset]
+    posts: [wheels-and-tyres]
+
+  - id: az-tyres
+    title: Tyres
+    type: buy
+    stream: chassis
+    phase: upgrades
+    status: planning
+    needs: [az-offset]
+    posts: [wheels-and-tyres]
+
+  - id: az-fit-wheels
+    title: Fit wheels and tyres
+    type: build
+    stream: chassis
+    phase: upgrades
+    status: planning
+    needs: [az-wheels, az-tyres]
+    after: [az-fit-susp]
+    posts: [wheels-and-tyres]
+
+  - id: az-shock-pick
+    title: Pick shocks
+    type: decide
+    stream: chassis
+    phase: upgrades
+    status: planning
+    posts: [suspension]
+    summary: "Street ride. Navic, Spiegel, Aragosta..."
+
+  - id: az-shocks
+    title: Shocks
+    type: buy
+    stream: chassis
+    phase: upgrades
+    status: planning
+    needs: [az-shock-pick]
+    posts: [suspension]
+
+  - id: az-arb-pick
+    title: Find bigger anti-roll bars
+    type: design
+    stream: chassis
+    phase: upgrades
+    status: planning
+    after: [az-shock-pick]
+    posts: [suspension]
+    summary: None off the shelf yet.
+
+  - id: az-arb
+    title: Anti-roll bars
+    type: buy
+    stream: chassis
+    phase: upgrades
+    status: planning
+    needs: [az-arb-pick]
+    posts: [suspension]
+
+  - id: az-arms
+    title: Control arms
+    type: buy
+    stream: chassis
+    phase: upgrades
+    status: complete
+    posts: [suspension]
+    summary: On the shelf.
+
+  - id: az-fit-susp
+    title: Fit arms, shocks and bars
+    type: build
+    stream: chassis
+    phase: upgrades
+    status: planning
+    needs: [az-arms, az-shocks, az-arb]
+    posts: [suspension]
+
+  - id: az-align
+    title: Alignment
+    type: build
+    stream: chassis
+    phase: upgrades
+    status: planning
+    needs: [az-fit-susp, az-fit-wheels]
+
+  - id: az-afr
+    title: Wideband and gauge
+    type: buy
+    stream: engine
+    phase: upgrades
+    status: complete
+    posts: [ecu-plan]
+
+  - id: az-fit-afr
+    title: Fit the wideband
+    type: build
+    stream: engine
+    phase: upgrades
+    status: planning
+    needs: [az-afr]
+    posts: [ecu-plan]
+
+  - id: az-ecu-plan
+    title: ECU parts list
+    type: design
+    stream: engine
+    phase: upgrades
+    status: in-progress
+    posts: [ecu-plan]
+
+  - id: az-trigger
+    title: Crank wheel and cam sync
+    type: design
+    stream: engine
+    phase: upgrades
+    status: planning
+    needs: [az-ecu-plan]
+    posts: [ecu-plan]
+
+  - id: az-sensors
+    title: Sensors, coils and boost solenoid
+    type: buy
+    stream: engine
+    phase: upgrades
+    status: planning
+    needs: [az-ecu-plan]
+    posts: [ecu-plan]
+    summary: K6A coils, IAT, CLT, oil, fuel pressure.
+
+  - id: az-fit-sensors
+    title: Fit the sensors
+    type: build
+    stream: engine
+    phase: upgrades
+    status: planning
+    needs: [az-trigger, az-sensors]
+    posts: [ecu-plan]
+
+  - id: az-test-sensors
+    title: Test every sensor
+    type: build
+    stream: engine
+    phase: upgrades
+    status: planning
+    needs: [az-fit-sensors, az-fit-afr]
+    posts: [ecu-plan]
+    summary: On the stock ECU, before buying the Nexus.
+
+  - id: az-harness
+    title: New engine harness
+    type: build
+    stream: engine
+    phase: upgrades
+    status: planning
+    needs: [az-ecu-plan]
+    after: [az-strip-elec]
+    posts: [ecu-plan]
+
+  - id: az-ecu
+    title: Haltech Nexus S2
+    type: buy
+    stream: engine
+    phase: upgrades
+    status: planning
+    needs: [az-test-sensors]
+    posts: [ecu-plan]
+
+  - id: az-ecu-fit
+    title: Fit the ECU and tune
+    type: build
+    stream: engine
+    phase: upgrades
+    status: planning
+    needs: [az-ecu, az-harness]
+    after: [az-belt]
+    posts: [ecu-plan]
