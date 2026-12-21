@@ -9,7 +9,6 @@
    gate readiness; soft edges are informational.
    ============================================================ */
 
-import { roadmapCar } from './cars';
 import {
   roadmap as defaultRoadmap,
   bottleneckScores,
@@ -385,7 +384,7 @@ export function progress(rm: Roadmap = defaultRoadmap): Progress {
     e.done += d;
     epicTally.set(t.epic, e);
   }
-  const byEpic = [...roadmapCar.epics]
+  const byEpic = [...rm.phases]
     .sort((a, b) => a.order - b.order)
     .filter((e) => epicTally.has(e.id))
     .map((e) => ({ id: e.id, title: e.title, ...epicTally.get(e.id)! }));
@@ -419,4 +418,5 @@ export const statusLabel: Record<RoadmapTask['status'], string> = {
   decided: 'Decided',
 };
 
-export const epicTitle: Map<string, string> = new Map(roadmapCar.epics.map((e) => [e.id, e.title]));
+/** Phase title by id, for the active roadmap. */
+export const epicTitle = { get: (id: string): string | undefined => defaultRoadmap.phases.find((e) => e.id === id)?.title };

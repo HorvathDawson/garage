@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>body{margin:0;background:#000}</style></head><body>
+<script type="module">
+// Flying A turntable for the boot splash: polished chrome in a studio, on black.
+import * as THREE from 'three';
+const W = 1920, H = 720;
+const SS = Number(new URLSearchParams(location.search).get('ss') || 1);   // supersampling
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(SS);
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+// Chrome = a mirror of a photo studio (soft boxes above, a dark horizon, a
+// dark floor). The studio is a formula, evaluated per pixel in the shader for
+// the exact reflected direction: no baked, low-resolution reflection map that
+// swims as the emblem turns. Soft boxes have gaussian edges, so faces sweep
+// through gradients instead of snapping between bright and dark.
+const ENV = `
+  float box(vec3 d, vec3 c, float w) { return exp(-pow(max(0., 1. - dot(d, normalize(c))) / w, 1.6)); }
+  vec3 studio(vec3 p) {
+    float y = p.y;
+    vec3 sky = mix(vec3(0.22,0.24,0.27), vec3(1.4,1.43,1.47), smoothstep(0.0, 0.85, y));
+    vec3 floor_ = mix(vec3(0.10,0.09,0.08), vec3(0.02,0.018,0.016), smoothstep(0., -0.6, y));
+    vec3 c = mix(floor_, sky, smoothstep(-0.12, 0.12, y));
+    c *= 1.0 - 0.85 * exp(-pow(y / 0.11, 2.0));                  // soft dark horizon band
+    c += 2.6 * box(p, vec3(-0.6, 0.55, 0.6), 0.10);               // key, front left above
+    c += 1.6 * box(p, vec3(0.75, 0.35, 0.3), 0.08);               // fill, right
+    c += 1.8 * box(p, vec3(0.0, 0.9, -0.4), 0.12);                // top strip, behind
+    c += 1.2 * box(p, vec3(0.1, 0.25, -0.95), 0.07);              // rim, behind
+    return c;
+  }`;
+// finish=cast (Flying A): what a plated die casting looks like up close. All in
+// object space (mm), so the marks stay on the part as it turns:
+//  - parting line: a thin raised seam round the edge where the die halves met (z = 0)
+//  - waviness: the plated surface isn't optically flat (long, gentle undulation)
+//  - orange peel: fine texture of the plating over the cast skin
+const FINISH = new URLSearchParams(location.search).get('finish') || 'mirror';
+const chrome = new THREE.ShaderMaterial({
+  uniforms: { uRot: { value: new THREE.Matrix3() }, uCast: { value: FINISH === 'cast' ? 1 : 0 } },
+  vertexShader: `varying vec3 vN; varying vec3 vP; varying vec3 oP; varying vec3 oN;
+    void main(){ oP = position; oN = normal; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.);
+      vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: ENV + `varying vec3 vN; varying vec3 vP; varying vec3 oP; varying vec3 oN;
+    uniform mat3 uRot; uniform float uCast;
+    vec3 hash3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
+    float vnoise(vec3 x) {                                  // smooth value noise
+      vec3 i = floor(x), f = x - i; f = f * f * f * (f * (f * 6. - 15.) + 10.);
+      float r = 0.;
+      for (int k = 0; k < 8; k++) { vec3 o = vec3(k & 1, (k >> 1) & 1, k >> 2);
+        vec3 w = mix(1. - f, f, o); r += w.x * w.y * w.z * hash3(i + o).x; }
+      return r;
+    }
+    vec3 ngrad(vec3 x) { float e = 0.05; return vec3(vnoise(x + vec3(e,0,0)) - vnoise(x - vec3(e,0,0)),
+      vnoise(x + vec3(0,e,0)) - vnoise(x - vec3(0,e,0)), vnoise(x + vec3(0,0,e)) - vnoise(x - vec3(0,0,e))) / (2. * e); }
+    vec3 castNormal(vec3 p, vec3 n) {
+      vec3 g = 0.06 * ngrad(p / 9.)                        // waviness, ~9 mm
+             + 0.010 * ngrad(p / 0.55);                     // orange peel, ~0.5 mm
+      // parting line on the edge walls: a low seam about 0.3 mm wide at z = 0
+      float wall = 1. - smoothstep(0.35, 0.75, abs(n.z));
+      float s = p.z / 0.16; g.z += wall * 0.35 * (-4. * s * s * s) * exp(-s * s * s * s);   // flat-topped seam ~0.3 mm wide
+      vec3 t = g - n * dot(g, n);                           // keep only the tilt
+      return normalize(n - t);
+    }
+    void main(){
+      vec3 n = normalize(vN), v = normalize(vP - cameraPosition);
+      if (uCast > 0.5) n = normalize(uRot * castNormal(oP, normalize(oN)));
+      if (dot(n, v) > 0.) n = -n;                                  // back faces seen through slots
+      vec3 tint = uCast > 0.5 ? vec3(0.86, 0.87, 0.89) : vec3(0.90, 0.92, 0.95);   // plated casting: a touch warmer
+      vec3 c = studio(reflect(v, n)) * tint;
+      c = 1. - exp(-1.25 * c);                                     // soft filmic roll-off
+      gl_FragColor = vec4(pow(c, vec3(1. / 2.2)), 1.);             // to sRGB
+    }`,
+});
+const q = new URLSearchParams(location.search);
+const model = q.get('model') || 'flying-a';
+const dist = Number(q.get('dist') || 330);
+const cam = new THREE.PerspectiveCamera(22, W / H, dist / 30, dist * 10);
+cam.position.set(0, dist * 0.2, dist); cam.lookAt(0, 0, 0);
+const get = async (f) => (await fetch(f)).arrayBuffer();
+const pos = new Float32Array(await get(`/scripts/output/a40-dash/${model}/pos.bin`));
+const idx = new Uint32Array(await get(`/scripts/output/a40-dash/${model}/idx.bin`));
+const g = new THREE.BufferGeometry();
+g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+g.setIndex(new THREE.BufferAttribute(idx, 1));
+const nrm = await fetch(`/scripts/output/a40-dash/${model}/nrm.bin`);
+if (nrm.ok) g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(await nrm.arrayBuffer()), 3));
+else g.computeVertexNormals();
+const mesh = new THREE.Mesh(g, chrome);
+if (q.get('flip') === '1') mesh.rotation.y = Math.PI;   // Flying A: loop on the left, wings trailing right
+const pivot = new THREE.Group(); pivot.add(mesh); scene.add(pivot);
+window.frame = (deg) => { pivot.rotation.y = deg * Math.PI / 180; pivot.updateMatrixWorld(true);
+  chrome.uniforms.uRot.value.setFromMatrix4(mesh.matrixWorld); r.render(scene, cam); return r.domElement.toDataURL('image/png'); };
+window.ready = true;
+</script></body></html>

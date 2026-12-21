@@ -127,7 +127,7 @@ html:has(.log), html:has(.log) body { background: #0f172a; scroll-padding-top: 2
   .log-hero h1 { font-size: 32px; }
   .log h1 { font-size: 28px; }
   .log-sys { grid-template-columns: 1fr; gap: 4px; }
-  .log-wrap { grid-template-columns: 1fr; gap: 0; }
+  .log-wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .log-aside { position: static; margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--lg-line); }
   .log-pn { flex-direction: column; gap: 10px; }
 }

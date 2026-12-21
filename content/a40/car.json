@@ -1,11 +1,11 @@
 {
-  "name": "Austin A40 Devon",
+  "name": "Austin Miat-A40",
   "code": "A40",
   "logTitle": "A40 Build Log",
   "year": "1950",
   "make": "Austin",
   "model": "A40 Devon",
-  "description": "Austin A40 Devon body on a custom ladder frame with narrowed Miata suspension and an SR20DET.",
+  "description": "The Miat-A40: a 1950 Austin A40 Devon body on a custom ladder frame with narrowed Miata suspension and an SR20DET.",
   "kind": "build",
   "status": "in-progress",
   "accent": "#f65e79",
@@ -16,7 +16,6 @@
     "width": 1205,
     "height": 757
   },
-  "roadmap": true,
   "epics": [
     {
       "id": "project",

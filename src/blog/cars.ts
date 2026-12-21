@@ -38,9 +38,7 @@ interface CarFile {
   /** Selector order (lower first). */
   order?: number;
   art: { outline: string; colored: string; width: number; height: number };
-  /** True when the car has the roadmap (src/blog/roadmapData.ts). */
-  roadmap?: boolean;
-  /** Build cars: top-level threads of the build, in order. */
+  /** Build cars: top-level threads of the build, in order (groups posts). */
   epics?: Epic[];
   /** Short code for drawing numbers (`A40-FAB-02`). Defaults to the folder name in capitals. */
   code?: string;
@@ -70,10 +68,13 @@ export interface Car extends CarFile {
   id: string;
   code: string;
   epics: Epic[];
+  /** True when content/<id>/roadmap.yaml exists. */
   roadmap: boolean;
 }
 
 const carFiles = import.meta.glob<CarFile>('/content/*/car.json', { eager: true, import: 'default' });
+// Only the file names: the roadmaps themselves load with the roadmap page.
+const roadmapFiles = new Set(Object.keys(import.meta.glob('/content/*/roadmap.yaml')).map((p) => p.split('/')[2]));
 
 export const cars: Car[] = Object.entries(carFiles)
   .map(([path, c]) => ({
@@ -81,16 +82,13 @@ export const cars: Car[] = Object.entries(carFiles)
     id: path.split('/').slice(-2)[0],
     code: c.code ?? path.split('/').slice(-2)[0].toUpperCase(),
     epics: [...(c.epics ?? [])].sort((a, b) => a.order - b.order),
-    roadmap: Boolean(c.roadmap),
+    roadmap: roadmapFiles.has(path.split('/').slice(-2)[0]),
   }))
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.name.localeCompare(b.name));
 
 const carById = new Map(cars.map((c) => [c.id, c]));
 
 export const getCar = (id: string | undefined): Car | undefined => (id ? carById.get(id) : undefined);
-
-/** The car whose roadmap lives in roadmapData.ts (the one with `roadmap: true`). */
-export const roadmapCar: Car = cars.find((c) => c.roadmap) ?? cars[0];
 
 /* ── Paths ─────────────────────────────────────────── */
 

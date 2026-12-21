@@ -1,45 +1,15 @@
 /* ============================================================
-   Work streams and job types for the roadmap page.
-   ------------------------------------------------------------
-   A stream is a run of work that can go ahead on its own
-   (suspension, frame and body, ...). Jobs are sorted into one by
-   their id. The type says what kind of effort a job needs:
-   buy (money), decide (a choice), design (CAD / sums), build
-   (hands on the car).
+   The list page's view of a roadmap: Next up and the streams.
+   Streams and job types come from the roadmap file
+   (content/<car>/roadmap.yaml).
    ============================================================ */
 
-import { roadmap as defaultRoadmap, type Roadmap, type RoadmapTask, type TaskId } from './roadmapData';
-import { indexOf, isDone, kindOf } from './roadmapPlan';
+import { roadmap as defaultRoadmap, type JobType, type Roadmap, type RoadmapTask, type Stream, type TaskId } from './roadmapData';
+import { indexOf, isDone } from './roadmapPlan';
 
-export type JobType = 'buy' | 'decide' | 'design' | 'build';
+export type { JobType, Stream };
 
-const DESIGN_EPICS = new Set(['project', 'research', 'narrowing', 'design']);
-
-export function jobType(t: RoadmapTask): JobType {
-  const k = kindOf(t);
-  if (k === 'purchase') return 'buy';
-  if (k === 'decision') return 'decide';
-  return DESIGN_EPICS.has(t.epic) ? 'design' : 'build';
-}
-
-export interface Stream {
-  id: string;
-  name: string;
-  match: RegExp;
-}
-
-/** First match wins, so the order matters. */
-export const STREAMS: Stream[] = [
-  { id: 'susp', name: 'Suspension and steering', match: /susp|shock|arb|track|tire|tyre|narrowing|sa-v2|scan-donor|miata|steer|rack|epas|quick-release|wheel|alignment|bump|control-arm|hubs|measure-donor|scan-front|scan-rear/ },
-  { id: 'frame', name: 'Frame and body', match: /frame|jig|metal|mandrel|body|firewall|floor|wheelwell|tubbing|media|rust|seam|cavity|paint|cage|glass|bodywork|design-overview|design-finalization/ },
-  { id: 'drive', name: 'Engine and driveline', match: /engine|trans|clutch|driveshaft|driveline|rx8|half-shaft|pinion|final-drive|motor|shifter|irs|rear-suspension/ },
-  { id: 'air', name: 'Cooling, intake and fuel', match: /cooling|radiator|intercooler|intake|exhaust|turbo|fan|coolant|oil-cooler|catch-can|fuel|hvac|ac-scope|heat/ },
-  { id: 'brake', name: 'Brakes and pedals', match: /brake|caliper|prop-valve|ebrake|pedal|dbw/ },
-  { id: 'elec', name: 'Electrics and dash', match: /dash|wiring|harness|ecu|charging|battery|kill|can-hat|gateway|lighting|horn|wipers/ },
-  { id: 'cabin', name: 'Interior and road legal', match: /.*/ },
-];
-
-export const streamOf = (t: RoadmapTask): Stream => STREAMS.find((s) => s.match.test(t.id))!;
+export const jobType = (t: RoadmapTask): JobType => t.type;
 
 const NAMES = new Set(
   'Miata Prius Austin Haltech Bilstein Nissan Mazda Ford Toyota Godot Pi Onshape Hardpoint Ackermann Devon Wilwood Garrett Civic Mishimoto Vibrant Flyin'.split(' '),
@@ -116,8 +86,10 @@ export function makePlan(rm: Roadmap = defaultRoadmap): Plan {
 
   const nextUp = todo.filter((t) => now.has(t.id)).sort(byHolds).slice(0, 3);
 
-  const streams = STREAMS.map((stream) => {
-    const all = rm.tasks.filter((t) => streamOf(t) === stream);
+  const streamById = new Map(rm.streams.map((s) => [s.id, s]));
+  const streamOf = (t: RoadmapTask): Stream => streamById.get(t.stream)!;
+  const streams = rm.streams.map((stream) => {
+    const all = rm.tasks.filter((t) => t.stream === stream.id);
     const left = all.filter((t) => !isDone(t));
     const other = new Map<Stream, number>();
     for (const t of left) {
