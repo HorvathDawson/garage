@@ -5,35 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>A40 dash simulator</title>
 <style>
-  html, body { margin: 0; background: #15130f; color: #eee8d6; font: 15px system-ui, sans-serif; }
-  #wrap { position: relative; width: 100%; max-width: 1920px; margin: 0 auto; aspect-ratio: 1920 / 890; overflow: hidden; }
-  /* The app always lays out at 1920x890 and the stage is scaled to fit, so the
-     screen and controls keep their proportions in a narrow post column. */
-  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 890px; transform-origin: 0 0; }
+  html, body { margin: 0; height: 100%; background: #15130f; color: #eee8d6; font: 15px system-ui, sans-serif; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; overflow: hidden; background: #15130f; }
+  /* The app always lays out at 1920x890 (the 1920x720 screen plus a strip of
+     controls) and the stage is scaled to fit. When that would make the controls
+     too small to use (phones), the stage is cropped to the screen alone: the
+     drive cycle runs by itself. */
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 890px; transform-origin: 0 0; overflow: hidden; }
+  #wrap.compact #stage { height: 720px; }
   canvas { display: block; width: 1920px !important; height: 890px !important; outline: none; }
 
-  /* Off: the dash with its screen dark, and the key. */
-  #off { position: absolute; inset: 0; background: url(poster.jpg) center / 100% 100% no-repeat; }
-  #key { position: absolute; left: 50%; top: 40.4%; transform: translate(-50%, -50%); width: 300px; height: 300px;
+  /* Off: the dash with its screen dark, and the key (inside the scaled stage). */
+  #off { position: absolute; inset: 0; background: url(poster.jpg) top left / 1920px 890px no-repeat; }
+  #key { position: absolute; left: 960px; top: 360px; transform: translate(-50%, -50%); width: 300px; height: 300px;
          border-radius: 50%; border: 0; padding: 0; cursor: pointer; color: #1a1712;
          background: radial-gradient(circle at 42% 35%, #f4f1ea, #b9b4aa 55%, #6d6961 100%);
          box-shadow: 0 0 0 14px #2a2620, 0 0 0 16px #8c867b, 0 18px 40px rgba(0, 0, 0, 0.6); }
   #key svg { width: 150px; height: 150px; transition: transform 0.35s ease; }
   #key:hover svg, #key:focus-visible svg { transform: rotate(35deg); }
-  #key span { display: block; font: 600 26px system-ui, sans-serif; margin-top: -6px; }
-  #note { position: absolute; left: 0; right: 0; top: 742px; text-align: center; font-size: 30px; color: #d9d2bf; }
-  #note small { display: block; font-size: 22px; opacity: 0.65; margin-top: 6px; }
-  #logos { position: absolute; left: 0; right: 0; top: 836px; display: flex; gap: 14px; justify-content: center; align-items: center; font-size: 22px; color: #a9a291; }
-  #logos label { cursor: pointer; padding: 4px 14px; border-radius: 6px; border: 1px solid #4a443a; color: #d9d2bf; }
-  #logos input { position: absolute; opacity: 0; }
-  #logos input:checked + span { color: #fff; }
-  #logos label:has(input:checked) { background: #3a342a; border-color: #8c867b; }
-
-  /* Booting: what the Pi shows before the dash app runs (Plymouth), behind the panel. */
-  #boot { position: absolute; left: 0; top: 0; width: 1920px; height: 720px; background: #000; transition: opacity 0.4s; }
+  #key span { display: block; font: 600 30px system-ui, sans-serif; margin-top: -6px; }
+  #boot { position: absolute; left: 0; top: 0; width: 1920px; height: 720px; background: #000; }
   #boot img.splash { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.6s; }
   #boot img.panel { position: absolute; inset: 0; width: 1920px; height: 720px; }
-  #boot p { position: absolute; left: 0; right: 0; top: 742px; margin: 0; text-align: center; font-size: 26px; color: #8c867b; }
+
+  /* Text and choices: real CSS pixels (not scaled with the stage), placed under the screen. */
+  #bar { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         gap: 0.45em; padding: 0 8px; text-align: center; color: #d9d2bf; font-size: clamp(11px, 1.6vw, 17px); }
+  #bar small { display: block; opacity: 0.65; font-size: 0.85em; }
+  #logos { display: flex; flex-wrap: wrap; gap: 0.4em; justify-content: center; align-items: center; color: #a9a291; }
+  #logos label { cursor: pointer; padding: 0.15em 0.7em; border-radius: 5px; border: 1px solid #4a443a; color: #d9d2bf; position: relative; }
+  #logos input { position: absolute; opacity: 0; pointer-events: none; }
+  #logos label:has(input:checked) { background: #3a342a; border-color: #8c867b; color: #fff; }
+  #wrap.compact #bar .long { display: none; }
+
+  #fs { position: absolute; right: 6px; top: 6px; z-index: 5; width: 34px; height: 34px; border-radius: 6px; border: 1px solid rgba(238, 232, 214, 0.35);
+        background: rgba(20, 18, 15, 0.7); color: #eee8d6; cursor: pointer; padding: 0; display: grid; place-items: center; }
+  #fs svg { width: 18px; height: 18px; }
 </style>
 </head>
 <body>
@@ -46,20 +53,45 @@
           <circle cx="20" cy="32" r="11"/><circle cx="20" cy="32" r="3.5"/><path d="M31 32h25M46 32v8M53 32v6"/></g></svg>
         <span>Turn the key</span>
       </button>
-      <div id="note">Boots the real dash code in your browser<small>Boot logo, then the needle sweep · about 8 MB</small></div>
-      <div id="logos" role="radiogroup" aria-label="Boot logo">Boot logo:
-        <label><input type="radio" name="logo" value="badge" checked><span>Grille badge</span></label>
-        <label><input type="radio" name="logo" value="flying-a"><span>Flying A</span></label>
-        <label><input type="radio" name="logo" value="austin"><span>Austin emblem</span></label>
-      </div>
     </div>
   </div>
+  <div id="bar">
+    <div class="long">Boots the real dash code in your browser<small>Boot logo, then the needle sweep · about 8 MB</small></div>
+    <div id="logos" role="radiogroup" aria-label="Boot logo">Boot logo:
+      <label><input type="radio" name="logo" value="flying-a" checked><span>Flying A</span></label>
+      <label><input type="radio" name="logo" value="badge"><span>Grille badge</span></label>
+      <label><input type="radio" name="logo" value="austin"><span>Austin emblem</span></label>
+    </div>
+  </div>
+  <button id="fs" type="button" aria-label="Full screen" title="Full screen">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
 </div>
 <script type="module">
-  const wrap = document.getElementById("wrap"), stage = document.getElementById("stage");
-  const fit = () => { stage.style.transform = `scale(${wrap.clientWidth / 1920})`; };
+  const wrap = document.getElementById("wrap"), stage = document.getElementById("stage"), bar = document.getElementById("bar");
+  // Phones: controls at this scale would be unreadable, so show the screen alone.
+  const COMPACT_BELOW = 0.47;
+  const fit = () => {
+    const W = wrap.clientWidth, H = wrap.clientHeight;
+    const compact = Math.min(W / 1920, H / 890) < COMPACT_BELOW;
+    wrap.classList.toggle("compact", compact);
+    const s = Math.min(W / 1920, H / (compact ? 720 : 890));
+    const left = (W - 1920 * s) / 2, top = compact ? Math.max(0, (H - 720 * s - 40) / 2) : (H - 890 * s) / 2;
+    stage.style.transform = `translate(${left}px, ${top}px) scale(${s})`;
+    // the bar sits over the controls strip, or under the screen when there is none
+    bar.style.top = `${top + 720 * s}px`;
+    bar.style.height = `${compact ? Math.max(H - top - 720 * s, 30) : 170 * s}px`;
+  };
   new ResizeObserver(fit).observe(wrap);
   fit();
+
+  document.getElementById("fs").addEventListener("click", async () => {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    try {
+      await (wrap.requestFullscreen || wrap.webkitRequestFullscreen).call(wrap);
+      await screen.orientation?.lock?.("landscape");      // phones: turn sideways (not every browser allows it)
+    } catch {}
+  });
 
   // The same splash files as the Pi gets (see the post), sized for the panel's centre opening.
   const SPLASH = { badge: "../a40-boot-splash-landscape.png", "flying-a": "../a40-boot-flying-a.webp", austin: "../a40-boot-splash-austin.png" };
@@ -72,23 +104,29 @@
     const js = import("./a40_dash.js");
     const wasm = fetch("./a40_dash_bg.wasm").then((r) => r.arrayBuffer());
     const off = document.getElementById("off");
-    off.innerHTML = `<div id="boot"><img class="splash" alt=""><img class="panel" src="../gauges/plus/panel.png" alt=""><p>Booting…</p></div>`;
+    off.innerHTML = `<div id="boot"><img class="splash" alt=""><img class="panel" src="../gauges/plus/panel.png" alt=""></div>`;
     off.style.background = "#15130f";
-    const boot = off.querySelector("#boot"), splash = boot.querySelector(".splash");
+    bar.innerHTML = "<div>Booting…</div>";
+    const splash = off.querySelector(".splash");
     await wait(500);                                   // screen powers up dark
-    splash.src = logo === "badge" ? SPLASH.badge : SPLASH[logo];
+    splash.src = SPLASH[logo];
     if (logo === "badge") { splash.style.width = "1920px"; splash.style.height = "720px"; }
     await splash.decode().catch(() => {});
     splash.style.opacity = 1;
     const [{ default: init }, bytes] = await Promise.all([js, wasm, wait(MIN_BOOT_MS)]);
     // dash app starts (its key-on sweep plays first). Slint's event loop never
     // returns, so the promise isn't awaited: just give it a moment to draw.
+    // Slint reads the window size as canvas pixels / devicePixelRatio, so on a
+    // 2x or 3x screen it would lay out at half or a third of 1920x890. The stage
+    // is scaled by CSS anyway, so render at 1x.
+    Object.defineProperty(window, "devicePixelRatio", { get: () => 1 });
     init({ module_or_path: bytes }).catch(() => {});
     await wait(250);
-    off.style.transition = "opacity 0.3s";
-    off.style.opacity = 0;
+    off.style.transition = bar.style.transition = "opacity 0.3s";
+    off.style.opacity = bar.style.opacity = 0;
     await wait(300);
     off.remove();
+    bar.remove();
   }, { once: true });
 </script>
 </body>

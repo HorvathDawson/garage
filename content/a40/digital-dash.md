@@ -311,11 +311,11 @@ The original openings are small: the side gauges are 23 × 39 mm, and their numb
 
 ## Try it: the dash simulator
 
-This is the real dash app (Slint, compiled to WebAssembly) running on a fake Haltech CAN bus. Turn the key and it boots like the car: the boot logo you picked (behind the panel, as Plymouth shows it), then the dash app with its needle sweep. A simulated engine then drives a 60 s loop: warm-up, a pull through the gears, cruise with an indicator, braking. Each value goes through the same Haltech frame encoding and decoding as in the car. Untick **Drive cycle** to set values with the sliders, tick **Unplug CAN** to see the needles fade after 0.5 s, and press **Key on** for the needle sweep.
+This is the real dash app (Slint, compiled to WebAssembly) running on a fake Haltech CAN bus. Turn the key and it boots like the car: the boot logo you picked (the Flying A by default) (behind the panel, as Plymouth shows it), then the dash app with its needle sweep. A simulated engine then drives a 60 s loop: warm-up, a pull through the gears, cruise with an indicator, braking. Each value goes through the same Haltech frame encoding and decoding as in the car. Untick **Drive cycle** to set values with the sliders, tick **Unplug CAN** to see the needles fade after 0.5 s, and press **Key on** for the needle sweep.
 
 <figure class="wide">
   <iframe src="/garage/assets/projects/a40-austin/blog/dash/demo/index.html" title="A40 dash simulator" loading="lazy" style="width:100%;aspect-ratio:1920/890;border:0;display:block;background:#15130f"></iframe>
-  <figcaption>Live dash simulator: turn the key to boot it (about 8 MB). The wood panel is the Plus option; it's an overlay in the simulator only, the car has the printed panel instead.</figcaption>
+  <figcaption>Live dash simulator: turn the key to boot it (about 8 MB). On a phone it shows the dash alone; the corner button goes full screen. The wood panel is the Plus option; it's an overlay in the simulator only, the car has the printed panel instead.</figcaption>
 </figure>
 
 The same app runs on a desktop with no hardware:
@@ -439,7 +439,7 @@ python3 scripts/a40-splash-generator.py      # the grille badge; --rotate 270 if
 
 <figure>
   <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-splash-landscape.png" alt="Boot splash: the A40 Devon grille badge, red 40 fields, blue band and chrome Austin script in a chrome rim" />
-  <figcaption>Default splash: the Devon grille badge (landscape copy; the Pi gets the pre-rotated portrait file).</figcaption>
+  <figcaption>Option: the Devon grille badge (landscape copy; the Pi gets the pre-rotated portrait file).</figcaption>
 </figure>
 
 Two more options are in [scripts/a40-boot-emblems/](https://github.com/HorvathDawson/garage/tree/main/scripts/a40-boot-emblems):
@@ -458,7 +458,7 @@ python3 scripts/a40-boot-emblems/package.py                   # Plymouth theme +
 
 <figure>
   <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-flying-a.webp" alt="Boot option: the chrome Flying A mascot spinning, drawn from the bonnet scan" />
-  <figcaption>Option: the Flying A, spinning (one turn in 2.4 s, 50 fps).</figcaption>
+  <figcaption>Default splash (Dec 2026): the Flying A, spinning (one turn in 2.4 s, 50 fps).</figcaption>
 </figure>
 
 <figure>
@@ -466,15 +466,7 @@ python3 scripts/a40-boot-emblems/package.py                   # Plymouth theme +
   <figcaption>Option: the classic Austin emblem.</figcaption>
 </figure>
 
-To boot with the spinning Flying A instead of a still, install its theme in place of step 3's splash:
-
-```bash
-# from the Mac: scp -r scripts/output/a40-dash/plymouth/a40-flying-a sr20@dash.local:~
-sudo cp -r ~/a40-flying-a /usr/share/plymouth/themes/
-sudo plymouth-set-default-theme -R a40-flying-a     # rebuilds the initramfs (~4 MB of frames)
-```
-
-For the still Austin emblem, use `scripts/output/a40-dash/a40-boot-splash-portrait-austin.png` as the splash in step 3.
+Step 3 installs the spinning Flying A, the default. For a still instead (the grille badge, or the Austin emblem from `scripts/output/a40-dash/a40-boot-splash-portrait-austin.png`), use step 3's still option.
 
 2. Quiet the kernel: in `/boot/firmware/cmdline.txt` (it must stay one line), change `console=tty1` to `console=tty3`, then append:
 
@@ -486,14 +478,21 @@ quiet splash plymouth.ignore-serial-consoles loglevel=3 logo.nologo vt.global_cu
 
 ```bash
 sudo apt-get install -y plymouth plymouth-themes pix-plym-splash
-# from the Mac: scp scripts/output/a40-dash/a40-boot-splash-portrait.png sr20@dash.local:~
-sudo cp /usr/share/plymouth/themes/pix/splash.png /usr/share/plymouth/themes/pix/splash.png.bak   # first time
-sudo cp ~/a40-boot-splash-portrait.png /usr/share/plymouth/themes/pix/splash.png
-sudo plymouth-set-default-theme -R pix     # 1-2 min
+# default, the spinning Flying A. From the Mac: scp -r scripts/output/a40-dash/plymouth/a40-flying-a sr20@dash.local:~
+sudo cp -r ~/a40-flying-a /usr/share/plymouth/themes/
+sudo plymouth-set-default-theme -R a40-flying-a     # rebuilds the initramfs (~4 MB of frames, 1-2 min)
 sudo reboot
 ```
 
-Expected boot: black → A40 crest → Plymouth quits → dash needle sweep. To change the splash later, repeat step 3 with the new portrait PNG.
+Still option: copy a portrait PNG (for example `scripts/output/a40-dash/a40-boot-splash-portrait.png`) over the pix theme's splash instead:
+
+```bash
+sudo cp /usr/share/plymouth/themes/pix/splash.png /usr/share/plymouth/themes/pix/splash.png.bak   # first time
+sudo cp ~/a40-boot-splash-portrait.png /usr/share/plymouth/themes/pix/splash.png
+sudo plymouth-set-default-theme -R pix
+```
+
+Expected boot: black → spinning Flying A → Plymouth quits → dash needle sweep. To change the splash later, repeat step 3.
 
 ## Build milestones and tests
 
