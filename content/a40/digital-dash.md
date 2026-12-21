@@ -10,12 +10,68 @@ summary: A Raspberry Pi 5 dash on a 1920×720 screen: power, boot, the Slint gau
 
 The original A40 cluster is coming out. In its place, a Raspberry Pi 5 behind the original bezel runs a Slint dashboard that reads the Haltech Nexus S2 CAN broadcast. If EPAS is fitted, the same Pi also runs the [EPAS CAN gateway](./epas-can-gateway). Sensor wiring is covered in the [wiring overview](./wiring-overview).
 
+## Try it: the dash simulator
+
+This is the real dash app (Slint, compiled to WebAssembly) running on a fake Haltech CAN bus. Turn the key and it boots like the car: the boot logo you picked (the Flying A by default, behind the panel as Plymouth shows it), then the dash app with its needle sweep. A simulated engine then drives a 60 s loop: warm-up, a pull through the gears, cruise with an indicator, braking. Each value goes through the same Haltech frame encoding and decoding as in the car. Untick **Drive cycle** to set values with the sliders, tick **Unplug CAN** to see the needles fade after 0.5 s, and press **Key on** for the needle sweep.
+
+<figure class="wide">
+  <iframe src="/garage/assets/projects/a40-austin/blog/dash/demo/index.html" title="A40 dash simulator" loading="lazy" style="width:100%;aspect-ratio:1920/890;border:0;display:block;background:#15130f"></iframe>
+  <figcaption>Live dash simulator: turn the key to boot it (about 8 MB). On a phone it shows the dash alone; the corner button goes full screen. The wood panel is the Plus option; it's an overlay in the simulator only, the car has the printed panel instead.</figcaption>
+</figure>
+
+The same app runs on a desktop with no hardware:
+
+```bash
+cd dash
+cargo run                  # Mac / Linux / Windows: dash + controls on the built-in fake Haltech bus
+cargo test                 # every Haltech channel round trip, dash mapping, CAN-lost detection
+cargo run --bin fake-can -- --log drive.log --seconds 60   # candump log of a drive cycle
+./build-web.sh             # rebuild the simulator above
+```
+
+On Linux, the real CAN path runs against a fake ECU on a virtual bus:
+
+```bash
+./tools/vcan-up.sh                                              # creates vcan0
+cargo run --release --features can --bin fake-can -- vcan0 &    # fake Haltech sending live
+DASH_CAN=vcan0 cargo run --release --features can               # the dash, exactly as in the car
+candump vcan0                                                   # watch the frames
+canplayer -I drive.log                                          # or replay a log instead
+```
+
+The dash reads the whole Haltech ECU Broadcast CAN Protocol (document v2.0, Nexus firmware 1.25 or later): all 63 frames and every channel in them, in one table in `dash/src/haltech.rs` that both the fake ECU and the dash use. The fake ECU sends what a Nexus on this car would, each frame at its rate in the document.
+
+What the dash takes from it, and what it falls back on if a channel isn't set up in the ECU:
+
+| On the dash | Haltech channel | Fallback |
+|---|---|---|
+| Tach, speed | RPM (0x360), Vehicle Speed (0x370) | |
+| Oil, volts | Oil Pressure (0x361), Battery Voltage (0x372) | |
+| Water, oil temp, air temp | Coolant, Oil and Air Temperature (0x3E0) | |
+| Boost | Manifold Pressure (0x360) minus Barometric Pressure (0x372) | 101.3 kPa if no baro |
+| A/F | Wideband Overall (0x470) × 14.7 | Wideband Sensor 1 (0x368) |
+| Fuel | Fuel Level Percentage 0 (0x6F8) | Fuel Level in litres (0x3E2) over a 32 L tank (`TANK_L` in `dash/src/dash.rs`) |
+| Gear | Gear (0x470): 1-10, N, R, P, D | Low byte of Combined Gear (0x370) |
+| Oil lamp | Oil Pressure Light (0x3E4) | Also on below 7 psi with the engine running |
+| Temp lamp | | Water at 110 °C or more |
+| Engine lamp | Check Engine Light (0x3E4), or engine protection active (0x6F3) | |
+| Indicators, high beam | Left/Right Indicator and High Beam Light State (0x6F4) | |
+
+The indicator and beam lamps only work if those switches are wired into the Nexus as inputs; otherwise they need a GPIO input on the Pi.
+
+To check the real ECU at milestone 5, decode the bus with the dash's own decoder. It prints every channel, and lists any ID that isn't Haltech's, which catches another device on the bus or a wrong bitrate:
+
+```bash
+candump can0 | cargo run --release --bin haltech-decode     # live table, refreshes each second
+cargo run --bin haltech-decode -- drive.log                 # or a candump -l log
+```
+
+## Bill of materials
+
 <figure>
   <img src="/garage/assets/projects/a40-austin/blog/dash/dash-reference.jpeg" alt="A40 Austin Devon dash bezel with dimension reference" />
   <figcaption>A40 dash bezel opening. The 12.3" panel's active area (at least 10.5" × 3.5") has to fill it behind the original trim ring.</figcaption>
 </figure>
-
-## Bill of materials
 
 | Component | Part | Notes |
 |---|---|---|
@@ -308,62 +364,6 @@ The original openings are small: the side gauges are 23 × 39 mm, and their numb
 - **Chrome trim:** Stock reuses the original trim. Plus and Max need a new trim loop, because its shape follows the openings. The most period-correct option is polished stainless or aluminium half-round bead bent around a printed former. A printed trim with chrome-effect paint, or a vacuum-metallizing service, also works.
 - **Fit to the screen:** the panel's back face should sit within about 1 mm of the screen glass. The baked edge shadow assumes the panel lip sits right over the face, and a bigger gap shows parallax at the edges of the openings.
 - **Mounting:** a printed cradle clamps the screen to the back of the panel, so the openings and the art can't drift apart. The art is drawn from the same outlines as the panel CAD, so print the panel from the layout the script used.
-
-## Try it: the dash simulator
-
-This is the real dash app (Slint, compiled to WebAssembly) running on a fake Haltech CAN bus. Turn the key and it boots like the car: the boot logo you picked (the Flying A by default) (behind the panel, as Plymouth shows it), then the dash app with its needle sweep. A simulated engine then drives a 60 s loop: warm-up, a pull through the gears, cruise with an indicator, braking. Each value goes through the same Haltech frame encoding and decoding as in the car. Untick **Drive cycle** to set values with the sliders, tick **Unplug CAN** to see the needles fade after 0.5 s, and press **Key on** for the needle sweep.
-
-<figure class="wide">
-  <iframe src="/garage/assets/projects/a40-austin/blog/dash/demo/index.html" title="A40 dash simulator" loading="lazy" style="width:100%;aspect-ratio:1920/890;border:0;display:block;background:#15130f"></iframe>
-  <figcaption>Live dash simulator: turn the key to boot it (about 8 MB). On a phone it shows the dash alone; the corner button goes full screen. The wood panel is the Plus option; it's an overlay in the simulator only, the car has the printed panel instead.</figcaption>
-</figure>
-
-The same app runs on a desktop with no hardware:
-
-```bash
-cd dash
-cargo run                  # Mac / Linux / Windows: dash + controls on the built-in fake Haltech bus
-cargo test                 # every Haltech channel round trip, dash mapping, CAN-lost detection
-cargo run --bin fake-can -- --log drive.log --seconds 60   # candump log of a drive cycle
-./build-web.sh             # rebuild the simulator above
-```
-
-On Linux, the real CAN path runs against a fake ECU on a virtual bus:
-
-```bash
-./tools/vcan-up.sh                                              # creates vcan0
-cargo run --release --features can --bin fake-can -- vcan0 &    # fake Haltech sending live
-DASH_CAN=vcan0 cargo run --release --features can               # the dash, exactly as in the car
-candump vcan0                                                   # watch the frames
-canplayer -I drive.log                                          # or replay a log instead
-```
-
-The dash reads the whole Haltech ECU Broadcast CAN Protocol (document v2.0, Nexus firmware 1.25 or later): all 63 frames and every channel in them, in one table in `dash/src/haltech.rs` that both the fake ECU and the dash use. The fake ECU sends what a Nexus on this car would, each frame at its rate in the document.
-
-What the dash takes from it, and what it falls back on if a channel isn't set up in the ECU:
-
-| On the dash | Haltech channel | Fallback |
-|---|---|---|
-| Tach, speed | RPM (0x360), Vehicle Speed (0x370) | |
-| Oil, volts | Oil Pressure (0x361), Battery Voltage (0x372) | |
-| Water, oil temp, air temp | Coolant, Oil and Air Temperature (0x3E0) | |
-| Boost | Manifold Pressure (0x360) minus Barometric Pressure (0x372) | 101.3 kPa if no baro |
-| A/F | Wideband Overall (0x470) × 14.7 | Wideband Sensor 1 (0x368) |
-| Fuel | Fuel Level Percentage 0 (0x6F8) | Fuel Level in litres (0x3E2) over a 32 L tank (`TANK_L` in `dash/src/dash.rs`) |
-| Gear | Gear (0x470): 1-10, N, R, P, D | Low byte of Combined Gear (0x370) |
-| Oil lamp | Oil Pressure Light (0x3E4) | Also on below 7 psi with the engine running |
-| Temp lamp | | Water at 110 °C or more |
-| Engine lamp | Check Engine Light (0x3E4), or engine protection active (0x6F3) | |
-| Indicators, high beam | Left/Right Indicator and High Beam Light State (0x6F4) | |
-
-The indicator and beam lamps only work if those switches are wired into the Nexus as inputs; otherwise they need a GPIO input on the Pi.
-
-To check the real ECU at milestone 5, decode the bus with the dash's own decoder. It prints every channel, and lists any ID that isn't Haltech's, which catches another device on the bus or a wrong bitrate:
-
-```bash
-candump can0 | cargo run --release --bin haltech-decode     # live table, refreshes each second
-cargo run --bin haltech-decode -- drive.log                 # or a candump -l log
-```
 
 ## The dash code
 
