@@ -119,10 +119,22 @@ def derive(i):
         d[name] = entry(value, unit, status, note, decimals, kind="derived", **kw)
         return value
 
-    # Mass
+    # Mass: from the mass budget (content/a40/hardpoint/mass.json, added up by Hardpoint in the snapshots)
+    i = dict(i)
+    i["operating_mass"] = put("operating_mass", i["hp_mass_total"], "kg", "engine",
+                              "Mass budget: every part with its weight and position, driver and full tank.", decimals=0,
+                              label="Operating mass (driver + full tank)")
+    i["front_weight_fraction"] = put("front_weight_fraction", i["hp_mass_front_pct"], "%", "engine",
+                                     "Static front share, from the mass budget. Corner-weigh once rolling.", decimals=0)
+    i["unsprung_front"] = put("unsprung_front", i["hp_unsprung_front"], "kg", "engine",
+                              "Per corner, from the mass budget.", decimals=0)
+    i["unsprung_rear"] = put("unsprung_rear", i["hp_unsprung_rear"], "kg", "engine",
+                             "Per corner, from the mass budget.", decimals=0)
+    i["cg_height"] = put("cg_height", i["hp_mass_cg"], "mm", "engine",
+                         "CG height above the ground, from the mass budget.", decimals=0)
     put("curb_mass", i["operating_mass"] - i["driver_mass"], "kg", note="Operating mass minus the driver.")
     ff = i["front_weight_fraction"] / 100
-    put("rear_weight_fraction", 100 - i["front_weight_fraction"], "%")
+    put("rear_weight_fraction", 100 - i["front_weight_fraction"], "%", decimals=0)
     put("front_weight_ratio", ff, "", decimals=2, note="Front fraction as a ratio.")
     put("rear_weight_ratio", 1 - ff, "", decimals=2)
     put("axle_load_front", i["operating_mass"] * ff, "kg", decimals=0, note="Operating mass × front fraction.")
@@ -420,8 +432,8 @@ def write_generated():
 
 # ── Self-tests: the formulas against A40-000 ─────────────────
 A40_000_INPUTS = dict(
-    operating_mass=950, driver_mass=75, front_weight_fraction=55, unsprung_front=30, unsprung_rear=33,
-    cg_height=575, cg_height_tol=50, cg_height_miata=460, front_track_miata=1420, et_miata=40,
+    hp_mass_total=950, driver_mass=75, hp_mass_front_pct=55, hp_unsprung_front=30, hp_unsprung_rear=33,
+    hp_mass_cg=575, cg_height_tol=50, cg_height_miata=460, front_track_miata=1420, et_miata=40,
     wheel_et=38, wheel_diameter=15, tyre_width=205, tyre_aspect=65,
     wheel_diameter_miata=14, tyre_width_miata=185, tyre_aspect_miata=60, hub_z_miata=265,
     a40_stock_track=1232, a40_stock_tyre_width=133, rear_track_miata=1420,

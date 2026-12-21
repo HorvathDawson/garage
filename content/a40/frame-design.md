@@ -32,7 +32,7 @@ The rear rails have to leave room for the diff, the half-shafts through full tra
 
 The front shock towers are part of the frame, not bolted-on plates. They tie into the upper arm mount and the firewall crossmember, so the upper arm and the shock load the same structure.
 
-The CG sits higher than a Miata's (about {{cg_height}} against {{cg_height_miata}}), so there's more weight transfer, and the upper arm mounts, tower tops and rear pickups see the most of it. Hardpoint will put numbers on that once the car's been weighed. Tube sizes are in the cut list in [design finalization](./design-finalization).
+The CG sits higher than a Miata's (about {{cg_height}} against {{cg_height_miata}}), so there's more weight transfer, and the upper arm mounts, tower tops and rear pickups see the most of it. Hardpoint puts {{hp_pitch_braking}} of pitch per g of braking on it with the weights from the parts list, and that gets checked again once the car's been weighed. Tube sizes are in the cut list in [design finalization](./design-finalization).
 
 ## Still open
 

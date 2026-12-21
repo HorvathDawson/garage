@@ -21,7 +21,7 @@ Bilstein NA/NB Miata dampers: 24-014885 front at 400 mm ride length, 24-014892 r
 
 ## Anti-roll bars
 
-Mounts on both axles, with adjustable end links so nothing binds at full travel. Sizes wait for the weighed CG, then Hardpoint does [bar rate](/hardpoint/#theory=roll-bar-rate), [roll stiffness](/hardpoint/#theory=roll-stiffness) and [load transfer](/hardpoint/#theory=lateral-load-transfer). I'm making my own bars. A first pass in Hardpoint with guessed weights puts them around 23 mm front and 19 mm rear (solid, 200 mm arms) for about 1.5° of roll per g. That will move once the car's weighed.
+Mounts on both axles, with adjustable end links so nothing binds at full travel. I'm making my own bars, and Hardpoint does the [bar rate](/hardpoint/#theory=roll-bar-rate), [roll stiffness](/hardpoint/#theory=roll-stiffness) and [load transfer](/hardpoint/#theory=lateral-load-transfer). With the weights from the [parts list](./build-constants) and no bars, the car rolls {{hp_roll_gradient_nobars}} with {{hp_lltd_nobars}} of the load transfer on the front. A first pass of {{hp_bar_front}} front and {{hp_bar_rear}} rear, measured on the shock line, brings that to {{hp_roll_gradient}} at {{hp_lltd}} front. Bar diameters come next, and all of it gets checked again once the car's been weighed.
 
 ## Alignment
 
