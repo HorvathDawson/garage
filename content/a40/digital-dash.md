@@ -444,21 +444,21 @@ python3 scripts/a40-splash-generator.py      # the grille badge; --rotate 270 if
 
 Two more options are in [scripts/a40-boot-emblems/](https://github.com/HorvathDawson/garage/tree/main/scripts/a40-boot-emblems):
 
-- **Spinning Flying A.** Drawn as a vector outline (`flying_a.py`, saved as `flying-a.svg`): a few anchor points read off the bonnet scan (`extract.py` cuts the mascot out of it) joined by smooth curves, sharp only at the wing tips, feet and notch. Then it's made like the casting: extruded 3 mm each side of the centre plane, faces crowned 1.1 mm, every edge rounded 2.4 mm. `render.mjs` renders a 60-frame turn with three.js, and `package.py` turns that into a Plymouth script theme that spins it while the Pi boots.
+- **Spinning Flying A.** Drawn as a vector outline (`flying_a.py`, saved as `flying-a.svg`): a few anchor points read off the bonnet scan (`extract.py` cuts the mascot out of it) joined by smooth curves, sharp only at the wing tips, feet and notch. Then it's made like the casting: extruded 3 mm each side of the centre plane, faces crowned 1.1 mm, every edge rounded 2.4 mm. `render.mjs` renders a 120-frame turn with three.js (supersampled, in a soft-edged studio so the reflections sweep smoothly), and `package.py` turns that into a Plymouth script theme that spins it while the Pi boots.
 - **Classic Austin emblem.** The outline is the reference picture's, redrawn as smooth curves (`austin.py`, saved as `austin.svg`). Everything on its face is modelled: layered feathers, the steering-wheel ring and spoke, the rod and collar, the domed base with two scrolls, and a round-profile script. Then it's rendered the same way, as a still.
 
 Both are built as rounded solids from the vector outline (`vector.py`: signed distance field, then marching cubes), so the edges are true curves, with no pixel steps or scan lumps. In the car the screen sits behind the Plus panel, so only the centre opening shows a splash. `package.py` scales both to fit it (500 × 540 px).
 
 ```bash
 python3 scripts/a40-boot-emblems/flying_a.py && python3 scripts/a40-boot-emblems/austin.py
-node scripts/a40-boot-emblems/render.mjs flying-a 60          # one full turn
+node scripts/a40-boot-emblems/render.mjs flying-a 120         # one full turn, 50 fps
 node scripts/a40-boot-emblems/render.mjs austin 1 200 0        # a still, face on
 python3 scripts/a40-boot-emblems/package.py                   # Plymouth theme + blog copies
 ```
 
 <figure>
   <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-flying-a.webp" alt="Boot option: the chrome Flying A mascot spinning, drawn from the bonnet scan" />
-  <figcaption>Option: the Flying A, spinning (one turn in 2.4 s).</figcaption>
+  <figcaption>Option: the Flying A, spinning (one turn in 2.4 s, 50 fps).</figcaption>
 </figure>
 
 <figure>
@@ -471,7 +471,7 @@ To boot with the spinning Flying A instead of a still, install its theme in plac
 ```bash
 # from the Mac: scp -r scripts/output/a40-dash/plymouth/a40-flying-a sr20@dash.local:~
 sudo cp -r ~/a40-flying-a /usr/share/plymouth/themes/
-sudo plymouth-set-default-theme -R a40-flying-a     # rebuilds the initramfs (~3 MB of frames)
+sudo plymouth-set-default-theme -R a40-flying-a     # rebuilds the initramfs (~4 MB of frames)
 ```
 
 For the still Austin emblem, use `scripts/output/a40-dash/a40-boot-splash-portrait-austin.png` as the splash in step 3.

@@ -58,14 +58,15 @@ ScriptFile=/usr/share/plymouth/themes/a40-flying-a/a40-flying-a.script
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rotate", type=int, default=90, choices=[0, 90, 180, 270])
-    ap.add_argument("--step", type=int, default=2, help="50 Hz ticks per frame (2 = 25 fps)")
+    ap.add_argument("--step", type=int, default=1, help="50 Hz ticks per frame (1 = 50 fps)")
     args = ap.parse_args()
 
     frames = [Image.open(p).convert("RGB") for p in sorted((OUT / "flying-a" / "frames").glob("frame-*.png"))]
-    stack = np.stack([np.asarray(f) for f in frames]).max(0).max(-1)
+    stack = np.stack([np.asarray(f).max(-1) for f in frames]).max(0)        # frames are supersampled
     ys, xs = np.nonzero(stack > 6)
-    box = (max(xs.min() - 8, 0), max(ys.min() - 8, 0), min(xs.max() + 8, 1920), min(ys.max() + 8, 720))
-    k = min(FIT[0] / (box[2] - box[0]), FIT[1] / (box[3] - box[1]), 1)
+    W, H = frames[0].size
+    box = (max(xs.min() - 16, 0), max(ys.min() - 16, 0), min(xs.max() + 16, W), min(ys.max() + 16, H))
+    k = min(FIT[0] / (box[2] - box[0]), FIT[1] / (box[3] - box[1]))
     size = (round((box[2] - box[0]) * k), round((box[3] - box[1]) * k))
     fit = [f.crop(box).resize(size, Image.LANCZOS) for f in frames]
     theme = OUT / "plymouth" / "a40-flying-a"
@@ -83,9 +84,9 @@ def main():
                 duration=int(1000 * args.step / 50), loop=0, quality=85, method=4)
     print(f"Blog: {BLOG / 'a40-boot-flying-a.webp'}")
 
-    still = Image.open(OUT / "austin" / "frames" / "frame-00.png").convert("RGB")
+    still = Image.open(OUT / "austin" / "frames" / "frame-000.png").convert("RGB")
     ys, xs = np.nonzero(np.asarray(still).max(-1) > 6)
-    c = still.crop((xs.min() - 8, ys.min() - 8, xs.max() + 9, ys.max() + 9))
+    c = still.crop((xs.min() - 16, ys.min() - 16, xs.max() + 17, ys.max() + 17))
     c.thumbnail(FIT, Image.LANCZOS)
     c.save(BLOG / "a40-boot-splash-austin.png")
     screen = Image.new("RGB", (1920, 720))
