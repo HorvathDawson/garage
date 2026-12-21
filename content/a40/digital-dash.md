@@ -444,13 +444,13 @@ python3 scripts/a40-splash-generator.py      # the grille badge; --rotate 270 if
 
 Two more options are in [scripts/a40-boot-emblems/](https://github.com/HorvathDawson/garage/tree/main/scripts/a40-boot-emblems):
 
-- **Spinning Flying A.** The mascot is cut out of the bonnet scan (`extract.py`). Its outline comes from the scan. The scan had filled the slots between the wing bars, so `build_mesh.py` reopens them and rebuilds it as a rounded chrome casting. `render.mjs` renders a 60-frame turn with three.js. `package.py` turns that into a Plymouth script theme that spins it while the Pi boots.
-- **Classic Austin emblem.** The winged wheel over the script, traced from a reference picture into the masks in that folder (`austin_mesh.py`), then rendered the same way as a still.
+- **Spinning Flying A.** The mascot is cut out of the bonnet scan (`extract.py`). Only its outline comes from the scan. `build_mesh.py` reopens the slots the scan filled, closes the scan's pits, smooths every edge between the real corners, and rebuilds it as a rounded chrome casting. `render.mjs` renders a 60-frame turn with three.js. `package.py` turns that into a Plymouth script theme that spins it while the Pi boots.
+- **Classic Austin emblem.** The winged wheel over the script, traced from a reference picture into the masks in that folder. `austin_render.py` keeps that outline and models the surface itself: layered feathers, the ring, the rod and the scrolled base, then renders it the same way as a still.
 
 ```bash
-python3 scripts/a40-boot-emblems/build_mesh.py && python3 scripts/a40-boot-emblems/austin_mesh.py
+python3 scripts/a40-boot-emblems/build_mesh.py && python3 scripts/a40-boot-emblems/austin_render.py
 node scripts/a40-boot-emblems/render.mjs flying-a 60          # one full turn
-node scripts/a40-boot-emblems/render.mjs austin 1 2200 -12    # a still, turned 12°
+node scripts/a40-boot-emblems/render.mjs austin 1 2900 0       # a still, face on
 python3 scripts/a40-boot-emblems/package.py                   # Plymouth theme + blog copies
 ```
 
