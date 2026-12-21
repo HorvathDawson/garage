@@ -2,11 +2,16 @@
 
   python3 scripts/a40-boot-emblems/package.py [--rotate 90]
 
+In the car the screen sits behind the printed Plus panel, so a splash only
+shows through the big centre opening (about 560 x 590 px of the 1920 x 720
+screen, centred). Both emblems are scaled to fit FIT, inside that opening.
+
 - Flying A (60 turntable frames): a Plymouth *script* theme that spins it,
-  in scripts/output/a40-dash/plymouth/a40-flying-a/ (frames cropped and
-  pre-rotated for the portrait-native panel), plus an animated WebP for the post.
+  in scripts/output/a40-dash/plymouth/a40-flying-a/ (frames pre-rotated for
+  the portrait-native panel), plus an animated WebP for the post and the
+  simulator's boot.
 - Classic Austin emblem (one still): a static splash, portrait for Plymouth's
-  pix theme and landscape for the post.
+  pix theme, and a cropped copy for the post and the simulator.
 """
 import argparse
 from pathlib import Path
@@ -16,6 +21,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "output" / "a40-dash"
+FIT = (500, 540)       # px: fits the Plus panel's centre opening
 BLOG = HERE.parents[1] / "public" / "assets" / "projects" / "a40-austin" / "blog" / "dash"
 
 SCRIPT = """# A40 Flying A: spins the mascot while the Pi boots. Frames are pre-rotated.
@@ -58,26 +64,33 @@ def main():
     frames = [Image.open(p).convert("RGB") for p in sorted((OUT / "flying-a" / "frames").glob("frame-*.png"))]
     stack = np.stack([np.asarray(f) for f in frames]).max(0).max(-1)
     ys, xs = np.nonzero(stack > 6)
-    box = (max(xs.min() - 24, 0), max(ys.min() - 24, 0), min(xs.max() + 24, 1920), min(ys.max() + 24, 720))
+    box = (max(xs.min() - 8, 0), max(ys.min() - 8, 0), min(xs.max() + 8, 1920), min(ys.max() + 8, 720))
+    k = min(FIT[0] / (box[2] - box[0]), FIT[1] / (box[3] - box[1]), 1)
+    size = (round((box[2] - box[0]) * k), round((box[3] - box[1]) * k))
+    fit = [f.crop(box).resize(size, Image.LANCZOS) for f in frames]
     theme = OUT / "plymouth" / "a40-flying-a"
     theme.mkdir(parents=True, exist_ok=True)
-    for i, f in enumerate(frames):
-        c = f.crop(box)
+    for old in theme.glob("frame-*.png"):
+        old.unlink()
+    for i, c in enumerate(fit):
         c = c.rotate(args.rotate, expand=True) if args.rotate else c
         c.quantize(256, dither=Image.Dither.NONE).save(theme / f"frame-{i}.png", optimize=True)   # small initramfs
     (theme / "a40-flying-a.script").write_text(SCRIPT.format(n=len(frames), step=args.step, secs=len(frames) * args.step / 50))
     (theme / "a40-flying-a.plymouth").write_text(THEME)
-    print(f"Plymouth theme: {theme} ({len(frames)} frames, crop {box})")
-
-    # blog: animated WebP at half size, same speed as the Pi
-    half = [f.crop(box).resize(((box[2] - box[0]) // 2, (box[3] - box[1]) // 2), Image.LANCZOS) for f in frames]
-    half[0].save(BLOG / "a40-boot-flying-a.webp", save_all=True, append_images=half[1:],
-                 duration=int(1000 * args.step / 50), loop=0, quality=82, method=4)
+    print(f"Plymouth theme: {theme} ({len(frames)} frames, {size[0]}x{size[1]})")
+    # post + simulator: the same frames as an animated WebP, same speed as the Pi
+    fit[0].save(BLOG / "a40-boot-flying-a.webp", save_all=True, append_images=fit[1:],
+                duration=int(1000 * args.step / 50), loop=0, quality=85, method=4)
     print(f"Blog: {BLOG / 'a40-boot-flying-a.webp'}")
 
     still = Image.open(OUT / "austin" / "frames" / "frame-00.png").convert("RGB")
-    still.save(BLOG / "a40-boot-splash-austin.png")
-    pi = still.rotate(args.rotate, expand=True) if args.rotate else still
+    ys, xs = np.nonzero(np.asarray(still).max(-1) > 6)
+    c = still.crop((xs.min() - 8, ys.min() - 8, xs.max() + 9, ys.max() + 9))
+    c.thumbnail(FIT, Image.LANCZOS)
+    c.save(BLOG / "a40-boot-splash-austin.png")
+    screen = Image.new("RGB", (1920, 720))
+    screen.paste(c, ((1920 - c.width) // 2, (720 - c.height) // 2))
+    pi = screen.rotate(args.rotate, expand=True) if args.rotate else screen
     pi.save(OUT / "a40-boot-splash-portrait-austin.png")
     print(f"Austin splash: {OUT / 'a40-boot-splash-portrait-austin.png'} and {BLOG / 'a40-boot-splash-austin.png'}")
 

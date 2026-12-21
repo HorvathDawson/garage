@@ -311,11 +311,11 @@ The original openings are small: the side gauges are 23 × 39 mm, and their numb
 
 ## Try it: the dash simulator
 
-This is the real dash app (Slint, compiled to WebAssembly) running on a fake Haltech CAN bus. A simulated engine drives a 60 s loop: key-on sweep, warm-up, a pull through the gears, cruise with an indicator, braking. Each value goes through the same Haltech frame encoding and decoding as in the car. Untick **Drive cycle** to set values with the sliders, tick **Unplug CAN** to see the needles fade after 0.5 s, and press **Key on** for the needle sweep.
+This is the real dash app (Slint, compiled to WebAssembly) running on a fake Haltech CAN bus. Turn the key and it boots like the car: the boot logo you picked (behind the panel, as Plymouth shows it), then the dash app with its needle sweep. A simulated engine then drives a 60 s loop: warm-up, a pull through the gears, cruise with an indicator, braking. Each value goes through the same Haltech frame encoding and decoding as in the car. Untick **Drive cycle** to set values with the sliders, tick **Unplug CAN** to see the needles fade after 0.5 s, and press **Key on** for the needle sweep.
 
 <figure class="wide">
   <iframe src="/garage/assets/projects/a40-austin/blog/dash/demo/index.html" title="A40 dash simulator" loading="lazy" style="width:100%;aspect-ratio:1920/890;border:0;display:block;background:#15130f"></iframe>
-  <figcaption>Live dash simulator: click to load it (about 8 MB). The wood panel is the Plus option; it's an overlay in the simulator only, the car has the printed panel instead.</figcaption>
+  <figcaption>Live dash simulator: turn the key to boot it (about 8 MB). The wood panel is the Plus option; it's an overlay in the simulator only, the car has the printed panel instead.</figcaption>
 </figure>
 
 The same app runs on a desktop with no hardware:
@@ -444,19 +444,21 @@ python3 scripts/a40-splash-generator.py      # the grille badge; --rotate 270 if
 
 Two more options are in [scripts/a40-boot-emblems/](https://github.com/HorvathDawson/garage/tree/main/scripts/a40-boot-emblems):
 
-- **Spinning Flying A.** The mascot is cut out of the bonnet scan (`extract.py`). Only its outline comes from the scan. `build_mesh.py` reopens the slots the scan filled, closes the scan's pits, smooths every edge between the real corners, and rebuilds it as a rounded chrome casting. `render.mjs` renders a 60-frame turn with three.js. `package.py` turns that into a Plymouth script theme that spins it while the Pi boots.
-- **Classic Austin emblem.** The winged wheel over the script, traced from a reference picture into the masks in that folder. `austin_render.py` keeps that outline and models the surface itself: layered feathers, the ring, the rod and the scrolled base, then renders it the same way as a still.
+- **Spinning Flying A.** Drawn as a vector outline (`flying_a.py`, saved as `flying-a.svg`): a few anchor points read off the bonnet scan (`extract.py` cuts the mascot out of it) joined by smooth curves, sharp only at the wing tips, feet and notch. Then it's made like the casting: extruded 3 mm each side of the centre plane, faces crowned 1.1 mm, every edge rounded 2.4 mm. `render.mjs` renders a 60-frame turn with three.js, and `package.py` turns that into a Plymouth script theme that spins it while the Pi boots.
+- **Classic Austin emblem.** The outline is the reference picture's, redrawn as smooth curves (`austin.py`, saved as `austin.svg`). Everything on its face is modelled: layered feathers, the steering-wheel ring and spoke, the rod and collar, the domed base with two scrolls, and a round-profile script. Then it's rendered the same way, as a still.
+
+Both are built as rounded solids from the vector outline (`vector.py`: signed distance field, then marching cubes), so the edges are true curves, with no pixel steps or scan lumps. In the car the screen sits behind the Plus panel, so only the centre opening shows a splash. `package.py` scales both to fit it (500 × 540 px).
 
 ```bash
-python3 scripts/a40-boot-emblems/build_mesh.py && python3 scripts/a40-boot-emblems/austin_render.py
+python3 scripts/a40-boot-emblems/flying_a.py && python3 scripts/a40-boot-emblems/austin.py
 node scripts/a40-boot-emblems/render.mjs flying-a 60          # one full turn
-node scripts/a40-boot-emblems/render.mjs austin 1 2900 0       # a still, face on
+node scripts/a40-boot-emblems/render.mjs austin 1 200 0        # a still, face on
 python3 scripts/a40-boot-emblems/package.py                   # Plymouth theme + blog copies
 ```
 
 <figure>
-  <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-flying-a.webp" alt="Boot option: the chrome Flying A mascot spinning, rebuilt from the bonnet scan" />
-  <figcaption>Option: the Flying A from the bonnet scan, spinning (one turn in 2.4 s).</figcaption>
+  <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-flying-a.webp" alt="Boot option: the chrome Flying A mascot spinning, drawn from the bonnet scan" />
+  <figcaption>Option: the Flying A, spinning (one turn in 2.4 s).</figcaption>
 </figure>
 
 <figure>
