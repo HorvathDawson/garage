@@ -100,7 +100,7 @@ Here's the rear subframe fully measured from the scan, so anyone can check their
 | Body-mount face above lower arm axis | 220.5 |
 | Overall | about 886 × 539 × 288 |
 
-Here's the front subframe, measured the same way. I levelled it with the tower tops flat, which also stands its bolt holes upright.
+Here's the front subframe, measured the same way. I levelled it on the lower arm cam slots, front and rear at the same height, the same way the lower arm sits in my CAD.
 
 ![Miata front subframe from the side, arm pivots, tower walls, rack and body-mount holes](/garage/assets/projects/a40-austin/blog/scans/front-subframe-side.png "Side view. The lower arm cam slots are 322 mm apart; my CAD had 330.")
 
@@ -115,11 +115,12 @@ Here's the front subframe, measured the same way. I levelled it with the tower t
 | Lower arm cam slots | 24 × 12 |
 | Ear-plate gaps, lower arm | 74 front / 65 rear |
 | Upper arm bolt, across | 752 |
-| Upper arm above lower arm | 169 |
+| Upper arm above lower arm | 175 (my CAD: 177) |
 | Upper arm outboard of lower arm | 46 |
-| Upper arm tower walls, outside faces | 154 apart, centred 182.5 ahead of the lower pair's midpoint |
+| Upper arm tower walls, outside faces | 154 apart, centred 180 ahead of the lower pair's midpoint |
+| Upper arm axis | rises about 7 mm toward the front, about 3° (my CAD: 5.7°) |
 | Upper arm bushings (on the arm) | 220 apart |
-| Tower-top body-mount holes | 810 across, 70 apart, 216.5 above the lower arm axis |
+| Tower-top body-mount holes | 810 across, 70 apart, 219.5 above the lower arm axis |
 | Rear body-mount holes | 602 across, 330 behind the lower pair's midpoint |
 | Top flange holes | 604 and 547 across |
 | Rack bracket holes | 320 across (130 / 189 from the centre), 73 apart fore-aft |
@@ -134,4 +135,4 @@ Pickups go in to ±1 mm and the upper inner mounts to ±0.5 mm. Left matching ri
 
 ## Still open
 
-The model is final, so the wheel centres ({{hp_front_half_track}} front, {{hp_rear_half_track}} rear) now set the track everywhere on this site. After that, the rolling chassis goes on scales so I can put real weights in Hardpoint and look at roll and bar sizes. Once it's weighed I also want to look at the spring split again. 12k front and 7k rear puts the front a bit stiffer than the rear in ride frequency, and usually it's the other way round. Something like 9k front might ride better, with the front bar doing more of the roll control. The front subframe scan also has the upper arm tipped up toward the front by about 4° against the lower arm, where my CAD has 5.7°. Matching the Miata would take anti-dive from about 27 % to about 20 %. I haven't decided which I want.
+The model is final, so the wheel centres ({{hp_front_half_track}} front, {{hp_rear_half_track}} rear) now set the track everywhere on this site. After that, the rolling chassis goes on scales so I can put real weights in Hardpoint and look at roll and bar sizes. Once it's weighed I also want to look at the spring split again. 12k front and 7k rear puts the front a bit stiffer than the rear in ride frequency, and usually it's the other way round. Something like 9k front might ride better, with the front bar doing more of the roll control. The front subframe scan also has the upper arm tipped up toward the front by about 3° against the lower arm, where my CAD has 5.7°. In Hardpoint, matching the Miata takes anti-dive from 27 % to 14 % and halves how much caster changes over bump travel (±1.25° to ±0.65° per 50 mm). Front dive at 1 g braking only goes from 1.12° to 1.19° of pitch, with placeholder weights.
