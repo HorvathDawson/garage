@@ -41,7 +41,7 @@
   {"name": "Fuel cell and fuel, full", "kg": 45.3, "at": [0, 2850, 80], "group": "fuel", "source": "50 L at 0.745 kg/L = 37.3 + ~8 kg cell; position from the fuel study"},
   {"name": "Battery", "kg": 15, "at": [0, 2950, 150], "group": "electrical", "source": "estimate, position guessed (boot)"},
   {"name": "Steering rack and tie rods", "kg": 6.5, "at": [0, -65, 41], "group": "steering", "source": "estimate, hardpoint rack position"},
-  {"name": "Driver", "kg": 75, "at": [350, 1290, 608], "group": "people", "source": "driver_mass; 6 ft (1829 mm) male seated with a 125 deg knee, heel at y 620 on the footwell floor (70 behind the toe board, from the body scan): H-point (350, 1339, 395), seat slide range y 1299-1373 (knee 115-135 deg); body CG from segment masses = H-point + 49 forward, 213 up"},
+  {"name": "Driver", "kg": 90, "at": [350, 1290, 608], "group": "people", "source": "driver_mass; 6 ft (1829 mm) male seated with a 125 deg knee, heel at y 620 on the footwell floor (70 behind the toe board, from the body scan): H-point (350, 1339, 395), seat slide range y 1299-1373 (knee 115-135 deg); body CG from segment masses = H-point + 49 forward, 213 up"},
   {"name": "Front wheel, 15 in steel", "kg": 7.5, "at": [632, 1, 99], "group": "unsprung", "source": "typical 15x6 steel wheel", "unsprung": 1, "mirror": true},
   {"name": "Front tyre 205/65R15", "kg": 9.5, "at": [632, 1, 99], "group": "unsprung", "source": "typical for the size", "unsprung": 1, "mirror": true},
   {"name": "Front rotor (NB)", "kg": 5.1, "at": [590, 1, 99], "group": "unsprung", "source": "CAD volume x iron", "unsprung": 1, "mirror": true},

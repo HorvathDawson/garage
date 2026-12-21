@@ -30,6 +30,14 @@ At the back, the diff and inner half-shafts now sit between the rails, so the ha
 
 The shocks have to be picked before the frame is final because the front towers lock in early. With Miata at both ends, a Miata coilover kit front and rear is an option now, alongside monotubes in custom sleeves or something fully custom.
 
+## Seating
+
+The MR2 seats will move, so this section through the driver's side of the body scan places a 6 ft driver from the footwell. The heel sits on the floor just behind the toe board, and the slide range runs from a cramped to a stretched knee. A 6 ft passenger sits behind on a bench against the rear bulkhead. Headroom is measured to the outer roof skin, so the real number is a bit less once the headliner is in.
+
+![Side section with the driver at mid slide and a rear passenger](/garage/assets/projects/a40-austin/blog/scans/a40-seating-section.png "Driver side, 6 ft driver and 6 ft rear passenger. Faint figures are the slide ends.")
+
+Up front there's plenty of room. In the back, a 6 ft passenger's knees run into the driver's seat back and their head is into the roof. Someone around 5 ft 5 in fits behind a 6 ft driver with the seat in the middle of its range. So the back seat is for short trips or shorter people unless the front seats get thinner or the bench drops.
+
 ## Everything else
 
 The tank stays under the boot floor if it clears the half-shafts, diff and exhaust, otherwise it's a fuel cell. Brake lines are hard lines along the rails with braided flex at each corner, and the rear flex lines have to take full droop and full bump. The engine harness goes through a bulkhead connector and the body harness runs along the rails, away from the exhaust, with a ground bus on the frame. The ECU is a Haltech Nexus S2 and the dash is a Pi behind the original bezel ([wiring](./wiring-overview), [dash](./digital-dash)).

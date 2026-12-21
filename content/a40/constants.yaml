@@ -44,7 +44,7 @@ constants:
   # Operating mass, front share, CG height and unsprung weights come from the mass budget
   # (content/a40/hardpoint/mass.json, added up by Hardpoint); see derive() in scripts/a40_constants.py.
   driver_mass:
-    value: 75
+    value: 90
     unit: kg
     status: working
     note: Curb mass = operating mass minus the driver.
