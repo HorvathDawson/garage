@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { NotFound } from '../components/NotFound';
-import { roadmapPath } from './cars';
+import { getCar, roadmapPath } from './cars';
+import { useCarFavicon } from './useCarFavicon';
 import { getTask, roadmapCar, setActiveRoadmap, type TaskId } from './roadmapData';
 import { readyTasks } from './roadmapPlan';
 import { RoadmapMap, TaskDrawer } from './RoadmapMap';
@@ -189,6 +190,7 @@ const PlainRoadmap: React.FC = () => {
 export const CarRoadmap: React.FC = () => {
   const { car } = useParams<{ car: string }>();
   const [params] = useSearchParams();
+  useCarFavicon(getCar(car) ? car : undefined);
   // Points the views (and their live imports) at this car's roadmap.
   if (!car || !setActiveRoadmap(car)) return <NotFound />;
   const v = params.get('view');
