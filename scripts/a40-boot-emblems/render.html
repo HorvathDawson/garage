@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>body{margin:0;background:#000}</style></head><body>
+<script type="module">
+// Flying A turntable for the boot splash: polished chrome in a studio, on black.
+import * as THREE from 'three';
+const W = 1920, H = 720;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1);
+r.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+// Chrome needs something to reflect: a photo-studio sky (soft boxes above, a
+// dark horizon, a warm floor), not an even grey room.
+const studio = new THREE.Scene();
+studio.add(new THREE.Mesh(new THREE.SphereGeometry(100, 64, 32), new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: `varying vec3 p; void main(){
+    float y = p.y;
+    vec3 sky = mix(vec3(0.35,0.37,0.40), vec3(2.2,2.25,2.3), smoothstep(0.05, 0.7, y));
+    vec3 floor_ = mix(vec3(0.10,0.085,0.07), vec3(0.025,0.022,0.02), smoothstep(-0.05, -0.6, y));
+    vec3 c = y > 0.0 ? sky : floor_;
+    c *= 1.0 - 0.9 * exp(-pow(y / 0.035, 2.0));          // dark horizon line
+    gl_FragColor = vec4(c, 1.); }`
+})));
+for (const [x, y, z, w, h] of [[-60, 40, 50, 40, 30], [70, 25, 30, 25, 50], [0, 80, -20, 60, 20]]) {
+  const box = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 4, 4) }));
+  box.position.set(x, y, z); box.lookAt(0, 0, 0); studio.add(box);
+}
+scene.environment = new THREE.PMREMGenerator(r).fromScene(studio, 0.01).texture;
+const q = new URLSearchParams(location.search);
+const model = q.get('model') || 'flying-a';
+const dist = Number(q.get('dist') || 330);
+const cam = new THREE.PerspectiveCamera(22, W / H, dist / 30, dist * 10);
+cam.position.set(0, dist * 0.2, dist); cam.lookAt(0, 0, 0);
+const get = async (f) => (await fetch(f)).arrayBuffer();
+const pos = new Float32Array(await get(`/scripts/output/a40-dash/${model}/pos.bin`));
+const idx = new Uint32Array(await get(`/scripts/output/a40-dash/${model}/idx.bin`));
+const g = new THREE.BufferGeometry();
+g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+g.setIndex(new THREE.BufferAttribute(idx, 1));
+g.computeVertexNormals();
+const mesh = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color: 0xe8ecf0, metalness: 1, roughness: 0.08 }));
+if (q.get('flip') === '1') mesh.rotation.y = Math.PI;   // Flying A: loop on the left, wings trailing right
+const pivot = new THREE.Group(); pivot.add(mesh); scene.add(pivot);
+const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-dist * 0.6, dist, dist * 1.2); scene.add(key);
+window.frame = (deg) => { pivot.rotation.y = deg * Math.PI / 180; r.render(scene, cam); return r.domElement.toDataURL('image/png'); };
+window.ready = true;
+</script></body></html>

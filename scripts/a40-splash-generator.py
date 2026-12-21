@@ -197,142 +197,32 @@ def render_splash() -> Image.Image:
     return out.resize((WIDTH, HEIGHT), Image.LANCZOS)
 
 
-def _all_chrome(m: np.ndarray, h: np.ndarray) -> Image.Image:
-    """Shade a solid chrome piece: mask + height map -> 1920x720 image on black."""
-    W, H = WIDTH * SS, HEIGHT * SS
-    yy = np.repeat(np.linspace(0, 1, H, dtype=np.float32)[:, None], W, 1)
-    nx, ny, nz = _normals(_blur(h, 1.2 * SS) * 60 * SS, 1.0 / SS)
-    img = _chrome(nx, ny, nz, yy) * m[..., None]
-    glow = _blur(m, 36 * SS) * (1 - m)
-    img += glow[..., None] * np.array([0.06, 0.05, 0.045], np.float32)
-    out = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGB")
-    return out.resize((WIDTH, HEIGHT), Image.LANCZOS)
 
-
-def _stroke(d, pts, r0, r1, k):
-    """Tapered stroke along a polyline: radius r0 at the start to r1 at the end."""
-    n = len(pts)
-    for i, (x, y) in enumerate(pts):
-        r = (r0 + (r1 - r0) * i / max(1, n - 1)) * k
-        d.ellipse([x * k - r, y * k - r, x * k + r, y * k + r], fill=255)
-
-
-def _bezier(p0, p1, p2, p3, n=120):
-    out = []
-    for i in range(n + 1):
-        t = i / n
-        a, b, c, e = (1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3
-        out.append((a * p0[0] + b * p1[0] + c * p2[0] + e * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + e * p3[1]))
-    return out
-
-
-def render_flying_a() -> Image.Image:
-    """The Devon's 'Flying A' bonnet mascot, drawn flat: a swept A with three wing bars."""
-    def draw(d, k):
-        # left leg: rises from the foot with an outward bulge and rolls over into the apex
-        left = _bezier((770, 610), (700, 420), (760, 150), (930, 132))
-        _stroke(d, left, 26, 24, k)
-        # right leg: straight and slightly raked
-        _stroke(d, [(930 + t * 140, 132 + t * 478) for t in np.linspace(0, 1, 120)], 24, 22, k)
-        # crossbar
-        _stroke(d, [(752 + t * 290, 420) for t in np.linspace(0, 1, 80)], 15, 15, k)
-        # feet
-        for x in (770, 1070):
-            d.rounded_rectangle([(x - 46) * k, 600 * k, (x + 46) * k, 628 * k], radius=8 * k, fill=255)
-        # wing bars streaming back off the right leg, shorter towards the bottom
-        for i, (y, L) in enumerate([(178, 420), (250, 360), (322, 290)]):
-            x0 = 930 + (y - 132) * 140 / 478
-            bar = [(x0, y + 10), (x0 + L, y - 26 + i * 4), (x0 + L - 30, y + 14 + i * 4), (x0, y + 44)]
-            d.polygon([(x * k, yy * k) for x, yy in bar], fill=255)
-
-    m = _mask(draw)
-    return _all_chrome(m, _bevel(m, 16 * SS))
-
-
-def render_winged() -> Image.Image:
-    """Classic Austin emblem in the 1930s-50s style: winged wheel over the script."""
-    cx = WIDTH / 2
-    gaps = []
-
-    def wings(d, k):
-        rows = [(196, 560), (226, 500), (256, 430), (286, 360), (316, 285), (346, 205)]
-        for side in (-1, 1):
-            for row, (y, L) in enumerate(rows):
-                n = max(4, int(L / 46))
-                for j in reversed(range(n)):          # tip first, so inner feathers overlap outer
-                    u = j / (n - 1)
-                    x = cx + side * (40 + u * (L - 60))
-                    yc = y - 46 * u ** 1.6 + row * 6 * (1 - u)
-                    ln, wd = 118 - 40 * u, 34 - 10 * u
-                    ang = math.radians(-6 - 18 * u + row * 4 * (1 - u)) * side
-                    ca, sa = math.cos(ang), math.sin(ang)
-                    pts = []
-                    for t in np.linspace(0, 2 * math.pi, 32):
-                        # leaf: blunt at the root, pointed at the tip
-                        px = math.cos(t) * ln / 2
-                        py = math.sin(t) * wd / 2 * (0.75 + 0.25 * -math.cos(t))
-                        pts.append(((x + side * (px * ca - py * sa)) * k, (yc + side * px * sa + py * ca) * k))
-                    d.polygon(pts, fill=255, outline=0, width=int(3 * k))
-        # wheel on top: rim, hub and the steering spoke
-        r = 58
-        d.ellipse([(cx - r) * k, (128 - r) * k, (cx + r) * k, (128 + r) * k], fill=255)
-        d.ellipse([(cx - r + 13) * k, (128 - r + 13) * k, (cx + r - 13) * k, (128 + r - 13) * k], fill=0)
-        d.rounded_rectangle([(cx - 9) * k, 80 * k, (cx + 9) * k, 172 * k], radius=6 * k, fill=255)
-        # central shaft with a scrolled foot
-        d.rounded_rectangle([(cx - 34) * k, 366 * k, (cx + 34) * k, 404 * k], radius=16 * k, fill=255, outline=0, width=int(3 * k))
-        d.rounded_rectangle([(cx - 18) * k, 168 * k, (cx + 18) * k, 392 * k], radius=12 * k, fill=255, outline=0, width=int(3 * k))
-
-    def script(d, k):
-        f = _font("Yellowtail-Regular.ttf", 210 * SS)
-        d.text((cx * k, 540 * k), "Austin", font=f, anchor="mm", fill=255)
-        # underline swash from under the A out to a teardrop past the n
-        sw = _bezier((cx - 170, 656), (cx - 40, 612), (cx + 130, 596), (cx + 270, 600), 80)
-        _stroke(d, sw, 3, 14, k)
-        d.ellipse([(cx + 254) * k, 585 * k, (cx + 292) * k, 617 * k], fill=255)
-
-    mw = _mask(wings)
-    ms = _mask(script)
-    h = np.maximum(_bevel(mw, 7 * SS), _bevel(ms, 5 * SS) * 0.9)
-    return _all_chrome(np.clip(mw + ms, 0, 1), h)
-
-
-STYLES = {"badge": None, "flying-a": render_flying_a, "winged": render_winged}
 
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    blog_dir = os.path.join(here, os.pardir, "public", "assets", "projects", "a40-austin", "blog", "dash")
-
+    blog = os.path.join(here, os.pardir, "public", "assets", "projects", "a40-austin", "blog", "dash",
+                        "a40-boot-splash-landscape.png")
     parser = argparse.ArgumentParser(
-        description="Render the A40 boot splash: a portrait-rotated PNG for the Pi "
-                    "(Plymouth) and a landscape PNG for the blog.")
-    parser.add_argument("--style", default="badge", choices=["badge", "flying-a", "winged", "all"],
-                        help="badge = Devon grille badge (default), flying-a = bonnet mascot, "
-                             "winged = classic Austin winged wheel + script; all = render every style")
+        description="Render the A40 grille-badge boot splash: a portrait-rotated PNG for the Pi "
+                    "(Plymouth) and a landscape PNG for the blog. The spinning Flying A and the "
+                    "classic Austin emblem are in scripts/a40-boot-emblems/.")
     parser.add_argument("--rotate", type=int, default=90, choices=[0, 90, 180, 270],
                         help="Rotation applied to the Pi/Plymouth output (default: 90).")
-    parser.add_argument("--out", default=None,
-                        help="Pi/Plymouth output (default scripts/output/a40-dash/a40-boot-splash-portrait.png).")
-    parser.add_argument("--blog-out", default=None, help="Landscape blog copy. Use '' to skip.")
+    parser.add_argument("--out", default=os.path.join(here, "output", "a40-dash", "a40-boot-splash-portrait.png"),
+                        help="Output path for the Pi/Plymouth (rotated) splash.")
+    parser.add_argument("--blog-out", default=blog, help="Landscape blog copy. Use '' to skip.")
     args = parser.parse_args()
 
-    styles = list(STYLES) if args.style == "all" else [args.style]
-    for style in styles:
-        base = (STYLES[style] or render_splash)()
-        suffix = "" if style == "badge" else f"-{style}"
-        out = args.out or os.path.join(here, "output", "a40-dash", f"a40-boot-splash-portrait{suffix}.png")
-        pi_img = base.rotate(args.rotate, expand=True) if args.rotate else base
-        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-        pi_img.save(out, "PNG")
-        print(f"Pi splash:    {os.path.abspath(out)}  ({pi_img.size[0]}x{pi_img.size[1]})")
-        blog = args.blog_out
-        if blog is None:
-            blog = os.path.join(blog_dir, "a40-boot-splash-landscape.png" if style == "badge"
-                                else f"a40-boot-splash-{style}.png")
-        if blog:
-            os.makedirs(os.path.dirname(os.path.abspath(blog)), exist_ok=True)
-            base.save(blog, "PNG")
-            print(f"Blog splash:  {os.path.abspath(blog)}")
+    base = render_splash()
+    pi_img = base.rotate(args.rotate, expand=True) if args.rotate else base
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    pi_img.save(args.out, "PNG")
+    print(f"Pi splash:    {os.path.abspath(args.out)}  ({pi_img.size[0]}x{pi_img.size[1]})")
+    if args.blog_out:
+        base.save(args.blog_out, "PNG")
+        print(f"Blog splash:  {os.path.abspath(args.blog_out)}")
 
 
 if __name__ == "__main__":

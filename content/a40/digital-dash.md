@@ -430,31 +430,49 @@ WantedBy=multi-user.target
 
 1. Generate the splash (Mac): [scripts/a40-splash-generator.py](https://github.com/HorvathDawson/garage/blob/main/scripts/a40-splash-generator.py) writes two files:
 
-- `scripts/output/a40-dash/a40-boot-splash-portrait.png` (720×1920, pre-rotated for Plymouth; the other styles add `-flying-a` / `-winged` to the name)
+- `scripts/output/a40-dash/a40-boot-splash-portrait.png` (720×1920, pre-rotated for Plymouth)
 - the 1920×720 blog copy below
 
 ```bash
-python3 scripts/a40-splash-generator.py                    # the grille badge; --rotate 270 if it boots upside down
-python3 scripts/a40-splash-generator.py --style flying-a   # or the bonnet mascot
-python3 scripts/a40-splash-generator.py --style winged     # or the classic winged wheel + script
+python3 scripts/a40-splash-generator.py      # the grille badge; --rotate 270 if it boots upside down
 ```
-
-Copy whichever portrait PNG you pick to the Plymouth theme in step 3.
 
 <figure>
   <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-splash-landscape.png" alt="Boot splash: the A40 Devon grille badge, red 40 fields, blue band and chrome Austin script in a chrome rim" />
-  <figcaption>Boot splash, default: the Devon grille badge (landscape copy; the Pi gets the pre-rotated portrait file).</figcaption>
+  <figcaption>Default splash: the Devon grille badge (landscape copy; the Pi gets the pre-rotated portrait file).</figcaption>
+</figure>
+
+Two more options are in [scripts/a40-boot-emblems/](https://github.com/HorvathDawson/garage/tree/main/scripts/a40-boot-emblems):
+
+- **Spinning Flying A.** The mascot is cut out of the bonnet scan (`extract.py`). Its outline comes from the scan. The scan had filled the slots between the wing bars, so `build_mesh.py` reopens them and rebuilds it as a rounded chrome casting. `render.mjs` renders a 60-frame turn with three.js. `package.py` turns that into a Plymouth script theme that spins it while the Pi boots.
+- **Classic Austin emblem.** The winged wheel over the script, traced from a reference picture into the masks in that folder (`austin_mesh.py`), then rendered the same way as a still.
+
+```bash
+python3 scripts/a40-boot-emblems/build_mesh.py && python3 scripts/a40-boot-emblems/austin_mesh.py
+node scripts/a40-boot-emblems/render.mjs flying-a 60          # one full turn
+node scripts/a40-boot-emblems/render.mjs austin 1 2200 -12    # a still, turned 12°
+python3 scripts/a40-boot-emblems/package.py                   # Plymouth theme + blog copies
+```
+
+<figure>
+  <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-flying-a.webp" alt="Boot option: the chrome Flying A mascot spinning, rebuilt from the bonnet scan" />
+  <figcaption>Option: the Flying A from the bonnet scan, spinning (one turn in 2.4 s).</figcaption>
 </figure>
 
 <figure>
-  <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-splash-flying-a.png" alt="Boot splash option: the chrome Flying A bonnet mascot" />
-  <figcaption>Option: the Flying A bonnet mascot (<code>--style flying-a</code>).</figcaption>
+  <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-splash-austin.png" alt="Boot option: the classic Austin winged wheel and script in chrome" />
+  <figcaption>Option: the classic Austin emblem.</figcaption>
 </figure>
 
-<figure>
-  <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-splash-winged.png" alt="Boot splash option: chrome winged wheel over the Austin script" />
-  <figcaption>Option: the classic Austin winged wheel and script (<code>--style winged</code>).</figcaption>
-</figure>
+To boot with the spinning Flying A instead of a still, install its theme in place of step 3's splash:
+
+```bash
+# from the Mac: scp -r scripts/output/a40-dash/plymouth/a40-flying-a sr20@dash.local:~
+sudo cp -r ~/a40-flying-a /usr/share/plymouth/themes/
+sudo plymouth-set-default-theme -R a40-flying-a     # rebuilds the initramfs (~3 MB of frames)
+```
+
+For the still Austin emblem, use `scripts/output/a40-dash/a40-boot-splash-portrait-austin.png` as the splash in step 3.
 
 2. Quiet the kernel: in `/boot/firmware/cmdline.txt` (it must stay one line), change `console=tty1` to `console=tty3`, then append:
 
