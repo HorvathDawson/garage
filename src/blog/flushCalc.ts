@@ -72,7 +72,7 @@ export function mountFlush(root: HTMLElement, json: string): () => void {
 
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'fc-svg');
-  svg.setAttribute('viewBox', '0 0 640 270');
+  svg.setAttribute('viewBox', '0 0 640 300');
   svg.setAttribute('role', 'img');
   const out = el('div', { class: 'fc-out' });
   root.append(presets, form, svg, out);
@@ -87,28 +87,42 @@ export function mountFlush(root: HTMLElement, json: string): () => void {
 
   function draw() {
     const g = geo(cur), r = geo(cfg.ref), s = geo(cfg.stock);
-    // Drawing: x = lateral mm (scaled), y = radius. Hub face at x0.
-    const k = 1.6, x0 = 360, yAxle = 250;
+    // Front view of the corner, cut through the axle: car body to the
+    // left, wheel to the right. x = lateral mm, y = height mm.
+    const k = 1.8, x0 = 330, yAxle = 160, sy = 0.4;
     const X = (mm: number) => x0 + mm * k;
-    const ry = (mm: number) => yAxle - mm * 0.75;
+    const Y = (mm: number) => yAxle - mm * sy;
     const parts: string[] = [];
-    // ground-to-axle frame
-    parts.push(`<line x1="${x0}" y1="10" x2="${x0}" y2="${yAxle}" class="fc-hub"/>`);
-    parts.push(`<text x="${x0 + 4}" y="22" class="fc-t">hub face</text>`);
+    const refR = r.t ? r.t.od / 2 : (cfg.ref.d * IN) / 2;
     const fenderX = X(r.tyreOut ?? r.outer);
-    parts.push(`<line x1="${fenderX}" y1="10" x2="${fenderX}" y2="${yAxle}" class="fc-ref"/>`);
-    parts.push(`<text x="${fenderX + 4}" y="36" class="fc-t fc-t--ref">flush line</text>`);
+    const archY = Y(refR + 25);
+    // body and arch lip, flush with the reference tyre
+    parts.push(`<path d="M0 ${archY - 14} L${fenderX - 16} ${archY - 14} Q${fenderX} ${archY - 14} ${fenderX} ${archY}" class="fc-body"/>`);
+    parts.push(`<text x="10" y="${archY - 20}" class="fc-t">body</text>`);
+    parts.push(`<line x1="${fenderX}" y1="${archY}" x2="${fenderX}" y2="285" class="fc-ref"/>`);
+    parts.push(`<text x="${fenderX + 6}" y="${archY - 4}" class="fc-t fc-t--ref">flush line</text>`);
     const wheel = (w: FlushWheel, gg: ReturnType<typeof geo>, cls: string) => {
-      const rimR = ry((w.d * IN) / 2), tyR = gg.t ? ry(gg.t.od / 2) : rimR;
-      let sv = `<rect x="${X(gg.inner)}" y="${rimR}" width="${(gg.outer - gg.inner) * k}" height="${yAxle - rimR}" class="${cls}-rim"/>`;
-      if (gg.tyreIn != null && gg.tyreOut != null)
-        sv += `<rect x="${X(gg.tyreIn)}" y="${tyR}" width="${(gg.tyreOut - gg.tyreIn) * k}" height="${rimR - tyR}" rx="10" class="${cls}-tyre"/>`;
+      const rimR = (w.d * IN) / 2, tyR = gg.t ? gg.t.od / 2 : rimR;
+      const rimW = (gg.outer - gg.inner) * k;
+      let sv = '';
+      if (gg.tyreIn != null && gg.tyreOut != null) {
+        const tw = (gg.tyreOut - gg.tyreIn) * k, th = (tyR - rimR) * sy;
+        sv += `<rect x="${X(gg.tyreIn)}" y="${Y(tyR)}" width="${tw}" height="${th}" rx="9" class="${cls}-tyre"/>`;
+        sv += `<rect x="${X(gg.tyreIn)}" y="${Y(-rimR)}" width="${tw}" height="${th}" rx="9" class="${cls}-tyre"/>`;
+      }
+      sv += `<rect x="${X(gg.inner)}" y="${Y(rimR)}" width="${rimW}" height="${2 * rimR * sy}" class="${cls}-rim"/>`;
       return sv;
     };
     parts.push(wheel(cfg.stock, s, 'fc-stock'));
     parts.push(wheel(cur, g, 'fc-cur'));
-    parts.push(`<text x="10" y="22" class="fc-t">dashed grey: stock 13x4 +45</text>`);
-    parts.push(`<text x="10" y="${yAxle - 6}" class="fc-t">inboard</text><text x="630" y="${yAxle - 6}" text-anchor="end" class="fc-t">outboard</text>`);
+    // hub face and axle
+    parts.push(`<line x1="${x0}" y1="${Y(150)}" x2="${x0}" y2="${Y(-150)}" class="fc-hub"/>`);
+    parts.push(`<line x1="${x0 - 60}" y1="${yAxle}" x2="${x0}" y2="${yAxle}" class="fc-hub"/>`);
+    parts.push(`<text x="${x0 - 6}" y="${yAxle - 6}" text-anchor="end" class="fc-t">hub</text>`);
+    const ground = Y(-(g.t ? g.t.od / 2 : (cur.d * IN) / 2));
+    parts.push(`<line x1="0" y1="${ground}" x2="640" y2="${ground}" class="fc-ground"/>`);
+    parts.push(`<text x="10" y="${ground + 16}" class="fc-t">front view, cut through the axle. Dashed: stock 13x4 +45. Widths drawn 4.5x.</text>`);
+    parts.push(`<text x="10" y="${ground - 6}" class="fc-t">car side</text><text x="630" y="${ground - 6}" text-anchor="end" class="fc-t">outside</text>`);
     svg.innerHTML = parts.join('');
     svg.setAttribute('aria-label', `${cur.d}x${cur.w} ${cur.et >= 0 ? '+' : ''}${cur.et} against the flush line`);
 

@@ -680,6 +680,8 @@
 .flush-calc .fc-ref { stroke: #f9a8d4; stroke-width: 1.5; stroke-dasharray: 5 4; }
 .flush-calc .fc-t { fill: rgba(252,247,240,.6); font-size: 12px; font-family: var(--lg-mono, monospace); }
 .flush-calc .fc-t--ref { fill: #f9a8d4; }
+.flush-calc .fc-body { fill: none; stroke: rgba(252,247,240,.55); stroke-width: 3; }
+.flush-calc .fc-ground { stroke: rgba(252,247,240,.25); }
 .flush-calc .fc-stock-rim, .flush-calc .fc-stock-tyre { fill: none; stroke: rgba(252,247,240,.35); stroke-dasharray: 3 3; }
 .flush-calc .fc-cur-rim { fill: rgba(169,200,255,.35); stroke: #a9c8ff; }
 .flush-calc .fc-cur-tyre { fill: rgba(252,247,240,.12); stroke: rgba(252,247,240,.7); }
