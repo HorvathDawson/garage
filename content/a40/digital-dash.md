@@ -438,7 +438,7 @@ python3 scripts/a40-splash-generator.py      # --rotate 270 if it boots upside d
 ```
 
 <figure>
-  <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-splash-landscape.png" alt="Generated Austin A40 boot splash crest with diagonal band and gold lettering" />
+  <img src="/garage/assets/projects/a40-austin/blog/dash/a40-boot-splash-landscape.png" alt="Boot splash: the A40 Devon grille badge, red 40 fields, blue band and chrome Austin script in a chrome rim" />
   <figcaption>Boot splash (landscape copy; the Pi gets the pre-rotated portrait file).</figcaption>
 </figure>
 

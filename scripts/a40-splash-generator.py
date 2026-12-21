@@ -1,298 +1,201 @@
+"""A40 boot splash: the Devon's grille badge (red "40" fields, blue band,
+chrome "Austin" script, chrome rim) in chrome and enamel.
+
+Drawn, not traced: masks for each part (rim, enamel, band, script) become a
+height map, and the height map is lit like polished chrome (a studio sky
+reflected over a dark horizon) or glossy vitreous enamel. Rendered at 2x and
+scaled down for clean edges. Fonts are OFL: Yellowtail (period car script) and
+Playfair Display SC, in scripts/fonts/.
+"""
 from __future__ import annotations
 import argparse
+import math
 import os
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-# Canvas dimensions for the 12.3" Waveshare
-WIDTH = 1920
-HEIGHT = 720
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
-# Colors sampled from period A40 Devon / Somerset badge photos
-BG = (0, 0, 0)
-CHROME_LIGHT = (235, 238, 242)
-CHROME = (200, 206, 212)
-CHROME_DARK = (130, 136, 142)
-ENAMEL_RED = (96, 18, 24)        # Oxblood / maroon vitreous enamel
-ENAMEL_RED_HI = (132, 28, 34)    # Highlight side of enamel for depth
-ENAMEL_BLUE = (0, 158, 184)      # Robin's egg blue diagonal band
-ENAMEL_BLUE_HI = (90, 205, 220)  # Brighter highlight along the band
-GOLD = (212, 168, 70)            # Antique gold for '40' and Austin script
-GOLD_HI = (245, 215, 130)        # Highlight pass on gold
-GOLD_SHADOW = (60, 40, 10)       # Drop shadow under gold
+WIDTH, HEIGHT = 1920, 720
+SS = 2  # supersampling
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONTS = os.path.join(HERE, "fonts")
 
 
-def _load_font(size: int, style: str = "serif") -> ImageFont.FreeTypeFont:
-    if style == "cursive":
-        candidates = [
-            "/System/Library/Fonts/Supplemental/SnellRoundhand.ttc",
-            "/System/Library/Fonts/Supplemental/Apple Chancery.ttf",
-            "/System/Library/Fonts/Supplemental/Zapfino.ttf",
-            "/System/Library/Fonts/Supplemental/Brush Script.ttf",
-        ]
-    else:
-        candidates = [
-            "/System/Library/Fonts/Supplemental/Bodoni 72.ttc",
-            "/System/Library/Fonts/Supplemental/Didot.ttc",
-            "/System/Library/Fonts/Supplemental/BigCaslon.ttf",
-            "/System/Library/Fonts/Supplemental/Baskerville.ttc",
-            "/System/Library/Fonts/Supplemental/Times New Roman Bold.ttf",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
-        ]
 
-    for path in candidates:
-        if os.path.exists(path):
-            try:
-                return ImageFont.truetype(path, size)
-            except OSError:
-                continue
-    return ImageFont.load_default()
-
-def _badge_polygon(left, top, right, bottom, foot):
-    """Elongated vertical lozenge: flat top, parallel sides, shallow V at bottom.
-
-    `foot` is how far from the bottom edge the V starts (i.e. the height of the
-    pointed section at the base).
-    """
-    cx = (left + right) // 2
-    return [
-        (left, top),
-        (right, top),
-        (right, bottom - foot),
-        (cx, bottom),
-        (left, bottom - foot),
-    ]
+def _blur(a: np.ndarray, r: float) -> np.ndarray:
+    """Gaussian-ish blur: three box blurs along each axis (cumsum)."""
+    r = max(1, int(round(r / 1.7)))
+    out = a.astype(np.float32)
+    for axis in (0, 1):
+        for _ in range(3):
+            pad = [(0, 0), (0, 0)]
+            pad[axis] = (r + 1, r)
+            c = np.cumsum(np.pad(out, pad, mode="edge"), axis=axis)
+            hi = np.take(c, np.arange(2 * r + 1, c.shape[axis]), axis=axis)
+            lo = np.take(c, np.arange(0, c.shape[axis] - 2 * r - 1), axis=axis)
+            out = (hi - lo) / (2 * r + 1)
+    return out
 
 
-def _shade_polygon(layer, points, base, highlight, axis="horizontal"):
-    """Fill a polygon with a base color, then add a soft highlight gradient.
-
-    Used to fake the wet-enamel look of vitreous color: one side slightly
-    brighter than the other.
-    """
-    draw = ImageDraw.Draw(layer)
-    draw.polygon(points, fill=base)
-
-    xs = [p[0] for p in points]
-    ys = [p[1] for p in points]
-    bbox = (min(xs), min(ys), max(xs), max(ys))
-
-    grad = Image.new("L", (bbox[2] - bbox[0], bbox[3] - bbox[1]), 0)
-    gd = ImageDraw.Draw(grad)
-    if axis == "horizontal":
-        for x in range(grad.width):
-            t = x / max(1, grad.width - 1)
-            gd.line([(x, 0), (x, grad.height)], fill=int(40 * (1 - t)))
-    else:
-        for y in range(grad.height):
-            t = y / max(1, grad.height - 1)
-            gd.line([(0, y), (grad.width, y)], fill=int(40 * (1 - t)))
-
-    hi = Image.new("RGBA", grad.size, highlight + (255,))
-    hi.putalpha(grad)
-    layer.paste(hi, (bbox[0], bbox[1]), hi)
+def _mask(draw_fn) -> np.ndarray:
+    im = Image.new("L", (WIDTH * SS, HEIGHT * SS), 0)
+    draw_fn(ImageDraw.Draw(im), SS)
+    return np.asarray(im, np.float32) / 255
 
 
-def render_splash():
-    img = Image.new("RGB", (WIDTH, HEIGHT), BG)
-    draw = ImageDraw.Draw(img)
-    cx, cy = WIDTH // 2, HEIGHT // 2
+def _bevel(m: np.ndarray, width: float) -> np.ndarray:
+    """Rounded height from a mask: 0 at the edge, 1 inside, soft shoulder."""
+    h = np.clip(_blur(m, width) * 2 - 1, 0, 1) * m
+    return np.sqrt(h)
 
-    # --- Emblem geometry ---
-    w, h = 240, 600
-    left, right = cx - w // 2, cx + w // 2
-    top, bottom = cy - h // 2, cy + h // 2
-    foot = 70  # height of the shallow bottom V
 
-    outer = _badge_polygon(left, top, right, bottom, foot)
+def _normals(h: np.ndarray, strength: float):
+    gy, gx = np.gradient(h)
+    nx, ny, nz = -gx * strength, -gy * strength, np.ones_like(h)
+    inv = 1 / np.sqrt(nx * nx + ny * ny + nz * nz)
+    return nx * inv, ny * inv, nz * inv
 
-    # --- LAYER 1: Stepped chrome bezel (outer dark, mid, inner light) ---
-    # Outer dark edge
-    draw.polygon(outer, fill=CHROME_DARK)
-    # Mid chrome
-    step1 = 6
-    mid = _badge_polygon(
-        left + step1, top + step1, right - step1, bottom - step1, foot
-    )
-    draw.polygon(mid, fill=CHROME)
-    # Inner highlight ring
-    step2 = 12
-    inner_ring = _badge_polygon(
-        left + step2, top + step2, right - step2, bottom - step2, foot
-    )
-    draw.polygon(inner_ring, fill=CHROME_LIGHT)
-    # Enamel well (the actual painted face sits inside this)
-    well_inset = 22
-    well = _badge_polygon(
-        left + well_inset,
-        top + well_inset,
-        right - well_inset,
-        bottom - well_inset,
-        foot - 8,
-    )
 
-    # --- LAYER 2: Oxblood red enamel base ---
-    enamel_layer = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    _shade_polygon(
-        enamel_layer, well, ENAMEL_RED, ENAMEL_RED_HI, axis="horizontal"
-    )
+def _chrome(nx, ny, nz, yy):
+    """Polished chrome: reflect the view ray and look up a studio sky/horizon."""
+    rx, ry = 2 * nz * nx, 2 * nz * ny
+    # flat faces see a little above the horizon; the shield's own curve tilts it
+    t = ry + 0.55 * (yy - 0.5) - 0.08
+    sky = 0.98 - 0.55 * np.clip(-t, 0, 1) ** 0.6           # bright soft-box above
+    ground = 0.30 + 0.35 * np.clip(t - 0.06, 0, 1) ** 0.7   # warm floor below
+    horizon = np.exp(-((t - 0.02) / 0.035) ** 2)            # dark band
+    v = np.where(t < 0.02, sky, ground) * (1 - 0.85 * horizon)
+    spec = np.exp(-((rx - 0.35) ** 2 + (ry + 0.45) ** 2) / 0.02) * 0.6
+    v = np.clip(v + spec, 0, 1)
+    tint = np.stack([v * 0.97, v * 0.99, v * 1.03], -1)      # slightly cool steel
+    t2 = np.clip(t, 0, 1)[..., None]
+    warm = np.array([0.86, 0.80, 0.72], np.float32)           # floor reflection is warm
+    return np.clip(tint * (1 - 0.35 * t2) + tint * warm * 0.35 * t2, 0, 1)
 
-    # Mask everything inside the enamel well so the diagonal can't escape it
-    well_mask = Image.new("L", (WIDTH, HEIGHT), 0)
-    ImageDraw.Draw(well_mask).polygon(well, fill=255)
 
-    # --- LAYER 3: Robin's-egg-blue diagonal band (lower-left -> upper-right) ---
-    # Top edge of band passes through the badge's top-right inner corner.
-    # Bottom edge of band passes through the left-side chevron transition point.
-    # Both edges share the original band slope.
-    band_layer = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    end_offset = 110  # preserves the original band angle
-    span_x = (right - well_inset + 6) - (left + well_inset - 6)
-    slope = (-2 * end_offset) / span_x
+def _enamel(color, nx, ny, nz):
+    light = np.array([-0.35, -0.55, 0.76])
+    lam = np.clip(nx * light[0] + ny * light[1] + nz * light[2], 0, 1)
+    rx, ry = 2 * nz * nx, 2 * nz * ny
+    gloss = np.exp(-((rx - 0.25) ** 2 + (ry + 0.35) ** 2) / 0.004) * 0.55
+    base = color[None, None, :] * (0.55 + 0.45 * lam[..., None])
+    return np.clip(base + gloss[..., None], 0, 1)
 
-    # Anchor points the band edges must hit
-    tr_anchor = (right - well_inset, top + well_inset)        # top edge target
-    bl_anchor = (left + well_inset, bottom - foot)             # bottom edge target
 
-    # Compute y on each edge at the well's left/right x-bounds
-    x_left = left + well_inset - 6
-    x_right = right - well_inset + 6
+def _font(name: str, size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(os.path.join(FONTS, name), size)
 
-    top_y_at_left = tr_anchor[1] + slope * (x_left - tr_anchor[0])
-    top_y_at_right = tr_anchor[1] + slope * (x_right - tr_anchor[0])
-    bot_y_at_left = bl_anchor[1] + slope * (x_left - bl_anchor[0])
-    bot_y_at_right = bl_anchor[1] + slope * (x_right - bl_anchor[0])
 
-    band_pts = [
-        (int(x_left), int(top_y_at_left)),
-        (int(x_right), int(top_y_at_right)),
-        (int(x_right), int(bot_y_at_right)),
-        (int(x_left), int(bot_y_at_left)),
-    ]
-    _shade_polygon(
-        band_layer, band_pts, ENAMEL_BLUE, ENAMEL_BLUE_HI, axis="vertical"
-    )
-    # Clip the band to the well so its edges become straight where they meet the chrome
-    band_clipped = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    band_clipped.paste(band_layer, (0, 0), well_mask)
-    enamel_layer.alpha_composite(band_clipped)
+# Badge geometry (screen px): the A40 Devon grille badge, tall and narrow
+# (about 1 : 2.8, measured off a ruler photo), flat top, pointed base.
+BADGE_W, BADGE_TOP, BADGE_TIP, BADGE_V = 236, 52, 668, 74
+BAND_ANGLE = 58      # degrees up from horizontal, lower left to upper right
+BAND_W = 108         # band width across its length
+RED = np.array([186, 26, 32], np.float32) / 255
+BLUE = np.array([132, 192, 214], np.float32) / 255
 
-    # Thin chrome "fences" along both edges of the diagonal stripe (embossed feel)
-    fence_layer = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    fd = ImageDraw.Draw(fence_layer)
-    fd.line(
-        [band_pts[0], band_pts[1]], fill=CHROME_LIGHT + (255,), width=3
-    )
-    fd.line(
-        [band_pts[3], band_pts[2]], fill=CHROME_DARK + (255,), width=3
-    )
-    fence_clipped = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    fence_clipped.paste(fence_layer, (0, 0), well_mask)
-    enamel_layer.alpha_composite(fence_clipped)
 
-    img.paste(enamel_layer, (0, 0), enamel_layer)
+def _badge(cx, k, inset=0.0):
+    w = BADGE_W / 2 - inset
+    top, tip = BADGE_TOP + inset, BADGE_TIP - inset * 1.4
+    r = max(4.0, 16 - inset)
+    pts = []
+    for s in range(9):  # rounded top corners
+        a = math.pi / 2 * s / 8
+        pts.append((cx - w + r - r * math.cos(a), top + r - r * math.sin(a)))
+    for s in range(9):
+        a = math.pi / 2 * s / 8
+        pts.append((cx + w - r + r * math.sin(a), top + r - r * math.cos(a)))
+    pts += [(cx + w, tip - BADGE_V), (cx, tip), (cx - w, tip - BADGE_V)]
+    return [(x * k, y * k) for x, y in pts]
 
-    # --- LAYER 4: Gold '40' numerals tucked into corners ---
-    # Render "40" in a tall narrow aspect ratio: draw at a moderate point size,
-    # then squeeze horizontally so the digits look like an art-deco coachbuilt
-    # plate — thin strokes, very tall.
-    base_pt = 160
-    font_40 = _load_font(base_pt, "serif")
 
-    def _render_tall_numeral(text: str, color, shadow, highlight) -> Image.Image:
-        # Render once at full width to measure
-        probe = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
-        l, t, r, b = ImageDraw.Draw(probe).textbbox((0, 0), text, font=font_40)
-        tw = max(1, r - l)
-        th = max(1, b - t)
-        pad = 16
-        canvas = Image.new("RGBA", (tw + pad * 2, th + pad * 2), (0, 0, 0, 0))
-        cdraw = ImageDraw.Draw(canvas)
-        ox, oy = pad - l, pad - t
-        # Drop shadow
-        cdraw.text((ox + 2, oy + 2), text, font=font_40, fill=shadow)
-        # Highlight
-        cdraw.text((ox - 1, oy - 1), text, font=font_40, fill=highlight)
-        # Main face
-        cdraw.text((ox, oy), text, font=font_40, fill=color)
-        # Now squeeze: width × 0.38 keeps the height, shrinks the strokes.
-        squeeze = 0.38
-        new_size = (max(1, int(canvas.width * squeeze)), canvas.height)
-        return canvas.resize(new_size, resample=Image.LANCZOS)
+def _band(cx, cy, k, half):
+    """Strip of half-width `half` along the band's centre line, as a polygon."""
+    a = math.radians(BAND_ANGLE)
+    d = (math.cos(a), -math.sin(a))          # along the band (up-right)
+    n = (math.sin(a), math.cos(a))           # across it (down-right)
+    L = 900
+    p = [(cx + d[0] * L + n[0] * half, cy + d[1] * L + n[1] * half),
+         (cx - d[0] * L + n[0] * half, cy - d[1] * L + n[1] * half),
+         (cx - d[0] * L - n[0] * half, cy - d[1] * L - n[1] * half),
+         (cx + d[0] * L - n[0] * half, cy + d[1] * L - n[1] * half)]
+    return [(x * k, y * k) for x, y in p]
 
-    numeral = _render_tall_numeral("40", GOLD, GOLD_SHADOW, GOLD_HI)
 
-    # Top numeral: pinned to top-left corner of the red field.
-    # Bottom numeral: tucked into bottom-right of the red field, just above
-    # the chevron tip and nudged slightly inward so it stays in red.
-    top_xy = (
-        left + well_inset + 8,
-        top + well_inset + 4,
-    )
-    bot_xy = (
-        right - well_inset - 8 - numeral.width + 6,
-        bottom - foot - numeral.height - 18,
-    )
-    img.paste(numeral, top_xy, numeral)
-    img.paste(numeral, bot_xy, numeral)
+def _text_mask(text, font, centre, rotate=0.0, squash=1.0):
+    W, H = WIDTH * SS, HEIGHT * SS
+    im = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(im).text((W / 2, H / 2), text, font=font, anchor="mm", fill=255)
+    if squash != 1.0:
+        im = im.resize((int(W * squash), H), Image.LANCZOS)
+        pad = Image.new("L", (W, H), 0)
+        pad.paste(im, ((W - im.width) // 2, 0))
+        im = pad
+    if rotate:
+        im = im.rotate(rotate, resample=Image.BICUBIC)
+    out = Image.new("L", (W, H), 0)
+    out.paste(im, (int(centre[0] * SS - W / 2), int(centre[1] * SS - H / 2)))
+    return np.asarray(out, np.float32) / 255
 
-    # --- LAYER 5: Gold 'Austin' cursive on the blue band ---
-    # Render at full size, then horizontally squeeze (like the '40' numerals)
-    # so the script keeps its tall height but fits across the narrow badge.
-    badge_inner_w = (right - well_inset) - (left + well_inset)
 
-    def _render_austin(font: ImageFont.FreeTypeFont) -> Image.Image:
-        probe = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
-        l, t, r, b = ImageDraw.Draw(probe).textbbox((0, 0), "Austin", font=font)
-        tw = max(1, r - l)
-        th = max(1, b - t)
-        pad = 24
-        canvas = Image.new("RGBA", (tw + pad * 2, th + pad * 2), (0, 0, 0, 0))
-        cdraw = ImageDraw.Draw(canvas)
-        ox, oy = pad - l, pad - t
-        cdraw.text((ox + 4, oy + 4), "Austin", font=font, fill=GOLD_SHADOW + (180,))
-        cdraw.text((ox - 1, oy - 1), "Austin", font=font, fill=GOLD_HI + (255,))
-        cdraw.text((ox, oy), "Austin", font=font, fill=GOLD + (255,))
-        return canvas
+def render_splash() -> Image.Image:
+    cx = WIDTH / 2
+    cy = (BADGE_TOP + BADGE_TIP - BADGE_V * 0.6) / 2
+    W, H = WIDTH * SS, HEIGHT * SS
+    yy = np.repeat(np.linspace(0, 1, H, dtype=np.float32)[:, None], W, 1)
 
-    austin_pt = 150
-    austin_canvas = _render_austin(_load_font(austin_pt, "cursive"))
+    outer = _mask(lambda d, k: d.polygon(_badge(cx, k), fill=255))
+    lip = _mask(lambda d, k: d.polygon(_badge(cx, k, inset=11), fill=255))      # inner edge of the rim
+    field = _mask(lambda d, k: d.polygon(_badge(cx, k, inset=15), fill=255))    # enamel
+    band = field * _mask(lambda d, k: d.polygon(_band(cx, cy, k, BAND_W / 2), fill=255))
+    edge = field * np.clip(_mask(lambda d, k: d.polygon(_band(cx, cy, k, BAND_W / 2 + 4), fill=255)) - band, 0, 1)
+    red_m = np.clip(field - band - edge, 0, 1)
 
-    # Squeeze horizontally only. Lower factor = skinnier letters at same height.
-    target_w = int(badge_inner_w * 1.25)
-    if austin_canvas.width > target_w:
-        new_size = (target_w, austin_canvas.height)
-        austin_canvas = austin_canvas.resize(new_size, resample=Image.LANCZOS)
-    txt_canvas = austin_canvas
+    script = _font("Yellowtail-Regular.ttf", 112 * SS)
+    script_m = _text_mask("Austin", script, (cx - 4, cy + 10), rotate=BAND_ANGLE) * band
+    digits = _font("PlayfairDisplaySC-Bold.ttf", 140 * SS)
+    top40 = (cx - 46, BADGE_TOP + 92)       # upright, tucked into the red corners
+    bot40 = (cx + 46, BADGE_TIP - BADGE_V - 74)
+    d1 = _text_mask("40", digits, top40, squash=0.62) * red_m
+    d2 = _text_mask("40", digits, bot40, squash=0.62) * red_m
+    digit_m = np.clip(d1 + d2, 0, 1)
 
-    # The diagonal angle: rise/run from band_pts[0] -> band_pts[1]
-    import math
-    dx = band_pts[1][0] - band_pts[0][0]
-    dy = band_pts[1][1] - band_pts[0][1]
-    angle_deg = math.degrees(math.atan2(-dy, dx))  # PIL rotates CCW for positive angle
-    # Script tilts slightly less aggressively than the band itself
-    text_angle = angle_deg * 0.7
-    rotated_txt = txt_canvas.rotate(text_angle, expand=True, resample=Image.BICUBIC)
-    # Horizontally centered between the badge edges (nudged slightly left);
-    # vertically centered on the blue band's centroid.
-    band_cy = sum(p[1] for p in band_pts) // 4
-    austin_x_offset = -14
-    img.paste(
-        rotated_txt,
-        (
-            cx - rotated_txt.width // 2 + austin_x_offset,
-            band_cy - rotated_txt.height // 2,
-        ),
-        rotated_txt,
-    )
+    # --- height map: rim proud, enamel recessed, script and digits raised --
+    rim_m = np.clip(outer - field, 0, 1)
+    h = _bevel(outer, 18 * SS) * 1.2
+    h = np.where(lip < 0.5, h, h - 0.35 * np.clip(_blur(lip, 3 * SS), 0, 1))
+    h = np.where(field > 0.5, 0.45, h)
+    h = np.maximum(h, edge * 0.62)
+    h = np.where(script_m > 0.02, np.maximum(h, 0.5 + _bevel(script_m, 2.5 * SS) * 0.35), h)
+    h = np.where(digit_m > 0.02, np.maximum(h, 0.5 + _bevel(digit_m, 3.0 * SS) * 0.4), h)
+    h = _blur(h, 1.2 * SS)
+    nx, ny, nz = _normals(h * 60 * SS, 1.0 / SS)
 
-    # --- LAYER 6: Soft vignette toward the corners for OEM depth ---
-    vignette = Image.new("L", (WIDTH, HEIGHT), 255)
-    v_draw = ImageDraw.Draw(vignette)
-    v_draw.ellipse([-200, -200, WIDTH + 200, HEIGHT + 200], fill=0)
-    vignette = vignette.filter(ImageFilter.GaussianBlur(180))
-    img.paste((0, 0, 0), (0, 0), mask=vignette)
+    chrome = _chrome(nx, ny, nz, yy)
+    img = np.zeros((H, W, 3), np.float32)
 
-    return img
+    def put(layer, m):
+        nonlocal img
+        img = img * (1 - m[..., None]) + layer * m[..., None]
+
+    put(chrome, rim_m)
+    put(_enamel(RED, nx, ny, nz), red_m)
+    put(_enamel(BLUE, nx, ny, nz), band)
+    put(chrome, edge)
+    # chrome letters cast a small shadow on the enamel
+    for m in (script_m, digit_m):
+        sh = np.roll(np.roll(_blur(m, 2.5 * SS), 4 * SS, 0), 3 * SS, 1) * field
+        img *= (1 - 0.55 * np.clip(sh - m, 0, 1)[..., None])
+    put(chrome, script_m)
+    put(chrome, digit_m)
+
+    glow = _blur(outer, 36 * SS) * (1 - outer)
+    img += glow[..., None] * np.array([0.06, 0.05, 0.045], np.float32)
+
+    out = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), "RGB")
+    return out.resize((WIDTH, HEIGHT), Image.LANCZOS)
+
 
 def main():
     here = os.path.dirname(__file__)
