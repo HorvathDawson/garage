@@ -88,7 +88,10 @@ rpl_x,476.0
 rpl_y,2428.0
 rpl_z,155.7
 wb,2374
-ground_f,-224.4
-ground_r,-221.7
+# Ground (Dec 21 2026): the car stands on the loaded tyre, 300 mm, so ground_f/r = wheel centre z - 300 (they used
+# to sit at the free radius, 323.75, which put the car 24 mm too high). tire_d stays the free size, for tyre clearance.
+ground_f,-200.7
+ground_r,-197.9
 tire_d,647.5
+tire_rl,300
 tire_w,205.0
