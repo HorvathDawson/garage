@@ -32,11 +32,11 @@ The shocks have to be picked before the frame is final because the front towers 
 
 ## Seating
 
-The MR2 seats will move, so this section through the driver's side of the body scan places a 6 ft driver from the footwell. The heel sits on the floor just behind the toe board, and the slide range runs from a cramped to a stretched knee. A 6 ft passenger sits behind on a bench against the rear bulkhead. Headroom is measured to the outer roof skin, so the real number is a bit less once the headliner is in.
+The MR2 seats sit 50 mm lower than in the CAD. This section through the driver's side of the body scan places a 6 ft driver from the footwell. The heel sits on the floor just behind the toe board, and the slide range runs from a cramped to a stretched knee. A 6 ft passenger sits behind on a bench against the rear bulkhead. Headroom is measured to the outer roof skin, so the real number is a bit less once the headliner is in. The dashed line is the driver's eye line over the top of the scuttle.
 
-![Side section with the driver at mid slide and a rear passenger](/garage/assets/projects/a40-austin/blog/scans/a40-seating-section.png "Driver side, 6 ft driver and 6 ft rear passenger. Faint figures are the slide ends.")
+![Side section with the seats 50 mm lower, the driver at mid slide and a rear passenger](/garage/assets/projects/a40-austin/blog/scans/a40-seating-section.png "Driver side, seats 50 mm lower, 6 ft driver and 6 ft rear passenger. Faint figures are the slide ends.")
 
-Up front there's plenty of room. In the back, a 6 ft passenger's knees run into the driver's seat back and their head is into the roof. Someone around 5 ft 5 in fits behind a 6 ft driver with the seat in the middle of its range. So the back seat is for short trips or shorter people unless the front seats get thinner or the bench drops.
+Lowering the seats 50 mm buys headroom and a little CG while keeping a sports-car view of the road. At 100 mm the road would disappear for about 12 m ahead. The steering wheel can come down with the seat. In the back, a 6 ft passenger's knees run into the driver's seat back and their head is into the roof, so rear passengers will just be uncomfortable.
 
 ## Everything else
 
