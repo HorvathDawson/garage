@@ -9,6 +9,7 @@ import { carPath, getCar, postPath, type Car } from './cars';
 import { formatDate } from './format';
 import { a40Constants, hardpointCommit } from './a40Constants';
 import { rememberSheet } from './lastRead';
+import { useCarFavicon } from './useCarFavicon';
 import { decoratePost, useFlushCalcs, useModelViewers, useOverflowHints, useScrollMemory } from './postDom';
 import { readingOrder, sheetFor, type Sheet } from './postIndex';
 import { Lightbox, type LightboxImage } from './components/Lightbox';
@@ -56,6 +57,7 @@ const CarLog: React.FC<{ car: Car }> = ({ car }) => {
   const post = useLoadedPost(car.id, sheet?.post.slug);
 
   const path = sheet ? postPath(car.id, sheet.post.slug) : carPath(car.id);
+  useCarFavicon(car.id);
   usePageMeta(sheet ? {
     title: `${sheet.post.title} · ${car.logTitle}`,
     description: (post?.slug === sheet.post.slug && post.excerpt) || car.description,
