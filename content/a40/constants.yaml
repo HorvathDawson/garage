@@ -49,10 +49,10 @@ constants:
     status: working
     note: Curb mass = operating mass minus the driver.
   fuel_mass:
-    value: 25
+    value: 37
     unit: kg
     status: working
-    note: Stock-size ~30-35 L tank, full. Verify the tank.
+    note: 50 L tank, full, at 0.745 kg/L.
   cg_height_tol:
     value: 50
     unit: mm

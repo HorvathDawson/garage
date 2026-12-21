@@ -205,6 +205,13 @@ const values: Record<string, [number, string, number, string]> = {
         hp_mass_cg: [mass.cgHeightMm, 'mm', 0, 'Estimated CG height'],
         hp_unsprung_front: [mass.unsprungKg.front / 2, 'kg', 1, 'Estimated unsprung weight per front corner'],
         hp_unsprung_rear: [mass.unsprungKg.rear / 2, 'kg', 1, 'Estimated unsprung weight per rear corner'],
+        hp_sprung_front: [(mass.cornerKg.LF + mass.cornerKg.RF - mass.unsprungKg.front) / 2, 'kg', 0, 'Estimated sprung weight per front corner'],
+        hp_sprung_rear: [(mass.cornerKg.LR + mass.cornerKg.RR - mass.unsprungKg.rear) / 2, 'kg', 0, 'Estimated sprung weight per rear corner'],
+        hp_sprung_total: [mass.totalKg - mass.unsprungKg.front - mass.unsprungKg.rear, 'kg', 0, 'Estimated sprung weight'],
+        hp_corner_lf: [mass.cornerKg.LF, 'kg', 0, 'Estimated left-front corner weight'],
+        hp_corner_rf: [mass.cornerKg.RF, 'kg', 0, 'Estimated right-front corner weight'],
+        hp_corner_lr: [mass.cornerKg.LR, 'kg', 0, 'Estimated left-rear corner weight'],
+        hp_corner_rr: [mass.cornerKg.RR, 'kg', 0, 'Estimated right-rear corner weight'],
       }
     : {}),
   hp_rear_half_track: [point('rwc_x'), 'mm', 0, 'Rear wheel centre from the centreline'],

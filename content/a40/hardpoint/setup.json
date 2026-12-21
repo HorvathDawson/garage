@@ -20,7 +20,7 @@
     "RR": 235
   },
   "cgHeight": 50,
-  "_notes": "Springs 12k F / 7k R kgf/mm (casual track) as kg/cm; Flyin' Miata alignment (Dawson's pick): -1.0/-1.5 camber, 1/16 in total toe-in each end. cornerWeights (kg) and cgHeight (cm) here are only used if mass.json is missing or has useForCornerWeights false (put scale weights here then). rollBars: first-pass anti-roll bar rates, kg/cm on the shock line, picked in Hardpoint for about 56 % front LLTD and ~1.35 deg/g with the mass budget.",
+  "_notes": "Springs 12k F / 7k R kgf/mm (casual track) as kg/cm; Flyin' Miata alignment (Dawson's pick): -1.0/-1.5 camber, 1/16 in total toe-in each end. cornerWeights (kg) and cgHeight (cm) here are only used if mass.json is missing or has useForCornerWeights false (put scale weights here then). rollBars: first-pass anti-roll bar rates, kg/cm on the shock line, picked in Hardpoint for about 56 % front LLTD and ~1.4 deg/g with the mass budget.",
   "rollBars": {
     "front": 90,
     "rear": 60
