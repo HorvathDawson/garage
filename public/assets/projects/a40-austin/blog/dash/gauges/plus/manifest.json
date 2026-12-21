@@ -1,0 +1,230 @@
+{
+  "layout": "plus",
+  "screen": [
+    1920,
+    720
+  ],
+  "mm_per_px": 0.15236,
+  "angles": "Slint rotation-angle: degrees clockwise, 0 = needle up. angle = a0 + (a1 - a0) * t, t = (v - min) / (max - min)",
+  "layers": [
+    "faces.png",
+    "needle shadows (offset by shadow_offset)",
+    "needles",
+    "caps",
+    "lit lamps",
+    "readout text",
+    "glass.png"
+  ],
+  "shadow_offset": [
+    3,
+    7
+  ],
+  "needles": {
+    "large": {
+      "sprite": "needle_large.png",
+      "shadow": "shadow_large.png",
+      "size": [
+        82,
+        345
+      ],
+      "hinge": [
+        41.0,
+        262.0
+      ],
+      "cap": "cap_large.png",
+      "cap_size": [
+        59,
+        59
+      ]
+    },
+    "small": {
+      "sprite": "needle_small.png",
+      "shadow": "shadow_small.png",
+      "size": [
+        96,
+        255
+      ],
+      "hinge": [
+        48.0,
+        187.4
+      ],
+      "cap": "cap_small.png",
+      "cap_size": [
+        42,
+        42
+      ]
+    }
+  },
+  "gauges": {
+    "oil": {
+      "value": "oil",
+      "min": 0,
+      "max": 100,
+      "needle": "small",
+      "a0": 125.0,
+      "a1": 55.0,
+      "pivot": [
+        78.3,
+        336.1
+      ],
+      "readout": {
+        "name": "battery",
+        "label": "VOLTS",
+        "x": 102.7,
+        "y": 464.9,
+        "w": 126.1,
+        "h": 39.2,
+        "text_px": 27.5
+      }
+    },
+    "coolant": {
+      "value": "coolant",
+      "min": 40,
+      "max": 130,
+      "needle": "small",
+      "a0": -125.0,
+      "a1": -55.0,
+      "pivot": [
+        568.4,
+        336.1
+      ],
+      "readout": {
+        "name": "oil_temp",
+        "label": "OIL °C",
+        "x": 417.8,
+        "y": 464.9,
+        "w": 126.1,
+        "h": 39.2,
+        "text_px": 27.5
+      }
+    },
+    "centre": {
+      "value": "rpm",
+      "min": 0,
+      "max": 9000,
+      "needle": "large",
+      "a0": -135.0,
+      "a1": 135.0,
+      "gear": {
+        "name": "gear",
+        "x": 935.5,
+        "y": 237.0,
+        "w": 49.1,
+        "h": 49.1,
+        "text_px": 35.3
+      },
+      "pivot": [
+        960.0,
+        354.0
+      ],
+      "readout": {
+        "name": "speed",
+        "label": "KM/H",
+        "x": 884.9,
+        "y": 449.3,
+        "w": 150.2,
+        "h": 46.2,
+        "text_px": 33.3
+      }
+    },
+    "boost": {
+      "value": "boost",
+      "min": -15,
+      "max": 30,
+      "needle": "small",
+      "a0": 125.0,
+      "a1": 55.0,
+      "pivot": [
+        1351.6,
+        336.1
+      ],
+      "readout": {
+        "name": "afr",
+        "label": "A/F",
+        "x": 1376.1,
+        "y": 464.9,
+        "w": 126.1,
+        "h": 39.2,
+        "text_px": 27.5
+      }
+    },
+    "fuel": {
+      "value": "fuel",
+      "min": 0,
+      "max": 1,
+      "needle": "small",
+      "a0": -125.0,
+      "a1": -55.0,
+      "pivot": [
+        1841.7,
+        336.1
+      ],
+      "readout": {
+        "name": "iat",
+        "label": "AIR °C",
+        "x": 1691.1,
+        "y": 464.9,
+        "w": 126.1,
+        "h": 39.2,
+        "text_px": 27.5
+      }
+    }
+  },
+  "lamps": {
+    "turn_l": {
+      "sprite": "lamp_turn_l.png",
+      "x": 821.4,
+      "y": 354.0,
+      "size": [
+        97,
+        97
+      ]
+    },
+    "turn_r": {
+      "sprite": "lamp_turn_r.png",
+      "x": 1098.6,
+      "y": 354.0,
+      "size": [
+        97,
+        97
+      ]
+    },
+    "beam": {
+      "sprite": "lamp_beam.png",
+      "x": 869.0,
+      "y": 561.9,
+      "size": [
+        97,
+        97
+      ]
+    },
+    "oil": {
+      "sprite": "lamp_oil.png",
+      "x": 929.7,
+      "y": 561.9,
+      "size": [
+        97,
+        97
+      ]
+    },
+    "temp": {
+      "sprite": "lamp_temp.png",
+      "x": 990.3,
+      "y": 561.9,
+      "size": [
+        97,
+        97
+      ]
+    },
+    "engine": {
+      "sprite": "lamp_engine.png",
+      "x": 1051.0,
+      "y": 561.9,
+      "size": [
+        97,
+        97
+      ]
+    }
+  },
+  "font": "scripts/fonts/Jost-Medium.woff"
+}

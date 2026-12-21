@@ -1,0 +1,40 @@
+[package]
+name = "a40-dash"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Austin A40 digital dash: Slint UI over the Haltech CAN broadcast"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[[bin]]
+name = "a40-dash"
+path = "src/main.rs"
+
+[dependencies]
+slint = "1"
+web-time = "1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+socketcan = { version = "3", optional = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+console_error_panic_hook = "0.1"
+
+[build-dependencies]
+slint-build = "1"
+
+[features]
+# CAN input (Linux only). Without it the app runs the built-in simulator.
+can = ["dep:socketcan"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+
+# wasm-opt would shrink the browser build ~20 %, but it needs a binaryen download; off for now.
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false

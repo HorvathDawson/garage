@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A40 dash simulator</title>
+<style>
+  html, body { margin: 0; background: #15130f; color: #eee8d6; font: 15px system-ui, sans-serif; }
+  #wrap { position: relative; width: 100%; max-width: 1920px; margin: 0 auto; aspect-ratio: 1920 / 890; }
+  canvas { display: block; width: 100% !important; height: 100% !important; outline: none; }
+  #poster { position: absolute; inset: 0; border: 0; padding: 0; margin: 0; cursor: pointer; background: #15130f;
+            display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  #poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.72); }
+  #poster span { position: relative; padding: 0.9em 1.6em; border-radius: 999px; background: rgba(20, 18, 15, 0.82);
+                 border: 1px solid rgba(238, 232, 214, 0.5); color: #eee8d6; font-size: clamp(13px, 2.2vw, 20px);
+                 letter-spacing: 0.02em; }
+  #poster span small { display: block; opacity: 0.7; font-size: 0.7em; margin-top: 0.3em; text-align: center; }
+  #poster:hover span { background: rgba(40, 34, 26, 0.9); }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="canvas" width="1920" height="890"></canvas>
+  <button id="poster" type="button" aria-label="Load the dash simulator">
+    <img src="poster.jpg" alt="" />
+    <span>▶ Click to load the simulator of the real dash<small>Runs the actual dash code in your browser · about 8 MB</small></span>
+  </button>
+</div>
+<script type="module">
+  const poster = document.getElementById("poster");
+  poster.addEventListener("click", async () => {
+    poster.querySelector("span").firstChild.textContent = "Loading the dash… ";
+    const { default: init } = await import("./a40_dash.js");
+    poster.remove();
+    await init();
+  }, { once: true });
+</script>
+</body>
+</html>

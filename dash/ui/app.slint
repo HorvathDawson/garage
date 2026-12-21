@@ -1,0 +1,123 @@
+import { DashScreen } from "layout.slint";
+import { Button, CheckBox, Slider, HorizontalBox, VerticalBox } from "std-widgets.slint";
+
+// Shared values, set from Rust (CAN or the simulator).
+export global Gauges {
+    in-out property <float> rpm;
+    in-out property <float> oil-psi;
+    in-out property <float> coolant-c: 40;
+    in-out property <float> boost-psi: -15;
+    in-out property <float> fuel;
+    in-out property <string> speed: "0";
+    in-out property <string> gear: "N";
+    in-out property <string> volts: "--";
+    in-out property <string> oil-temp: "--";
+    in-out property <string> afr: "--";
+    in-out property <string> iat: "--";
+    in-out property <bool> turn-l;
+    in-out property <bool> turn-r;
+    in-out property <bool> beam;
+    in-out property <bool> oil-lamp;
+    in-out property <bool> temp-lamp;
+    in-out property <bool> engine-lamp;
+    in-out property <bool> stale;
+}
+
+component Screen inherits DashScreen {
+    rpm: Gauges.rpm;
+    oil-psi: Gauges.oil-psi;
+    coolant-c: Gauges.coolant-c;
+    boost-psi: Gauges.boost-psi;
+    fuel: Gauges.fuel;
+    speed: Gauges.speed;
+    gear: Gauges.gear;
+    volts: Gauges.volts;
+    oil-temp: Gauges.oil-temp;
+    afr: Gauges.afr;
+    iat: Gauges.iat;
+    turn-l: Gauges.turn-l;
+    turn-r: Gauges.turn-r;
+    beam: Gauges.beam;
+    oil-lamp: Gauges.oil-lamp;
+    temp-lamp: Gauges.temp-lamp;
+    engine-lamp: Gauges.engine-lamp;
+    stale: Gauges.stale;
+}
+
+// The car: just the 1920x720 screen.
+export component DashWindow inherits Window {
+    title: "A40 dash";
+    width: 1920px;
+    height: 720px;
+    background: black;
+    Screen { x: 0; y: 0; }
+}
+
+// Desktop and browser test bench: the screen plus controls.
+export component DemoWindow inherits Window {
+    title: "A40 dash (simulator)";
+    preferred-width: 1920px;
+    preferred-height: 890px;
+    background: #15130f;
+    in-out property <bool> auto: true;
+    in-out property <bool> can-lost;
+    in-out property <bool> show-panel: true;
+    callback key-on();
+
+    VerticalLayout {
+        screen-area := Rectangle {
+            // scale the 1920x720 screen to fit the window (browser iframes, small laptops)
+            property <float> s: min(self.width / 1920px, self.height / 720px);
+            Rectangle {
+                x: (parent.width - 1920px) / 2;
+                y: (parent.height - 720px) / 2;
+                width: 1920px;
+                height: 720px;
+                transform-scale: parent.s;
+                transform-origin: { x: 960px, y: 360px };
+                Screen { x: 0; y: 0; }
+                // the printed panel over the screen, as in the car (simulator only)
+                if root.show-panel: Image {
+                    source: @image-url("../../public/assets/projects/a40-austin/blog/dash/gauges/plus/panel.png");
+                    x: 0; y: 0; width: 1920px; height: 720px;
+                }
+            }
+        }
+        HorizontalBox {
+            height: 170px;
+            alignment: center;
+            VerticalBox {
+                Button { text: "Key on (sweep)"; clicked => { root.key-on(); } }
+                CheckBox { text: "Drive cycle"; checked <=> root.auto; }
+                CheckBox { text: "Unplug CAN"; checked <=> root.can-lost; }
+                CheckBox { text: "Show dash panel"; checked <=> root.show-panel; }
+            }
+            VerticalBox {
+                Text { text: "RPM " + round(Gauges.rpm); color: #ccc; }
+                Slider { width: 220px; minimum: 0; maximum: 9000; value <=> Gauges.rpm; enabled: !root.auto; }
+                Text { text: "Oil " + round(Gauges.oil-psi) + " psi"; color: #ccc; }
+                Slider { width: 220px; minimum: 0; maximum: 100; value <=> Gauges.oil-psi; enabled: !root.auto; }
+            }
+            VerticalBox {
+                Text { text: "Water " + round(Gauges.coolant-c) + " °C"; color: #ccc; }
+                Slider { width: 220px; minimum: 40; maximum: 130; value <=> Gauges.coolant-c; enabled: !root.auto; }
+                Text { text: "Boost " + round(Gauges.boost-psi) + " psi"; color: #ccc; }
+                Slider { width: 220px; minimum: -15; maximum: 30; value <=> Gauges.boost-psi; enabled: !root.auto; }
+            }
+            VerticalBox {
+                Text { text: "Fuel " + round(Gauges.fuel * 100) + " %"; color: #ccc; }
+                Slider { width: 220px; minimum: 0; maximum: 1; value <=> Gauges.fuel; enabled: !root.auto; }
+            }
+            VerticalBox {
+                CheckBox { text: "Left"; checked <=> Gauges.turn-l; }
+                CheckBox { text: "Right"; checked <=> Gauges.turn-r; }
+                CheckBox { text: "High beam"; checked <=> Gauges.beam; }
+            }
+            VerticalBox {
+                CheckBox { text: "Oil"; checked <=> Gauges.oil-lamp; }
+                CheckBox { text: "Temp"; checked <=> Gauges.temp-lamp; }
+                CheckBox { text: "Engine"; checked <=> Gauges.engine-lamp; }
+            }
+        }
+    }
+}
