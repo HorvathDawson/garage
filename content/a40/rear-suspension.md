@@ -68,9 +68,13 @@ Some RX-8 trims came with a Torsen-type LSD (check on the unit). It does nothing
 
 ## Driveshaft and U-joint angles
 
-The engine and box sit {{engine_angle}} tail-down and the pinion is parallel at {{pinion_angle}} nose-up. The shaft drops {{shaft_drop}} over {{shaft_length}}, so it runs at {{shaft_angle}} and each joint sees {{ujoint_front}}. Equal and opposite angles in the same plane cancel the speed wobble, and with the diff on the chassis they stay put through travel.
+The engine and box sit {{engine_angle}} tail-down and level side to side. The pinion has to be parallel to them, at {{pinion_angle}} nose-up. With both ends parallel, the speed wobble the front joint puts into the shaft, the rear joint takes back out. With the diff on the chassis, that holds through suspension travel.
 
-![Side view: gearbox {{engine_angle}} tail-down, shaft {{shaft_angle}} down over {{shaft_length}}, pinion {{pinion_angle}} nose-up. Both joints at {{ujoint_front}}.](/garage/assets/projects/a40-austin/blog/plots/driveshaft_angles.png "Side view: gearbox {{engine_angle}} tail-down, shaft {{shaft_angle}} down over {{shaft_length}}, pinion {{pinion_angle}} nose-up. Both joints at {{ujoint_front}}.")
+In the CAD the diff sits about 3° nose-down, the wrong way. Left like that, the rear joint would run at about 6° and the front at 2°, and they wouldn't cancel. The diff mounts fix it. The rear ears are rubber bushings on a cross-car axis, so the height of the nose mount sets the pinion angle. Tipping the diff about 5° nose-up, about its output shafts, makes the pinion parallel without moving the half-shafts. The ears move about 6 mm back and 4 mm down, and the nose mount about 15 mm up.
+
+The shaft then drops {{shaft_drop}} over {{shaft_length}}, which is {{shaft_angle}} in side view. It also steps {{shaft_offset}} sideways, because the engine sits a little right of the diff. Taken together the shaft is {{shaft_angle_3d}} off the car's centreline, and each joint sees {{ujoint_front}}. The usual rules are met: both joints over about 0.5°, so the needle bearings keep rolling, under 3°, and within 1° of each other.
+
+![Side and top views: gearbox {{engine_angle}} tail-down, pinion {{pinion_angle}} nose-up, shaft dropping {{shaft_drop}} and stepping {{shaft_offset}} sideways over {{shaft_length}}. Both joints at {{ujoint_front}}.](/garage/assets/projects/a40-austin/blog/plots/driveshaft_angles.png "Side and top views: gearbox {{engine_angle}} tail-down, pinion {{pinion_angle}} nose-up, shaft dropping {{shaft_drop}} and stepping {{shaft_offset}} sideways over {{shaft_length}}. Both joints at {{ujoint_front}}.")
 
 U-joint life goes roughly as one over the angle (rated at 3° and 3000 rpm), so {{ujoint_front}} is comfortably in the long-life range. Yokes phased in line.
 
@@ -83,7 +87,7 @@ When the engine, box and diff are in their final spots on the jig, I'll measure 
 1. Measure the donor rear.
 2. Section the subframe or build pickups into the frame.
 3. Buy and weigh the diff, check its ratio and LSD.
-4. Design the diff mounts.
+4. Design the diff mounts, with the nose mount height setting the pinion parallel to the gearbox.
 5. Order half-shafts.
 6. Pick the brake split.
 7. Measure and order the driveshaft.

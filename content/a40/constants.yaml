@@ -415,25 +415,30 @@ constants:
     status: target
     note: Cruise speed for the rpm table.
   engine_angle:
-    value: 3
+    value: 2
     unit: deg
-    status: target
-    note: Engine/gearbox down at the rear (tail-down).
+    status: locked
+    note: Engine/gearbox down at the rear (tail-down), level side to side. Picked Dec 2026; the CAD had the engine rolled 4°, now levelled about the crank.
   pinion_angle:
-    value: 3
+    value: 2
     unit: deg
     status: target
-    note: RX-8 pinion nose-up, parallel to the gearbox.
+    note: RX-8 pinion nose-up, parallel to the gearbox. The diff sits about 3° nose-down in the CAD, so the mounts tip it about 5° up.
   shaft_drop:
-    value: 3.5
+    value: 1.0
     unit: in
     status: working
-    note: Driveshaft vertical drop, gearbox output to pinion. Measure on the jig.
+    note: Driveshaft vertical drop, gearbox output to pinion, from the CAD (engine up 20 mm, diff tipped parallel). Measure on the jig.
   shaft_length:
-    value: 37
+    value: 34.3
     unit: in
     status: working
-    note: Driveshaft centre-to-centre run. Measure on the jig.
+    note: Driveshaft centre-to-centre run, from the CAD. Measure on the jig.
+  shaft_offset:
+    value: 0.96
+    unit: in
+    status: working
+    note: Driveshaft sideways step, gearbox output to pinion, from the CAD (the engine sits 24 mm right of the pinion). Measure on the jig.
 
 # ============================================================
 # Tables for content/a40/build-constants.md ({{table:<name>}}).
@@ -530,4 +535,4 @@ tables:
     - label: Driveshaft
       value: One-piece, 1330 joints
       status: to order
-      note: "{{shaft_angle}} shaft angle, {{ujoint_front}} per joint, pinion parallel to the gearbox."
+      note: "{{shaft_angle_3d}} shaft angle, {{ujoint_front}} per joint, pinion parallel to the gearbox."
