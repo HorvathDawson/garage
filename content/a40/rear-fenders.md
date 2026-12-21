@@ -51,11 +51,13 @@ The stock arch peaks about 44 mm ahead of the Miata wheel centre, so I tried mov
 
 ![Every style with the wheel where it is and 45 mm forward](/garage/assets/projects/a40-austin/blog/fenders/wheel-position.jpg "Left: wheel where it is. Right: 45 mm forward. Not doing it.")
 
-## Clean body for CAD
+## Cleaned-up body scan
 
-The body scan is heavy and full of holes, with no doors, bonnet or boot lid. I rebuilt it as 15 smooth surfaces for the CAD model: shell, doors, boot lid, bonnet, front wings, bumper, grille and rear wings. The shell is within about 3 mm of the scan on most of its area. The doors, bonnet, boot lid and nose panel weren't in the scan, so those are guesses.
+The body scan is heavy and full of tears. I first tried rebuilding it as smooth surfaces, but they were more than 10 mm off in places, which is no good for checking clearance. So this is the scan itself, cleaned: tears and small holes closed, ragged edges tidied and 58 % fewer triangles. Half of it is within 0.2 mm of the scan and over 90 % is within 1 mm.
 
-![The rebuilt body](/garage/assets/projects/a40-austin/blog/fenders/clean-body.jpg)
+![The scan and the cleaned version side by side](/garage/assets/projects/a40-austin/blog/fenders/scan-before-after.jpg "Scan on the left, cleaned on the right.")
+
+The doors, bonnet and boot lid weren't scanned, so they are left open and will be separate parts later. Only the left rear wing was scanned, so the right one is a mirror of it. The bigger gaps at the firewall, left footwell and boot floor are still there. Clearance in those spots gets checked on the car.
 
 ## Still open
 

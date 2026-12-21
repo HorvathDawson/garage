@@ -248,7 +248,7 @@ jobs:
     needs: [t-scan-rear]
     posts: [rear-fenders]
     summary: Widen the rear fenders.
-    decision: "Widen the rear fenders by shrinking the lip; no tubs."
+    decision: "New wider rear fenders in place of the stock ones; no tubs. Style not picked yet."
 
   - id: t-decide-engine-placement
     title: Engine position
