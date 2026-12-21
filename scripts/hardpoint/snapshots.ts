@@ -36,10 +36,46 @@ const headless: any = await import(pathToFileURL(join(hp, 'packages/core/src/hea
 const SOURCE = 'Austin A40.susp';
 const csvText = readFileSync(join(design, 'hardpoints.csv'), 'utf8');
 const setup = JSON.parse(readFileSync(join(design, 'setup.json'), 'utf8'));
+// Weights: content/a40/hardpoint/mass.json (parts with positions) gives the CG height and unsprung weight, and the
+// corner weights until the car has been on scales (useForCornerWeights false keeps setup.json's measured ones).
+const csvNum = (k: string): number => {
+  const m = csvText.match(new RegExp(`^${k},(-?[\\d.]+)`, 'm'));
+  if (!m) throw new Error(`content/a40/hardpoint/hardpoints.csv has no ${k}`);
+  return Number(m[1]);
+};
+const massPath = join(design, 'mass.json');
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let mass: any = null;
+if (existsSync(massPath)) {
+  const m = JSON.parse(readFileSync(massPath, 'utf8'));
+  mass = headless.massBudget(m.items, {
+    axleY: { front: csvNum('fwc_y'), rear: csvNum('rwc_y') },
+    groundZ: { front: csvNum('ground_f'), rear: csvNum('ground_r') },
+    halfTrack: { front: csvNum('fwc_x'), rear: csvNum('rwc_x') },
+    plusX: 'left',
+  });
+  const r1 = (x: number) => Math.round(x * 10) / 10;
+  if (m.useForCornerWeights !== false) {
+    const c = mass.cornerKg;
+    setup.cornerWeights = { LF: r1(c.LF), RF: r1(c.RF), LR: r1(c.LR), RR: r1(c.RR) };
+  }
+  setup.cgHeight = r1(mass.cgHeightMm / 10);
+  setup.unsprung = { front: r1(mass.unsprungKg.front), rear: r1(mass.unsprungKg.rear) };
+  for (const n of mass.notes) console.warn(`  mass: ${n}`);
+  console.log(`  mass budget: ${mass.totalKg.toFixed(0)} kg, ${mass.frontPct.toFixed(1)} % front, CG ${mass.cgHeightMm.toFixed(0)} mm, unsprung ${setup.unsprung.front} / ${setup.unsprung.rear} kg`);
+}
 const template = readFileSync(join(hp, 'packages/core/src/__fixtures__/examples/Lefthander 2002.sa'), 'latin1');
 const built = headless.buildFromOnshapeCsv(csvText, setup, template);
 for (const w of built.warnings) console.warn(`  design: ${w}`);
 const file = readDocument(built.text, SOURCE).file;
+// roll and pitch per g from the equilibrium model, with the setup's bars and with none
+const gradients = (f: unknown) => {
+  const { vm, reason } = core.vehicleEquilibriumModel(f);
+  if (!vm) throw new Error(`A40 can't be solved in equilibrium: ${reason}`);
+  return core.equilibriumGradients(vm);
+};
+const grad = gradients(file);
+const grad0 = gradients(readDocument(headless.buildFromOnshapeCsv(csvText, { ...setup, rollBars: { front: 0, rear: 0 } }, template).text, SOURCE).file);
 // geometric (kinematic) roll centre: the usual one for migration plots
 const prefs = { ...DEFAULT_PREFS, rollCenterMethod: 'K' };
 // file lengths are cm when metric, inches otherwise; everything here is mm
@@ -162,7 +198,23 @@ const values: Record<string, [number, string, number, string]> = {
   hp_lca_pivot: [point('fl1_x'), 'mm', 0, 'Front lower arm inner pivots from the centreline'],
   hp_uca_pivot: [point('fu1_x'), 'mm', 0, 'Front upper arm inner pivots from the centreline'],
   hp_front_half_track: [point('fwc_x'), 'mm', 0, 'Front wheel centre from the centreline'],
+  ...(mass
+    ? {
+        hp_mass_total: [mass.totalKg, 'kg', 0, 'Estimated weight with driver (mass budget)'],
+        hp_mass_front_pct: [mass.frontPct, '%', 1, 'Estimated weight on the front axle'],
+        hp_mass_cg: [mass.cgHeightMm, 'mm', 0, 'Estimated CG height'],
+        hp_unsprung_front: [mass.unsprungKg.front / 2, 'kg', 1, 'Estimated unsprung weight per front corner'],
+        hp_unsprung_rear: [mass.unsprungKg.rear / 2, 'kg', 1, 'Estimated unsprung weight per rear corner'],
+      }
+    : {}),
   hp_rear_half_track: [point('rwc_x'), 'mm', 0, 'Rear wheel centre from the centreline'],
+  hp_roll_gradient: [grad.rollGradient, '°/g', 2, 'Body roll per g of cornering, with the roll bars'],
+  hp_lltd: [grad.lltdFront, '%', 0, 'Front share of the lateral load transfer, with the roll bars'],
+  hp_roll_gradient_nobars: [grad0.rollGradient, '°/g', 2, 'Body roll per g of cornering, no roll bars'],
+  hp_lltd_nobars: [grad0.lltdFront, '%', 0, 'Front share of the lateral load transfer, no roll bars'],
+  hp_pitch_braking: [Math.abs(grad.pitchBraking), '°/g', 2, 'Body pitch per g of braking'],
+  hp_bar_front: [setup.rollBars?.front ?? 0, 'kg/cm', 0, 'Front roll bar rate on the shock line (first pass)'],
+  hp_bar_rear: [setup.rollBars?.rear ?? 0, 'kg/cm', 0, 'Rear roll bar rate on the shock line (first pass)'],
 };
 // how the post side panel shows a number: [short name, group, Hardpoint theory topic]
 const PANEL: Record<string, [string, string, string?]> = {
@@ -185,6 +237,10 @@ const PANEL: Record<string, [string, string, string?]> = {
   hp_uca_pivot: ['upper arm pivots', 'Pickups'],
   hp_front_half_track: ['front wheel centre', 'Pickups'],
   hp_rear_half_track: ['rear wheel centre', 'Pickups'],
+  hp_roll_gradient: ['roll per g', 'Car', 'roll-stiffness'],
+  hp_lltd: ['front load transfer', 'Car', 'lateral-load-transfer'],
+  hp_bar_front: ['front bar', 'Car', 'roll-bar-rate'],
+  hp_bar_rear: ['rear bar', 'Car', 'roll-bar-rate'],
 };
 for (const [k, [, , t]] of Object.entries(PANEL)) if (t && !getTopic(t)) throw new Error(`${k}: Hardpoint has no theory topic "${t}"`);
 const fmt = (v: number, d: number) => {
@@ -195,7 +251,7 @@ const fmt = (v: number, d: number) => {
 const constants = Object.fromEntries(
   Object.entries(values).map(([k, [v, unit, d, label]]) => {
     const raw = fmt(v, d);
-    const suffix = unit === '' ? '' : unit === '°' || unit === '%' ? unit : ` ${unit}`;
+    const suffix = unit === '' ? '' : unit.startsWith('°') || unit === '%' ? unit : ` ${unit}`;
     return [k, { value: Math.round(v * 10 ** d) / 10 ** d, unit, text: raw + suffix, raw, suffix, decimals: d, status: 'engine', kind: 'geometry', label, note: `Hardpoint ${commit}, A40 design ${design_} (${day}).`, ...(PANEL[k] ? { short: PANEL[k][0], group: PANEL[k][1], ...(PANEL[k][2] ? { theory: PANEL[k][2] } : {}) } : {}) }];
   }),
 );

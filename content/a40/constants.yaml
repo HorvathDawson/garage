@@ -41,12 +41,8 @@
 constants:
 
   # ── Mass ────────────────────────────────────────────────
-  operating_mass:
-    value: 950
-    unit: kg
-    status: working
-    label: Operating mass (driver + full tank)
-    note: Sum of the mass table in build-constants. Corner-weigh when rolling.
+  # Operating mass, front share, CG height and unsprung weights come from the mass budget
+  # (content/a40/hardpoint/mass.json, added up by Hardpoint); see derive() in scripts/a40_constants.py.
   driver_mass:
     value: 75
     unit: kg
@@ -57,26 +53,6 @@ constants:
     unit: kg
     status: working
     note: Stock-size ~30-35 L tank, full. Verify the tank.
-  front_weight_fraction:
-    value: 55
-    unit: "%"
-    status: working
-    note: Static front share. Estimate; corner-weigh once rolling.
-  unsprung_front:
-    value: 30
-    unit: kg
-    status: working
-    note: Per corner. Miata corner + 205/65R15 + half the arms.
-  unsprung_rear:
-    value: 33
-    unit: kg
-    status: working
-    note: Per corner. As the front plus half a half-shaft. Diff, subframe and inner half-shaft are sprung.
-  cg_height:
-    value: 575
-    unit: mm
-    status: working
-    note: Miata 460 mm + ~115 mm for the taller body and seating. Refine from CAD.
   cg_height_tol:
     value: 50
     unit: mm

@@ -32,34 +32,16 @@ The tables are generated from [`content/a40/constants.yaml`](https://github.com/
 
 ---
 
-## Refining the CG height from CAD
+## Weights from the car model
 
-Weight transfer scales directly with CG height and roll grows faster than linearly with it, so this number is worth tightening. Compute it bottom-up as $h_{CG} = \sum m_i z_i / \sum m_i$ with every item at its mounted position.
+Until the car goes on scales, the weights come from a parts list: [content/a40/hardpoint/mass.json](https://github.com/HorvathDawson/garage/blob/main/content/a40/hardpoint/mass.json). Every item has a weight and a position in the same frame as the hardpoints, and Hardpoint adds them up into corner weights, the CG and the unsprung weight, then runs the analysis with them. When something gets weighed, I change its line and rebuild.
 
-| Item | Mass (kg, est.) | Notes |
-|---|---|---|
-| Engine (SR20DET, dressed) | 150–185 | Largest single mass, low and forward. Weigh or use service data. |
-| Transmission (CD009 or Z32) | 50–70 | Low, in the tunnel. |
-| Body shell (stripped, painted) | 200–260 | Biggest effect on CG height. ±10 mm in its centroid moves the whole-car CG ~2–3 mm. Use the scan's volume centroid. |
-| Ladder frame | 70–110 | Low. Take the centroid from the frame CAD. |
-| Fuel (full) | ~{{fuel_mass:raw}} | Assumes a stock-size ~30–35 L tank; update if the tank changes. Model full and empty. |
-| Driver | {{driver_mass:raw}} | Add a passenger for a second case. |
-| Rear suspension: RX-8 diff | ~30 (weigh it) | Sprung; on the chassis. |
-| Rear suspension: subframe, arms, uprights, brakes, wheels | ~85–95 | Two ~{{unsprung_rear}} corners plus subframe/arms. |
-| Half-shafts | ~8–12 | |
-| Front corners (×2) | ~{{unsprung_front:raw}} each | Wheel, tyre, hub, brake, half the arms. |
-| Battery | 15–20 | Probably in the boot (not final). Boot vs engine bay shifts F/R balance ~1–2%. |
-| Seats (×2) | 12–18 each | |
-| Radiator + coolant | 8–12 | |
-| Exhaust | 12–18 | |
-| Driveshaft | 8–12 | |
-| Miscellaneous (wiring, lines, trim, glass, bumpers, lights) | 30–50 | Lump at the body centroid. |
+Where the numbers come from:
 
-Mid values sum to ~{{operating_mass}} with the driver and a full tank.
+- **CAD volume times steel or iron** for parts I have in the model: ladder frame, carrier brackets, Miata knuckles, NB front rotors and calipers, arms. The position is each part's centroid.
+- **Body shell** from the scan's surface area at 0.9 mm sheet, seats included, plus a lump for glass, trim and lights at the body centroid. This is the biggest guess and moves the CG height the most.
+- **Published weights** for bought parts: SR20DET about 450 lb with its gearbox (HybridZ forum owners), CD009 134 lb with the adapter bellhousing and shifter (MotoIQ's FD RX-7 build). I couldn't find a published RX-8 diff weight, so it's 30 kg until I weigh mine.
+- **Steel wheels and {{tyre_size}} tyres** at 7.5 kg and 9.5 kg each, typical for the size.
+- **Guessed positions** for the battery, radiator, driver ({{driver_mass}}) and full fuel cell.
 
-Workflow:
-
-1. Place each item in the CAD assembly at its mounted position.
-2. Assign its mass (measured where possible).
-3. Read the assembly's mass properties.
-4. Repeat with the tank empty and with a passenger to bracket the range.
+The result: {{hp_mass_total}} with me and fuel, {{hp_mass_front_pct}} on the front, CG {{hp_mass_cg}} off the ground, and {{hp_unsprung_front}} front / {{hp_unsprung_rear}} rear unsprung per corner. Half of each arm, coil-over and half-shaft counts as unsprung.
