@@ -109,14 +109,14 @@ export component DemoWindow inherits Window {
                 Slider { width: 220px; minimum: 0; maximum: 1; value <=> Gauges.fuel; enabled: !root.auto; }
             }
             VerticalBox {
-                CheckBox { text: "Left"; checked <=> Gauges.turn-l; }
-                CheckBox { text: "Right"; checked <=> Gauges.turn-r; }
-                CheckBox { text: "High beam"; checked <=> Gauges.beam; }
+                CheckBox { text: "Left"; checked <=> Gauges.turn-l; enabled: !root.auto; }
+                CheckBox { text: "Right"; checked <=> Gauges.turn-r; enabled: !root.auto; }
+                CheckBox { text: "High beam"; checked <=> Gauges.beam; enabled: !root.auto; }
             }
             VerticalBox {
-                CheckBox { text: "Oil"; checked <=> Gauges.oil-lamp; }
-                CheckBox { text: "Temp"; checked <=> Gauges.temp-lamp; }
-                CheckBox { text: "Engine"; checked <=> Gauges.engine-lamp; }
+                CheckBox { text: "Oil"; checked <=> Gauges.oil-lamp; enabled: !root.auto; }
+                CheckBox { text: "Temp"; checked <=> Gauges.temp-lamp; enabled: !root.auto; }
+                CheckBox { text: "Engine"; checked <=> Gauges.engine-lamp; enabled: !root.auto; }
             }
         }
     }

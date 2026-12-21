@@ -11,20 +11,26 @@ pub struct Values {
     pub boost_psi: f32,
     pub fuel: f32,
     pub speed_kmh: f32,
-    pub gear: u8,
+    /// Haltech gear enum: 1-10, 0 = N, -1 = R, -2 = P, -4 = D ...
+    pub gear: i8,
     pub volts: f32,
     pub oil_temp_c: f32,
     pub afr: f32,
     pub iat_c: f32,
     pub turn_l: bool,
     pub turn_r: bool,
+    pub beam: bool,
+    pub oil_lamp: bool,
+    pub temp_lamp: bool,
+    pub engine_lamp: bool,
+    pub batt_lamp: bool,
 }
 
 const RATIOS: [f32; 5] = [3.32, 1.90, 1.31, 1.00, 0.76]; // CD009-like
 const FINAL: f32 = 3.9;
 const TYRE_M: f32 = 0.60; // rolling diameter
 
-fn kmh_at(rpm: f32, gear: u8) -> f32 {
+fn kmh_at(rpm: f32, gear: i8) -> f32 {
     rpm / (RATIOS[gear as usize - 1] * FINAL) * std::f32::consts::PI * TYRE_M * 60.0 / 1000.0
 }
 
@@ -73,7 +79,7 @@ impl Sim {
             v.gear = 0;
         } else {
             let shift_at = if self.throttle > 0.5 { 6800.0 } else { 2600.0 };
-            let mut g = 1u8;
+            let mut g = 1i8;
             while g < 5 && kmh_at(shift_at, g) < v.speed_kmh {
                 g += 1;
             }
@@ -99,6 +105,7 @@ impl Sim {
         let blink = (self.t * 1.5 % 1.0) < 0.5;
         v.turn_l = (24.0..28.0).contains(&cycle) && blink;
         v.turn_r = (42.0..45.0).contains(&cycle) && blink;
+        v.beam = (30.0..40.0).contains(&cycle);
         v.clone()
     }
 }

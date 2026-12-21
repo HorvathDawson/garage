@@ -323,7 +323,7 @@ The same app runs on a desktop with no hardware:
 ```bash
 cd dash
 cargo run                  # Mac / Linux / Windows: dash + controls on the built-in fake Haltech bus
-cargo test                 # Haltech frame round trip, CAN-lost detection
+cargo test                 # every Haltech channel round trip, dash mapping, CAN-lost detection
 cargo run --bin fake-can -- --log drive.log --seconds 60   # candump log of a drive cycle
 ./build-web.sh             # rebuild the simulator above
 ```
@@ -338,7 +338,32 @@ candump vcan0                                                   # watch the fram
 canplayer -I drive.log                                          # or replay a log instead
 ```
 
-The fake ECU sends the frames at their real rates (rpm and pressures 50 Hz, lambda and speed 20 Hz, the rest slower). Frames 0x360, 0x361, 0x368 and 0x370 match Haltech's broadcast as rusEFI implements it. Battery, temperatures, fuel level and gear are placeholders in `dash/src/haltech.rs` until they're checked against Haltech's CAN protocol document and the Haltech software's live view (milestone 5).
+The dash reads the whole Haltech ECU Broadcast CAN Protocol (document v2.0, Nexus firmware 1.25 or later): all 63 frames and every channel in them, in one table in `dash/src/haltech.rs` that both the fake ECU and the dash use. The fake ECU sends what a Nexus on this car would, each frame at its rate in the document.
+
+What the dash takes from it, and what it falls back on if a channel isn't set up in the ECU:
+
+| On the dash | Haltech channel | Fallback |
+|---|---|---|
+| Tach, speed | RPM (0x360), Vehicle Speed (0x370) | |
+| Oil, volts | Oil Pressure (0x361), Battery Voltage (0x372) | |
+| Water, oil temp, air temp | Coolant, Oil and Air Temperature (0x3E0) | |
+| Boost | Manifold Pressure (0x360) minus Barometric Pressure (0x372) | 101.3 kPa if no baro |
+| A/F | Wideband Overall (0x470) × 14.7 | Wideband Sensor 1 (0x368) |
+| Fuel | Fuel Level Percentage 0 (0x6F8) | Fuel Level in litres (0x3E2) over a 32 L tank (`TANK_L` in `dash/src/dash.rs`) |
+| Gear | Gear (0x470): 1-10, N, R, P, D | Low byte of Combined Gear (0x370) |
+| Oil lamp | Oil Pressure Light (0x3E4) | Also on below 7 psi with the engine running |
+| Temp lamp | | Water at 110 °C or more |
+| Engine lamp | Check Engine Light (0x3E4), or engine protection active (0x6F3) | |
+| Indicators, high beam | Left/Right Indicator and High Beam Light State (0x6F4) | |
+
+The indicator and beam lamps only work if those switches are wired into the Nexus as inputs; otherwise they need a GPIO input on the Pi.
+
+To check the real ECU at milestone 5, decode the bus with the dash's own decoder. It prints every channel, and lists any ID that isn't Haltech's, which catches another device on the bus or a wrong bitrate:
+
+```bash
+candump can0 | cargo run --release --bin haltech-decode     # live table, refreshes each second
+cargo run --bin haltech-decode -- drive.log                 # or a candump -l log
+```
 
 ## The dash code
 
@@ -349,10 +374,12 @@ The app is in [`dash/`](https://github.com/HorvathDawson/garage/tree/main/dash) 
 | `ui/layout.slint` | The screen: `faces.png`, five needles, number windows, lamps, glass. Generated from the art's `manifest.json` by `tools/gen_layout.py`, so it always lines up with the art. |
 | `ui/needle.slint` | One needle: shadow, needle, hub cap, turned about the pivot with a short ease. Fades when CAN data is stale. |
 | `ui/app.slint` | `DashWindow` (the car: just the 1920×720 screen) and `DemoWindow` (screen + test controls). |
-| `src/haltech.rs` | Haltech frame encode/decode, one table for both, with a round-trip test. |
+| `src/haltech.rs` | The whole Haltech broadcast protocol v2.0: every channel of every frame, encode and decode from one table, with tests. |
+| `src/dash.rs` | Which Haltech channel feeds each gauge and lamp, and the fallbacks. |
 | `src/sim.rs` | The fake engine and drive cycle. |
 | `src/lib.rs` | Fake bus, key-on sweep, the CAN reader thread (`--features can`), and the 60 Hz timer that copies values into the UI. |
 | `src/bin/fake-can.rs` | Fake ECU: live on `vcan0`, or a candump log file. |
+| `src/bin/haltech-decode.rs` | Prints every Haltech channel from `candump` or a log, for checking the real ECU. |
 
 After changing the art, rerun `python3 scripts/a40-dash-render.py plus` and `python3 dash/tools/gen_layout.py`.
 
@@ -445,7 +472,7 @@ Each milestone ends with a test that has to pass before the next one starts, so 
 | 2 | **CAN on the bench.** FD Duo fitted, `can0`/`can1` up. | Wire `can0` to `can1` with both HAT terminators on (both set to 500 kbit/s for this test) and send in both directions with `cansend`/`candump`: no errors in `ip -s -d link`. Replay a Haltech log into `vcan0`: the dash matches the log values. |
 | 3 | **Bench power.** DCDC-USB on a 12 V bench supply, a toggle switch as the ignition. | 5.0-5.25 V at the Pi under `stress-ng`, `vcgencmd get_throttled` = `0x0`. Key off → clean shutdown after 1 min → power cut 1 min later. Key off then on within the first minute: the dash stays up. Drop the supply to 9 V for 1 s (cranking): no reboot, or a clean recovery. |
 | 4 | **Read-only root.** Overlay file system on. | Pull the 12 V feed mid-run 20 times: it boots clean every time and no logs are lost from the rw partition. |
-| 5 | **Haltech on the bench.** Nexus S2 on a bench harness, CAN broadcast on. | Every value on the dash matches the Haltech software's live view (rpm, oil pressure, coolant, MAP, AFR, IAT, battery, speed). Unplug `can0`: needles fade within 0.5 s, and recover when it's plugged back in. |
+| 5 | **Haltech on the bench.** Nexus S2 on a bench harness, CAN broadcast on. | `candump can0 | haltech-decode` shows every channel the ECU sends, and every value on the dash matches the Haltech software's live view (rpm, oil pressure, coolant, MAP, AFR, IAT, battery, speed, fuel, gear, lamps). Unplug `can0`: needles fade within 0.5 s, and recover when it's plugged back in. |
 | 6 | **Gateway on the bench** (if EPAS). Column on its own 12 V supply and IG wake. | Assist changes with spoofed speed. With no frames for the first 20 s after IG on, the column gives fixed assist and logs no latched fault. Pull `can1` at simulated speed: no latched fault, and it fails to manual. |
 | 7 | **In the car, parked.** Panel and screen fitted, harness connected. | 50 key cycles, including short ones: dash up every time. Daylight: readable at noon with the sun on the dash. Night: dims with the headlight switch. Lamps match the real indicators and beam. |
 | 8 | **Driving.** | Speed within 2 % of a phone GPS at a steady 50 and 100 km/h. Oil pressure warning curve checked against the warm baseline. 1 h in summer sun: no thermal throttling (`vcgencmd get_throttled`), panel and DCDC-USB under their limits. |
