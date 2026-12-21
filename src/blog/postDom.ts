@@ -179,3 +179,20 @@ export function useModelViewers(root: React.RefObject<HTMLElement | null>, html:
     };
   }, [root, html]);
 }
+
+/** Mounts the wheel fitment calculator in each `.flush-calc[data-flush]` of the post body. */
+export function useFlushCalcs(root: React.RefObject<HTMLElement | null>, html: string | undefined) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !html) return;
+    const calcs = [...el.querySelectorAll<HTMLElement>('.flush-calc[data-flush]')];
+    if (!calcs.length) return;
+    const cleanups: (() => void)[] = [];
+    let cancelled = false;
+    import('./flushCalc').then(({ mountFlush }) => {
+      if (cancelled) return;
+      calcs.forEach((c) => cleanups.push(mountFlush(c, c.dataset.flush!)));
+    });
+    return () => { cancelled = true; cleanups.forEach((c) => c()); };
+  }, [root, html]);
+}

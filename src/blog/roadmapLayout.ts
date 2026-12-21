@@ -10,7 +10,7 @@
                   clamped to >= 0. `task.order` overrides depth.
    ============================================================ */
 
-import { roadmapCar, type Epic } from './cars';
+import type { Epic } from './cars';
 import type { Roadmap, RoadmapTask, TaskId } from './roadmapData';
 
 export interface LaneNode {
@@ -68,7 +68,7 @@ export function computeLayout(roadmap: Roadmap): LaneLayout {
   }
 
   // Lane index per epic (only epics with at least one task get a row).
-  const epicsWithTasks = roadmapCar.epics.filter((e) =>
+  const epicsWithTasks = roadmap.phases.filter((e) =>
     roadmap.tasks.some((t) => t.epic === e.id),
   );
   const laneIndex = new Map<string, number>(

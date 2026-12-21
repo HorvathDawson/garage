@@ -1,0 +1,1652 @@
+# A40 roadmap: every job, what it needs first, and which posts cover it.
+# The roadmap pages (list, tree, map) are generated from this file; the
+# Autozam uses the same format (content/autozam/roadmap.yaml).
+#
+# phases:  columns of the big map, in order.
+# streams: independent runs of work shown on the list page, in order.
+# jobs:
+#   id       stable key (keep it; links use it)
+#   title    short name
+#   type     buy | decide | design | build
+#   stream   one of the stream ids
+#   phase    one of the phase ids
+#   status   planning | in-progress | complete | decided
+#   needs    jobs that must be done first ({ id, why } adds a reason)
+#   after    jobs it should follow but can start without
+#   posts    post slugs (file name without .md)
+#   summary     one short line
+#   decision    what was picked (decide jobs)
+#   deferrable  why it can wait
+#   A40 text may use {{constant}} placeholders from constants.yaml.
+
+phases:
+  - { id: project, title: Project, status: in-progress }
+  - { id: research, title: Research, status: complete }
+  - { id: narrowing, title: Geometry, status: in-progress }
+  - { id: design, title: Design, status: in-progress }
+  - { id: fabrication, title: Build, status: in-progress }
+  - { id: finishing, title: Finish, status: planning }
+
+streams:
+  - { id: susp, name: Suspension and steering }
+  - { id: frame, name: Frame and body }
+  - { id: drive, name: Engine and driveline }
+  - { id: air, name: "Cooling, intake and fuel" }
+  - { id: brake, name: Brakes and pedals }
+  - { id: elec, name: Electrics and dash }
+  - { id: cabin, name: Interior and road legal }
+
+jobs:
+  - id: t-overview
+    title: Project overview
+    type: design
+    stream: cabin
+    phase: project
+    status: in-progress
+    posts: [overview]
+    summary: Goals and limits for the build.
+
+  - id: t-teardown
+    title: Teardown
+    type: design
+    stream: cabin
+    phase: project
+    status: complete
+    posts: [teardown]
+    summary: "Body off, chassis measured and photographed."
+
+  - id: t-susp-research
+    title: Suspension research
+    type: design
+    stream: susp
+    phase: research
+    status: complete
+    posts: [suspension-options]
+    summary: Picked Miata NA front and rear.
+
+  - id: t-steering-research
+    title: Steering donors
+    type: decide
+    stream: susp
+    phase: research
+    status: decided
+    posts: [steering, epas-can-gateway]
+    summary: Rack and assist column donors.
+    decision: "Miata NA rack, narrowed. Prius Gen 4 EPAS column if assist goes in."
+
+  - id: t-motor-research
+    title: Engine choice
+    type: design
+    stream: drive
+    phase: research
+    status: complete
+    posts: [motor-selection]
+    summary: SR20DET.
+
+  - id: t-decide-trans
+    title: Transmission
+    type: decide
+    stream: drive
+    phase: research
+    status: decided
+    needs: [t-motor-research]
+    summary: "CD009 or Z32, whichever shows up first."
+    decision: "CD009 or Z32; both fit the same tunnel."
+    deferrable: "Either fits; it doesn't hold up the frame."
+
+  - id: t-decide-rear-suspension
+    title: Rear suspension and diff
+    type: decide
+    stream: susp
+    phase: research
+    status: decided
+    needs: [t-decide-track-rear]
+    after: [t-susp-research]
+    posts: [rear-suspension]
+    summary: Narrowed Miata NA rear with an RX-8 diff.
+    decision: "Narrowed Miata NA rear, RX-8 diff, custom half-shafts."
+
+  - id: t-scan-rear
+    title: Scan the rear body
+    type: design
+    stream: susp
+    phase: research
+    status: complete
+    summary: Clearances and rear track budget.
+
+  - id: t-scan-front
+    title: Scan the front body
+    type: design
+    stream: susp
+    phase: research
+    status: complete
+    summary: Fender clearance and grille opening.
+
+  - id: t-miata-measurements
+    title: Miata numbers from online
+    type: design
+    stream: susp
+    phase: research
+    status: complete
+    summary: "First pickup points; replaced by my scan."
+
+  - id: t-scan-donor-miata
+    title: Scan the donor Miata front
+    type: design
+    stream: susp
+    phase: research
+    status: complete
+    summary: The scan that corrected the CAD points.
+
+  - id: t-measure-donor-rear
+    title: Measure the donor Miata rear
+    type: design
+    stream: susp
+    phase: narrowing
+    status: planning
+    needs: [t-buy-miata-rear]
+    summary: "Hub face width, pickups and motion ratio."
+
+  - id: t-decide-tire-front
+    title: Front tyre size
+    type: decide
+    stream: susp
+    phase: narrowing
+    status: decided
+    needs: [t-scan-front]
+    summary: 205/65 R15.
+    decision: 205/65 R15.
+
+  - id: t-decide-tire-rear
+    title: Rear tyre size
+    type: decide
+    stream: susp
+    phase: narrowing
+    status: decided
+    needs: [t-scan-rear, t-decide-tubbing]
+    summary: 205/65 R15.
+    decision: 205/65 R15.
+
+  - id: t-decide-track-front
+    title: Front track
+    type: decide
+    stream: susp
+    phase: narrowing
+    status: decided
+    needs: [t-scan-front, t-decide-tire-front]
+    posts: [narrowing-analysis]
+    summary: Sets the front pickups and rack cut.
+    decision: "{{front_track_nominal}}, from the CAD."
+
+  - id: t-decide-track-rear
+    title: Rear track
+    type: decide
+    stream: susp
+    phase: narrowing
+    status: decided
+    needs: [t-scan-rear, t-decide-tire-rear, t-decide-tubbing]
+    posts: [rear-suspension]
+    summary: Sets the rear narrowing and half-shafts.
+    decision: "{{rear_track}}, from the CAD."
+
+  - id: t-narrowing-analysis
+    title: Narrowing and geometry
+    type: design
+    stream: susp
+    phase: narrowing
+    status: complete
+    needs: [t-susp-research, t-decide-track-front, t-decide-track-rear]
+    after: [t-scan-donor-miata]
+    posts: [narrowing-analysis, geometry-design-reference]
+    summary: "Done: the CAD model is final."
+
+  - id: t-sa-v2
+    title: Hardpoint numbers
+    type: design
+    stream: susp
+    phase: narrowing
+    status: in-progress
+    needs: [t-narrowing-analysis, t-miata-measurements, t-scan-donor-miata]
+    after: [t-measure-donor-rear]
+    posts: [geometry-design-reference, suspension-tuning]
+    summary: "Geometry done; ride rates and ARB wait on weights."
+
+  - id: t-decide-shocks-front
+    title: Front coilovers
+    type: decide
+    stream: susp
+    phase: narrowing
+    status: planning
+    needs: [t-sa-v2]
+    summary: "Pick brand, length and stroke."
+
+  - id: t-decide-shocks-rear
+    title: Rear coilovers
+    type: decide
+    stream: susp
+    phase: narrowing
+    status: planning
+    needs: [t-sa-v2]
+    summary: "Pick brand, length and stroke."
+
+  - id: t-design-overview
+    title: CAD model
+    type: design
+    stream: frame
+    phase: design
+    status: in-progress
+    needs: [t-teardown]
+    posts: [design-overview]
+    summary: "One model of the whole car, jig fixturing included."
+
+  - id: t-decide-tubbing
+    title: Tubs or wider fenders
+    type: decide
+    stream: frame
+    phase: design
+    status: decided
+    needs: [t-scan-rear]
+    summary: Widen the rear fenders.
+    decision: "Widen the rear fenders by shrinking the lip; no tubs."
+
+  - id: t-decide-engine-placement
+    title: Engine position
+    type: design
+    stream: drive
+    phase: design
+    status: complete
+    needs: [t-motor-research]
+    after: [t-design-overview, t-buy-engine]
+    summary: Locked in CAD.
+
+  - id: t-exhaust-routing
+    title: Exhaust route
+    type: design
+    stream: air
+    phase: design
+    status: complete
+    needs: [t-decide-engine-placement, t-decide-turbo]
+    posts: [design-overview]
+    summary: 3 in downpipe path locked in CAD.
+
+  - id: t-decide-steering-route
+    title: Steering column route
+    type: design
+    stream: susp
+    phase: design
+    status: complete
+    needs: [t-exhaust-routing, t-steering-research]
+    after: [t-decide-firewall]
+    summary: Column to rack path locked in CAD.
+
+  - id: t-decide-firewall
+    title: Firewall position
+    type: design
+    stream: frame
+    phase: design
+    status: planning
+    needs: [t-decide-engine-placement, t-decide-trans]
+    after: [t-decide-turbo]
+    summary: Where the firewall sits.
+
+  - id: t-firewall-design
+    title: Firewall CAD
+    type: design
+    stream: frame
+    phase: design
+    status: planning
+    needs: [t-decide-firewall]
+    after: [t-hvac-design]
+    summary: Pass-throughs and heat shielding.
+
+  - id: t-decide-pedal
+    title: Pedal box position
+    type: decide
+    stream: brake
+    phase: design
+    status: planning
+    needs: [t-decide-engine-placement, t-exhaust-routing]
+    after: [t-decide-firewall]
+    summary: "Hanging, floor or bulkhead mount."
+    deferrable: "Reserve the space now; detail later."
+
+  - id: t-pedal-box-design
+    title: Pedal box CAD
+    type: design
+    stream: brake
+    phase: design
+    status: planning
+    needs: [t-decide-pedal]
+    after: [t-decide-brake-system, t-decide-power-brakes]
+    summary: Clutch and brake master layout.
+    deferrable: "Reserve the space now; detail later."
+
+  - id: t-decide-seat-position
+    title: Driver seating position
+    type: design
+    stream: cabin
+    phase: design
+    status: planning
+    needs: [t-exhaust-routing, t-decide-pedal, t-decide-firewall]
+    summary: "Hip point in CAD, checked in the car."
+
+  - id: t-decide-shifter
+    title: "Shifter: native or remote"
+    type: decide
+    stream: drive
+    phase: design
+    status: planning
+    needs: [t-decide-engine-placement, t-decide-trans]
+    posts: [design-overview]
+    summary: "Remote likely; native lever lands behind the hip."
+    deferrable: Settle it at the trans mock-up.
+
+  - id: t-shifter-design
+    title: Shifter linkage CAD
+    type: design
+    stream: drive
+    phase: design
+    status: planning
+    needs: [t-decide-shifter]
+    summary: Only if remote.
+
+  - id: t-cooling-design
+    title: Radiator and intercooler CAD
+    type: design
+    stream: air
+    phase: design
+    status: planning
+    needs: [t-decide-engine-placement]
+    after: [t-decide-turbo, t-decide-ac-scope]
+    summary: "Cores, fans and mounts."
+
+  - id: t-intake-piping-design
+    title: Charge pipe CAD
+    type: design
+    stream: air
+    phase: design
+    status: planning
+    needs: [t-decide-engine-placement, t-cooling-design, t-decide-turbo]
+    summary: Turbo to intercooler to throttle.
+
+  - id: t-decide-brake-system
+    title: Brake hydraulics
+    type: design
+    stream: brake
+    phase: design
+    status: planning
+    needs: [t-decide-power-brakes]
+    after: [t-decide-ebrake]
+    summary: "Master bore, pedal ratio, split and bias."
+    deferrable: Only needed before the master and pedal box.
+
+  - id: t-frame-design
+    title: Ladder frame design
+    type: design
+    stream: frame
+    phase: design
+    status: in-progress
+    needs: [t-decide-rear-suspension, t-decide-shocks-front, t-decide-shocks-rear, t-decide-engine-placement, t-decide-body-mounting]
+    after: [t-firewall-design, t-pedal-box-design, t-decide-seat-position, t-steering-rack-design, t-cooling-design, t-teardown, t-decide-tubbing, t-fuel-design, t-decide-trans, t-decide-arb, t-decide-cage, t-decide-battery-location, t-decide-arb-front]
+    posts: [frame-design]
+    summary: "Tubes, nodes, mounts and pickups."
+
+  - id: t-steering-rack-design
+    title: Rack narrowing CAD
+    type: design
+    stream: susp
+    phase: design
+    status: planning
+    needs: [t-decide-steering-route]
+    posts: [steering]
+    summary: "Rack 95 mm back; cut length from the CAD."
+
+  - id: t-design-finalization
+    title: Final design and cut list
+    type: design
+    stream: frame
+    phase: design
+    status: planning
+    needs: [t-measure-donor-rear, t-buy-seats, t-frame-design, t-sa-v2]
+    after: [t-buy-steering-column]
+    posts: [design-finalization]
+    summary: Ready to order steel.
+
+  - id: t-digital-dash-design
+    title: Digital dash plan
+    type: design
+    stream: elec
+    phase: design
+    status: complete
+    posts: [digital-dash]
+    summary: "Pi 5, 12.3 in screen behind the original bezel."
+
+  - id: t-dash-hardware
+    title: Dash hardware
+    type: build
+    stream: elec
+    phase: fabrication
+    status: in-progress
+    after: [t-digital-dash-design]
+    posts: [digital-dash]
+    summary: "Bench stack up, then the car power chain."
+
+  - id: t-dash-software
+    title: Dash software
+    type: design
+    stream: elec
+    phase: design
+    status: in-progress
+    after: [t-digital-dash-design]
+    posts: [digital-dash]
+    summary: Slint app reading the CAN data.
+
+  - id: t-dash-haltech-integration
+    title: Dash to Haltech
+    type: build
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-dash-hardware, t-dash-software, t-decide-ecu]
+    after: [t-buy-ecu]
+    summary: Check every gauge against a running ECU.
+    deferrable: "Can start on a friend's Haltech."
+
+  - id: t-dash-bezel-scan
+    title: Scan the dash bezel
+    type: design
+    stream: elec
+    phase: design
+    status: complete
+    summary: For the screen and shroud fit.
+
+  - id: t-dash-shroud
+    title: Print the dash shroud
+    type: build
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-dash-bezel-scan]
+    after: [t-dash-hardware]
+    summary: "Panel, trim and screen cradle."
+
+  - id: t-frame-jig
+    title: Frame jig
+    type: build
+    stream: frame
+    phase: fabrication
+    status: complete
+    posts: [frame-jig]
+    summary: Built.
+
+  - id: t-jig-reference-points
+    title: Pickup points on the jig
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-frame-design, t-frame-jig]
+    summary: Mark the CAD points on the table.
+
+  - id: t-buy-metal
+    title: Frame steel
+    type: buy
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-design-finalization]
+    summary: "Tube, plate and bar."
+
+  - id: t-buy-mandrel-tubes
+    title: Mandrel-bent tubes
+    type: buy
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-frame-design]
+    summary: The curved frame sections.
+
+  - id: t-buy-exhaust-manifold
+    title: Exhaust manifold
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-decide-engine-placement, t-decide-turbo]
+    summary: "Top-mount, T3 flange."
+
+  - id: t-buy-radiator
+    title: Radiator
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-cooling-design]
+    summary: Civic half radiator.
+
+  - id: t-buy-intercooler
+    title: Intercooler
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-cooling-design]
+    summary: Sized by the cooling fit.
+
+  - id: t-buy-intake-piping
+    title: Charge piping
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-intake-piping-design]
+    summary: "Elbows, couplers, clamps."
+
+  - id: t-buy-exhaust-system
+    title: Exhaust system
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-exhaust-routing]
+    summary: "3 in downpipe, mid-pipe, muffler."
+
+  - id: t-buy-ecu
+    title: ECU
+    type: buy
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-motor-research, t-decide-ecu]
+    posts: [wiring-overview]
+    summary: Haltech Nexus S2.
+
+  - id: t-buy-driveshaft
+    title: Driveshaft
+    type: buy
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-decide-trans, t-buy-rx8-diff, t-decide-engine-placement, t-pinion-angle-setup]
+    summary: "One piece, made to length."
+
+  - id: t-buy-miata-rear
+    title: Miata rear arms and knuckles
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-decide-rear-suspension]
+    summary: "Arms, toe links and knuckles."
+
+  - id: t-buy-rx8-diff
+    title: RX-8 diff
+    type: buy
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-decide-rear-suspension]
+    summary: Check ratio and LSD on the one bought.
+
+  - id: t-buy-half-shafts
+    title: Half-shafts
+    type: buy
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-rear-irs-fab, t-buy-rx8-diff]
+    summary: Made to length once the rear is fixed.
+
+  - id: t-rear-irs-fab
+    title: Rear pickups and diff mounts
+    type: build
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build, t-measure-donor-rear, t-buy-miata-rear, t-buy-rx8-diff]
+    summary: Narrowed Miata rear on the frame.
+
+  - id: t-buy-shocks-front
+    title: Front shocks
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-decide-shocks-front]
+    summary: To the coilover spec.
+
+  - id: t-buy-shocks-rear
+    title: Rear shocks
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-decide-shocks-rear]
+    summary: To the coilover spec.
+
+  - id: t-buy-epas
+    title: EPAS column
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-steering-research, t-decide-steering-assist]
+    summary: "Prius Gen 4, if assist goes in."
+    deferrable: Only with EPAS.
+
+  - id: t-buy-steering-column
+    title: Steering column
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-steering-research, t-decide-steering-route, t-decide-steering-assist, t-decide-epas-control, t-decide-quick-release]
+    summary: "Column, U-joints and shaft."
+
+  - id: t-buy-seats
+    title: Seats
+    type: buy
+    stream: cabin
+    phase: fabrication
+    status: complete
+    needs: [t-decide-seat-position]
+    summary: "MR2 seats, on hand."
+
+  - id: t-buy-brake-master
+    title: Brake master cylinder
+    type: buy
+    stream: brake
+    phase: fabrication
+    status: planning
+    needs: [t-decide-brake-system]
+    summary: Bore from the hydraulics calc.
+
+  - id: t-buy-brake-lines
+    title: Brake lines and fittings
+    type: buy
+    stream: brake
+    phase: fabrication
+    status: planning
+    needs: [t-decide-brake-system]
+    summary: "Hard line, flex hoses, clips."
+
+  - id: t-buy-calipers
+    title: Calipers and rotors
+    type: buy
+    stream: brake
+    phase: fabrication
+    status: complete
+    needs: [t-decide-brake-system]
+    summary: "Miata, on hand."
+
+  - id: t-buy-prop-valve
+    title: Proportioning valve
+    type: buy
+    stream: brake
+    phase: fabrication
+    status: planning
+    needs: [t-decide-brake-system]
+    summary: "One or two, per the brake split."
+
+  - id: t-frame-build
+    title: Build the frame
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-buy-wheels, t-buy-tires, t-jig-reference-points, t-buy-metal, t-buy-mandrel-tubes, t-design-finalization]
+    posts: [design-finalization]
+    summary: "Cut, fit and weld on the jig."
+
+  - id: t-firewall-build
+    title: Build the firewall
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build, t-firewall-design]
+
+  - id: t-floor-panels
+    title: Floor panels
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build, t-firewall-build]
+    after: [t-decide-seat-position, t-shifter-design]
+    summary: Floors and tunnel.
+
+  - id: t-wheelwell-fab
+    title: Widen the rear fenders
+    type: build
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-decide-tubbing, t-frame-build]
+
+  - id: t-body-mount
+    title: Mount the body
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build, t-decide-body-mounting]
+    summary: "Mounts, gaps, doors and hood."
+
+  - id: t-bodywork
+    title: Panel fit and gaps
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-wheelwell-fab, t-body-mount, t-rust-repair-body, t-body-trial-fit]
+    summary: Includes the rocker rust patch.
+
+  - id: t-engine-install
+    title: Engine in
+    type: build
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build, t-buy-engine, t-buy-clutch, t-trans-crossmember, t-engine-prep, t-frame-coatings, t-engine-mockup-on-frame]
+    after: [t-firewall-build, t-buy-catch-can, t-buy-dbw-pedal]
+
+  - id: t-cooling-install
+    title: Cooling in
+    type: build
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-engine-install, t-buy-radiator, t-buy-intercooler, t-buy-cooling-fans, t-buy-coolant-hoses, t-buy-oil-cooler, t-cooling-stack-fit]
+    summary: "Radiator, intercooler, hoses."
+
+  - id: t-intake-install
+    title: Charge piping in
+    type: build
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-engine-install, t-buy-intake-piping]
+
+  - id: t-exhaust-install
+    title: Exhaust in
+    type: build
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-engine-install, t-buy-exhaust-manifold, t-buy-exhaust-system]
+
+  - id: t-driveline-install
+    title: Driveline in
+    type: build
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-rear-irs-fab, t-buy-half-shafts, t-buy-driveshaft, t-engine-install, t-decide-final-drive, t-driveshaft-loop]
+    summary: "Diff, half-shafts, driveshaft."
+
+  - id: t-brake-lines-fab
+    title: Run the brake lines
+    type: build
+    stream: brake
+    phase: fabrication
+    status: planning
+    needs: [t-buy-brake-lines, t-buy-prop-valve, t-frame-build]
+    summary: Along the frame rails.
+
+  - id: t-brake-install
+    title: Brakes in
+    type: build
+    stream: brake
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build, t-firewall-build, t-buy-brake-master, t-buy-brake-lines, t-brake-lines-fab, t-buy-calipers, t-buy-prop-valve, t-pedal-box-install]
+    after: [t-pedal-box-design]
+    summary: "Master, lines, calipers, bleed."
+
+  - id: t-wiring
+    title: Engine harness
+    type: build
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-buy-ecu, t-engine-install, t-charging-design, t-buy-battery, t-decide-harness-strategy, t-harness-routing-review]
+    after: [t-digital-dash-design, t-buy-kill-switch]
+    posts: [wiring-overview]
+    summary: Built from scratch.
+
+  - id: t-engine-startup
+    title: First start
+    type: build
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-cooling-install, t-intake-install, t-exhaust-install, t-wiring, t-brake-install, t-driveline-install, t-fuel-install, t-buy-battery, t-buy-kill-switch, t-fuel-leak-test]
+    after: [t-dash-install, t-steering-install, t-suspension-install-front, t-suspension-install-rear, t-clutch-install, t-seats-install, t-shifter-install]
+
+  - id: t-non-engine-wiring
+    title: Body wiring
+    type: build
+    stream: drive
+    phase: finishing
+    status: planning
+    needs: [t-decide-harness-strategy]
+    after: [t-engine-startup, t-bodywork]
+    summary: "Lights, switches, windows."
+
+  - id: t-door-panels
+    title: Door cards
+    type: build
+    stream: cabin
+    phase: finishing
+    status: planning
+    needs: [t-bodywork]
+    after: [t-final-reassembly]
+    deferrable: After it drives.
+
+  - id: t-reupholstery
+    title: Reupholstery
+    type: build
+    stream: cabin
+    phase: finishing
+    status: planning
+    after: [t-final-reassembly]
+    summary: "Seats, headliner, carpet."
+    deferrable: After it drives.
+
+  - id: t-sound-dampening
+    title: Sound deadening
+    type: build
+    stream: cabin
+    phase: finishing
+    status: planning
+    after: [t-bodywork]
+    deferrable: Any time after bodywork.
+
+  - id: t-heat-shielding
+    title: Heat shielding
+    type: build
+    stream: air
+    phase: finishing
+    status: planning
+    needs: [t-firewall-build, t-exhaust-install]
+    summary: "Firewall, floor, tunnel."
+
+  - id: t-fuel-design
+    title: Fuel system plan
+    type: design
+    stream: air
+    phase: design
+    status: planning
+    needs: [t-motor-research, t-decide-fuel-architecture]
+    after: [t-design-overview]
+    summary: "Stock tank or a cell; pump and surge tank decided."
+    deferrable: Tank choice can wait for the exhaust route.
+
+  - id: t-prep-fuel-tank
+    title: Prep the fuel tank
+    type: build
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-fuel-design, t-decide-fuel-architecture]
+    summary: "Clean, seal, pressure test."
+
+  - id: t-buy-fuel-pump
+    title: Fuel pump
+    type: buy
+    stream: air
+    phase: fabrication
+    status: complete
+    after: [t-fuel-design]
+    summary: "Aeromotive 340, on hand."
+
+  - id: t-buy-fuel-lines
+    title: Fuel lines and surge tank
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-fuel-design, t-decide-fuel-architecture]
+
+  - id: t-fuel-install
+    title: Fuel system in
+    type: build
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build, t-prep-fuel-tank, t-buy-fuel-pump, t-buy-fuel-lines]
+    after: [t-engine-install]
+
+  - id: t-charging-design
+    title: Charging and battery plan
+    type: design
+    stream: elec
+    phase: design
+    status: planning
+    needs: [t-decide-battery-location]
+    after: [t-design-overview]
+    summary: "Alternator, fuses, cable runs."
+
+  - id: t-buy-battery
+    title: Battery and tray
+    type: buy
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-charging-design]
+    after: [t-decide-battery-location]
+
+  - id: t-buy-kill-switch
+    title: Kill switch
+    type: buy
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-charging-design]
+
+  - id: t-dash-install
+    title: Dash in
+    type: build
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-dash-haltech-integration, t-dash-shroud, t-frame-build, t-wiring]
+    after: [t-firewall-build, t-dash-fdduo-swap]
+
+  - id: t-buy-can-hat-duo
+    title: Dual CAN board
+    type: buy
+    stream: elec
+    phase: fabrication
+    status: complete
+    needs: [t-decide-epas-control]
+    posts: [epas-can-gateway]
+    summary: "PiCAN FD Duo, on hand."
+    deferrable: Only with EPAS.
+
+  - id: t-dash-fdduo-swap
+    title: Dual CAN bring-up
+    type: build
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-buy-can-hat-duo, t-dash-hardware]
+    posts: [epas-can-gateway]
+    summary: Both CAN channels working.
+    deferrable: Only with EPAS.
+
+  - id: t-epas-gateway-software
+    title: EPAS gateway software
+    type: design
+    stream: susp
+    phase: design
+    status: planning
+    needs: [t-decide-epas-control, t-decide-ecu]
+    posts: [epas-can-gateway]
+    summary: Haltech speed and RPM to the Prius column.
+    deferrable: Only with EPAS.
+
+  - id: t-epas-gateway-bench
+    title: EPAS gateway bench test
+    type: build
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-dash-fdduo-swap, t-epas-gateway-software, t-buy-epas]
+    posts: [epas-can-gateway]
+    summary: Assist changes with speed on the bench.
+    deferrable: Only with EPAS.
+
+  - id: t-paint
+    title: Paint
+    type: build
+    stream: frame
+    phase: finishing
+    status: planning
+    needs: [t-bodywork]
+
+  - id: t-final-reassembly
+    title: Final reassembly
+    type: build
+    stream: cabin
+    phase: finishing
+    status: planning
+    needs: [t-paint, t-buy-glass-seals, t-seam-sealer-undercoat, t-cavity-wax]
+    summary: "Glass, trim, lights."
+
+  - id: t-hvac-design
+    title: Heater and AC plan
+    type: design
+    stream: air
+    phase: design
+    status: planning
+    needs: [t-decide-firewall, t-decide-ac-scope]
+    after: [t-decide-engine-placement]
+    deferrable: "Mid-build, if the firewall leaves room."
+
+  - id: t-buy-hvac
+    title: Heater and AC parts
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-hvac-design]
+
+  - id: t-hvac-install
+    title: Heater and AC in
+    type: build
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-firewall-build, t-buy-hvac]
+    after: [t-cooling-install]
+
+  - id: t-alignment
+    title: Alignment and corner weights
+    type: build
+    stream: susp
+    phase: finishing
+    status: planning
+    needs: [t-engine-startup, t-driveline-install, t-suspension-install-front, t-suspension-install-rear, t-buy-tires, t-bump-steer-check]
+    after: [t-ebrake-install, t-engine-tune]
+
+  - id: t-buy-steering-rack
+    title: Steering rack
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-steering-research]
+    summary: Miata donor.
+
+  - id: t-narrow-steering-rack
+    title: Narrow the rack
+    type: build
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-buy-steering-rack, t-steering-rack-design, t-decide-track-front]
+
+  - id: t-steering-wheel-adapt
+    title: Fit the A40 wheel to the column
+    type: build
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-buy-steering-column, t-decide-quick-release]
+    summary: Hub adapter.
+
+  - id: t-steering-install
+    title: Steering in
+    type: build
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-narrow-steering-rack, t-buy-steering-column, t-steering-wheel-adapt, t-decide-steering-route, t-frame-build]
+    after: [t-epas-install]
+    summary: "Rack, column, wheel."
+
+  - id: t-buy-control-arms
+    title: Front control arms
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: complete
+    needs: [t-sa-v2]
+    summary: "Miata, on hand."
+
+  - id: t-buy-hubs-spindles
+    title: Front knuckles and hubs
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: complete
+    needs: [t-sa-v2]
+    summary: "Miata, on hand."
+
+  - id: t-suspension-install-front
+    title: Front suspension in
+    type: build
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-buy-control-arms, t-buy-hubs-spindles, t-buy-shocks-front, t-frame-build, t-buy-wheels, t-buy-arb]
+    after: [t-frame-postweld-scan]
+
+  - id: t-suspension-install-rear
+    title: Rear suspension in
+    type: build
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-buy-shocks-rear, t-rear-irs-fab, t-buy-half-shafts, t-frame-build, t-buy-wheels, t-buy-arb]
+    after: [t-frame-postweld-scan]
+
+  - id: t-buy-engine
+    title: SR20DET
+    type: buy
+    stream: drive
+    phase: fabrication
+    status: complete
+    needs: [t-motor-research]
+    summary: On hand.
+
+  - id: t-buy-clutch
+    title: Clutch kit
+    type: buy
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-decide-trans]
+
+  - id: t-buy-clutch-hyd
+    title: Clutch hydraulics
+    type: buy
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-decide-trans]
+    summary: "Master, slave, line."
+
+  - id: t-clutch-install
+    title: Clutch in
+    type: build
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-buy-clutch-hyd, t-engine-install, t-pedal-box-install]
+    after: [t-pedal-box-design]
+
+  - id: t-decide-power-brakes
+    title: Manual or power brakes
+    type: decide
+    stream: brake
+    phase: design
+    status: decided
+    summary: Manual.
+    decision: Manual.
+
+  - id: t-decide-ebrake
+    title: Handbrake type
+    type: decide
+    stream: brake
+    phase: design
+    status: decided
+    summary: Cable to the Miata rear calipers.
+    decision: Cable to the Miata rear calipers.
+
+  - id: t-buy-ebrake
+    title: Handbrake parts
+    type: buy
+    stream: brake
+    phase: fabrication
+    status: planning
+    needs: [t-decide-ebrake]
+    summary: Handle and cables.
+
+  - id: t-ebrake-install
+    title: Handbrake in
+    type: build
+    stream: brake
+    phase: fabrication
+    status: planning
+    needs: [t-buy-ebrake, t-frame-build]
+
+  - id: t-buy-harnesses
+    title: Seat belts
+    type: buy
+    stream: elec
+    phase: fabrication
+    status: planning
+    after: [t-decide-cage]
+    summary: "3-point, street legal."
+
+  - id: t-seats-install
+    title: Seats and belts in
+    type: build
+    stream: cabin
+    phase: fabrication
+    status: planning
+    needs: [t-buy-seats, t-buy-harnesses, t-frame-build]
+
+  - id: t-epas-install
+    title: EPAS in
+    type: build
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-epas-gateway-bench, t-buy-epas, t-frame-build]
+    after: [t-wiring]
+    deferrable: Only with EPAS.
+
+  - id: t-trans-crossmember
+    title: Trans crossmember
+    type: build
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build, t-decide-trans, t-decide-engine-placement, t-engine-mockup-on-frame]
+    summary: Bolt-in.
+
+  - id: t-buy-cooling-fans
+    title: Fans and shroud
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-cooling-design]
+    after: [t-cooling-stack-fit]
+
+  - id: t-buy-coolant-hoses
+    title: Coolant hoses
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-cooling-design]
+
+  - id: t-buy-oil-cooler
+    title: Oil cooler
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-cooling-design]
+
+  - id: t-buy-catch-can
+    title: Catch can
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-decide-engine-placement]
+
+  - id: t-buy-dbw-pedal
+    title: Drive-by-wire pedal
+    type: buy
+    stream: brake
+    phase: fabrication
+    status: planning
+    needs: [t-decide-pedal]
+
+  - id: t-buy-wheels
+    title: Wheels
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: complete
+    needs: [t-decide-track-front, t-decide-track-rear, t-narrowing-analysis]
+    summary: "15 in steel wheels, +38, on hand."
+
+  - id: t-buy-tires
+    title: Tyres
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-decide-tire-front, t-decide-tire-rear]
+    summary: 205/65 R15. Not bought yet.
+
+  - id: t-decide-arb
+    title: Anti-roll bar sizes
+    type: decide
+    stream: susp
+    phase: design
+    status: planning
+    needs: [t-sa-v2]
+    summary: "Front from the numbers; rear at the rolling-chassis test."
+
+  - id: t-buy-arb
+    title: Anti-roll bars
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-decide-arb, t-decide-arb-front]
+
+  - id: t-buy-lighting
+    title: Exterior lights
+    type: buy
+    stream: elec
+    phase: fabrication
+    status: planning
+    after: [t-charging-design]
+
+  - id: t-lighting-install
+    title: Lights in
+    type: build
+    stream: elec
+    phase: finishing
+    status: planning
+    needs: [t-buy-lighting, t-non-engine-wiring]
+    after: [t-final-reassembly]
+
+  - id: t-buy-glass-seals
+    title: Glass and seals
+    type: buy
+    stream: frame
+    phase: fabrication
+    status: planning
+    after: [t-bodywork]
+
+  - id: t-buy-wipers
+    title: "Wipers, washers, mirrors"
+    type: buy
+    stream: elec
+    phase: fabrication
+    status: planning
+
+  - id: t-wipers-install
+    title: Wipers and mirrors in
+    type: build
+    stream: elec
+    phase: finishing
+    status: planning
+    needs: [t-buy-wipers, t-non-engine-wiring]
+    after: [t-final-reassembly]
+
+  - id: t-engine-prep
+    title: SR20 refresh
+    type: build
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-buy-engine]
+    summary: "Gaskets, bolts, checks before it goes in."
+
+  - id: t-decide-final-drive
+    title: Final drive and LSD
+    type: decide
+    stream: drive
+    phase: research
+    status: planning
+    needs: [t-decide-trans]
+    after: [t-buy-rx8-diff]
+    deferrable: "A bench job; doesn't hold up mounts or shafts."
+
+  - id: t-pinion-angle-setup
+    title: Set the pinion angle
+    type: build
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build, t-rear-irs-fab, t-engine-mockup-on-frame]
+    summary: On the jig.
+
+  - id: t-bump-steer-check
+    title: Check bump steer
+    type: build
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-steering-install, t-suspension-install-front]
+    summary: "On the rolling chassis; shim the rack."
+
+  - id: t-driveshaft-loop
+    title: Driveshaft loop
+    type: build
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build]
+
+  - id: t-engine-tune
+    title: Tune
+    type: build
+    stream: drive
+    phase: finishing
+    status: planning
+    needs: [t-engine-startup]
+    summary: "Base map, then the dyno."
+
+  - id: t-registration
+    title: Inspection and plates
+    type: build
+    stream: cabin
+    phase: finishing
+    status: planning
+    needs: [t-final-reassembly, t-alignment, t-engine-tune, t-lighting-install, t-wipers-install, t-horn-install]
+    after: [t-driveshaft-loop]
+
+  - id: t-decide-turbo
+    title: Turbo and manifold
+    type: decide
+    stream: air
+    phase: design
+    status: decided
+    after: [t-decide-engine-placement]
+    summary: "Top-mount, forward."
+    decision: Forward top-mount manifold.
+
+  - id: t-decide-cage
+    title: Roll cage
+    type: decide
+    stream: frame
+    phase: design
+    status: decided
+    summary: "None for now; frame ready for one."
+    decision: "None for now; frame ready for one."
+
+  - id: t-decide-body-mounting
+    title: "Body to frame: welded or mounts"
+    type: decide
+    stream: frame
+    phase: design
+    status: planning
+    deferrable: Can wait for the body trial fit.
+
+  - id: t-decide-harness-strategy
+    title: Harness approach
+    type: decide
+    stream: elec
+    phase: design
+    status: decided
+    after: [t-decide-ecu]
+    summary: Build it from scratch.
+    decision: Build it from scratch.
+
+  - id: t-decide-ac-scope
+    title: AC
+    type: decide
+    stream: air
+    phase: design
+    status: decided
+    summary: In.
+    decision: Full AC.
+
+  - id: t-decide-battery-location
+    title: Battery location
+    type: decide
+    stream: elec
+    phase: design
+    status: planning
+    summary: Probably the boot.
+    deferrable: Before the frame tabs go on.
+
+  - id: t-decide-ecu
+    title: ECU
+    type: decide
+    stream: elec
+    phase: design
+    status: decided
+    after: [t-decide-epas-control]
+    summary: Haltech Nexus S2.
+    decision: Haltech Nexus S2.
+
+  - id: t-pedal-box-install
+    title: Pedal box in
+    type: build
+    stream: brake
+    phase: fabrication
+    status: planning
+    needs: [t-firewall-build, t-pedal-box-design]
+
+  - id: t-shifter-install
+    title: Shifter in
+    type: build
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-shifter-design, t-trans-crossmember]
+
+  - id: t-fuel-leak-test
+    title: Fuel leak test
+    type: build
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-fuel-install]
+
+  - id: t-horn-install
+    title: Horn in
+    type: build
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-non-engine-wiring]
+
+  - id: t-media-blast-body
+    title: Media-blast the body
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-rough-clean-body]
+
+  - id: t-rough-clean-body
+    title: Rough clean the body
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-teardown]
+    summary: Needle scaler and pressure wash.
+
+  - id: t-rust-repair-body
+    title: Body rust repair
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-media-blast-body]
+    summary: "Floors, sills, A-pillars."
+
+  - id: t-frame-coatings
+    title: Coat the frame
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build]
+    summary: Before anything is mounted.
+
+  - id: t-seam-sealer-undercoat
+    title: Seam sealer and underbody
+    type: build
+    stream: frame
+    phase: finishing
+    status: planning
+    needs: [t-paint]
+
+  - id: t-cavity-wax
+    title: Cavity wax
+    type: build
+    stream: frame
+    phase: finishing
+    status: planning
+    needs: [t-paint]
+    summary: After paint.
+
+  - id: t-engine-mockup-on-frame
+    title: Mock the engine on the frame
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build, t-buy-engine]
+    summary: Check the CAD fits in real life.
+
+  - id: t-frame-postweld-scan
+    title: Scan the welded frame
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-frame-build]
+    summary: Check distortion against the CAD.
+
+  - id: t-body-trial-fit
+    title: Trial-fit the body
+    type: build
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-body-mount]
+    summary: "On the welded frame, before bodywork."
+
+  - id: t-harness-routing-review
+    title: Harness routing check
+    type: design
+    stream: elec
+    phase: design
+    status: planning
+    needs: [t-firewall-build]
+    after: [t-decide-ecu]
+
+  - id: t-cooling-stack-fit
+    title: Fit the cooling stack
+    type: build
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-cooling-design]
+    after: [t-body-trial-fit]
+    summary: In the real grille opening.
+
+  - id: t-decide-fuel-architecture
+    title: Fuel pump setup
+    type: decide
+    stream: air
+    phase: design
+    status: decided
+    summary: External pump and surge tank.
+    decision: External Aeromotive 340 and surge tank.
+
+  - id: t-decide-steering-assist
+    title: Manual steering or EPAS
+    type: decide
+    stream: susp
+    phase: design
+    status: planning
+    needs: [t-steering-research]
+    posts: [steering]
+
+  - id: t-decide-epas-control
+    title: EPAS control
+    type: decide
+    stream: susp
+    phase: research
+    status: decided
+    needs: [t-decide-steering-assist]
+    posts: [epas-can-gateway]
+    summary: Gateway on the dash Pi.
+    decision: Dash Pi passes speed and RPM to the column.
+
+  - id: t-decide-quick-release
+    title: Steering quick-release
+    type: decide
+    stream: susp
+    phase: research
+    status: planning
+    after: [t-steering-research]
+    deferrable: Before the column is bought.
+
+  - id: t-decide-arb-front
+    title: Front anti-roll bar
+    type: decide
+    stream: susp
+    phase: narrowing
+    status: in-progress
+    after: [t-sa-v2]
+    summary: Diameter and mounts.
