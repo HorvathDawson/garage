@@ -1,0 +1,153 @@
+# AZ-1 roadmap. Same format as content/a40/roadmap.yaml (see the notes
+# at the top of that file); the same code builds both cars' pages.
+
+phases:
+  - { id: checks, title: Look it over, status: in-progress }
+  - { id: service, title: First service, status: planning }
+  - { id: fixes, title: Fixes, status: in-progress }
+
+streams:
+  - { id: service, name: Service }
+  - { id: wheels, name: Wheels and brakes }
+  - { id: body, name: Body and rust }
+
+jobs:
+  - id: az-look-over
+    title: Go over the car properly
+    type: build
+    stream: service
+    phase: checks
+    status: planning
+    posts: [bought-it]
+    summary: Odometer, sills, floor, door hinges, cold start, gearbox, brakes, paperwork.
+
+  - id: az-facts
+    title: Check the car facts against the manual
+    type: design
+    stream: service
+    phase: checks
+    status: in-progress
+    posts: [car-facts]
+    summary: Confirm every "verify" line against the PG6SA and F6A manuals.
+
+  - id: az-service-parts
+    title: First service parts
+    type: buy
+    stream: service
+    phase: service
+    status: planning
+    needs: [az-facts]
+    summary: Oils, filters, coolant, brake fluid, plugs.
+
+  - id: az-oil
+    title: Engine oil and filter
+    type: build
+    stream: service
+    phase: service
+    status: planning
+    needs: [az-service-parts]
+    posts: [bought-it]
+
+  - id: az-gear-oil
+    title: Gearbox oil
+    type: build
+    stream: service
+    phase: service
+    status: planning
+    needs: [az-service-parts]
+    posts: [bought-it]
+
+  - id: az-coolant
+    title: Coolant flush and hoses
+    type: build
+    stream: service
+    phase: service
+    status: planning
+    needs: [az-service-parts, az-look-over]
+    posts: [bought-it]
+
+  - id: az-plugs
+    title: Plugs and air filter
+    type: build
+    stream: service
+    phase: service
+    status: planning
+    needs: [az-service-parts]
+    posts: [bought-it]
+
+  - id: az-belt-age
+    title: Find out the timing belt's age
+    type: decide
+    stream: service
+    phase: checks
+    status: planning
+    posts: [bought-it]
+    summary: Replace it unless there's a receipt.
+
+  - id: az-belt-kit
+    title: Timing belt and tensioner
+    type: buy
+    stream: service
+    phase: service
+    status: planning
+    needs: [az-belt-age]
+
+  - id: az-belt
+    title: Replace the timing belt
+    type: build
+    stream: service
+    phase: service
+    status: planning
+    needs: [az-belt-kit]
+    posts: [bought-it]
+
+  - id: az-brake-fluid
+    title: Brake fluid
+    type: build
+    stream: wheels
+    phase: service
+    status: planning
+    needs: [az-service-parts]
+    posts: [bought-it]
+
+  - id: az-tyre-dates
+    title: Read the tyre date codes
+    type: decide
+    stream: wheels
+    phase: checks
+    status: planning
+    posts: [bought-it]
+    summary: Old tyres get replaced whatever the tread looks like.
+
+  - id: az-tyres
+    title: Tyres
+    type: buy
+    stream: wheels
+    phase: fixes
+    status: planning
+    needs: [az-tyre-dates]
+
+  - id: az-fit-tyres
+    title: Fit the tyres
+    type: build
+    stream: wheels
+    phase: fixes
+    status: planning
+    needs: [az-tyres]
+
+  - id: az-floor
+    title: Floor pan repair
+    type: build
+    stream: body
+    phase: fixes
+    status: complete
+    posts: [floor-repair]
+
+  - id: az-struts
+    title: Check the door gas struts
+    type: build
+    stream: body
+    phase: checks
+    status: planning
+    posts: [bought-it]
+    summary: They should hold the doors up on their own.
