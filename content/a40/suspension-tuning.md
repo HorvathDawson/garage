@@ -13,7 +13,7 @@ These are the parts and settings I'm starting with. The geometry behind them is 
 
 ## Springs
 
-12 kgf/mm front and 7 kgf/mm rear, 2.5" ID coilover springs, 6" front and 7" rear. It's a casual-track starting point on the Bilstein coilovers. Front motion ratio is {{hp_front_mr}} and rear is {{hp_rear_mr}}, which Hardpoint turns into [wheel rates](/hardpoint/#theory=wheel-rate). [Ride frequencies](/hardpoint/#theory=natural-frequency) wait for real corner weights.
+12 kgf/mm front and 7 kgf/mm rear, 2.5" ID coilover springs, 6" front and 7" rear. It's a casual-track starting point on the Bilstein coilovers. Tender springs keep them seated at full droop. Front motion ratio is {{hp_front_mr}} and rear is {{hp_rear_mr}}, which Hardpoint turns into [wheel rates](/hardpoint/#theory=wheel-rate). [Ride frequencies](/hardpoint/#theory=natural-frequency) wait for real corner weights.
 
 ## Dampers
 
@@ -21,7 +21,7 @@ Bilstein NA/NB Miata dampers: 24-014885 front at 400 mm ride length, 24-014892 r
 
 ## Anti-roll bars
 
-Mounts on both axles, with adjustable end links so nothing binds at full travel. Sizes wait for the weighed CG, then Hardpoint does [bar rate](/hardpoint/#theory=roll-bar-rate), [roll stiffness](/hardpoint/#theory=roll-stiffness) and [load transfer](/hardpoint/#theory=lateral-load-transfer). Probably a Miata front bar and something at the rear.
+Mounts on both axles, with adjustable end links so nothing binds at full travel. Sizes wait for the weighed CG, then Hardpoint does [bar rate](/hardpoint/#theory=roll-bar-rate), [roll stiffness](/hardpoint/#theory=roll-stiffness) and [load transfer](/hardpoint/#theory=lateral-load-transfer). I'm making my own bars. A first pass in Hardpoint with guessed weights puts them around 23 mm front and 19 mm rear (solid, 200 mm arms) for about 1.5° of roll per g. That will move once the car's weighed.
 
 ## Alignment
 
@@ -33,12 +33,12 @@ Starting from [Flyin' Miata](https://help.flyinmiata.com/)'s NA/NB street number
 | Toe | 1/16" in, total | 1/16" in, total |
 | Caster | as built: {{hp_caster}} | |
 
-Shims at the upper inner mounts set camber, slotted upper mounts set caster, tie-rod ends set toe.
+Lower arm cam bolts set camber and tie-rod ends set toe. Caster is fixed by the upper mount position.
 
 The rear has toe adjustment, so thrust angle gets set on the rack. I'll still check the rear pickups are symmetric before welding them. A 0.1° skew is about 4 mm over the {{wheelbase}} wheelbase, and that's enough to make it pull.
 
 ## Still to do
 
 1. Corner-weigh the rolling chassis, measure the CG and put it in Hardpoint.
-2. Size the bars and check ride frequencies.
+2. Size the bars and check ride frequencies. Look at the spring split again: 12k/7k makes the front a bit stiffer than the rear in ride frequency, and something like 9k front may ride better.
 3. Set damper valving on the road.

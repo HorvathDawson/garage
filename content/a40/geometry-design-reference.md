@@ -1,7 +1,7 @@
 ---
 title: "Suspension geometry"
 date: 2026-02-16
-updated: 2026-12-20
+updated: 2026-12-21
 status: in-progress
 epic: narrowing
 kind: reference
@@ -20,7 +20,13 @@ These plots come from [Hardpoint](/hardpoint/), the suspension program I've been
 
 I had the front ball joints wrong for a while. I'd estimated them at 194 mm apart and they're actually 229, which put the roll centre down around 40 mm and made the caster look low. I measured the ball centres in the CAD and they agree with my scan of the knuckle within 0.1 mm.
 
-Caster is now {{hp_caster}} (Mazda spec 4.4° ±0.75, from the [miata.net](https://www.miata.net/) alignment specs) and KPI {{hp_kpi}} (the workshop manual says 11⅓°). The KPI is a bit higher because the knuckle sits with more negative camber than factory, and the two move together. Scrub radius is basically zero.
+KPI is {{hp_kpi}} (the workshop manual says 11⅓°). It's a bit higher because the knuckle sits with more negative camber than factory, and the two move together. Scrub radius is basically zero.
+
+## More caster
+
+The stock Miata spot gave 4.8° of caster (Mazda spec is 4.4° ±0.75, from the [miata.net](https://www.miata.net/) alignment specs). At full lock that left the outside front tyre with only about −1.2° of camber, which isn't much for autocross. The upper arm mounts are my own plates anyway, so I moved the whole upper arm 8 mm back and the knuckle tips back with it. That puts caster at {{hp_caster}} and trail at {{hp_trail}}, and the outside tyre now gets about −2.5° at lock. Steering gets heavier, but the EPAS takes care of that. The mounts are fixed holes, not slots.
+
+Tilting the knuckle lifts the outer tie-rod end about 4 mm, so the rack went up another 3 mm to keep bump steer flat. Ackermann barely changed.
 
 The rear has no ball joints, only bushings, so there was nothing to get wrong in the same way. The rear points match the bushing centres in the CAD and are the same side to side. The rear wheel centre was 25 mm too far out (I'd taken it at the middle of the rotor instead of the hub face), which I've fixed.
 
@@ -32,7 +38,7 @@ Plotted over {{hp_travel_droop}} of droop and {{hp_travel_bump}} of bump. Camber
 
 ![Front camber in body roll](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-camber-roll.svg "Front camber in roll, both sides.")
 
-I moved the rack 95 mm back to where it sits on a stock Miata relative to the knuckle, and about 7 mm up. That took bump steer to almost nothing and Ackermann from slightly negative to about 36 %. The mount still gets ±15 mm of height adjustment so I can set bump steer on the car.
+I moved the rack 95 mm back to where it sits on a stock Miata relative to the knuckle, and about 10 mm up. That took bump steer to almost nothing and Ackermann from slightly negative to about 34 %. The mount still gets ±15 mm of height adjustment so I can set bump steer on the car.
 
 ![Front bump steer](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-bump-steer.svg "Front toe through the travel.")
 
@@ -66,8 +72,8 @@ Narrowed Miata rear. No ball joints back there, just bushings. I'd put the wheel
 
 ## Decided so far
 
-Pickups go in to ±1 mm and the upper inner mounts to ±0.5 mm. Left matching right matters more than the absolute numbers. Camber is set with shims at the upper inner mounts and caster with slotted mounts, about ±2° each. Starting alignment is Flyin' Miata's street setting: −1.0° front, −1.5° rear, 1/16" toe-in. Bar mounts go in at both ends, with sizes once the car's been weighed. Steering stops are a must, because the body runs out of room before the rack does.
+Pickups go in to ±1 mm and the upper inner mounts to ±0.5 mm. Left matching right matters more than the absolute numbers. Camber is set with the lower arm cam bolts. Caster is fixed by where the upper mounts sit. Starting alignment is Flyin' Miata's street setting: −1.0° front, −1.5° rear, 1/16" toe-in. Bar mounts go in at both ends, with sizes once the car's been weighed. Steering stops are a must, because the body runs out of room before the rack does.
 
 ## Still open
 
-The model is final, so the wheel centres ({{hp_front_half_track}} front, {{hp_rear_half_track}} rear) now set the track everywhere on this site. After that, the rolling chassis goes on scales so I can put real weights in Hardpoint and look at roll and bar sizes.
+The model is final, so the wheel centres ({{hp_front_half_track}} front, {{hp_rear_half_track}} rear) now set the track everywhere on this site. After that, the rolling chassis goes on scales so I can put real weights in Hardpoint and look at roll and bar sizes. Once it's weighed I also want to look at the spring split again. 12k front and 7k rear puts the front a bit stiffer than the rear in ride frequency, and usually it's the other way round. Something like 9k front might ride better, with the front bar doing more of the roll control.
