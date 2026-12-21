@@ -38,10 +38,12 @@ Until the car goes on scales, the weights come from a parts list: [content/a40/h
 
 Where the numbers come from:
 
-- **CAD volume times steel or iron** for parts I have in the model: ladder frame, carrier brackets, Miata knuckles, NB front rotors and calipers, arms. The position is each part's centroid.
-- **Body shell** from the scan's surface area at 0.9 mm sheet, seats included, plus a lump for glass, trim and lights at the body centroid. This is the biggest guess and moves the CG height the most.
-- **Published weights** for bought parts: SR20DET about 450 lb with its gearbox (HybridZ forum owners), CD009 134 lb with the adapter bellhousing and shifter (MotoIQ's FD RX-7 build). I couldn't find a published RX-8 diff weight, so it's 30 kg until I weigh mine.
-- **Steel wheels and {{tyre_size}} tyres** at 7.5 kg and 9.5 kg each, typical for the size.
-- **Guessed positions** for the battery, radiator, driver ({{driver_mass}}) and full fuel cell.
+- **CAD volume times steel or iron** for parts I have in the model: ladder frame, carrier brackets, Miata knuckles, NB front rotors and calipers, arms, exhaust manifold. The position is each part's centroid.
+- **Body scan, piece by piece.** The scan splits into the main shell, the front clip, the scuttle and the MR2 seats. Each sheet-metal piece is its surface area at 0.9 mm steel. The outer door skins are in the shell, and each door adds its inner frame, glass, regulator and hinges on top. Glass, bumpers, carpet, headliner, wiring and the rear bench are separate lines. This is still the biggest guess, and it moves the CG height the most.
+- **Driver** ({{driver_mass}}) from the driver seat in the model. The H-point sits about 135 mm off the backrest and 60 mm above the cushion, and a seated person's CG sits about 100 mm ahead of it and 200 mm above it.
+- **Placed cooling model** for the radiator, fan, intercooler and pipes: Mishimoto MMRAD-EVO-01H half rad, SPAL 12 in puller, Vibrant 12800 under the nose. None of them has a published weight, so those are estimates.
+- **Published weights** for bought parts: SR20DET about 450 lb with its gearbox (HybridZ forum owners), split into the engine, the T28 turbo and the manifold at their CAD positions, with the engine raised 20 mm. CD009 134 lb with the adapter bellhousing and shifter (MotoIQ's FD RX-7 build). I couldn't find a published RX-8 diff weight, so it's 30 kg until I weigh mine.
+- **Exhaust** along the 3 in downpipe route, plus a mid pipe and a muffler under the floor. The muffler position is a guess until the exit is picked.
+- **Driveshaft, coil-overs, wheels and tyres** from their sizes: a 1 m steel tube with yokes, Bilstein B6 bodies with springs and sleeves, steel wheels and {{tyre_size}} tyres.
 
-The result: {{hp_mass_total}} with me and fuel, {{hp_mass_front_pct}} on the front, CG {{hp_mass_cg}} off the ground, and {{hp_unsprung_front}} front / {{hp_unsprung_rear}} rear unsprung per corner. Half of each arm, coil-over and half-shaft counts as unsprung.
+The result: {{hp_mass_total}} with me and fuel, {{hp_mass_front_pct}} on the front, CG {{hp_mass_cg}} off the ground, and {{hp_unsprung_front}} front / {{hp_unsprung_rear}} rear unsprung per corner. Half of each arm, coil-over and half-shaft counts as unsprung. The full list, with where each number came from, is in the file.
