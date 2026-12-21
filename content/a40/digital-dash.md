@@ -315,7 +315,7 @@ This is the real dash app (Slint, compiled to WebAssembly) running on a fake Hal
 
 <figure class="wide">
   <iframe src="/garage/assets/projects/a40-austin/blog/dash/demo/index.html" title="A40 dash simulator" loading="lazy" style="width:100%;aspect-ratio:1920/890;border:0;display:block;background:#15130f"></iframe>
-  <figcaption>Live dash simulator (about 8 MB, loads when you scroll to it). The wood panel is the Plus option; it's an overlay in the simulator only, the car has the printed panel instead.</figcaption>
+  <figcaption>Live dash simulator: click to load it (about 8 MB). The wood panel is the Plus option; it's an overlay in the simulator only, the car has the printed panel instead.</figcaption>
 </figure>
 
 The same app runs on a desktop with no hardware:
