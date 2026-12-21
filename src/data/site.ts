@@ -9,6 +9,6 @@ export const SITE_NAME = 'Dawson Horvath';
 export const HOME_URL = '/';
 
 export const GARAGE_TITLE = 'The Garage | Dawson Horvath';
-export const GARAGE_DESCRIPTION = 'Build and maintenance logs for my cars: a 1950 Austin A40 Devon restomod and an Autozam AZ-1.';
+export const GARAGE_DESCRIPTION = 'Build and maintenance logs for my cars: the Austin Miat-A40 (a 1950 A40 Devon restomod) and an Autozam AZ-1.';
 
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).href;
