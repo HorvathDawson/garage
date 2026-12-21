@@ -74,7 +74,29 @@ Narrowed Miata rear. No ball joints back there, just bushings. I'd put the wheel
 
 I scanned a Miata front subframe and an NB rear subframe and checked my CAD pickups against them. The front scan is where the rack position came from. The rear scan caught a mistake. My CAD upper arm had its bushing eyes 172 mm apart, but the subframe holds them 151.5 mm apart. Everything else matched: the lower arm pivots are 321 mm apart in the scan and 320.7 in the CAD, and the heights and side-to-side offsets line up too. I moved the upper arm pivots to the scan's spacing. They're on the same axis as before, so the geometry and plots don't change. Only the mounts move.
 
-![Miata rear subframe scan from the side, with the arm pivots marked](/garage/assets/projects/a40-austin/blog/scans/rear-subframe-side.png "The upper arm pivots were 21 mm too far apart in my CAD.")
+Here's the rear subframe fully measured from the scan, so anyone can check their own against it. Heights are from the lower arm pivot axis, and fore-aft is from the midpoint of the lower arm pivots.
+
+![Miata rear subframe from the side, arm pivot spacing and ear-plate gaps](/garage/assets/projects/a40-austin/blog/scans/rear-subframe-side.png "Side view. The upper arm pivots are 151.5 mm apart, not the 172 my CAD had.")
+
+![Miata rear subframe from the front, pivot widths and heights](/garage/assets/projects/a40-austin/blog/scans/rear-subframe-front.png "Front view. Pivot widths across the car and heights above the lower arm axis.")
+
+![Miata rear subframe from above, body-mount hole pattern](/garage/assets/projects/a40-austin/blog/scans/rear-subframe-top.png "Top view. Body-mount holes.")
+
+| Rear subframe (scan) | mm |
+|---|---:|
+| Lower arm pivots, fore-aft | 321.5 |
+| Lower arm pivots, across | 499 |
+| Upper arm pivots, fore-aft | 151.5 (second scan: 153) |
+| Upper arm pivots, across | 773 |
+| Upper arm above lower arm | 185 |
+| Upper arm outboard of lower arm | 137 |
+| Upper pair offset from lower pair midpoint | 39.5 |
+| Ear-plate gaps, lower arm | 70 / 71 |
+| Ear-plate gaps, upper arm | 55 / 60 |
+| Body-mount holes, across | 797 outer, 792 inner |
+| Body-mount holes, fore-aft | 375.5 outer, 94.3 inner |
+| Body-mount face above lower arm axis | 220.5 |
+| Overall | about 886 × 539 × 288 |
 
 The scan also answers whether the rear arms are tilted, which would add anti-squat. They aren't, really: 0.5° on the lower arm and 0.2° on the upper, against the subframe's body-mount faces. That's worth about ±6 % anti-squat, so the A40 keeps them level.
 
