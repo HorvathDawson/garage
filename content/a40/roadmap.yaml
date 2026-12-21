@@ -246,6 +246,7 @@ jobs:
     phase: design
     status: decided
     needs: [t-scan-rear]
+    posts: [rear-fenders]
     summary: Widen the rear fenders.
     decision: "Widen the rear fenders by shrinking the lip; no tubs."
 
@@ -735,6 +736,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-tubbing, t-frame-build]
+    posts: [rear-fenders]
 
   - id: t-body-mount
     title: Mount the body
