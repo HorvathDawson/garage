@@ -6,7 +6,7 @@
 //!   fake-can vcan0                            send live on a SocketCAN interface
 //!                                             (Linux, build with --features can)
 
-use a40_dash::{haltech, sim};
+use a40_dash::{dash, haltech, sim};
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -20,23 +20,26 @@ fn main() {
     send_live(&iface);
 }
 
+/// Frames due between two times, each at its rate in the Haltech protocol.
 fn frames_for(ms_before: u32, ms: u32) -> impl Iterator<Item = u16> {
-    haltech::FRAMES.into_iter().filter(move |(_, p)| ms_before / p != ms / p).map(|(id, _)| id)
+    haltech::FRAMES.iter().filter(move |(_, hz)| ms_before / (1000 / hz) != ms / (1000 / hz)).map(|&(id, _)| id)
 }
 
 fn write_log(path: &str, secs: f32, iface: &str) {
     use std::io::Write;
     let mut f = std::io::BufWriter::new(std::fs::File::create(path).expect("create log"));
     let mut s = sim::Sim::new();
+    let mut ch = haltech::Channels::default();
     let dt = (sim::DT * 1000.0) as u32;
     let (mut ms, t0) = (0u32, 1_700_000_000.0f64);
     let mut n = 0;
     while (ms as f32) < secs * 1000.0 {
-        let v = s.step();
+        dash::write(&s.step(), &mut ch);
         let before = ms;
         ms += dt;
         for id in frames_for(before, ms) {
-            writeln!(f, "{}", haltech::candump_line(t0 + ms as f64 / 1000.0, iface, id, &haltech::encode(id, &v))).unwrap();
+            let Some(data) = haltech::encode(id, &ch) else { continue };
+            writeln!(f, "{}", haltech::candump_line(t0 + ms as f64 / 1000.0, iface, id, &data)).unwrap();
             n += 1;
         }
     }
@@ -48,15 +51,17 @@ fn send_live(iface: &str) {
     use socketcan::{CanFrame, CanSocket, EmbeddedFrame, Socket, StandardId};
     let sock = CanSocket::open(iface).expect("open CAN interface (run dash/tools/vcan-up.sh?)");
     let mut s = sim::Sim::new();
+    let mut ch = haltech::Channels::default();
     let dt = (sim::DT * 1000.0) as u32;
     let mut ms = 0u32;
     eprintln!("fake Haltech on {iface}, Ctrl-C to stop");
     loop {
-        let v = s.step();
+        dash::write(&s.step(), &mut ch);
         let before = ms;
         ms += dt;
         for id in frames_for(before, ms) {
-            let frame = CanFrame::new(StandardId::new(id).unwrap(), &haltech::encode(id, &v)).unwrap();
+            let Some(data) = haltech::encode(id, &ch) else { continue };
+            let frame = CanFrame::new(StandardId::new(id).unwrap(), &data).unwrap();
             let _ = sock.write_frame(&frame);
         }
         std::thread::sleep(std::time::Duration::from_millis(dt as u64));

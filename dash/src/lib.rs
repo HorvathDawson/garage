@@ -7,9 +7,11 @@
 //!   in-process fake Haltech bus.
 //! - Browser: `./build-web.sh` builds the same demo as WebAssembly.
 //!
-//! The fake bus runs the simulator, encodes real Haltech frames and decodes
-//! them with the same code the car uses, so the decoding is always exercised.
+//! The fake bus runs the simulator, encodes real Haltech frames (the whole
+//! v2.0 broadcast, every frame at its rate) and decodes them with the same
+//! code the car uses, so the decoding is always exercised.
 
+pub mod dash;
 pub mod haltech;
 pub mod sim;
 
@@ -26,11 +28,17 @@ fn show(g: &Gauges, v: &sim::Values) {
     g.set_boost_psi(v.boost_psi);
     g.set_fuel(v.fuel);
     g.set_speed(format!("{:.0}", v.speed_kmh).into());
-    g.set_gear(if v.gear == 0 { "N".into() } else { v.gear.to_string().into() });
+    g.set_gear(haltech::gear_text(v.gear as i32).into());
     g.set_volts(format!("{:.1}", v.volts).into());
     g.set_oil_temp(format!("{:.0}", v.oil_temp_c).into());
     g.set_afr(format!("{:.1}", v.afr).into());
     g.set_iat(format!("{:.0}", v.iat_c).into());
+    g.set_turn_l(v.turn_l);
+    g.set_turn_r(v.turn_r);
+    g.set_beam(v.beam);
+    g.set_oil_lamp(v.oil_lamp);
+    g.set_temp_lamp(v.temp_lamp);
+    g.set_engine_lamp(v.engine_lamp);
 }
 
 /// During the key-on sweep every needle goes to the same fraction of its scale.
@@ -53,6 +61,8 @@ pub fn sweep_at(t: f32) -> Option<f32> {
 /// In-process fake Haltech bus: simulator -> frames at their real rates -> decoder.
 pub struct FakeBus {
     pub sim: sim::Sim,
+    tx: haltech::Channels,
+    pub rx: haltech::Channels,
     pub received: sim::Values,
     ms: u32,
     pub since_frame_ms: u32,
@@ -67,7 +77,7 @@ impl Default for FakeBus {
 
 impl FakeBus {
     pub fn new() -> Self {
-        Self { sim: sim::Sim::new(), received: sim::Values::default(), ms: 0, since_frame_ms: u32::MAX / 2, frames_sent: 0 }
+        Self { sim: sim::Sim::new(), tx: Default::default(), rx: Default::default(), received: sim::Values::default(), ms: 0, since_frame_ms: u32::MAX / 2, frames_sent: 0 }
     }
 
     /// Advance one display frame. `connected = false` models an unplugged bus.
@@ -78,18 +88,18 @@ impl FakeBus {
         self.ms += dt;
         self.since_frame_ms = self.since_frame_ms.saturating_add(dt);
         if connected {
-            for (id, period) in haltech::FRAMES {
+            dash::write(&v, &mut self.tx);
+            for &(id, hz) in haltech::FRAMES {
+                let period = 1000 / hz;
                 if before / period != self.ms / period {
-                    let data = haltech::encode(id, &v);
-                    haltech::decode(id, &data, &mut self.received);
+                    let Some(data) = haltech::encode(id, &self.tx) else { continue };
+                    haltech::decode(id, &data, &mut self.rx);
                     self.since_frame_ms = 0;
                     self.frames_sent += 1;
                 }
             }
+            self.received = dash::read(&self.rx);
         }
-        // indicators are body inputs, not Haltech frames
-        self.received.turn_l = v.turn_l;
-        self.received.turn_r = v.turn_r;
         &self.received
     }
 }
@@ -128,8 +138,6 @@ pub fn run_demo() -> Result<(), slint::PlatformError> {
             g.set_stale(false);
         } else if ui.get_auto() {
             show(&g, &v);
-            g.set_turn_l(v.turn_l);
-            g.set_turn_r(v.turn_r);
             g.set_stale(stale);
         } else {
             g.set_stale(false);
@@ -145,7 +153,7 @@ pub fn run_can(iface: &str) -> Result<(), Box<dyn std::error::Error>> {
     use std::sync::{Arc, Mutex};
     use std::time::{Duration, Instant};
 
-    let state = Arc::new(Mutex::new((sim::Values::default(), None::<Instant>)));
+    let state = Arc::new(Mutex::new((haltech::Channels::default(), None::<Instant>)));
     let st = state.clone();
     let sock = CanSocket::open(iface)?;
     std::thread::spawn(move || loop {
@@ -169,7 +177,7 @@ pub fn run_can(iface: &str) -> Result<(), Box<dyn std::error::Error>> {
             return;
         }
         let s = state.lock().unwrap();
-        show(&g, &s.0);
+        show(&g, &dash::read(&s.0));
         g.set_stale(s.1.map_or(true, |t| t.elapsed() > Duration::from_millis(500)));
     });
     ui.run()?;
