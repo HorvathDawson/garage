@@ -70,6 +70,14 @@ Narrowed Miata rear. No ball joints back there, just bushings. I'd put the wheel
 
 ![Rear spring motion ratio through wheel travel](/garage/assets/projects/a40-austin/blog/plots/hardpoint/rear-motion-ratio.svg "Rear spring motion ratio.")
 
+## Checked against Miata subframes
+
+I scanned a Miata front subframe and an NB rear subframe and checked my CAD pickups against them. The front scan is where the rack position came from. The rear scan caught a mistake. My CAD upper arm had its bushing eyes 172 mm apart, but the subframe holds them 151.5 mm apart. Everything else matched: the lower arm pivots are 321 mm apart in the scan and 320.7 in the CAD, and the heights and side-to-side offsets line up too. I moved the upper arm pivots to the scan's spacing. They're on the same axis as before, so the geometry and plots don't change. Only the mounts move.
+
+![Miata rear subframe scan from the side, with the arm pivots marked](/garage/assets/projects/a40-austin/blog/scans/rear-subframe-side.png "The upper arm pivots were 21 mm too far apart in my CAD.")
+
+The scan also answers whether the rear arms are tilted, which would add anti-squat. They aren't, really: 0.5° on the lower arm and 0.2° on the upper, against the subframe's body-mount faces. That's worth about ±6 % anti-squat, so the A40 keeps them level.
+
 ## Decided so far
 
 Pickups go in to ±1 mm and the upper inner mounts to ±0.5 mm. Left matching right matters more than the absolute numbers. Camber is set with the lower arm cam bolts. Caster is fixed by where the upper mounts sit. Starting alignment is Flyin' Miata's street setting: −1.0° front, −1.5° rear, 1/16" toe-in. Bar mounts go in at both ends, with sizes once the car's been weighed. Steering stops are a must, because the body runs out of room before the rack does.
