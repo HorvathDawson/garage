@@ -435,10 +435,10 @@ constants:
     status: working
     note: Driveshaft centre-to-centre run, from the CAD. Measure on the jig.
   shaft_offset:
-    value: 1.29
+    value: 1.11
     unit: in
     status: working
-    note: Driveshaft sideways step, gearbox output to pinion, from the CAD (the engine sits 33 mm right of the car's centreline, the diff is centred). Measure on the jig.
+    note: Driveshaft sideways step, gearbox output to pinion, from the CAD (the engine sits 34 mm right of the car's centreline; the diff sits 6 mm right so both ear bolts get the same 11 mm to the rails). Measure on the jig.
 
 # ============================================================
 # Tables for content/a40/build-constants.md ({{table:<name>}}).
