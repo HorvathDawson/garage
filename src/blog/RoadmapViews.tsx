@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { NotFound } from '../components/NotFound';
-import { roadmapCar, roadmapPath } from './cars';
-import { getTask, type TaskId } from './roadmapData';
+import { roadmapPath } from './cars';
+import { getTask, roadmapCar, setActiveRoadmap, type TaskId } from './roadmapData';
 import { readyTasks } from './roadmapPlan';
-import { RoadmapMap, TaskDrawer } from './A40Roadmap';
+import { RoadmapMap, TaskDrawer } from './RoadmapMap';
 import { RoadmapPage } from './RoadmapPage';
 import { LogTop } from './components/LogTop';
 import { TreeView } from './RoadmapTree';
@@ -185,11 +185,12 @@ const PlainRoadmap: React.FC = () => {
   );
 };
 
-/** /garage/:car/roadmap: the roadmap belongs to the car with `roadmap: true`. */
+/** /garage/:car/roadmap: any car with a content/<car>/roadmap.yaml. */
 export const CarRoadmap: React.FC = () => {
   const { car } = useParams<{ car: string }>();
   const [params] = useSearchParams();
-  if (car !== roadmapCar.id) return <NotFound />;
+  // Points the views (and their live imports) at this car's roadmap.
+  if (!car || !setActiveRoadmap(car)) return <NotFound />;
   const v = params.get('view');
-  return v === 'tree' || v === 'map' ? <DependencyViews /> : <PlainRoadmap />;
+  return v === 'tree' || v === 'map' ? <DependencyViews key={car} /> : <PlainRoadmap key={car} />;
 };

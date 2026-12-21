@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { postPath, roadmapCar, roadmapPath } from './cars';
+import { postPath, roadmapPath } from './cars';
 import type { Status } from './frontmatter';
 import { postsFor } from './postIndex';
 import {
   roadmap,
+  roadmapCar,
   incomingEdges,
   outgoingEdges,
   getTask,
@@ -34,7 +35,12 @@ const statusLabel: Record<Status, string> = {
 
 const ALL_STATUSES: Status[] = ['planning', 'in-progress', 'decided', 'complete'];
 
-const postBySlug = new Map(postsFor(roadmapCar.id).map((p) => [p.slug, p]));
+const postsByCar = new Map<string, Map<string, ReturnType<typeof postsFor>[number]>>();
+const postBySlugFor = (car: string) => {
+  let m = postsByCar.get(car);
+  if (!m) postsByCar.set(car, (m = new Map(postsFor(car).map((p) => [p.slug, p]))));
+  return m;
+};
 
 /* ── Card ─────────────────────────────────────────── */
 
@@ -326,7 +332,7 @@ export const TaskDrawer: React.FC<{
   const incoming = incomingEdges(task.id);
   const outgoing = outgoingEdges(task.id);
   const linkedPosts = (task.posts ?? [])
-    .map((slug) => postBySlug.get(slug))
+    .map((slug) => postBySlugFor(roadmapCar.id).get(slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const kind = effectiveKind(task);
   // Move keyboard focus into the drawer when it opens or shows another task.
@@ -1017,7 +1023,7 @@ export const RoadmapMap: React.FC<{ toolbar?: React.ReactNode }> = ({ toolbar })
     // Strip per-task `order` overrides so depth is recomputed against the
     // filtered subgraph — yields a compact left-to-right flow.
     const stripped = tasks.map(({ order: _omit, ...rest }) => rest);
-    return computeLayout({ tasks: stripped, edges });
+    return computeLayout({ ...roadmap, tasks: stripped, edges });
   }, [isolatedSet, layout]);
 
   const activeTask = activeId ? getTask(activeId) ?? null : null;

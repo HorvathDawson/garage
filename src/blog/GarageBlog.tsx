@@ -9,7 +9,7 @@ import { carPath, getCar, postPath, type Car } from './cars';
 import { formatDate } from './format';
 import { a40Constants, hardpointCommit } from './a40Constants';
 import { rememberSheet } from './lastRead';
-import { decoratePost, useModelViewers, useOverflowHints, useScrollMemory } from './postDom';
+import { decoratePost, useFlushCalcs, useModelViewers, useOverflowHints, useScrollMemory } from './postDom';
 import { readingOrder, sheetFor, type Sheet } from './postIndex';
 import { Lightbox, type LightboxImage } from './components/Lightbox';
 import { LogHome } from './components/LogHome';
@@ -118,7 +118,7 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost }> = ({ car,
 
   useOverflowHints(bodyRef, decorated?.html);
   useModelViewers(bodyRef, decorated?.html);
-  useModelViewers(bodyRef, decorated?.html);
+  useFlushCalcs(bodyRef, decorated?.html);
   useEffect(() => { rememberSheet(car.id, meta.slug); }, [car.id, meta.slug]);
   useEffect(() => {
     if (!notice) return;

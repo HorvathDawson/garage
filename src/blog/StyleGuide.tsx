@@ -8,7 +8,6 @@ import { SheetRail } from './components/SheetRail';
 import { SheetTabs } from './components/SheetTabs';
 import { SheetIndex } from './components/SheetIndex';
 import { TitleBlock } from './components/TitleBlock';
-import { WorkOrder } from './components/WorkOrder';
 import { KeyNumbers } from './components/KeyNumbers';
 import { Gags } from './components/Gags';
 import { Lightbox, type LightboxImage } from './components/Lightbox';
@@ -143,7 +142,6 @@ export const StyleGuide: React.FC = () => {
           <h2 className="sg-h">Title block and work order</h2>
           <div style={{ maxWidth: 440 }}>
             <TitleBlock sheet={sheet} />
-            <WorkOrder car={car.id} sheet={sheet} />
           </div>
 
           <h2 className="sg-h">Post body (Markdown components)</h2>

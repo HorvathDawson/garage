@@ -11,7 +11,7 @@ import { PageLoader } from './components/SlimeLoader.tsx'
 // post (see cars.ts).
 const GarageSelector = lazy(() => import('./blog/GarageSelector.tsx').then((m) => ({ default: m.GarageSelector })))
 const GarageBlog = lazy(() => import('./blog/GarageBlog.tsx').then((m) => ({ default: m.GarageBlog })))
-const CarRoadmap = lazy(() => import('./blog/A40RoadmapViews.tsx').then((m) => ({ default: m.CarRoadmap })))
+const CarRoadmap = lazy(() => import('./blog/RoadmapViews.tsx').then((m) => ({ default: m.CarRoadmap })))
 // Dev-only component and token reference; not routed (or bundled) in production.
 const StyleGuide = import.meta.env.DEV
   ? lazy(() => import('./blog/StyleGuide.tsx').then((m) => ({ default: m.StyleGuide })))
