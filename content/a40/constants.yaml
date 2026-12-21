@@ -430,15 +430,15 @@ constants:
     status: working
     note: Driveshaft vertical drop, gearbox output to pinion, from the CAD (engine up 20 mm, diff tipped parallel). Measure on the jig.
   shaft_length:
-    value: 34.3
+    value: 34.2
     unit: in
     status: working
     note: Driveshaft centre-to-centre run, from the CAD. Measure on the jig.
   shaft_offset:
-    value: 0.96
+    value: 1.29
     unit: in
     status: working
-    note: Driveshaft sideways step, gearbox output to pinion, from the CAD (the engine sits 24 mm right of the pinion). Measure on the jig.
+    note: Driveshaft sideways step, gearbox output to pinion, from the CAD (the engine sits 33 mm right of the car's centreline, the diff is centred). Measure on the jig.
 
 # ============================================================
 # Tables for content/a40/build-constants.md ({{table:<name>}}).

@@ -56,7 +56,7 @@ ax1.set_ylabel("Up (in)")
 
 # Top view: the engine sits right of the pinion, so the shaft also steps sideways.
 axis_lines(ax2, 0, off, 0.0, 0.0)
-ax2.set_title(f'Top view: the shaft steps {off:g}" sideways (engine right of the diff)', color=FG, fontsize=15,
+ax2.set_title(f'Top view: the shaft steps {off:g}" sideways (engine right of centre)', color=FG, fontsize=15,
               loc="left")
 ax2.annotate("", xy=(L + 2.5, off), xytext=(L + 2.5, 0), arrowprops=dict(arrowstyle="<->", color=FG, lw=1.5))
 ax2.text(L + 3.2, off / 2, f'{off:g}" step', va="center", color=FG)
