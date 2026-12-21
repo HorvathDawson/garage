@@ -25,7 +25,7 @@ await page.route('http://dash.local/**', (route) => {
   if (!fs.existsSync(f)) return route.fulfill({ status: 404, body: '' });
   route.fulfill({ body: fs.readFileSync(f), contentType: type[path.extname(f)] || 'application/octet-stream' });
 });
-await page.goto(`http://dash.local/scripts/a40-boot-emblems/render.html?model=${model}&dist=${dist}&flip=${model === 'flying-a' ? 1 : 0}&ss=${ss}`);
+await page.goto(`http://dash.local/scripts/a40-boot-emblems/render.html?model=${model}&dist=${dist}&flip=${model === 'flying-a' ? 1 : 0}&ss=${ss}&finish=${process.env.FINISH || (model === 'flying-a' ? 'cast' : 'mirror')}`);
 await page.waitForFunction('window.ready', null, { timeout: 120000 });
 for (let i = 0; i < n; i++) {
   const url = await page.evaluate((d) => window.frame(d), n > 1 ? (sweep * i) / n : sweep);
