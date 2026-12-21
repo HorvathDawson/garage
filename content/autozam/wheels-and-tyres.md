@@ -20,27 +20,28 @@ The AZ-1 hub is 4x114.3, 60.1 mm centre bore, M10x1.25 studs. Factory wheels wer
 
 I want them to look like the Ferrari F40's wheels: a five-spoke star, a flat face and a stepped lip. The F40's own wheels are 17 in, five-stud and centre-lock, so they're out. The F40-tribute wheels on sale now start at 20 in. What I need is that shape in 14 in on 4x114.3, with a positive offset.
 
-Wheels to look at:
+What I found in 14 in on 4x114.3 (checked against the makers' photos, December 2026):
 
-| Wheel | 14 in on 4x114.3 | Price a wheel | Notes |
+| Wheel | Face | 14 in on 4x114.3 | Price a wheel |
 |---|---|---|---|
-| Hayashi Racing Type ST | 6x14 +20, 6.5x14 +13, 7x14 +7 or -6 | about $270–300 US | Nostalgic style, cast, made in Japan. Cheapest, and the offsets are usable. |
-| SSR Speed Star Mk-III | 6x14 +13, 6.5x14 +7 or +19, 7x14 0 or +12, 7.5x14 +6 | about $395–590 US | Three-piece, made to order. More spokes than the F40's five. Needs SSR's own lug nuts. |
-| Focus Racing Five | 8x14 -13, 9x14 -25 | about $450–470 US | Plain five-spoke, early 80s style. The offset is far too low: about 45 mm further out than a 14x7 +18. |
-| Hayashi Racing CR14 | 8x14 -11 | about $680 US | Same problem with offset. |
-| Volk TE37V | 7x14 +18, +5 or 0, 7.5x14 +6, 8x14 0 | about $600–620 US | Not the F40 look. Backup. |
-| Used Japanese wheels | depends | depends | Many period star wheels were made in 4x114.3. Watch Yahoo Auctions Japan through a proxy buyer. |
+| Focus Racing Five | five spokes, the closest shape | 8x14 -13, 9x14 -25 | about $450–470 US |
+| SSR Speed Star Mk-III | eight spokes | 7x14 0 or +12, 6.5x14 +7 or +19, 7.5x14 +6 | about $590 US |
+| SSR Speed Star Mk-II | four spokes | 6x14 +13, 7x14 0 or +12 | about $580 US |
+| SSR Speed Star Mk-I | flat disc | 7x14 0, +12 or +25 | about $580 US |
+| SSR Star Shark (Colin Project remake) | six-point star | 7x14 0 | about $295 US |
+| Hayashi Racing Street / Type ST | eight spokes | 6x14 +20, 6.5x14 +13, 7x14 +7 | about $270–300 US |
+| Work Equip 01 | four spokes | 15 in only | |
 
-Prices are from US and Japanese dealers in December 2026. Offsets have to be checked with the dealer before ordering, because some listings give two offsets for one width.
+Nobody sells a new five-spoke F40-style wheel in 14 in at an offset that suits this car. Focus Racing Five has the right shape, but at -13 it sits about 45 mm further out than a 14x7 +18, which only works if the current rears turn out to be low offset too.
 
-If nothing off the shelf looks close enough, the other route is a custom centre: draw an F40-style five-spoke face, have it machined, and bolt it into a 14 in three-piece barrel at the offset I need.
+So the realistic route is a custom centre: draw an F40-style five-spoke face, have it machined from billet, and bolt it into a 14 in three-piece barrel at the offset I need. Second-hand period wheels from Japan are worth watching too, but that depends on luck.
 
 ## Getting it flush
 
 The outer lip is what has to match the arch. If the 15x8 rears sit right today, a 14x7 lines up at the same lip when its offset is 12.7 mm lower than the 15x8's. Half of the 1 in of width you lose comes off the outside. So:
 
 - a 15x8 at +25 would want a 14x7 at about +12
-- a 15x8 at +20 would want a 14x7 at about +7 (Hayashi ST size)
+- a 15x8 at +20 would want a 14x7 at about +7
 - a 15x8 at +13 would want a 14x7 at about 0
 
 I need to read the offset stamped on the back of the current rears, or measure from the hub face to the arch lip, and then pick from the table.
