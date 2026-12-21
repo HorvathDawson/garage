@@ -63,7 +63,7 @@ Fallback: if the Pi still reports undervoltage (`vcgencmd get_throttled` non-zer
 
 <figure class="wide">
   <img src="/garage/assets/projects/a40-austin/blog/dash/dash-wiring.svg" alt="Dash wiring: constant 12 V with 5 A fuse and ignition sense into the Mini-Box DCDC-USB, its V(out) jumpered to 5 V feeding the Raspberry Pi 5 USB-C and, on a separate pair, the Waveshare display, PSW to the Pi 5 J2 header, PiCAN FD Duo Isolated with can0 to the Haltech Nexus S2 and can1 to the Prius EPAS column" />
-  <figcaption>Dash + gateway wiring. Source: <a href="https://github.com/HorvathDawson/garage/blob/main/scripts/a40-dash-wiring.py">scripts/a40-dash-wiring.py</a> (WireViz).</figcaption>
+  <figcaption>Dash + gateway wiring. Source: <a href="https://github.com/HorvathDawson/garage/blob/main/scripts/a40-dash-wiring.py">scripts/a40-dash-wiring.py</a> (plain Python → SVG).</figcaption>
 </figure>
 
 ## Hardware assembly
