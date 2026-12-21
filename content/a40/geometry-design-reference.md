@@ -72,7 +72,9 @@ Narrowed Miata rear. No ball joints back there, just bushings. I'd put the wheel
 
 ## Checked against Miata subframes
 
-I scanned a Miata front subframe and an NB rear subframe and checked my CAD pickups against them. The front scan is where the rack position came from. The rear scan caught a mistake. My CAD upper arm had its bushing eyes 172 mm apart, but the subframe holds them 151.5 mm apart. Everything else matched: the lower arm pivots are 321 mm apart in the scan and 320.7 in the CAD, and the heights and side-to-side offsets line up too. I moved the upper arm pivots to the scan's spacing. They're on the same axis as before, so the geometry and plots don't change. Only the mounts move.
+I scanned a Miata front subframe and an NB rear subframe and checked my CAD pickups against them. The front scan is where the rack position came from. Both scans caught a mistake. My CAD rear upper arm had its bushing eyes 172 mm apart, but the subframe holds them 151.5 mm apart. My CAD front lower arm had its pivots 330 mm apart, but the subframe's cam slots are 322 apart, and a scan of the arm itself gives 322.7. Everything else matched: the rear lower arm pivots are 321 mm apart in the scan and 320.7 in the CAD, the front upper arm bushings are 220 apart on the arm and 221.5 in the CAD, and the heights and side-to-side offsets line up too. I moved the wrong pivots to the scans' spacing. They stay on the same axis as before, so the geometry and plots don't change. Only the mounts move.
+
+All the lower arm bolts, front and rear, are eccentric cams in slotted ear plates, so that's where the alignment gets set. At the front, turning both cams the same way sets camber and turning them opposite ways sets caster. At the rear the two cams set camber and toe. The upper arms have no adjustment.
 
 Here's the rear subframe fully measured from the scan, so anyone can check their own against it. Heights are from the lower arm pivot axis, and fore-aft is from the midpoint of the lower arm pivots.
 
@@ -98,6 +100,32 @@ Here's the rear subframe fully measured from the scan, so anyone can check their
 | Body-mount face above lower arm axis | 220.5 |
 | Overall | about 886 × 539 × 288 |
 
+Here's the front subframe, measured the same way. I levelled it with the tower tops flat, which also stands its bolt holes upright.
+
+![Miata front subframe from the side, arm pivots, tower walls, rack and body-mount holes](/garage/assets/projects/a40-austin/blog/scans/front-subframe-side.png "Side view. The lower arm cam slots are 322 mm apart; my CAD had 330.")
+
+![Miata front subframe from the front, pivot widths and heights](/garage/assets/projects/a40-austin/blog/scans/front-subframe-front.png "Front view. Cam slots, upper arm bolts and body mounts.")
+
+![Miata front subframe from above, hole patterns](/garage/assets/projects/a40-austin/blog/scans/front-subframe-top.png "Top view. Body mounts, flange holes and the rack brackets, which aren't centred.")
+
+| Front subframe (scan) | mm |
+|---|---:|
+| Lower arm pivots, fore-aft | 322 (arm scan: 322.7) |
+| Lower arm pivots, across | 660 |
+| Lower arm cam slots | 24 × 12 |
+| Ear-plate gaps, lower arm | 74 front / 65 rear |
+| Upper arm bolt, across | 752 |
+| Upper arm above lower arm | 169 |
+| Upper arm outboard of lower arm | 46 |
+| Upper arm tower walls, outside faces | 154 apart, centred 182.5 ahead of the lower pair's midpoint |
+| Upper arm bushings (on the arm) | 220 apart |
+| Tower-top body-mount holes | 810 across, 70 apart, 216.5 above the lower arm axis |
+| Rear body-mount holes | 602 across, 330 behind the lower pair's midpoint |
+| Top flange holes | 604 and 547 across |
+| Rack bracket holes | 320 across (130 / 189 from the centre), 73 apart fore-aft |
+| Engine-mount pads | 3 holes each, 35 apart, lowest pair 347 across |
+| Overall | about 900 × 646 × 270 |
+
 The scan also answers whether the rear arms are tilted, which would add anti-squat. They aren't, really: 0.5° on the lower arm and 0.2° on the upper, against the subframe's body-mount faces. That's worth about ±6 % anti-squat, so the A40 keeps them level.
 
 ## Decided so far
@@ -106,4 +134,4 @@ Pickups go in to ±1 mm and the upper inner mounts to ±0.5 mm. Left matching ri
 
 ## Still open
 
-The model is final, so the wheel centres ({{hp_front_half_track}} front, {{hp_rear_half_track}} rear) now set the track everywhere on this site. After that, the rolling chassis goes on scales so I can put real weights in Hardpoint and look at roll and bar sizes. Once it's weighed I also want to look at the spring split again. 12k front and 7k rear puts the front a bit stiffer than the rear in ride frequency, and usually it's the other way round. Something like 9k front might ride better, with the front bar doing more of the roll control.
+The model is final, so the wheel centres ({{hp_front_half_track}} front, {{hp_rear_half_track}} rear) now set the track everywhere on this site. After that, the rolling chassis goes on scales so I can put real weights in Hardpoint and look at roll and bar sizes. Once it's weighed I also want to look at the spring split again. 12k front and 7k rear puts the front a bit stiffer than the rear in ride frequency, and usually it's the other way round. Something like 9k front might ride better, with the front bar doing more of the roll control. The front subframe scan also has the upper arm tipped up toward the front by about 4° against the lower arm, where my CAD has 5.7°. Matching the Miata would take anti-dive from about 27 % to about 20 %. I haven't decided which I want.
