@@ -210,7 +210,7 @@ jobs:
     phase: fixes
     status: in-progress
     posts: [seals-and-hoses]
-    summary: Japan part numbers, used, or universal profiles.
+    summary: Part numbers first, then used or universal profile.
 
   - id: az-seals
     title: Door and window rubbers
@@ -329,7 +329,7 @@ jobs:
     summary: Sets the 14x7 offset for flush.
 
   - id: az-wheels
-    title: 14 in TE37V wheels
+    title: 14 in wheels, F40 style
     type: buy
     stream: chassis
     phase: upgrades

@@ -28,11 +28,15 @@ For fuel and oil lines I'm not making anything. Those get bought hose rated for 
 
 ## Door and window rubbers
 
-The gullwing door seals, the window seals and the rest of the weatherstrip need replacing. Nobody makes a reproduction AZ-1 kit that I've found yet. The options, in the order I'll try them:
+The gullwing door seals, the window seals and the rest of the weatherstrip need replacing. Nobody makes a reproduction set for the AZ-1. Owners in Japan have been asking Mazda to bring parts back: the AZ-1 30th anniversary meeting collected a list of wanted parts for Mazda, and a Nagano restoration shop showed a prototype polycarbonate windscreen in 2024. Nothing for the rubber yet.
 
-1. Original parts from Japan. Mazda and Suzuki (for the Cara) still list some. The part numbers come from the parts catalogue, and sites like Amayama or Megazip can look them up and ship.
-2. Second-hand from Yahoo Auctions Japan, through a proxy buyer.
-3. Universal EPDM profiles. Cut a short piece of the old seal, match its shape against a supplier's catalogue, and glue the corners.
-4. Mould the odd pieces myself, like the hoses.
+Where to look, in order:
+
+1. **New old stock from Mazda.** The AZ-1 parts catalogue is on Amayama (model PG6SA, front door section), which gives the part numbers and shows whether each one can still be ordered. Megazip and Partsouq take the same numbers. The Suzuki Cara is the same car with Suzuki part numbers, so check those too, because one maker may still have stock when the other doesn't.
+2. **Used, from Japan.** Yahoo Auctions Japan has AZ-1 door parts and seals listed most of the time. Buy through a proxy service. Used rubber is only worth it if it's still soft.
+3. **Universal rubber, cut to fit.** Two AZ-1 owners in Japan wrote up doing this. For the window channel, one owner used plain glass gasket sold by the metre at a home centre (about 200 yen a metre), trimmed one side with a knife against a steel rule so it sat deeper in the groove, glued it with cyanoacrylate, and kept the original moulded corners so the joins look factory. For the door edge, another used EVA sponge tape. Steele Rubber and Lauren Engineering in the US sell universal extruded profiles: cut a short piece of the old seal, match its section in their catalogue, and order by the metre.
+4. **Mould the corners myself.** The straight runs can be universal profile. The moulded corners and ends are where universal rubber looks wrong, and they're small enough to cast in a printed mould like the hoses.
+
+My plan is a mix of 3 and 4: universal profile on the straight runs, original or moulded corners. Before I order anything, I'll look up the part numbers, in case Mazda or Suzuki still have any of them.
 
 The seals go on after paint.
