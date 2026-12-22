@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GARAGE_PATH, carPath, cars, roadmapPath, type Car } from '../cars';
 import { MODELS_PATH } from '../modelPaths';
@@ -8,10 +8,29 @@ import { PostSearch } from '../PostSearch';
  * Top line of every car page: where you are (site / garage / car) on the
  * left, the car's other pages on the right, and search, which opens a row
  * underneath. Plain text links; on phones only the car name and the links
- * stay.
+ * stay. "/" opens the search from anywhere on the page.
  */
 export const LogTop: React.FC<{ car: Car; here: 'home' | 'post' | 'roadmap' }> = ({ car, here }) => {
   const [searching, setSearching] = useState(false);
+  const searchBtn = useRef<HTMLButtonElement>(null);
+
+  // The search box handles "/" itself while it is open (PostSearch).
+  useEffect(() => {
+    if (searching) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if ((e.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"], [role="dialog"]')) return;
+      e.preventDefault();
+      setSearching(true);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [searching]);
+
+  const closeSearch = () => {
+    setSearching(false);
+    searchBtn.current?.focus({ preventScroll: true });
+  };
   const other = cars.filter((c) => c.id !== car.id);
   return (
     <header className="log-top">
@@ -29,14 +48,14 @@ export const LogTop: React.FC<{ car: Car; here: 'home' | 'post' | 'roadmap' }> =
           <Link to={MODELS_PATH}>models</Link>
           {car.links?.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
           {other.map((c) => <Link key={c.id} className="log-link-other" to={carPath(c.id)}>{c.name.toLowerCase()}</Link>)}
-          <button type="button" className="log-search-btn" aria-expanded={searching} onClick={() => setSearching((s) => !s)}>
+          <button type="button" ref={searchBtn} className="log-search-btn" aria-expanded={searching} onClick={() => setSearching((s) => !s)}>
             {searching ? 'close' : 'search'}
           </button>
         </nav>
       </div>
       {searching && (
         <div className="log-search">
-          <PostSearch car={car.id} autoFocus onPicked={() => setSearching(false)} />
+          <PostSearch car={car.id} autoFocus onPicked={closeSearch} />
         </div>
       )}
     </header>

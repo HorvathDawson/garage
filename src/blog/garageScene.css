@@ -21,20 +21,22 @@
   --gs-stage-k: 0.8;
   --gs-enter-y: 0.89;
   --gs-slab: 0px;    /* tower: the I-beam above the stage */
+  /* The repeating gradients here use plain colours: Firefox draws the stripes wrong (or not at
+     all) when a stop in a repeating gradient is a color-mix(). */
   /* Corrugated steel: a highlight, a shadow, every 8 px. */
   --gs-corrugated: repeating-linear-gradient(90deg,
     var(--tint-2) 0 var(--bw),
     transparent var(--bw) var(--s-1),
-    color-mix(in srgb, var(--night-0) 45%, transparent) var(--s-1) var(--s-1h),
+    rgba(7, 11, 27, 0.45) var(--s-1) var(--s-1h), /* --night-0 */
     transparent var(--s-1h) var(--s-2));
   --gs-hazard: repeating-linear-gradient(-45deg,
-    color-mix(in srgb, var(--hazard) 82%, var(--wall)) 0 var(--s-1h),
+    #d4ae38 0 var(--s-1h), /* --hazard, 82 % over --wall */
     var(--hazard-dark) var(--s-1h) var(--s-3));
   /* Soot under the roof line and faint rain streaks (two periods, so they don't look regular). */
   --gs-soot: linear-gradient(to bottom, color-mix(in srgb, var(--night-deep) 60%, transparent), transparent var(--s-7));
   --gs-streaks:
-    repeating-linear-gradient(90deg, transparent 0 calc(var(--s-6) + var(--s-1h)), color-mix(in srgb, var(--night-deep) 32%, transparent) calc(var(--s-6) + var(--s-1h)) calc(var(--s-6) + var(--s-2))),
-    repeating-linear-gradient(90deg, transparent 0 calc(var(--s-7) + var(--s-2h)), color-mix(in srgb, var(--night-deep) 24%, transparent) calc(var(--s-7) + var(--s-2h)) calc(var(--s-7) + var(--s-3)));
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--s-6) + var(--s-1h)), rgba(3, 5, 13, 0.32) calc(var(--s-6) + var(--s-1h)) calc(var(--s-6) + var(--s-2))),
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--s-7) + var(--s-2h)), rgba(3, 5, 13, 0.24) calc(var(--s-7) + var(--s-2h)) calc(var(--s-7) + var(--s-3)));
   --gs-grime: var(--gs-soot), var(--gs-streaks);
   --gs-bolt: radial-gradient(circle closest-side, var(--steel) 0 38%, var(--steel-2) 52% 72%, transparent 86%);
 
@@ -666,8 +668,8 @@
   border-bottom: var(--bw-3) solid var(--gs-line);
   background:
     repeating-linear-gradient(to bottom,
-      color-mix(in srgb, var(--ink) 36%, transparent) 0 var(--bw-2),
-      color-mix(in srgb, var(--ink) 7%, transparent) var(--bw-2) var(--s-1h),
+      rgba(252, 247, 240, 0.36) 0 var(--bw-2), /* --ink */
+      rgba(252, 247, 240, 0.07) var(--bw-2) var(--s-1h),
       transparent var(--s-1h) var(--slat)),
     linear-gradient(to bottom, var(--wall), var(--night-0));
   background-position: 0 100%;

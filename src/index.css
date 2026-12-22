@@ -53,15 +53,6 @@ button:focus {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}
-
 
 :root {
   --dark-blue: #0f172a;
@@ -82,6 +73,11 @@ button:focus {
   position: relative;
   max-width: 100%;
   box-sizing: border-box;
+}
+
+.not-found .project-cta-button {
+  color: inherit;
+  text-decoration: none;
 }
 
 .route-error-detail {

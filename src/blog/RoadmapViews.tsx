@@ -139,10 +139,10 @@ const DependencyViews: React.FC = () => {
       ].join(' ').trim()}
     >
       <LogTop car={roadmapCar} here="roadmap" />
-      <header className="rm-topbar">
+      <div className="rm-topbar">
         <h1 className="rm-topbar-title">Roadmap</h1>
         {switcher}
-      </header>
+      </div>
 
       {view === 'tree' && treeFocus && (
         <TreeView

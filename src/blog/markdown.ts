@@ -108,7 +108,7 @@ function renderCode({ text, lang }: Tokens.Code): string {
   const langLabel = language ? `<span class="code-lang">${escapeHtml(language)}</span>` : '';
   return `<div class="code-block">`
     + `<div class="code-bar">${tab}${langLabel}<button type="button" class="code-copy" data-copy-code>Copy</button></div>`
-    + `<pre><code${language ? ` class="language-${escapeHtml(language)}"` : ''}>${escapeHtml(text.replace(/\n$/, ''))}</code></pre>`
+    + `<pre tabindex="0"><code${language ? ` class="language-${escapeHtml(language)}"` : ''}>${escapeHtml(text.replace(/\n$/, ''))}</code></pre>`
     + `</div>\n`;
 }
 

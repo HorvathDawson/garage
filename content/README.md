@@ -160,7 +160,7 @@ Link to another post with a relative path: `[geometry reference](./geometry-desi
   "year": "1990s",
   "make": "Mazda (Autozam)",
   "model": "AZ-1",
-  "description": "One line, shown on the garage and as the meta description.",
+  "description": "One short line (about 80 characters), shown on the garage and as the meta description.",
   "kind": "garage",
   "status": "in-progress",
   "accent": "#4978f4",

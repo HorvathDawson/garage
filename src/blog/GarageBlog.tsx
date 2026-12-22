@@ -256,13 +256,15 @@ const Numbers: React.FC<{ names: string[] }> = ({ names }) => {
 
 /** In-layout message for /garage/<car>/<unknown-slug>. */
 const PostNotFound: React.FC<{ car: Car; slug: string }> = ({ car, slug }) => (
-  <article className="sheet sheet--plain">
-    <h1 className="sheet-title">Post not found</h1>
-    <div className="prose">
-      <p>
-        There is no post called <code>{slug}</code> in the {car.logTitle}. It may have been renamed.
-        Try the search or the sheet index, or go to the <Link to={carPath(car.id)}>{car.logTitle}</Link>.
-      </p>
-    </div>
-  </article>
+  <div className="log-wrap">
+    <article className="log-post">
+      <h1>Post not found</h1>
+      <div className="prose">
+        <p>
+          There is no post called <code>{slug}</code> in the {car.logTitle}. It may have been renamed.
+          Try the search, or go to <Link to={carPath(car.id)}>the list of posts</Link>.
+        </p>
+      </div>
+    </article>
+  </div>
 );

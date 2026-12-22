@@ -14,17 +14,22 @@ export interface FlushConfig { ref: FlushWheel; stock: FlushWheel; presets: Flus
 
 const IN = 25.4;
 
-/** "165/55R14" -> section width and overall diameter, mm. */
-function tyreDims(t: string | undefined, rimIn: number): { sw: number; od: number } | null {
+/** What the number fields accept; anything outside isn't drawn, and is pulled to the nearest limit on leaving the field. */
+const LIMITS = { d: [10, 18], w: [3, 12], et: [-60, 70] } as const;
+const within = (v: number, [min, max]: readonly [number, number]) => v >= min && v <= max;
+
+/** "165/55R14" -> section width and overall diameter, mm. Null for a size no car tyre comes in. */
+function tyreDims(t: string | undefined): { sw: number; od: number } | null {
   const m = t?.match(/(\d{3})\/(\d{2})\s*R?\s*(\d{2})/i);
   if (!m) return null;
   const sw = +m[1];
-  return { sw, od: Number(m[3] || rimIn) * IN + 2 * sw * (+m[2] / 100) };
+  if (!within(sw, [125, 355]) || !within(+m[2], [20, 90]) || !within(+m[3], LIMITS.d)) return null;
+  return { sw, od: +m[3] * IN + 2 * sw * (+m[2] / 100) };
 }
 
 function geo(w: FlushWheel) {
   const half = (w.w * IN) / 2;
-  const t = tyreDims(w.tyre, w.d);
+  const t = tyreDims(w.tyre);
   return { outer: half - w.et, inner: -(half + w.et), centre: -w.et, tyreOut: t ? t.sw / 2 - w.et : null, tyreIn: t ? -t.sw / 2 - w.et : null, t };
 }
 
@@ -58,16 +63,26 @@ export function mountFlush(root: HTMLElement, json: string): () => void {
     const inp = el('input', attrs);
     inp.oninput = () => {
       if (key === 'tyre') cur.tyre = inp.value;
-      else if (inp.value !== '' && !Number.isNaN(+inp.value)) cur[key] = +inp.value;
+      else if (inp.value !== '' && within(+inp.value, LIMITS[key])) cur[key] = +inp.value;
       draw();
     };
+    if (key !== 'tyre') {
+      const [min, max] = LIMITS[key];
+      inp.min = String(min);
+      inp.max = String(max);
+      inp.onchange = () => {
+        if (inp.value !== '') cur[key] = Math.min(max, Math.max(min, +inp.value));
+        inp.value = String(cur[key]);
+        draw();
+      };
+    }
     inputs[key] = inp;
     lab.append(inp);
     form.append(lab);
   };
-  field('d', 'Diameter (in)', { type: 'number', step: '1', min: '10', max: '18', inputmode: 'numeric' });
-  field('w', 'Width (in)', { type: 'number', step: '0.5', min: '3', max: '12', inputmode: 'decimal' });
-  field('et', 'Offset (mm)', { type: 'number', step: '1', min: '-60', max: '70', inputmode: 'numeric' });
+  field('d', 'Diameter (in)', { type: 'number', step: '1', inputmode: 'numeric' });
+  field('w', 'Width (in)', { type: 'number', step: '0.5', inputmode: 'decimal' });
+  field('et', 'Offset (mm)', { type: 'number', step: '1', inputmode: 'numeric' });
   field('tyre', 'Tyre', { type: 'text', placeholder: '165/55R14', spellcheck: 'false' });
 
   const svg = document.createElementNS(NS, 'svg');
