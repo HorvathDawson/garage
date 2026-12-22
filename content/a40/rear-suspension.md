@@ -42,7 +42,7 @@ An independent rear rides and grips better on real roads, and unsprung mass drop
 
 ## Brake split (open)
 
-It'll be dual circuit. Manual or boosted is still open. A diagonal split has no rear-only circuit, so one rear proportioning valve can't work with it. My options:
+It's manual brakes, no booster, dual circuit. A hard 0.9 g stop should take about 91 lb on the pedal, and a normal 0.5 g one about 51 lb. A diagonal split has no rear-only circuit, so one rear proportioning valve can't work with it. My options:
 
 | Split | What it needs |
 |---|---|
