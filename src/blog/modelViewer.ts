@@ -34,7 +34,7 @@ export function mountModel(el: HTMLElement, url: string, whole = false): () => v
       stage.scene.add(mesh);
       stage.status();
       // Look down at it from the front-left, like a drawing's isometric view.
-      const back = whole ? 1.25 / Math.min(1, el.clientWidth / el.clientHeight) : 1;
+      const back = whole ? 1.5 / Math.min(1, el.clientWidth / el.clientHeight) : 1;
       stage.frame(new THREE.Vector3(), geometry.boundingSphere!.radius * back, new THREE.Vector3(-0.55, -0.8, 1.05));
     },
     () => stage.status('The model could not be loaded.'),
