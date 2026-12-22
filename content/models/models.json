@@ -331,7 +331,7 @@
       ]
     },
     {
-      "title": "Driveshaft and exhaust",
+      "title": "Drivetrain and exhaust",
       "models": [
         {
           "id": "cd009-to-rx8-driveshaft",
@@ -354,6 +354,33 @@
             ]
           ],
           "caveat": "The length is for my A40 and comes from the CAD, so measure your car. The ear shapes, flange thickness and snap ring grooves are guesses, and the splines are a plain bore.",
+          "inCar": true
+        },
+        {
+          "id": "rx8-to-miata-half-shaft",
+          "name": "RX-8 diff to Miata hub half shaft",
+          "short": "Half shaft",
+          "about": "A half shaft from an RX-8 diff to a Miata hub, drawn straight, each part separate. The A40 file has the left and right shafts at ride height.",
+          "origin": "On the diff seal face. X runs along the shaft, out to the wheel.",
+          "dims": [
+            [
+              "Diff seal to hub bearing face, at ride height",
+              "540 mm"
+            ],
+            [
+              "Wheel spline",
+              "26 teeth"
+            ],
+            [
+              "Diff spline",
+              "30 teeth"
+            ],
+            [
+              "Wheel nut",
+              "M22 × 1.5"
+            ]
+          ],
+          "caveat": "Provisional. The length can change by about 20 mm a side, and the joint and boot sizes are partly guessed, so don't order shafts from it.",
           "inCar": true
         },
         {
@@ -425,6 +452,38 @@
             ]
           ],
           "caveat": "The neck offset (66 mm), neck wall and end caps are guesses, so check them on the real one.",
+          "inCar": true
+        }
+      ]
+    },
+    {
+      "title": "Controls",
+      "models": [
+        {
+          "id": "wilwood-340-16384-pedal-box",
+          "name": "Wilwood 340-16384 pedal box",
+          "short": "Pedal box",
+          "about": "Brake and clutch pedals with a 7/8 in brake master, a 3/4 in clutch master and their reservoirs. It's my own model of the Wilwood parts, drawn from their dimension sheets.",
+          "origin": "On the brake master's axis, at the bracket's flange face. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Pedal ratio as drawn",
+              "7:1"
+            ],
+            [
+              "Between pedal centres",
+              "100 mm"
+            ],
+            [
+              "Master cylinder stroke",
+              "28 mm"
+            ],
+            [
+              "Brake master ahead of the firewall",
+              "166 mm"
+            ]
+          ],
+          "caveat": "Bracket ribs, arm shapes and reservoir positions are approximate, within about 2 mm for the bracket and arms. It's proposed for my A40, not fitted yet.",
           "inCar": true
         }
       ]
