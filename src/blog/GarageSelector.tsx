@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { GarageScene } from './GarageScene';
 import { returningCar } from './garageSceneTransition';
 import { GARAGE_PATH, carPath, cars, type Car } from './cars';
 import { postsFor } from './postIndex';
+import { MODELS_PATH } from './modelPaths';
 import { kindLabel } from './format';
 import { usePageMeta } from '../utils/usePageMeta';
 import { HOME_URL } from '../data/site';
@@ -33,7 +34,7 @@ export const GarageSelector: React.FC = () => {
         <a href={HOME_URL} className="back-link">&larr; Portfolio</a>
         {/* The scene draws its own neon sign; the heading stays for screen readers. */}
         <h1 className="sr-only">The Garage</h1>
-        <p className="garage-select-lede">Build logs and maintenance logs. Pick a bay.</p>
+        <p className="garage-select-lede">Build logs and maintenance logs. Pick a bay, or take a look at the <Link to={MODELS_PATH}>3D models</Link> you can download.</p>
       </header>
       <main>
       <GarageScene cars={cars} returning={back} onEnter={(id) => navigate(carPath(id))} signLine={signLine} />
