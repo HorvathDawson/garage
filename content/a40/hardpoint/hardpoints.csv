@@ -8,6 +8,7 @@
 # Front lower arm (Dec 21 2026): Dawson's front LCA scan has the two bushing housings 322.7 mm apart on one axis, and his front subframe scan has the cam-slot ear pairs 322 apart (323.5 L / 320.5 R). The CAD/hardpoints had 330 (CAD eyes 335). fl1 kept (ball joint relation from the CAD), fl2_y 360 -> 352.7. Same axis, so the kinematics do not change; only the rear lower arm bracket moves 7.3 mm forward.
 # Front lower arm (Dec 22 2026): the scanned arm fitted to the frame with its ball joint at y 0 puts the bushing centres at y 22.5 and 345, so fl1_y 30 -> 22.5 and fl2_y 352.7 -> 345. Same axis, kinematics unchanged; the front brackets (v8) are drawn to these.
 # Arms measured (Dec 22 2026): scans of all four arms and both knuckles, cylinders fitted to the bushings, bolts and ball joints. This replaces the two front lower arm notes and the rear upper arm note above. The ball joints and wheels stay put; the inner pivots move to where the real arms reach. Pivot axis to ball joint: front lower 332 mm (CAD had 344.6), front upper 250.5 (matches), rear lower 391.5 (393.7), rear upper 216.9 (212.8). Sleeve centres apart: front lower 320.7, rear lower 323.7, rear upper 154.4. fsl and rsl are now the shock bolt holes in the real arms. Rack inner balls move out with the front lower pivots (fti_x 233.9 -> 246) to keep bump steer at 0.01 deg over +-50 mm.
+# Rear camber (Dec 22 2026): with the knuckle bolted to those pivots and the cams centred the wheel sat at -2.5 deg (the CAD knuckle and a second scan of the upright and hub agree, -2.3 to -2.5), so the cams would have had to take out a full degree of their 1.5. The upper pivot moves 4 mm out (330.4 -> 334.4), which gives -1.5 deg with the cams centred; upper minus lower pivot is then 134.2 mm, the stock subframe scan has 137. The upright turns 1.04 deg about the lower bolt (ruo, rwc). The same scan has the hub about 2 mm further out than the CAD, also in rwc.
 # Rear shock: proposed Bilstein 24-014892 (NA/NB rear, 368/246, 12.5 eye, stem top) at 305 mm ride length, lower eye in the lower arm's rear opening (bolt along y), leaning 10 deg inboard at the top. Rear tie rod: none.
 # Tyre: 205/65R15 from the STEP part name.
 name,value
@@ -50,15 +51,15 @@ fpl_z,310.0
 fwc_x,632.2
 fwc_y,1.1
 fwc_z,99.3
-ru1_x,330.4
+ru1_x,334.4
 ru1_y,2259.7
 ru1_z,210.0
-ru2_x,330.4
+ru2_x,334.4
 ru2_y,2414.1
 ru2_z,210.0
-ruo_x,546.8
+ruo_x,550.8
 ruo_y,2336.9
-ruo_z,223.9
+ruo_z,224.7
 rl1_x,200.2
 rl1_y,2213.7
 rl1_z,25.0
@@ -74,9 +75,9 @@ rloa_z,4.7
 rlob_x,591.2
 rlob_y,2446.2
 rlob_z,4.7
-rwc_x,665.3
+rwc_x,669.1
 rwc_y,2373.9
-rwc_z,102.1
+rwc_z,100.8
 rsu_x,444.7
 rsu_y,2428.0
 rsu_z,333.0
@@ -93,7 +94,7 @@ wb,2374
 # Ground (Dec 21 2026): the car stands on the loaded tyre, 300 mm, so ground_f/r = wheel centre z - 300 (they used
 # to sit at the free radius, 323.75, which put the car 24 mm too high). tire_d stays the free size, for tyre clearance.
 ground_f,-200.7
-ground_r,-197.9
+ground_r,-199.2
 tire_d,647.5
 tire_rl,300
 tire_w,205.0
