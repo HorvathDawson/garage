@@ -57,7 +57,7 @@ constants:
     value: 50
     unit: mm
     status: working
-    note: CG band used for sensitivity (525-625 mm).
+    note: CG band used for sensitivity.
   cg_height_miata:
     value: 460
     unit: mm
@@ -88,15 +88,25 @@ constants:
 
   # ── Front: donor and narrowing ──────────────────────────
   front_track_miata:
-    value: 1420
+    value: 1405
     unit: mm
     status: measure
-    note: Donor NA front track at ET40. Published 1405-1425; 1420 matches the scan. Measure the donor hub-face width.
-  et_miata:
-    value: 40
+    note: Donor NA front track as published (1405-1425 depending on source). With ET45 the hub face lands within 2 mm of the subframe scan plus the measured arms.
+  front_lca_pivot_miata:
+    value: 330
     unit: mm
     status: locked
-    note: NA Miata wheel offset (published). Hub face sits ET outboard of the wheel centreline.
+    note: Donor front lower arm pivots from the centreline, half of 660 across (front subframe scan).
+  rack_length_miata:
+    value: 661
+    unit: mm
+    status: measure
+    note: Stock rack, inner ball joint centre to centre. 26.04 in measured on a 1997 power rack by a HybridZ builder; another source says a rounded 24 in. Measure the rack bought.
+  et_miata:
+    value: 45
+    unit: mm
+    status: locked
+    note: NA Miata wheel offset (ET45 on every factory NA wheel). Hub face sits ET outboard of the wheel centreline.
   hub_z_miata:
     value: 265
     unit: mm
@@ -146,16 +156,6 @@ constants:
     unit: mm
     status: measure
     note: Donor NA rear track as published. Measure hub face to hub face on the donor.
-  rear_et_miata_lo:
-    value: 40
-    unit: mm
-    status: measure
-    note: If the published donor rear track is quoted at ET40.
-  rear_et_miata_hi:
-    value: 45
-    unit: mm
-    status: measure
-    note: If the published donor rear track is quoted at ET45.
   rear_lca_pivot_miata:
     value: 249.5
     unit: mm
@@ -268,15 +268,15 @@ tables:
   wheels:
     - label: Front narrowing
       value: "{{front_narrowing:raw}} mm per side"
-      note: Hub face {{front_hub_face_miata:raw}} on the donor, {{front_hub_face}} in the model ({{front_hub_face_shift}} in). Rack cut {{rack_narrowing}} total.
+      note: Lower arm pivots {{front_lca_pivot_miata:raw}} on the donor, {{hp_lca_pivot}} in the model. Rack finishes at {{rack_length}} between inner joints, about {{rack_narrowing}} cut.
     - label: Front track
       value: "~{{front_track_nominal}} ({{front_track:raw}} at ET{{wheel_et:raw}})"
-      note: "Track = 2 × (hub face − ET). Stock A40 is {{a40_stock_track}}. Donor baseline (1405 published vs {{front_track_miata:raw}} used) is unverified: measure the donor hub faces."
+      note: "Track = 2 × (hub face − ET). Stock A40 is {{a40_stock_track}}. The Miata is {{front_track_miata:raw}} at ET{{et_miata:raw}}."
     - label: Rear track
       value: "{{rear_track}}"
       note: From the model, hub face {{rear_hub_face}} from centreline.
     - label: Rear narrowing
-      value: "~{{rear_narrowing_lo:raw}}–{{rear_narrowing_hi:raw}} mm per side"
+      value: "~{{rear_narrowing}} per side"
       note: Stock rear hub-face distance − {{rear_hub_face}}. See [rear suspension](./rear-suspension).
     - label: Tyre
       value: "{{tyre_size}}, OD {{tyre_od}}"

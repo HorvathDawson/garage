@@ -20,12 +20,12 @@ It's the same idea as the front: keep the Miata geometry and move every inner pi
 | Rear track | {{rear_track}} | from the model |
 | Hub face from centreline | {{rear_hub_face}} ({{rear_half_track:raw}} half track + ET{{wheel_et:raw}}) | from the model |
 | Inner pickups moved in | about {{rear_pickup_shift}} a side | model against the subframe scan |
-| Hub face moved in | about {{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}} a side | check on the real knuckles |
+| Hub face moved in | about {{rear_narrowing}} a side | check on the real knuckles |
 | Diff | RX-8 | decided |
 | Final drive | {{final_drive}}, 2006 RX-8 6-speed manual | count the turns to confirm |
 | Half-shafts | custom, RX-8 flanges to Miata hubs | to order |
 
-The pickup number is solid: I scanned a Miata rear subframe and compared it to my model. The hub-face one depends on which offset the published Miata rear track ({{rear_track_miata}}) was quoted at: {{rear_narrowing_lo}} per side at ET{{rear_et_miata_lo:raw}}, {{rear_narrowing_hi}} at ET{{rear_et_miata_hi:raw}}. I still need to buy the rear arms and knuckles, and I'll measure hub face to hub face on those.
+The pickup number is solid: I scanned a Miata rear subframe and compared it to my model. The hub-face one comes from the published Miata rear track ({{rear_track_miata}} at ET{{et_miata:raw}}), and the two agree within a couple of mm. I still need to buy the rear arms and knuckles, and I'll measure hub face to hub face on those.
 
 ## Why I changed it
 

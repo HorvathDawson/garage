@@ -2,7 +2,7 @@
 """Rack narrowing against front track, for content/a40/steering.md.
 
 Numbers come from src/blog/a40-constants.generated.json, so re-run this after
-changing the donor baseline, hub face or wheel offset. Needs matplotlib.
+changing the stock rack length, hub face or wheel offset. Needs matplotlib.
 
     python3 scripts/a40-rack-plot.py
 """
@@ -20,8 +20,8 @@ c = {k: v["value"] for k, v in constants.items()}
 
 IN = 25.4
 BG, INK, LINE = "#0f172a", "#fcf7f0", "#4d7cfe"
-# Donor hub faces less twice the wheel offset: the track at which no cut is needed.
-uncut = 2 * (c["front_hub_face_miata"] - c["wheel_et"])
+# The inner joints move with the wheels, so this is the track at which the stock rack needs no cut.
+uncut = c["front_track"] + c["rack_narrowing"]
 points = [
     (c["front_track"], "The build", "#34d399", (20, 24)),
     (c["a40_stock_outer"] - c["tyre_width"], "Tyres as wide as stock A40", "#f65e79", (45, 14)),

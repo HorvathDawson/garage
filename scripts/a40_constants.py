@@ -159,16 +159,21 @@ def derive(i):
              "Build reference plane: model wheel centre + ET.", decimals=0)
     put("front_hub_face_shift", hf_m - hf, "mm", "engine",
         "How far the hub face moved in from the donor's, in the model.", decimals=0)
-    # Narrowing is whatever the model does: the hub face (and with it the knuckle and upper arm) moves in by this.
-    nar = put("front_narrowing", hf_m - hf, "mm", "engine",
-              "Front narrowing per side from the model: donor hub face − model hub face.", decimals=0)
+    # Same arms as the donor, so the corner moves in by what the lower arm pivots do.
+    put("front_narrowing", i["front_lca_pivot_miata"] - i["hp_lca_pivot"], "mm", "engine",
+        "Front narrowing per side: lower arm pivots in the Miata subframe scan − model.", decimals=0)
     t = put("front_track", 2 * ht, "mm", "locked", "2 × (hub face − ET).", decimals=0)
     tn = put("front_track_nominal", 10 * math.floor(t / 10 + 0.5), "mm", "locked",
              "Front track rounded to 10 mm; used for vehicle-level ratios.")
     put("front_track_change", i["front_track_miata"] - t, "mm", "locked")
     put("half_track_miata", i["front_track_miata"] / 2, "mm", "measure", decimals=0)
-    put("rack_narrowing", 2 * nar, "mm", "engine", "2 × narrowing (first estimate; confirm against the model's inner tie-rod points).", decimals=0)
-    put("rack_narrowing_in", 2 * nar / 25.4, "in", "engine", decimals=1)
+    # The rack is cut to a finished length: the model's inner joints, set for zero bump steer.
+    rack = put("rack_length", 2 * i["hp_rack_inner"], "mm", "engine",
+               "Finished rack, inner ball joint centre to centre, from the A40 design (Hardpoint).", decimals=0)
+    cut = put("rack_narrowing", i["rack_length_miata"] - rack, "mm", "measure",
+              "Stock rack joint spacing − finished spacing. Re-measure the stock rack before cutting.", decimals=0)
+    put("rack_narrowing_side", cut / 2, "mm", "measure", decimals=0)
+    put("rack_narrowing_in", cut / 25.4, "in", "measure", decimals=1)
 
     # Tyres
     od = put("tyre_od", i["wheel_diameter"] * 25.4 + 2 * i["tyre_width"] * i["tyre_aspect"] / 100, "mm", "locked",
@@ -216,12 +221,9 @@ def derive(i):
               "Rear wheel centre from the centreline, from the A40 design (Hardpoint).", decimals=0)
     put("rear_track", 2 * rht, "mm", "engine", "2 × model rear half track.", decimals=0)
     rhf = put("rear_hub_face", rht + i["wheel_et"], "mm", "engine", "Model wheel centre + ET.", decimals=0)
-    put("rear_hub_face_miata_lo", i["rear_track_miata"] / 2 + i["rear_et_miata_lo"], "mm", "measure")
-    put("rear_hub_face_miata_hi", i["rear_track_miata"] / 2 + i["rear_et_miata_hi"], "mm", "measure")
-    put("rear_narrowing_lo", i["rear_track_miata"] / 2 + i["rear_et_miata_lo"] - rhf, "mm", "measure",
-        "Donor rear hub face (ET40 case) − build hub face.")
-    put("rear_narrowing_hi", i["rear_track_miata"] / 2 + i["rear_et_miata_hi"] - rhf, "mm", "measure",
-        "Donor rear hub face (ET45 case) − build hub face.")
+    rhf_m = put("rear_hub_face_miata", i["rear_track_miata"] / 2 + i["et_miata"], "mm", "measure",
+                "Donor rear hub face from CL = half-track + ET.")
+    put("rear_narrowing", rhf_m - rhf, "mm", "measure", "Donor rear hub face − build hub face.", decimals=0)
     put("rear_pickup_shift", i["rear_lca_pivot_miata"] - i["hp_rear_lca_pivot"], "mm", "engine",
         "How far each rear inner pickup moved in: lower arm pivots in the Miata subframe scan − model.", decimals=0)
 
@@ -412,10 +414,11 @@ A40_000_INPUTS = dict(
     wheel_et=38, wheel_diameter=15, tyre_width=205, tyre_aspect=65,
     wheel_diameter_miata=14, tyre_width_miata=185, tyre_aspect_miata=60, hub_z_miata=265,
     a40_stock_track=1232, a40_stock_tyre_width=133, rear_track_miata=1420,
-    rear_et_miata_lo=40, rear_et_miata_hi=45, rear_lca_pivot_miata=249.5, hp_rear_lca_pivot=198, hp_wheelbase=2374,
+    rear_lca_pivot_miata=249.5, hp_rear_lca_pivot=198, hp_wheelbase=2374,
     final_drive=4.44, final_drive_alt1=4.10, final_drive_alt2=3.91, gear_5th=1.0, gear_6th=0.794,
     reference_speed=100, engine_angle=3, pinion_angle=3, shaft_drop=3.5, shaft_length=37,
     wheelbase_miata=2265, hp_front_half_track=617, hp_rear_half_track=670,
+    front_lca_pivot_miata=330, hp_lca_pivot=254.5, rack_length_miata=661, hp_rack_inner=246,
 )
 
 
@@ -432,11 +435,11 @@ def run_self_tests():
         ("rpm 2890 in 6th at 4.44", d["rpm_fd_6th"].raw() == "2890"),
         ("rpm table 3640/3360/3200", [d[f"rpm_{t}_5th"].raw() for t in ("fd", "alt1", "alt2")]
          == ["3640", "3360", "3200"]),
-        ("rear hub face 708, narrowing 42/47", v("rear_hub_face") == 708 and v("rear_narrowing_lo") == 42
-         and v("rear_narrowing_hi") == 47),
+        ("rear hub face 708, narrowing 42", v("rear_hub_face") == 708 and v("rear_narrowing") == 42),
         ("wheelbase 2374", v("wheelbase") == 2374),
         ("rear pickups in 51.5", v("rear_pickup_shift") == 51.5),
-        ("rack 190", v("rack_narrowing") == 190),
+        ("front narrowing 75.5", v("front_narrowing") == 75.5),
+        ("rack 492 finished, 169 cut", v("rack_length") == 492 and v("rack_narrowing") == 169),
         ("shaft 5.4, joints 2.4", d["shaft_angle"].raw() == "5.4" and d["ujoint_front"].raw() == "2.4"),
         ("Ackermann 17.40", d["ackermann_knuckle"].raw() == "17.40"),
         ("poke 35 (37 exact)", v("tyre_poke") == 35 and v("tyre_poke_exact") == 37),

@@ -16,13 +16,13 @@ The car itself is modelled in Onshape now, and [Hardpoint](/hardpoint/) runs the
 
 Side to side is from the car's centreline. The ball joints are measured inboard from the hub face, which on the donor is {{front_hub_face_miata}} from the centreline ({{half_track_miata}} half track plus {{et_miata}} offset). Fore and aft is from the hub centre, forward positive. Heights are from the hub centre for the ball joints and from the lower arm pivot line for the pivots.
 
-The "forum CAD" column is an early online model built from photos; it gave about 11.5° of caster, which can't be right. The "old measurements" column is what replaced it, from my earlier CAD model and measurements published online. Then I scanned the donor parts, and the scan is what corrected those numbers into the current 3D model. The model is the final word now; these tables are history.
+The "forum CAD" column is an early online model built from photos; it gave about 11.5° of caster, which can't be right. That came from the pickup drawing at the bottom of this page. It puts the middle of the upper arm's pivots about 40 mm behind the lower ball joint, which is about 10° on the real knuckle. My subframe scan has the upper arm about 33 mm further forward than that. The knuckle table below doesn't show it, because that model had both ball joints at the same fore-aft spot, which is no caster at all. The "old measurements" column is what replaced it, from my earlier CAD model and measurements published online. Then I scanned the donor parts, and the scan is what corrected those numbers into the current 3D model. The model is the final word now; these tables are history.
 
 ## Baseline
 
 | Item | Value | Where from |
 |---|---|---|
-| Miata front track | {{front_track_miata}} | published (1405 to 1425 depending on source; I still need to measure the donor) |
+| Miata front track | {{front_track_miata}} | published (1405 to 1425 depending on source; this one fits the scan) |
 | Miata wheel offset | {{et_miata}} | published, hub face {{front_hub_face_miata}} from centreline |
 | A40 hub face | {{front_hub_face}} from centreline | from the model, {{front_hub_face_shift}} in from the donor |
 | A40 tyre | {{tyre_size}} on 15×6 ET{{wheel_et:raw}} | chosen |

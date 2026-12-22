@@ -1638,8 +1638,8 @@ jobs:
     stream: air
     phase: design
     status: decided
-    summary: External pump and surge tank.
-    decision: External Aeromotive 340 and surge tank.
+    summary: Pump inside a surge tank.
+    decision: Aeromotive 340 inside a surge tank, fed by a lift pump.
 
   - id: t-decide-steering-assist
     title: Manual steering or EPAS
