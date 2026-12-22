@@ -27,7 +27,7 @@ The donor baseline ({{front_track_miata}} track at ET{{et_miata:raw}}, so hub fa
 
 ## The two cars
 
-| | A40 Devon | Miata NA | A40 − Miata |
+| Item | A40 Devon | Miata NA | A40 − Miata |
 |---|---|---|---|
 | Wheelbase | {{a40_stock_wheelbase}} (mine is {{wheelbase}} in the model) | {{wheelbase_miata}} | +85 mm |
 | Front track | {{a40_stock_track}} | {{front_track_miata}} | −188 mm |

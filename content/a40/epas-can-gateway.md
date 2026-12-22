@@ -12,7 +12,7 @@ If power assist is chosen (manual steering is the other option), the column is a
 
 The dash is a UI and the gateway is part of the steering, so they share a Pi and a power supply but nothing else.
 
-| | Dash | Gateway |
+| Item | Dash | Gateway |
 |---|---|---|
 | Failure mode | Black screen | Change in steering assist |
 | Stack | Slint (linuxkms), Plymouth | Small C/Python service, systemd, SocketCAN |

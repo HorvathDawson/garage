@@ -27,7 +27,7 @@ Mounts on both axles, with adjustable end links so nothing binds at full travel.
 
 Starting from [Flyin' Miata](https://help.flyinmiata.com/)'s NA/NB street numbers:
 
-| | Front | Rear |
+| Setting | Front | Rear |
 |---|---:|---:|
 | Camber | −1.0° | −1.5° |
 | Toe | 1/16" in, total | 1/16" in, total |

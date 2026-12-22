@@ -12,7 +12,7 @@ The frame is a ladder: two main rails and a set of crossmembers, drawn from scra
 
 ## What it has to fit
 
-| | |
+| Item | Value |
 |---|---|
 | Wheelbase | {{wheelbase}} (stock A40 is {{a40_stock_wheelbase}}) |
 | Front track | about {{front_track_nominal}}, hub face {{front_hub_face}} from the centreline |
