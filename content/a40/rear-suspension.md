@@ -64,22 +64,26 @@ The 6-speed cars came with a Torsen-type LSD, so this one should have it. It doe
 
 ## Driveshaft and U-joint angles
 
-The engine and box sit {{engine_angle}} tail-down and the pinion is parallel at {{pinion_angle}} nose-up. The shaft drops {{shaft_drop}} over {{shaft_length}}, so it runs at {{shaft_angle}} and each joint sees {{ujoint_front}}. Equal and opposite angles in the same plane cancel the speed wobble, and with the diff on the chassis they stay put through travel.
+The engine and box sit {{engine_angle}} tail-down and level side to side. The speed wobble the front joint puts into the shaft gets taken back out by the rear joint, as long as the two angles are close. The usual rules: both joints over about 0.5° so the needle bearings keep rolling, both under 3°, and within 1° of each other. With the diff on the chassis, the angles stay put through suspension travel.
 
-![Side view: gearbox {{engine_angle}} tail-down, shaft {{shaft_angle}} down over {{shaft_length}}, pinion {{pinion_angle}} nose-up. Both joints at {{ujoint_front}}.](/garage/assets/projects/a40-austin/blog/plots/driveshaft_angles.png "Side view: gearbox {{engine_angle}} tail-down, shaft {{shaft_angle}} down over {{shaft_length}}, pinion {{pinion_angle}} nose-up. Both joints at {{ujoint_front}}.")
+As the diff scan sits in the car, the pinion is about 0.7° nose-down. The front joint would run at 1.5° and the rear at 2.7°, a bit too far apart. The rear ears are rubber bushings on a cross-car bolt line, so the height of the nose mount sets the pinion angle. Lifting the nose 1.5°, about 6 mm at the nose bolt, puts the pinion {{pinion_angle}} nose-up. That evens the joints out to {{ujoint_front}} and {{ujoint_rear}}, and still leaves about 11 mm to the cross tube above the diff.
 
-U-joint life goes roughly as one over the angle (rated at 3° and 3000 rpm), so {{ujoint_front}} is comfortably in the long-life range. Yokes phased in line.
+It doesn't have to go all the way to parallel. The shaft drops {{shaft_drop}} over {{shaft_length}} and also steps {{shaft_offset}} sideways, because the gearbox output is 35 mm right of the car's centreline and the pinion 18 mm. Most of each joint angle comes from that sideways step, and tilting the diff doesn't change it.
+
+![Side and top views: gearbox {{engine_angle}} tail-down, pinion {{pinion_angle}} nose-up, shaft dropping {{shaft_drop}} and stepping {{shaft_offset}} sideways over {{shaft_length}}. Front joint {{ujoint_front}}, rear joint {{ujoint_rear}}.](/garage/assets/projects/a40-austin/blog/plots/driveshaft_angles.png "Side and top views: gearbox {{engine_angle}} tail-down, pinion {{pinion_angle}} nose-up, shaft dropping {{shaft_drop}} and stepping {{shaft_offset}} sideways over {{shaft_length}}. Front joint {{ujoint_front}}, rear joint {{ujoint_rear}}.")
+
+U-joint life goes roughly as one over the angle (rated at 3° and 3000 rpm), so both joints are comfortably in the long-life range. Yokes phased in line.
 
 ![U-joint life against operating angle at rated load and 3000 rpm. At 6° it would be half what it is at 3°.](/garage/assets/projects/a40-austin/blog/plots/ujoint_life.png "U-joint life against operating angle at rated load and 3000 rpm. At 6° it would be half what it is at 3°.")
 
-When the engine, box and diff are in their final spots on the jig, I'll measure installed length at ride centre to centre and send the shop the gearbox yoke and RX-8 flange specs. 1330 joints are typical at this power; tube size is the shop's call for critical speed, and they balance it. The slip yoke only has to cover engine movement now, not axle travel.
+When the engine, box and diff are in their final spots on the jig, I'll measure installed length at ride centre to centre and send the shop the gearbox yoke and RX-8 flange specs. The plan is one piece: 2.5 in x 0.083 in steel tube with 1310 joints, a 30-spline CD009 slip yoke at the front and an RX-8 flange yoke on a 96 mm bolt circle at the rear. By my numbers the critical speed is about 15,900 rpm, well over the 9,450 rpm the shaft would see at 7,500 in 6th, but the shop has the last word on that and they balance it. The slip yoke only has to cover engine movement now, not axle travel.
 
 ## Left to do
 
 1. Buy the rear arms and knuckles, and measure the hub-face width.
 2. Finish the pickup brackets.
 3. Buy and weigh the diff, check its ratio and LSD.
-4. Design the diff mounts.
+4. Design the diff mounts, with the nose mount height setting the pinion angle.
 5. Order half-shafts.
 6. Pick the brake split.
 7. Measure and order the driveshaft.

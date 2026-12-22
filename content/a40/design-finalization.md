@@ -37,7 +37,7 @@ The cut list is the parts list. Each line gets the section and wall, the cut len
 
 ## Engine, gearbox and diff mounts
 
-The SR20 sits on its stock mounts on frame pads. The gearbox crossmember bolts in and is sized for the CD009. The engine and box sit {{engine_angle}} tail-down and the RX-8 pinion is set parallel at {{pinion_angle}} nose-up, so the shaft runs at {{shaft_angle}} and both joints see {{ujoint_front}}. More on that in [rear suspension](./rear-suspension#driveshaft-and-u-joint-angles).
+The SR20 sits on its stock mounts on frame pads. The gearbox crossmember bolts in and is sized for the CD009. The engine and box sit {{engine_angle}} tail-down and the nose mount sets the RX-8 pinion {{pinion_angle}} nose-up, so the joints see {{ujoint_front}} at the front and {{ujoint_rear}} at the rear. More on that in [rear suspension](./rear-suspension#driveshaft-and-u-joint-angles).
 
 ## Build order
 
