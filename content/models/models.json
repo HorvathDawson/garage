@@ -420,6 +420,82 @@
       "title": "Drivetrain and exhaust",
       "models": [
         {
+          "id": "a40-drivetrain",
+          "name": "A40 drivetrain, placed together",
+          "short": "All together",
+          "about": "The CD009 gearbox, driveshaft and RX-8 diff in one file, where they sit in my A40. Every part is separate and named.",
+          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Parts",
+              "74, each named"
+            ],
+            [
+              "Between joint centres",
+              "814 mm"
+            ],
+            [
+              "Joint angles",
+              "1.5° front, 2.7° rear"
+            ]
+          ],
+          "caveat": "The engine and half shafts aren't included. The half shafts have their own file below."
+        },
+        {
+          "id": "cd009",
+          "name": "Nissan CD009 6-speed gearbox",
+          "short": "CD009 gearbox",
+          "about": "A CD009 with its bell housing and a front-mount shifter, drawn from measurements of a scan. The case, housings, shafts, clutch slave and bolts are separate parts.",
+          "origin": "In the middle of the bell housing's mouth, on the input shaft's axis. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Bell face to tail",
+              "718 mm"
+            ],
+            [
+              "Bell housing mouth",
+              "339 mm"
+            ],
+            [
+              "Output spline",
+              "30 teeth, 1.377 in"
+            ],
+            [
+              "Rear mount lugs, apart",
+              "110 mm"
+            ]
+          ],
+          "caveat": "Most of the outside is within 3 mm, but leave extra room by the clutch slave and the starter bulge. Hole depths, the mount thread and the input shaft are guesses. It's drawn solid, so don't use its weight.",
+          "inCar": true
+        },
+        {
+          "id": "rx8-diff",
+          "name": "Mazda RX-8 rear diff",
+          "short": "RX-8 diff",
+          "about": "The rear diff from a 2006 RX-8 with the 6-speed manual, drawn from measurements of a scan. The case, cover, mount arm, bushings and bolts are separate parts.",
+          "origin": "In the middle of the pinion flange's face, on the pinion axis. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Final drive",
+              "4.444"
+            ],
+            [
+              "Mount bolts",
+              "12.5 mm holes, sleeves 373.8 mm apart inside"
+            ],
+            [
+              "Pinion flange",
+              "four 10.3 mm holes on 96 mm"
+            ],
+            [
+              "Output faces, apart",
+              "207.4 mm"
+            ]
+          ],
+          "caveat": "Most of the outside is within 3 mm, but leave extra room by the right side of the case and around the pinion. The splines, plugs and bushing details are guesses. It's drawn solid, so don't use its weight.",
+          "inCar": true
+        },
+        {
           "id": "cd009-to-rx8-driveshaft",
           "name": "CD009 to RX-8 diff driveshaft",
           "short": "Driveshaft",
