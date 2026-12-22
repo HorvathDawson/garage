@@ -466,7 +466,7 @@ jobs:
     needs: [t-fuel-design]
     after: [t-prep-fuel-tank]
     posts: [digital-dash]
-    summary: "Dash assumes 50 L; change TANK_L if the real tank differs."
+    summary: "Dash uses the 52 L gross volume; set TANK_L to the measured fill."
     deferrable: "Only matters if the ECU sends fuel in litres."
 
   - id: t-dash-bezel-scan
@@ -1218,7 +1218,8 @@ jobs:
     phase: fabrication
     status: planning
     after: [t-decide-cage]
-    summary: "3-point, street legal."
+    posts: [seat-belts]
+    summary: "3-point, street legal. Mounting not picked yet."
 
   - id: t-seats-install
     title: Seats and belts in
