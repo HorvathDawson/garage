@@ -51,7 +51,7 @@ These set the wire gauge, the fuses and which loads get a relay instead of an EC
 
 | Load | Feed | Wire | Notes |
 |---|---|---|---|
-| Battery + to starter / main bus (assumes the battery in the boot, about 4 m; not final, resize if it moves) | Main fuse or breaker within ~300 mm of the battery | 4 AWG (6 AWG minimum) | Matching ground: battery - to chassis in the boot, plus engine-to-chassis strap of the same size. About 4 m each way, so don't undersize it. Master switch on this run. |
+| Battery + to starter / main bus (assumes the battery in the boot, about 4 m; not final, resize if it moves) | Main fuse or breaker within ~300 mm of the battery | 2 AWG or bigger | Matching ground: battery - to chassis in the boot, plus engine-to-chassis strap of the same size. About 4 m each way, so don't undersize it. Master switch on this run. |
 | Starter solenoid | Relay (ECU or ignition switch drives the coil) | 12 AWG to solenoid | The solenoid pull-in current is too high for an ECU output. Not a PDM channel. |
 | Fuel pump (Aeromotive 340, inside the surge tank) | Relay or a high-current output, own fuse | 10-12 AWG | Aeromotive lists it as in-tank only, 15.5 A at most. The lift pump that fills the surge tank from the main tank is a separate small branch. |
 | Radiator fan (12 in puller) | Relay | Sized to fuse | Start-up inrush is several times the running current. Size the fuse and relay for the inrush. |
