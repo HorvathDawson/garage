@@ -28,7 +28,7 @@ Charge piping goes from the turbo on the driver's side, down to the intercooler 
 
 The front tyres sit about {{tyre_poke}} a side further out than the stock tyres, and the inner edge sits further in. That's the biggest fitment risk, so I'll check full lock and full bump together against the body scan and the shock bodies. The body runs out of room before the rack does, so the steering stops are mandatory, and I'll check the tie rods against the rail, arm and brackets at full lock ([steering](./steering)).
 
-At the back, the diff and inner half-shafts now sit between the rails, so the half-shafts need checking through full travel against the rails, crossmembers, exhaust, tank and brake lines. The driveshaft angle is fixed because the diff is sprung: {{shaft_drop}} of drop over {{shaft_length}} gives {{shaft_angle}}, about {{ujoint_front}} per joint. The tunnel leaves room for engine movement, and there's a safety loop at a crossmember.
+At the back, the diff and inner half-shafts now sit between the rails, so the half-shafts need checking through full travel against the rails, crossmembers, exhaust, tank and brake lines. The driveshaft angle is fixed because the diff is sprung: the shaft drops {{shaft_drop}} and steps {{shaft_offset}} sideways over {{shaft_length}}, and the joints see {{ujoint_front}} at the front and {{ujoint_rear}} at the rear. The tunnel leaves room for engine movement, and there's a safety loop at a crossmember.
 
 The shocks are picked: Bilstein Miata coilovers front and rear ([springs and dampers](./suspension-tuning)). The tower heights come from their ride length.
 

@@ -236,8 +236,21 @@ def derive(i):
                 round_to=10)
     shaft = put("shaft_angle", math.degrees(math.atan2(i["shaft_drop"], i["shaft_length"])), "deg", "working",
                 "atan(drop / length).", decimals=1)
-    put("ujoint_front", shaft - i["engine_angle"], "deg", "working", "Shaft angle − gearbox angle.", decimals=1)
-    put("ujoint_rear", shaft - i["pinion_angle"], "deg", "working", "Shaft angle − pinion angle.", decimals=1)
+    # Joint angles in 3D: the shaft also steps sideways, so the angle is between the shaft and each axis.
+    run = (i["shaft_offset"], i["shaft_length"], -i["shaft_drop"])
+    put("shaft_angle_3d", math.degrees(math.atan2(math.hypot(i["shaft_offset"], i["shaft_drop"]), i["shaft_length"])),
+        "deg", "working", "Shaft angle to the car's centreline, drop and sideways step together.", decimals=1)
+
+    def joint(down_deg, plan_deg):
+        a, b = math.radians(down_deg), math.radians(plan_deg)
+        ax = (-math.sin(b), math.cos(a), -math.sin(a))
+        n = math.sqrt(sum(c * c for c in run) * sum(c * c for c in ax))
+        return math.degrees(math.acos(max(-1.0, min(1.0, sum(p * q for p, q in zip(run, ax)) / n))))
+
+    put("ujoint_front", joint(i["engine_angle"], i["engine_plan_angle"]), "deg", "working",
+        "Angle between the shaft and the gearbox output, drop and sideways step together.", decimals=1)
+    put("ujoint_rear", joint(i["pinion_angle"], i["pinion_plan_angle"]), "deg", "working",
+        "Angle between the shaft and the pinion, drop and sideways step together.", decimals=1)
 
     # Steering
     put("ackermann_knuckle", math.degrees(math.atan2(i["front_track_miata"] / 2, i["wheelbase_miata"])), "deg",
@@ -416,7 +429,8 @@ A40_000_INPUTS = dict(
     a40_stock_track=1232, a40_stock_tyre_width=133, rear_track_miata=1420,
     rear_lca_pivot_miata=249.5, hp_rear_lca_pivot=198, hp_wheelbase=2374,
     final_drive=4.44, final_drive_alt1=4.10, final_drive_alt2=3.91, gear_5th=1.0, gear_6th=0.794,
-    reference_speed=100, engine_angle=3, pinion_angle=3, shaft_drop=3.5, shaft_length=37,
+    reference_speed=100, engine_angle=3, pinion_angle=3, shaft_drop=3.5, shaft_length=37, shaft_offset=0,
+    engine_plan_angle=0, pinion_plan_angle=0,
     wheelbase_miata=2265, hp_front_half_track=617, hp_rear_half_track=670,
     front_lca_pivot_miata=330, hp_lca_pivot=254.5, rack_length_miata=661, hp_rack_inner=246,
 )
