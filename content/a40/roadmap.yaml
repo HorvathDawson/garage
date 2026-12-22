@@ -271,7 +271,7 @@ jobs:
     status: in-progress
     needs: [t-decide-engine-placement, t-decide-turbo]
     posts: [design-overview]
-    summary: "3 in downpipe routed; the rear half waits on the tank."
+    summary: "3 in, down past the engine and out the back under the tank. Muffler to pick."
 
   - id: t-decide-steering-route
     title: Steering column route
@@ -308,21 +308,23 @@ jobs:
     type: decide
     stream: brake
     phase: design
-    status: planning
+    status: decided
     needs: [t-decide-engine-placement, t-exhaust-routing]
     after: [t-decide-firewall]
-    summary: "Hanging, floor or bulkhead mount."
+    summary: Hanging Tilton 72-607 set.
     deferrable: "Reserve the space now; detail later."
+    posts: [design-overview, rear-suspension]
+    decision: "Tilton 72-607, hanging, masters on the engine side."
 
   - id: t-pedal-box-design
     title: Pedal box CAD
     type: design
     stream: brake
     phase: design
-    status: planning
+    status: in-progress
     needs: [t-decide-pedal]
     after: [t-decide-brake-system, t-decide-power-brakes]
-    summary: Clutch and brake master layout.
+    summary: "Pedals and steering shaft placed; mount plate to finalise."
     deferrable: "Reserve the space now; detail later."
 
   - id: t-decide-seat-position
@@ -359,10 +361,11 @@ jobs:
     type: design
     stream: air
     phase: design
-    status: planning
+    status: in-progress
     needs: [t-decide-engine-placement]
     after: [t-decide-turbo, t-decide-ac-scope]
-    summary: "Cores, fans and mounts."
+    summary: "Intercooler behind the grille, ahead of the radiator. Mount still being drawn."
+    posts: [design-overview]
 
   - id: t-intake-piping-design
     title: Charge pipe CAD
@@ -378,11 +381,12 @@ jobs:
     type: design
     stream: brake
     phase: design
-    status: planning
+    status: in-progress
     needs: [t-decide-power-brakes]
     after: [t-decide-ebrake]
-    summary: "Master bore, pedal ratio, split and bias."
+    summary: "Two circuits, balance bar on the pedals. Handbrake and lines to do."
     deferrable: Only needed before the master and pedal box.
+    posts: [rear-suspension]
 
   - id: t-frame-design
     title: Ladder frame design
@@ -393,17 +397,17 @@ jobs:
     needs: [t-decide-rear-suspension, t-decide-shocks-front, t-decide-shocks-rear, t-decide-engine-placement, t-decide-body-mounting]
     after: [t-firewall-design, t-pedal-box-design, t-decide-seat-position, t-steering-rack-design, t-cooling-design, t-teardown, t-decide-tubbing, t-fuel-design, t-decide-trans, t-decide-arb, t-decide-cage, t-decide-battery-location, t-decide-arb-front]
     posts: [frame-design]
-    summary: "Tubes, nodes, mounts and pickups."
+    summary: "Front and rear brackets and gearbox crossmember drawn. Engine and body mounts left."
 
   - id: t-steering-rack-design
     title: Rack narrowing CAD
     type: design
     stream: susp
     phase: design
-    status: planning
+    status: in-progress
     needs: [t-decide-steering-route]
     posts: [steering]
-    summary: "Position set, 95 mm back; mounts and cut length to do."
+    summary: "Position and bracket done; cut length waits on the real rack."
 
   - id: t-design-finalization
     title: Final design and cut list
@@ -465,7 +469,7 @@ jobs:
     needs: [t-fuel-design]
     after: [t-prep-fuel-tank]
     posts: [digital-dash]
-    summary: "Dash uses the 43 L gross volume; set TANK_L to the measured fill."
+    summary: "Dash is set to 43 L; set TANK_L to the measured fill."
     deferrable: "Only matters if the ECU sends fuel in litres."
 
   - id: t-dash-bezel-scan
@@ -509,18 +513,18 @@ jobs:
     type: buy
     stream: frame
     phase: fabrication
-    status: planning
+    status: in-progress
     needs: [t-design-finalization]
-    summary: "Rail tube is bought. Bracket plate still to order."
+    summary: "Rail tube is bought. Bracket plate and crossmember tube still to order."
 
   - id: t-buy-mandrel-tubes
-    title: Mandrel-bent tubes
+    title: Frame bends
     type: buy
     stream: frame
     phase: fabrication
-    status: planning
+    status: in-progress
     needs: [t-frame-design]
-    summary: The curved frame sections.
+    summary: "Bought, both directions. Count them against the cut plan."
 
   - id: t-buy-exhaust-manifold
     title: Exhaust manifold
@@ -529,7 +533,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-engine-placement, t-decide-turbo]
-    summary: "Top-mount, T3 flange."
+    summary: "Top-mount. Check the turbo's flange first."
 
   - id: t-buy-radiator
     title: Radiator
@@ -547,7 +551,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-cooling-design]
-    summary: Sized by the cooling fit.
+    summary: CX Racing IC0045-30.
 
   - id: t-buy-intake-piping
     title: Charge piping
@@ -620,7 +624,8 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-frame-build, t-measure-donor-rear, t-buy-miata-rear, t-buy-rx8-diff]
-    summary: "Miata pickups built onto the frame, no subframe."
+    summary: "Two big plates across the frame carry the arms and diff."
+    posts: [frame-design, rear-suspension]
 
   - id: t-buy-shocks-front
     title: Front shocks
@@ -894,20 +899,21 @@ jobs:
     type: design
     stream: air
     phase: design
-    status: planning
+    status: in-progress
     needs: [t-motor-research, t-decide-fuel-architecture]
     after: [t-design-overview]
-    summary: "Stock tank or a cell; pump and surge tank decided."
-    deferrable: Tank choice can wait for the exhaust route.
+    summary: "Flat 42 L tank in the spare tyre space, pump in a surge tank. Filler, vent and lines to do."
+    deferrable: "Lines and filler can wait for the frame."
+    posts: [design-overview]
 
   - id: t-prep-fuel-tank
-    title: Prep the fuel tank
+    title: Make the fuel tank
     type: build
     stream: air
     phase: fabrication
     status: planning
     needs: [t-fuel-design, t-decide-fuel-architecture]
-    summary: "Clean, seal, pressure test."
+    summary: "Weld it up, pressure test."
 
   - id: t-buy-fuel-pump
     title: Fuel pump
@@ -1245,7 +1251,8 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-frame-build, t-decide-trans, t-decide-engine-placement, t-engine-mockup-on-frame]
-    summary: Bolt-in.
+    summary: "Bolt-in, drops out from below."
+    posts: [frame-design]
 
   - id: t-buy-cooling-fans
     title: Fans and shroud
@@ -1418,6 +1425,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-frame-build]
+    summary: Bolts to the gearbox crossmember.
 
   - id: t-engine-tune
     title: Tune

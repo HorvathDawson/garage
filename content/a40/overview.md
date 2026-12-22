@@ -14,6 +14,8 @@ The headline numbers (mass, track, wheelbase, tyres) are on [build constants](./
 
 ## What's changed
 
+In December 2026 I settled the frame brackets in CAD: one big folded sheet a side at the front, two big plates at the back, and a bolt-in crossmember under the gearbox. The intercooler moved from under the nose to behind the grille, and the exhaust goes out the back under a flat fuel tank. None of it is cut or welded yet. It's in [ladder frame design](./frame-design) and the [design overview](./design-overview), and the finished parts are on the [3D page](/garage/a40/3d).
+
 In October 2026 the rear changed from a Ford 9" on a four-link to a narrowed Miata independent rear with an RX-8 diff and custom half-shafts. The rear track stayed at {{rear_track}}. That's in [rear suspension](./rear-suspension).
 
 Before that, the SR20's own 5-speed got dropped because its third gear is weak behind real boost. It's a CD009 now, already bought.

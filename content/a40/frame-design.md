@@ -20,26 +20,32 @@ The frame is a ladder: two main rails and a set of crossmembers, drawn from scra
 | Front inner pivots | lower arm {{hp_lca_pivot}}, upper arm {{hp_uca_pivot}} from the centreline, from the Onshape ride-height points |
 | Rear inner pivots | lower arm {{hp_rear_lca_pivot}} from the centreline. Every Miata rear pickup moves in about {{rear_pickup_shift}} a side |
 | Engine and gearbox | SR20DET and CD009, sitting {{engine_angle}} tail-down |
-| Diff | RX-8, pinion parallel to the gearbox |
-| Rack | narrowed Miata, 95 mm further back than first drawn, mounted with ±15 mm of height adjustment for bump steer |
+| Diff | RX-8, pinion {{pinion_angle}} nose-up |
+| Rack | narrowed Miata, 95 mm further back than first drawn, on a bracket welded to the front cross tube |
 | Body mounts | measured off the old A40 frame |
 
 ## Layout
 
-The rails run full length, parallel and at the same height through the middle so the body sits flat. Going front to back, the crossmembers are: one behind the bumper for the radiator support and front body mounts; the front suspension crossmember carrying the arm brackets and the bottom of the shock towers; a bolt-in gearbox crossmember, so the box drops out from underneath without lifting the body; a mid-floor member for body support and stiffness; the cross tubes over the diff, between the rear pickups; and one at the very back for the rear body mounts and bumper.
+You can turn it round and take it apart on the [3D page](/garage/a40/3d?show=frame). It's all still CAD.
 
-The rear rails have to leave room for the diff, the half-shafts through full travel, and the rear coilover towers.
+The rails run full length, parallel and at the same height through the middle so the body sits flat. Front to back, this is what joins them:
 
-The front shock towers are part of the frame, not bolted-on plates. The same tower plates are welded to the rail and hold the upper arm, so the upper arm and the shock load the same structure.
+- **Nose:** a bolt-on cross tube ahead of the front wheels, under the radiator and intercooler.
+- **Front suspension:** one big folded 3/8 in sheet a side, with two tower plates tabbed into it. It's the shock top and the tower wall in one piece. Together they hold the upper arm, the lower arm and the shock. One straight box tube ties the two sides together and carries the rack. A strut bar bolts across the top and a skid plate bolts on underneath.
+- **Gearbox:** a crossmember made of two straight tubes with short angled ties out to the rails. It bolts to the rails from outside and drops straight down once the exhaust is off, with the driveshaft still in. It also stops the frame racking into a diamond, a job I'd first given to an X between the rails.
+- **Rear suspension:** two big plates across the car, one ahead of the diff and one behind it, with a round tube between the rails above. The arm brackets tab into the plates and the diff hangs from them.
+- **Back:** a bar behind the fuel tank.
 
-The CG sits higher than a Miata's (about {{cg_height}} against {{cg_height_miata}}), so there's more weight transfer, and the upper arm mounts, tower tops and rear pickups see the most of it. Hardpoint puts {{hp_pitch_braking}} of pitch per g of braking on it with the weights from the parts list, and that gets checked again once the car's been weighed. Tube sizes are in the cut list in [design finalization](./design-finalization).
+I went through a lot of versions of these. The big plates won because there are fewer pieces to cut and line up, and no sheets lapped over each other to trap water and rust.
+
+The CG sits higher than a Miata's (about {{cg_height}} against {{cg_height_miata}}), so there's more weight transfer, and the upper arm mounts, tower tops and rear pickups see the most of it. Hardpoint puts {{hp_pitch_braking}} of pitch under braking on it with the weights from the parts list, and that gets checked again once the car's been weighed. Tube sizes are in the cut list in [design finalization](./design-finalization).
 
 ## Rear pickups
 
-The rear pickups get built straight onto my frame. A Miata rear subframe won't work, even narrowed, because my rails run through where its side boxes go. Each lower and upper arm pivot gets its own bracket welded to the rail, located on the jig, and the diff hangs from the frame too, so it can drop out from below. I'm still drawing the brackets.
+The rear pickups get built straight onto my frame. A Miata rear subframe won't work, even narrowed, because my rails run through where its side boxes go. The arm brackets tab into the two big plates, everything gets located on the jig, and the diff drops out from below.
 
 ## Still open
 
-How the body mounts: welded, rubber or a mix, so the rails have to take either. Where the upper steering column mounts.
+The rear shock tops, and the plates and strut bar on the front ones, wait until I have the real shocks to measure. The radiator and intercooler mount and the engine mounts are still being drawn. I haven't decided how the body mounts: welded, rubber or a mix, so the rails have to take either. The upper steering column mount isn't drawn either.
 
 Body-to-frame clearance gets checked against the laser scan of the shell. The rest of the clearance list is in the [design overview](./design-overview).

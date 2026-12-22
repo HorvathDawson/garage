@@ -17,14 +17,15 @@ The stock A40 steering has no assist, and the column is a solid shaft pointed at
 |---|---|---|
 | Assist | Manual Miata rack, or a Gen 4 Prius (2016–2022) EPAS column | open |
 | Assist control | Pi CAN gateway, only with EPAS ([EPAS CAN gateway](./epas-can-gateway)) | only with EPAS |
-| Column | Collapsible (the Prius one if EPAS), adapted to the A40 dash | required |
+| Column | Collapsible (the Prius one if EPAS), adapted to the A40 dash. 60 mm left and 80 mm back of where I first drew it, to clear the pedals | required |
+| Shaft | Three joints and a support bearing, round the pedals and the downpipe | routed in CAD |
 | Rack | Miata NA manual or depowered, cut to {{rack_length}} between inner joints, about {{rack_narrowing}} ({{rack_narrowing_in}}) out | length set, measure the rack before cutting |
 | Steering arms | Stock Miata knuckle arms | keeping them |
 | Steering stops | Adjustable hard stops | required |
 
 ## Manual or EPAS
 
-Manual is a real option. The front axle carries about {{axle_load_front:r10}} ({{operating_mass}} × {{front_weight_ratio}}), roughly what an NA Miata does, and those were sold with manual racks. It'll be heavier than a stock Miata when parking because of the wider {{tyre_size}} tyres and {{hp_caster}} of caster, and the {{hp_trail}} of trail adds a bit of weight on centre. The best test is to drive a manual-rack NA on 205s. A 14 to 15 inch wheel is the main thing I can change.
+Manual is a real option. The front axle carries about {{axle_load_front:r10}} ({{operating_mass}} × {{front_weight_ratio}}), a bit more than an NA Miata, and those were sold with manual racks. It'll be heavier than a stock Miata when parking because of the wider {{tyre_size}} tyres and {{hp_caster}} of caster, and the {{hp_trail}} of trail adds a bit of weight on centre. The best test is to drive a manual-rack NA on 205s. A 14 to 15 inch wheel is the main thing I can change.
 
 Going manual drops the column motor, the CAN gateway, its bench tests and a safety-critical failure. I'll leave room for the Prius column so EPAS can go in later if parking is too much. This gets decided before I buy a column.
 
@@ -81,7 +82,7 @@ I'm keeping the stock Miata steering arms on the A40's narrower track and longer
 
 ![Ackermann across the steering range, from Hardpoint](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-ackermann.svg "Ackermann across the steering range, from Hardpoint")
 
-Where the rack sat in my first model it gave a bit of anti-Ackermann. The car's mostly street with some autocross, so I used Hardpoint's optimiser on Ackermann and bump steer together. It put the rack 95 mm further back, about where a stock Miata has it relative to the knuckle. With the caster I added later it ends up about 10 mm higher too. That gives {{hp_ackermann}} Ackermann with the outside wheel at 20°, and almost no bump steer. Moving the rack is a lot easier than custom arms. The catch is that it needs a one-piece rear-sump oil pan and the engine up 20 mm. Inner tie rods stay within about 10° of horizontal, and the mount gets ±15 mm of height adjustment for bump steer.
+Where the rack sat in my first model it gave a bit of anti-Ackermann. The car's mostly street with some autocross, so I used Hardpoint's optimiser on Ackermann and bump steer together. It put the rack 95 mm further back, about where a stock Miata has it relative to the knuckle. With the caster I added later it ends up about 10 mm higher too. That gives {{hp_ackermann}} Ackermann with the outside wheel at 20°, and almost no bump steer. Moving the rack is a lot easier than custom arms. The catch is that it needs a one-piece rear-sump oil pan and the engine up 20 mm. Inner tie rods stay within about 10° of horizontal. The rack bolts to one folded bracket on the front cross tube, and I'll check bump steer on the rolling chassis and shim it if it needs it.
 
 ## Lock and turning circle
 

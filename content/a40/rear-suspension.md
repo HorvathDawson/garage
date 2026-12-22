@@ -23,7 +23,7 @@ It's the same idea as the front: keep the Miata geometry and move every inner pi
 | Hub face moved in | about {{rear_narrowing}} a side | check on the real knuckles |
 | Diff | RX-8 | decided |
 | Final drive | {{final_drive}}, 2006 RX-8 6-speed manual | count the turns to confirm |
-| Half-shafts | custom, RX-8 flanges to Miata hubs | to order |
+| Half-shafts | custom, RX-8 splines at the diff to Miata splines at the hub | to order |
 
 The pickup number is solid: I scanned a Miata rear subframe and compared it to my model. The hub-face one comes from the published Miata rear track ({{rear_track_miata}} at ET{{et_miata:raw}}), and the two agree within a couple of mm. I still need to buy the rear arms and knuckles, and I'll measure hub face to hub face on those.
 
@@ -34,17 +34,17 @@ An independent rear rides and grips better on real roads, and unsprung mass drop
 ## Plan
 
 1. Buy the rear arms and knuckles and measure the hub-face width. The inner pickups are done, from the [subframe scan](./geometry-design-reference#checked-against-miata-subframes).
-2. Build the pickups onto the frame. A Miata subframe won't fit, even narrowed, because my rails run through where its side boxes go. Each arm pivot gets its own bracket, located on the jig and welded to the rail. Every pickup moves in the same amount. There are no toe links on this rear: the lower arm cam bolts set toe.
-3. Make diff mounts. The RX-8 diff doesn't bolt into an NA subframe, so the front and rear mounts are custom, centred on the car, with the pinion at the angle below.
-4. With the diff and pickups set, measure flange to hub at ride, full bump and full droop, and order half-shafts with enough plunge for all three. The shop needs the RX-8 output flange and Miata hub spline specs.
+2. Build the pickups onto the frame. A Miata subframe won't fit, even narrowed, because my rails run through where its side boxes go. The brackets tab into two big plates across the frame, one each side of the diff, and get located on the jig ([frame design](./frame-design#layout)). Every pickup moves in the same amount. There are no toe links on this rear: the lower arm cam bolts set toe.
+3. Make diff mounts. The RX-8 diff doesn't bolt into an NA subframe, so its mounts are custom and hang off those same two plates, with the pinion at the angle below.
+4. With the diff and pickups set, measure flange to hub at ride, full bump and full droop, and order half-shafts with enough plunge for all three. The shafts plug into the RX-8 diff, so the shop needs the spline specs for both ends.
 5. Miata NA rear calipers and rotors on the Miata uprights, with their cable parking brake. Gentle bends in the cables and the equalizer reachable from underneath.
 6. Set thrust angle and toe on an alignment rack. Rear toe and camber adjust with the lower arm cam bolts.
 
 ## Brake balance
 
-It's manual brakes, no booster, with one circuit for the front and one for the rear. The pedals are Tilton's 72-607 set. It has a balance bar between two brake masters, so I can shift braking front to rear without a proportioning valve. A hard 0.9 g stop should take about 105 lb on the pedal.
+It's manual brakes, no booster, with one circuit for the front and one for the rear. The pedals are Tilton's 72-607 set. It has a balance bar between two brake masters, so I can shift braking front to rear without a proportioning valve. A hard 0.9 g stop should take about 110 lb on the pedal.
 
-Miata rear brakes are sized for a 1000 kg car near 50/50. The A40 is about {{operating_mass}} at {{front_weight_fraction:raw}}/{{rear_weight_fraction:raw}}, so I expected to have to turn the rear down. The sums say otherwise. With stock Miata calipers and the same pressure at both ends, about 72 % of the braking is at the front, and at 0.9 g the car wants about 69 %. So the fronts lock first, which is the safe way round, but not by much. The balance bar starts centred and gets set at shakedown. The pad grip is a guess until then.
+Miata rear brakes are sized for a 1000 kg car near 50/50. The A40 is about {{operating_mass}} at {{front_weight_fraction:raw}}/{{rear_weight_fraction:raw}}, so I expected to have to turn the rear down. The sums say otherwise. With stock Miata calipers and the same pressure at both ends, about 72 % of the braking is at the front, and at 0.9 g the car wants about 68 %. So the fronts lock first, which is the safe way round, but not by much. The balance bar starts centred and gets set at shakedown. The pad grip is a guess until then.
 
 ## Diff and final drive
 
@@ -64,22 +64,25 @@ The 6-speed cars came with a Torsen-type LSD, so this one should have it. It doe
 
 ## Driveshaft and U-joint angles
 
-The engine and box sit {{engine_angle}} tail-down and the pinion is parallel at {{pinion_angle}} nose-up. The shaft drops {{shaft_drop}} over {{shaft_length}}, so it runs at {{shaft_angle}} and each joint sees {{ujoint_front}}. Equal and opposite angles in the same plane cancel the speed wobble, and with the diff on the chassis they stay put through travel.
+The engine and box sit {{engine_angle}} tail-down and level side to side. The speed wobble the front joint puts into the shaft gets taken back out by the rear joint, as long as the two angles are close. The usual rules: both joints over about 0.5° so the needle bearings keep rolling, both under 3°, and within 1° of each other. With the diff on the chassis, the angles stay put through suspension travel.
 
-![Side view: gearbox {{engine_angle}} tail-down, shaft {{shaft_angle}} down over {{shaft_length}}, pinion {{pinion_angle}} nose-up. Both joints at {{ujoint_front}}.](/garage/assets/projects/a40-austin/blog/plots/driveshaft_angles.png "Side view: gearbox {{engine_angle}} tail-down, shaft {{shaft_angle}} down over {{shaft_length}}, pinion {{pinion_angle}} nose-up. Both joints at {{ujoint_front}}.")
+As the diff scan sits in the car, the pinion is about 0.7° nose-down. The front joint would run at 1.5° and the rear at 2.7°, a bit too far apart. The rear ears are rubber bushings on a cross-car bolt line, so the height of the nose mount sets the pinion angle. Lifting the nose 1.5°, about 6 mm at the nose bolt, puts the pinion {{pinion_angle}} nose-up. That evens the joints out to {{ujoint_front}} and {{ujoint_rear}}.
 
-U-joint life goes roughly as one over the angle (rated at 3° and 3000 rpm), so {{ujoint_front}} is comfortably in the long-life range. Yokes phased in line.
+It doesn't have to go all the way to parallel. The shaft drops {{shaft_drop}} over {{shaft_length}} and also steps {{shaft_offset}} sideways, because the gearbox output is 35 mm right of the car's centreline and the pinion 18 mm. Most of each joint angle comes from that sideways step, and tilting the diff doesn't change it.
+
+![Side and top views: gearbox {{engine_angle}} tail-down, pinion {{pinion_angle}} nose-up, shaft dropping {{shaft_drop}} and stepping {{shaft_offset}} sideways over {{shaft_length}}. Front joint {{ujoint_front}}, rear joint {{ujoint_rear}}.](/garage/assets/projects/a40-austin/blog/plots/driveshaft_angles.png "Side and top views: gearbox {{engine_angle}} tail-down, pinion {{pinion_angle}} nose-up, shaft dropping {{shaft_drop}} and stepping {{shaft_offset}} sideways over {{shaft_length}}. Front joint {{ujoint_front}}, rear joint {{ujoint_rear}}.")
+
+U-joint life goes roughly as one over the angle (rated at 3° and 3000 rpm), so both joints are comfortably in the long-life range. Yokes phased in line.
 
 ![U-joint life against operating angle at rated load and 3000 rpm. At 6° it would be half what it is at 3°.](/garage/assets/projects/a40-austin/blog/plots/ujoint_life.png "U-joint life against operating angle at rated load and 3000 rpm. At 6° it would be half what it is at 3°.")
 
-When the engine, box and diff are in their final spots on the jig, I'll measure installed length at ride centre to centre and send the shop the gearbox yoke and RX-8 flange specs. 1330 joints are typical at this power; tube size is the shop's call for critical speed, and they balance it. The slip yoke only has to cover engine movement now, not axle travel.
+When the engine, box and diff are in their final spots on the jig, I'll measure installed length at ride centre to centre and send the shop the gearbox yoke and RX-8 flange specs. The plan is one piece: 2.5 in x 0.083 in steel tube with 1310 joints, a 30-spline CD009 slip yoke at the front and an RX-8 flange yoke on a 96 mm bolt circle at the rear. By my numbers the critical speed is about 15,900 rpm, well over the 9,450 rpm the shaft would see at 7,500 in 6th, but the shop has the last word on that and they balance it. The slip yoke only has to cover engine movement now, not axle travel.
 
 ## Left to do
 
 1. Buy the rear arms and knuckles, and measure the hub-face width.
-2. Finish the pickup brackets.
+2. Draw the rear shock tops once the shocks are here.
 3. Buy and weigh the diff, check its ratio and LSD.
-4. Design the diff mounts.
+4. Check the nose mount height sets the pinion angle above.
 5. Order half-shafts.
-6. Pick the brake split.
-7. Measure and order the driveshaft.
+6. Measure and order the driveshaft.

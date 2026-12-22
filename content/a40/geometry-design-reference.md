@@ -36,7 +36,7 @@ Plotted over {{hp_travel_droop}} of droop and {{hp_travel_bump}} of bump. Camber
 
 ![Front camber in body roll](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-camber-roll.svg "Front camber in roll, both sides.")
 
-I moved the rack 95 mm back to where it sits on a stock Miata relative to the knuckle, and about 10 mm up. That took bump steer to almost nothing and Ackermann from slightly negative to {{hp_ackermann}} (outside wheel at 20°). The mount still gets ±15 mm of height adjustment so I can set bump steer on the car.
+I moved the rack 95 mm back to where it sits on a stock Miata relative to the knuckle, and about 10 mm up. That took bump steer to almost nothing and Ackermann from slightly negative to {{hp_ackermann}} (outside wheel at 20°). I'll check it on the car and shim the rack if it needs it.
 
 ![Front bump steer](/garage/assets/projects/a40-austin/blog/plots/hardpoint/front-bump-steer.svg "Front toe through the travel.")
 

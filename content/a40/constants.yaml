@@ -49,10 +49,10 @@ constants:
     status: working
     note: Curb mass = operating mass minus the driver.
   fuel_mass:
-    value: 32
+    value: 31.5
     unit: kg
     status: working
-    note: 43 L tank, full, at 0.745 kg/L.
+    note: 42 L tank, full, at 0.745 kg/L.
   cg_height_tol:
     value: 50
     unit: mm
@@ -213,25 +213,40 @@ constants:
     status: target
     note: Cruise speed for the rpm table.
   engine_angle:
-    value: 3
+    value: 2
     unit: deg
-    status: target
-    note: Engine/gearbox down at the rear (tail-down).
+    status: locked
+    note: Engine/gearbox down at the rear (tail-down), level side to side. Picked Dec 2026; the CAD had the engine rolled 4°, now levelled about the crank.
+  engine_plan_angle:
+    value: 0.33
+    unit: deg
+    status: working
+    note: How far the gearbox output points towards the passenger side, seen from above. From the scan placement.
   pinion_angle:
-    value: 3
+    value: 0.8
     unit: deg
     status: target
-    note: RX-8 pinion nose-up, parallel to the gearbox.
+    note: RX-8 pinion nose-up. The diff scan sits 0.7° nose-down in the car; the nose mount lifts it 1.5° (about 6 mm at the nose bolt).
+  pinion_plan_angle:
+    value: 0.19
+    unit: deg
+    status: working
+    note: How far the pinion line is turned, seen from above. From the scan placement, with both rear ears square to the car.
   shaft_drop:
-    value: 3.5
+    value: 0.54
     unit: in
     status: working
-    note: Driveshaft vertical drop, gearbox output to pinion. Measure on the jig.
+    note: Driveshaft vertical drop, joint centre to joint centre, with the diff nose lifted 1.5°. Measure on the car.
   shaft_length:
-    value: 37
+    value: 31.9
     unit: in
     status: working
-    note: Driveshaft centre-to-centre run. Measure on the jig.
+    note: Driveshaft joint centre to joint centre, from the scans of the CD009 and the diff. Assumes the slip yoke sits 22 mm out from fully home. Measure on the car.
+  shaft_offset:
+    value: 0.65
+    unit: in
+    status: working
+    note: Driveshaft sideways step. The gearbox output is 35 mm right of the car's centreline and the pinion 18 mm. Measure on the car.
 
 # ============================================================
 # Tables for content/a40/build-constants.md ({{table:<name>}}).
@@ -324,8 +339,8 @@ tables:
     - label: Half-shafts
       value: Custom length
       status: to order
-      note: RX-8 flanges to Miata hubs.
+      note: RX-8 splines at the diff, Miata splines at the hubs.
     - label: Driveshaft
-      value: One-piece, 1330 joints
+      value: One-piece, 2.5 in tube, 1310 joints
       status: to order
-      note: "{{shaft_angle}} shaft angle, {{ujoint_front}} per joint, pinion parallel to the gearbox."
+      note: "{{shaft_angle_3d}} shaft angle, joints at {{ujoint_front}} and {{ujoint_rear}}. Not cut until it is measured on the car."
