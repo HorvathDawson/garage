@@ -14,15 +14,15 @@ The engine and gearbox are the big one. It's a long package for a {{wheelbase}} 
 
 The steering rack sits 95 mm further back than I first drew it ([steering](./steering#ackermann-and-rack-position)), which puts it right under the front of the engine. The stock SR20 pan won't clear it. So the engine goes up 20 mm and gets a one-piece pan: shallow at the front to pass over the rack, with the sump at the back.
 
-The pedal box is tight too. The firewall is close to the front axle. The brakes are manual, with hanging Tilton pedals and the masters on the engine side. The steering column moves 60 mm left to make room, and I'm still working out how the shaft gets past the pedals. The toe board needs a dish for full pedal travel. The throttle will be drive-by-wire, so it only needs a wire through.
+The pedal box is tight too. The firewall is close to the front axle. The brakes are manual, with hanging Tilton pedals and the masters on the engine side. The steering column moves 60 mm left and 80 mm back to make room, and the shaft gets past the pedals and the downpipe with three joints and a support bearing. The toe board needs a dish for full pedal travel. The throttle will be drive-by-wire, so it only needs a wire through.
 
 ## Exhaust and intake
 
-The downpipe is 3". The turbo sits high on the forward top-mount manifold, on the driver's side. The pipe turns straight down off it with a tight elbow, drops through the frame inside the lower tube, and runs beside the oil pan and bellhousing before it heads back under the floor. To make room, the X diagonals in the front of the frame come out and a straight cross tube goes in. It's a close fit: about 4 mm to the scanned firewall, 6 to the manifold and 10 to the gearbox and pan. I'll check those on the real parts before welding the pipe.
+The downpipe is 3". The turbo sits high on the forward top-mount manifold, on the driver's side. The pipe turns straight down off it with a tight elbow, drops through the frame inside the lower tube, and runs beside the oil pan and bellhousing before it heads back under the floor. It's a close fit to the firewall, manifold, gearbox and pan, so I'll check it on the real parts before welding the pipe.
 
-The rest of the exhaust stays on the driver's side, past the diff to an exit at the back. That half isn't final until the tank position is.
+The rest of the exhaust stays on the driver's side, past the diff and out the back under the fuel tank. Exiting ahead of the rear wheel would be simpler and lighter, but I want the look of a pipe out the back.
 
-Charge piping goes from the turbo on the driver's side, down to the intercooler under the nose, and back up to the intake on the passenger side, on silicone couplers with room left for the clamps. The radiator is a Civic half-size aluminium one behind the grille, with a shrouded 12 in puller fan.
+The intercooler goes behind the grille, in front of the radiator. I first had it under the nose, but there the pipes ran too close to the front tyres and it hung low. It's an off-the-shelf CX Racing one, picked because it's narrow enough to fit and only covers a small part of the radiator. The pipes come forward from the turbo on the driver's side and go back to the intake on the passenger side, on silicone couplers. The radiator is a Civic half-size aluminium one with a 12 in puller fan. The mount that holds them all is still being drawn, and the inner wings need holes for the pipes.
 
 ## Wheels and suspension
 
@@ -38,4 +38,4 @@ The MR2 seats sit 50 mm lower than in the CAD. That fits a 6 ft driver with room
 
 ## Everything else
 
-The tank stays under the boot floor if it clears the half-shafts, diff and exhaust, otherwise it's a fuel cell. Brake lines are hard lines along the rails with braided flex at each corner, and the rear flex lines have to take full droop and full bump. The engine harness goes through a bulkhead connector and the body harness runs along the rails, away from the exhaust, with a ground bus on the frame. The ECU is a Haltech Nexus S2 and the dash is a Pi behind the original bezel ([wiring](./wiring-overview), [dash](./digital-dash)).
+The tank is a new flat one, about 42 L, in the old spare tyre space with a sealed board over it and the exhaust passing underneath with a heat shield between. The lower boot floor gets cut out for it. Brake lines are hard lines along the rails with braided flex at each corner, and the rear flex lines have to take full droop and full bump. The engine harness goes through a bulkhead connector and the body harness runs along the rails, away from the exhaust, with a ground bus on the frame. The ECU is a Haltech Nexus S2 and the dash is a Pi behind the original bezel ([wiring](./wiring-overview), [dash](./digital-dash)).

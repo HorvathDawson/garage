@@ -23,7 +23,7 @@ It's the same idea as the front: keep the Miata geometry and move every inner pi
 | Hub face moved in | about {{rear_narrowing}} a side | check on the real knuckles |
 | Diff | RX-8 | decided |
 | Final drive | {{final_drive}}, 2006 RX-8 6-speed manual | count the turns to confirm |
-| Half-shafts | custom, RX-8 flanges to Miata hubs | to order |
+| Half-shafts | custom, RX-8 splines at the diff to Miata splines at the hub | to order |
 
 The pickup number is solid: I scanned a Miata rear subframe and compared it to my model. The hub-face one comes from the published Miata rear track ({{rear_track_miata}} at ET{{et_miata:raw}}), and the two agree within a couple of mm. I still need to buy the rear arms and knuckles, and I'll measure hub face to hub face on those.
 
@@ -34,17 +34,17 @@ An independent rear rides and grips better on real roads, and unsprung mass drop
 ## Plan
 
 1. Buy the rear arms and knuckles and measure the hub-face width. The inner pickups are done, from the [subframe scan](./geometry-design-reference#checked-against-miata-subframes).
-2. Build the pickups onto the frame. A Miata subframe won't fit, even narrowed, because my rails run through where its side boxes go. Each arm pivot gets its own bracket, located on the jig and welded to the rail. Every pickup moves in the same amount. There are no toe links on this rear: the lower arm cam bolts set toe.
-3. Make diff mounts. The RX-8 diff doesn't bolt into an NA subframe, so the front and rear mounts are custom, centred on the car, with the pinion at the angle below.
-4. With the diff and pickups set, measure flange to hub at ride, full bump and full droop, and order half-shafts with enough plunge for all three. The shop needs the RX-8 output flange and Miata hub spline specs.
+2. Build the pickups onto the frame. A Miata subframe won't fit, even narrowed, because my rails run through where its side boxes go. The brackets tab into two big plates across the frame, one each side of the diff, and get located on the jig ([frame design](./frame-design#layout)). Every pickup moves in the same amount. There are no toe links on this rear: the lower arm cam bolts set toe.
+3. Make diff mounts. The RX-8 diff doesn't bolt into an NA subframe, so its mounts are custom and hang off those same two plates, with the pinion at the angle below.
+4. With the diff and pickups set, measure flange to hub at ride, full bump and full droop, and order half-shafts with enough plunge for all three. The shafts plug into the RX-8 diff, so the shop needs the spline specs for both ends.
 5. Miata NA rear calipers and rotors on the Miata uprights, with their cable parking brake. Gentle bends in the cables and the equalizer reachable from underneath.
 6. Set thrust angle and toe on an alignment rack. Rear toe and camber adjust with the lower arm cam bolts.
 
 ## Brake balance
 
-It's manual brakes, no booster, with one circuit for the front and one for the rear. The pedals are Tilton's 72-607 set. It has a balance bar between two brake masters, so I can shift braking front to rear without a proportioning valve. A hard 0.9 g stop should take about 105 lb on the pedal.
+It's manual brakes, no booster, with one circuit for the front and one for the rear. The pedals are Tilton's 72-607 set. It has a balance bar between two brake masters, so I can shift braking front to rear without a proportioning valve. A hard 0.9 g stop should take about 110 lb on the pedal.
 
-Miata rear brakes are sized for a 1000 kg car near 50/50. The A40 is about {{operating_mass}} at {{front_weight_fraction:raw}}/{{rear_weight_fraction:raw}}, so I expected to have to turn the rear down. The sums say otherwise. With stock Miata calipers and the same pressure at both ends, about 72 % of the braking is at the front, and at 0.9 g the car wants about 69 %. So the fronts lock first, which is the safe way round, but not by much. The balance bar starts centred and gets set at shakedown. The pad grip is a guess until then.
+Miata rear brakes are sized for a 1000 kg car near 50/50. The A40 is about {{operating_mass}} at {{front_weight_fraction:raw}}/{{rear_weight_fraction:raw}}, so I expected to have to turn the rear down. The sums say otherwise. With stock Miata calipers and the same pressure at both ends, about 72 % of the braking is at the front, and at 0.9 g the car wants about 68 %. So the fronts lock first, which is the safe way round, but not by much. The balance bar starts centred and gets set at shakedown. The pad grip is a guess until then.
 
 ## Diff and final drive
 
@@ -66,7 +66,7 @@ The 6-speed cars came with a Torsen-type LSD, so this one should have it. It doe
 
 The engine and box sit {{engine_angle}} tail-down and level side to side. The speed wobble the front joint puts into the shaft gets taken back out by the rear joint, as long as the two angles are close. The usual rules: both joints over about 0.5° so the needle bearings keep rolling, both under 3°, and within 1° of each other. With the diff on the chassis, the angles stay put through suspension travel.
 
-As the diff scan sits in the car, the pinion is about 0.7° nose-down. The front joint would run at 1.5° and the rear at 2.7°, a bit too far apart. The rear ears are rubber bushings on a cross-car bolt line, so the height of the nose mount sets the pinion angle. Lifting the nose 1.5°, about 6 mm at the nose bolt, puts the pinion {{pinion_angle}} nose-up. That evens the joints out to {{ujoint_front}} and {{ujoint_rear}}, and still leaves about 11 mm to the cross tube above the diff.
+As the diff scan sits in the car, the pinion is about 0.7° nose-down. The front joint would run at 1.5° and the rear at 2.7°, a bit too far apart. The rear ears are rubber bushings on a cross-car bolt line, so the height of the nose mount sets the pinion angle. Lifting the nose 1.5°, about 6 mm at the nose bolt, puts the pinion {{pinion_angle}} nose-up. That evens the joints out to {{ujoint_front}} and {{ujoint_rear}}.
 
 It doesn't have to go all the way to parallel. The shaft drops {{shaft_drop}} over {{shaft_length}} and also steps {{shaft_offset}} sideways, because the gearbox output is 35 mm right of the car's centreline and the pinion 18 mm. Most of each joint angle comes from that sideways step, and tilting the diff doesn't change it.
 
@@ -81,9 +81,8 @@ When the engine, box and diff are in their final spots on the jig, I'll measure 
 ## Left to do
 
 1. Buy the rear arms and knuckles, and measure the hub-face width.
-2. Finish the pickup brackets.
+2. Draw the rear shock tops once the shocks are here.
 3. Buy and weigh the diff, check its ratio and LSD.
-4. Design the diff mounts, with the nose mount height setting the pinion angle.
+4. Check the nose mount height sets the pinion angle above.
 5. Order half-shafts.
-6. Pick the brake split.
-7. Measure and order the driveshaft.
+6. Measure and order the driveshaft.

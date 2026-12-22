@@ -44,7 +44,7 @@ I'm designing to the US anchor test, [FMVSS 210](https://www.law.cornell.edu/cfr
 
 That's too much for old floor sheet metal, so everything ties to the frame:
 
-- Buckles bolt to the legs of the X between the rails.
+- Buckles go down to the frame between the rails, at the gearbox crossmember.
 - The outer lap anchors go on short arms off the rails.
 - Anchor bolts are 7/16-20, the size in [FMVSS 209](https://www.law.cornell.edu/cfr/text/49/571.209).
 
@@ -52,13 +52,13 @@ I still have to ask the inspection facility what BC wants to see.
 
 ## Three ways to mount them
 
-None of these has been strength checked in this form.
+The pictures are from before I replaced the X in the middle of the frame with the [gearbox crossmember](./frame-design#layout), so the seats and buckles would land on that instead. The anchors aren't final, and I want someone qualified to check them before I trust them.
 
 ### 1. Seats with the belt built in
 
 ![Seats with built-in belts, at an angle and from the side](/garage/assets/projects/a40-austin/blog/seat-belts/belts-in-seats.jpg "The MR2 seat is a stand-in here. All three belt anchors are on the seat, and the seat feet bolt to the frame.")
 
-The belt, reel and buckle are all part of the seat, so there are no tubes and both doorways stay clear. The catch is that the seat feet carry the whole load, including the shoulder pull at the top of the seat back. The feet need to land on the X and the rail arms, not on the floor.
+The belt, reel and buckle are all part of the seat, so there are no tubes and both doorways stay clear. The catch is that the seat feet carry the whole load, including the shoulder pull at the top of the seat back. The feet need to land on the crossmember and the rails, not on the floor.
 
 ### 2. Tubes in the pillars and along the roof edge
 
@@ -89,7 +89,7 @@ I couldn't find published widths or weights for any of these, so **measure one b
 
 Not every convertible has them. The Infiniti G37 convertible has its belts [on the body](https://www.thetruthaboutcars.com/2011/06/review-2011-infiniti-g37-convertible-limited-edition/). Ordinary E46 coupe and sedan seats look a lot like the convertible ones too, so check that the belt comes out of the top of the seat back.
 
-The E46 convertible seat is the first one to measure. Besides the size, I need to check its weight, where its feet land against the X and the rail arms, and the side airbags and belt pretensioners. Those are explosive charges, so they need to be dealt with properly before the seat is wired or cut.
+The E46 convertible seat is the first one to measure. Besides the size, I need to check its weight, where its feet land against the crossmember and the rails, and the side airbags and belt pretensioners. Those are explosive charges, so they need to be dealt with properly before the seat is wired or cut.
 
 ## Where I'm leaning on belts
 

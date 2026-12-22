@@ -49,10 +49,10 @@ constants:
     status: working
     note: Curb mass = operating mass minus the driver.
   fuel_mass:
-    value: 32
+    value: 31.5
     unit: kg
     status: working
-    note: 43 L tank, full, at 0.745 kg/L.
+    note: 42 L tank, full, at 0.745 kg/L.
   cg_height_tol:
     value: 50
     unit: mm
@@ -339,7 +339,7 @@ tables:
     - label: Half-shafts
       value: Custom length
       status: to order
-      note: RX-8 flanges to Miata hubs.
+      note: RX-8 splines at the diff, Miata splines at the hubs.
     - label: Driveshaft
       value: One-piece, 2.5 in tube, 1310 joints
       status: to order
