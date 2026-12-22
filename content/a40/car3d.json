@@ -1,6 +1,6 @@
 {
   "about": "Turn it round, take it apart, or tap a part to see what it is.",
-  "caveat": "Only the parts I've settled on are here. The brackets, crossmembers, exhaust, cooling, fuel tank and seats join once they're final. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
+  "caveat": "Only the parts I've settled on are here. The front brackets, crossmembers, exhaust, cooling, fuel tank and seats join once they're final. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
   "systems": [
     {
       "id": "body", "name": "Body", "apart": [0, 0, 1750], "from": [-0.8, -1, 0.42],
@@ -19,13 +19,19 @@
     },
     {
       "id": "frame", "name": "Frame", "apart": [0, 0, 0], "from": [-0.75, -0.8, 0.75],
-      "text": "A ladder frame in 2×3 tube, drawn from scratch around the suspension and the drivetrain.",
-      "note": "The brackets and crossmembers that join it all up are still being designed, so they aren't here yet.",
+      "text": "A ladder frame in 2×3 tube, drawn from scratch around the suspension and the drivetrain. At the back, two big plates tie the rails together and carry the rear arms and the diff.",
+      "note": "The front brackets, the rear shock tops and the crossmembers are still being designed, so they aren't here yet.",
       "posts": ["frame-design", "frame-jig", "design-finalization"],
       "models": [],
       "parts": [
         { "id": "frame/rails", "name": "Rails", "look": "steel", "tris": 9000 },
-        { "id": "frame/rear-cross-tube", "name": "Rear cross tube", "look": "steel", "apart": [0, 0, 260] }
+        { "id": "frame/rear-cross-tube", "name": "Rear cross tube", "look": "steel", "apart": [0, 0, 260] },
+        { "id": "brackets-rear/rear-plate", "name": "Rear plate, behind the diff", "look": "alloy", "apart": [0, 380, 0] },
+        { "id": "brackets-rear/front-plate", "name": "Rear plate, ahead of the diff", "look": "alloy", "apart": [0, -380, 0] },
+        { "id": "brackets-rear/lower-ears", "name": "Rear lower arm brackets", "look": "alloy", "apart": [0, 0, -330] },
+        { "id": "brackets-rear/upper-ears", "name": "Rear upper arm brackets", "look": "alloy", "apart": [0, 0, 300] },
+        { "id": "brackets-rear/diff-hangers", "name": "Diff hangers", "look": "alloy", "apart": [0, 250, 250] },
+        { "id": "brackets-rear/diff-nose", "name": "Diff nose mount", "look": "alloy", "apart": [0, -250, 200] }
       ]
     },
     {
