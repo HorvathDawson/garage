@@ -4,7 +4,7 @@ import { NotFound } from '../components/NotFound';
 import { usePageMeta } from '../utils/usePageMeta';
 import { GARAGE_PATH } from './cars';
 import { MODELS_PATH, modelPath } from './modelPaths';
-import { getModel, modelFile, modelGroups, modelSize, type Model } from './models';
+import { getModel, modelDownloads, modelGroups, modelPicture, modelStl, type Model } from './models';
 import { useScrollMemory } from './postDom';
 import './styles/garage.css';
 import './styles/log.css';
@@ -36,6 +36,16 @@ const Frame: React.FC<{ model?: Model; children: React.ReactNode }> = ({ model, 
   </div>
 );
 
+/** The file to import into CAD, straight from the card. */
+const CardDownload: React.FC<{ model: Model }> = ({ model }) => {
+  const [file] = modelDownloads(model);
+  return (
+    <a className="models-get" href={file.href} download aria-label={`Download ${file.label} of the ${model.name}, ${file.size}`}>
+      {file.label} <small>{file.size}</small>
+    </a>
+  );
+};
+
 export const ModelsPage: React.FC = () => {
   usePageMeta({
     title: 'Models · Garage',
@@ -48,7 +58,7 @@ export const ModelsPage: React.FC = () => {
       <div className="models">
         <h1>Models</h1>
         <p className="models-lede">
-          Car parts redrawn from measurements for my own builds. Look around them here, or download them for yours.
+          Car parts I've modelled for my own builds. Look around them here, or download them for yours.
           They're good for checking fit. Measure the real part before you make anything from them.
         </p>
         {modelGroups.map((g) => (
@@ -59,9 +69,10 @@ export const ModelsPage: React.FC = () => {
               {g.models.map((m) => (
                 <li key={m.id}>
                   <Link to={modelPath(m.id)}>
-                    <img src={modelFile(m.id, 'webp')} alt="" width={800} height={600} loading="lazy" />
+                    <img src={modelPicture(m)} alt="" width={800} height={600} loading="lazy" />
                     <span>{m.short}</span>
                   </Link>
+                  <CardDownload model={m} />
                 </li>
               ))}
             </ul>
@@ -81,11 +92,11 @@ const Viewer: React.FC<{ model: Model }> = ({ model }) => {
     let cancelled = false;
     let cleanup: (() => void) | undefined;
     import('./modelViewer').then(
-      ({ mountModel }) => { if (!cancelled) cleanup = mountModel(el, modelFile(model.id, 'stl'), true); },
+      ({ mountModel }) => { if (!cancelled) cleanup = mountModel(el, modelStl(model), true); },
       () => { if (!cancelled) el.textContent = 'The 3D viewer could not be loaded.'; },
     );
     return () => { cancelled = true; cleanup?.(); };
-  }, [model.id]);
+  }, [model]);
   return (
     <div className="fig-card fig-card--model models-stage">
       <div className="model-view" ref={ref} role="img" aria-label={`3D model of the ${model.name}`} />
@@ -99,7 +110,7 @@ export const ModelPage: React.FC = () => {
 };
 
 const ModelSheet: React.FC<{ model: Model }> = ({ model }) => {
-  usePageMeta({ title: `${model.name} · Models`, description: `${model.about} View it in 3D or download the STEP and STL files.`, path: modelPath(model.id) });
+  usePageMeta({ title: `${model.name} · Models`, description: `${model.about} View it in 3D or download it.`, path: modelPath(model.id) });
   useScrollMemory(model.id);
   const group = modelGroups.find((g) => g.models.includes(model))!;
   const others = group.models.filter((m) => m !== model);
@@ -113,8 +124,7 @@ const ModelSheet: React.FC<{ model: Model }> = ({ model }) => {
           <section>
             <h2>Download</h2>
             <ul className="models-files">
-              <li><a href={modelFile(model.id, 'step')} download>STEP</a> <span>for CAD, {modelSize(model.id, 'step')}</span></li>
-              <li><a href={modelFile(model.id, 'stl')} download>STL</a> <span>for printing, {modelSize(model.id, 'stl')}</span></li>
+              {modelDownloads(model).map((f) => <li key={f.href}><a href={f.href} download>{f.label}</a> <span>{f.what}, {f.size}</span></li>)}
             </ul>
             <p className="log-note">Millimetres. {model.caveat ?? 'Made for checking fit, so measure the real part before you make anything from it.'}</p>
           </section>

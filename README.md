@@ -49,7 +49,9 @@ dawsonhorvath.com.
 - `scripts/`: the A40 constants and dash scripts (Python), the Hardpoint plot generator
   (`scripts/hardpoint/`, run by `npm run build`; the engine is the `vendor/hardpoint` submodule) and the build checks.
 - `content/models/models.json`: the models at `/garage/models`. Each `id` needs `<id>.step`, `<id>.stl` and `<id>.webp`
-  in `public/assets/garage/models/` (the build fails if one is missing). Only models we drew ourselves go here: no scan files, no downloaded CAD.
+  in `public/assets/garage/models/` (the build fails if one is missing). `mesh: true` means STL only; `inCar: true` adds
+  `<id>-in-a40.step`. Only our own models go here, and the A40's own cleaned body scans: no bought scan files, no
+  downloaded CAD, also inside combined files.
 - `content/a40/hardpoint/`: the A40 suspension design (hardpoints + setup), the source of truth for Hardpoint.
 - `src/blog/`: the garage app (selector, logs, roadmap). `src/components/`, `src/utils/` and
   `src/data/site.ts` are small pieces copied from the portfolio site.
