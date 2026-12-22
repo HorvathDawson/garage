@@ -702,7 +702,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-brake-system]
-    summary: "One or two, per the brake split."
+    summary: "Probably not needed: the Tilton pedals have a balance bar."
 
   - id: t-frame-build
     title: Build the frame
