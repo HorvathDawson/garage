@@ -1,6 +1,6 @@
 {
   "about": "Turn it round, take it apart, or tap a part to see what it is.",
-  "caveat": "Only the parts I've settled on are here. The front brackets, crossmembers, exhaust, cooling, fuel tank and seats join once they're final. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
+  "caveat": "Only the parts I've settled on are here. The exhaust, cooling, fuel tank and seats join once they're final. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
   "systems": [
     {
       "id": "body", "name": "Body", "apart": [0, 0, 1750], "from": [-0.8, -1, 0.42],
@@ -19,13 +19,21 @@
     },
     {
       "id": "frame", "name": "Frame", "apart": [0, 0, 0], "from": [-0.75, -0.8, 0.75],
-      "text": "A ladder frame in 2×3 tube, drawn from scratch around the suspension and the drivetrain. At the back, two big plates tie the rails together and carry the rear arms and the diff.",
-      "note": "The front brackets, the rear shock tops and the crossmembers are still being designed, so they aren't here yet.",
+      "text": "A ladder frame in 2×3 tube, drawn from scratch around the suspension and the drivetrain. At the front, one big folded sheet a side carries the arms and the shock. In the middle, a crossmember bolts in to hold the gearbox and stiffen the frame. At the back, two big plates tie the rails together and carry the rear arms and the diff.",
+      "note": "The strut bar and the rear shock tops wait until I have the real shocks to measure. The engine mounts and the piece across the nose aren't here yet either.",
       "posts": ["frame-design", "frame-jig", "design-finalization"],
       "models": [],
       "parts": [
         { "id": "frame/rails", "name": "Rails", "look": "steel", "tris": 9000 },
         { "id": "frame/rear-cross-tube", "name": "Rear cross tube", "look": "steel", "apart": [0, 0, 260] },
+        { "id": "brackets-front/side-sheets", "name": "Front side sheets", "look": "alloy", "apart": [0, 0, 380] },
+        { "id": "brackets-front/towers", "name": "Front tower plates", "look": "alloy", "apart": [0, -330, 380] },
+        { "id": "brackets-front/arm-ears", "name": "Front arm brackets", "look": "alloy", "apart": [0, 0, -260] },
+        { "id": "brackets-front/cross-tube", "name": "Front cross tube", "look": "steel", "apart": [0, 0, -420] },
+        { "id": "brackets-front/rack-bracket", "name": "Rack bracket", "look": "alloy", "apart": [0, -300, -420] },
+        { "id": "brackets-front/skid-plate", "name": "Skid plate", "look": "alloy", "apart": [0, 0, -620] },
+        { "id": "brackets-middle/crossmember", "name": "Gearbox crossmember", "look": "steel", "apart": [0, 0, -330] },
+        { "id": "brackets-middle/driveshaft-loop", "name": "Driveshaft loop", "look": "alloy", "apart": [0, 0, 300] },
         { "id": "brackets-rear/rear-plate", "name": "Rear plate, behind the diff", "look": "alloy", "apart": [0, 380, 0] },
         { "id": "brackets-rear/front-plate", "name": "Rear plate, ahead of the diff", "look": "alloy", "apart": [0, -380, 0] },
         { "id": "brackets-rear/lower-ears", "name": "Rear lower arm brackets", "look": "alloy", "apart": [0, 0, -330] },
