@@ -115,6 +115,9 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost; retry?: () 
   const shown = post?.slug === meta.slug ? post : undefined;
   const path = postPath(car.id, meta.slug);
   const decorated = useMemo(() => (shown ? decoratePost(shown.html, path) : undefined), [shown, path]);
+  // One object per post: React rewrites the body whenever this object changes, which would
+  // wipe the calculators and 3D viewers mounted in it.
+  const body = useMemo(() => (decorated ? { __html: decorated.html } : undefined), [decorated]);
   const toc = decorated && decorated.toc.filter((t) => t.level === 2).length >= 3 ? decorated.toc : [];
   const [notice, setNotice] = useState<string>();
   const [zoom, setZoom] = useState<LightboxImage | null>(null);
@@ -177,7 +180,7 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost; retry?: () 
           <h1>{meta.title}</h1>
           {when && <p className="log-date"><time dateTime={when}>{formatDate(when)}</time></p>}
           {decorated ? (
-            <div className="prose" ref={bodyRef} onClick={onBodyClick} dangerouslySetInnerHTML={{ __html: decorated.html }} />
+            <div className="prose" ref={bodyRef} onClick={onBodyClick} dangerouslySetInnerHTML={body} />
           ) : retry ? (
             <p role="alert">This post didn't download. <button type="button" className="log-retry" onClick={retry}>Try again</button></p>
           ) : (
