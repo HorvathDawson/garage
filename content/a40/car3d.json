@@ -1,6 +1,6 @@
 {
   "about": "Turn it round, take it apart, or tap a part to see what it is.",
-  "caveat": "Only the parts I've settled on are here. The brackets, crossmembers, exhaust, cooling, fuel tank and seats join once they're final. The engine is a plain shape, and the doors, boot lid and glass were never scanned.",
+  "caveat": "Only the parts I've settled on are here. The brackets, crossmembers, exhaust, cooling, fuel tank and seats join once they're final. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
   "systems": [
     {
       "id": "body", "name": "Body", "apart": [0, 0, 1750], "from": [-0.8, -1, 0.42],
@@ -75,7 +75,7 @@
     {
       "id": "engine", "name": "Engine", "apart": [0, -430, -330], "from": [0.8, -0.8, 0.4],
       "text": "A Nissan SR20DET, level side to side and tipped slightly down at the back to line up with the driveline. The oil pan is one piece with its sump at the back, to leave room for the steering rack under the front.",
-      "note": "This is a plain shape in about the right size, with the faces things bolt to. It isn't a detailed model of the engine.",
+      "note": "This is a simplified shape, close to the real one in size and outline, with the main faces things bolt to.",
       "posts": ["motor-selection", "design-overview"],
       "models": [],
       "with": ["frame/rails", "steering/rack", "driveline/gearbox"],

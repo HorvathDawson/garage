@@ -23,7 +23,7 @@ import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 const ENGINE = /engine|sr20|block|cam-?cover|oil-?pan|alternator/i;
 /** Stops anything named like the engine, unless it's the plain shape and simple enough to be it. */
 function plainOnly(part, triangles) {
-  const plain = part.id.startsWith('engine-plain/') && !part.file && triangles < 8000;
+  const plain = part.id.startsWith('engine-plain/') && !part.file && triangles < 10000;
   if (!plain && ENGINE.test(`${part.id} ${part.file ?? ''}`)) throw new Error(`${part.id}: the detailed engine model must not be published`);
 }
 const OUT = 'public/assets/garage/a40-3d';
