@@ -12,7 +12,7 @@ The Miata uprights put the outside of the rear tyre 771 mm from the centreline. 
 
 I rebuilt the stock wing from the body scan as a clean surface (0.9 mm average from the scan), then swept a 205/65R15 through the full rear travel, 87 mm droop to 82 mm bump with the shock fully closed, using the rear four-bar from the hardpoints. Every new wing was checked against that swept tyre.
 
-![Cross-sections at the wheel centre and behind it with the tyre at droop, ride and bump](/garage/assets/projects/a40-austin/blog/fenders/sections.jpg "Sections at the wheel centre and 266 mm behind it. Grey is the body scan, the tyre is drawn at droop, ride and full bump.")
+![Cross-sections at the wheel centre and behind it with the tyre at droop, ride and bump](/garage/assets/projects/a40-austin/blog/fenders/sections.jpg "Sections at the wheel centre and 266 mm behind it. Grey is the cleaned body scan, the tyre is drawn at droop, ride and full bump.")
 
 ## The options
 
@@ -20,7 +20,7 @@ All of them keep the stock wing's top edge, front and back, so they bolt to the 
 
 <figure class="wide">
   <div class="model-view" data-variants="/garage/assets/projects/a40-austin/blog/fenders/viewer/" role="group" aria-label="The A40 body with a choice of rear fender styles"></div>
-  <figcaption>Pick a style, then drag to turn the car. The body is the cleaned scan, so there are no doors, bonnet, boot lid or glass. The wheels are at ride height.</figcaption>
+  <figcaption>Pick a style, then drag to turn the car. The body is the cleaned scan, so there are no doors, boot lid or glass. The wheels are at ride height.</figcaption>
 </figure>
 
 ![All seven styles from the side, rear three-quarter and behind](/garage/assets/projects/a40-austin/blog/fenders/styles.jpg "Top to bottom: stock, A widened, B round flare, C overfender, D pontoon, E race flare, F vented, G open back.")
@@ -58,7 +58,9 @@ The front clip was scanned off the car, so it had twisted. Its right skirt sat a
 
 ![The scan and the cleaned version side by side](/garage/assets/projects/a40-austin/blog/fenders/scan-before-after.jpg "Scan on the left, cleaned on the right.")
 
-The doors, bonnet and boot lid weren't scanned, so they are left open and will be separate parts later. Only the left rear wing was scanned, so the right one is a mirror of it. The bigger gaps at the firewall, left footwell and boot floor are still there. Clearance in those spots gets checked on the car.
+The bonnet was scanned separately. I centred it and set it down on the scuttle and wings without bending it, then cleaned it the same way. Its grille slats, centre post and outer edge are redrawn from the scan. The badges and the Flying A are as scanned.
+
+The doors and boot lid weren't scanned, so they are left open and will be separate parts later. Only the left rear wing was scanned, so the right one is a mirror of it. The bigger gaps at the firewall, left footwell and boot floor are still there. Clearance in those spots gets checked on the car.
 
 ## Still open
 
