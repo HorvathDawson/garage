@@ -90,9 +90,8 @@ jobs:
     phase: research
     status: decided
     needs: [t-motor-research]
-    summary: "CD009 or Z32, whichever shows up first."
-    decision: "CD009 or Z32; both fit the same tunnel."
-    deferrable: "Either fits; it doesn't hold up the frame."
+    summary: "CD009 6-speed, on hand."
+    decision: "CD009, bought."
 
   - id: t-decide-rear-suspension
     title: Rear suspension and diff
@@ -340,20 +339,20 @@ jobs:
     type: decide
     stream: drive
     phase: design
-    status: planning
+    status: decided
     needs: [t-decide-engine-placement, t-decide-trans]
-    posts: [design-overview]
-    summary: "Remote likely; native lever lands behind the hip."
-    deferrable: Settle it at the trans mock-up.
+    posts: [design-overview, seat-belts]
+    summary: "The CD009's own lever lands behind the hip."
+    decision: "ASE CD009 front mount relocation kit, lever 680 mm behind the bellhousing face in the scan."
 
   - id: t-shifter-design
-    title: Shifter linkage CAD
+    title: Shifter position CAD
     type: design
     stream: drive
     phase: design
     status: planning
     needs: [t-decide-shifter]
-    summary: Only if remote.
+    summary: "ASE kit on the CD009: tunnel hole and clearance."
 
   - id: t-cooling-design
     title: Radiator and intercooler CAD

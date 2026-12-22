@@ -10,7 +10,7 @@ summary: Everything that could hit everything else, before any metal gets cut.
 
 This is where everything has to fit together. Each system has its own post; this one is the list of things that could hit each other, which I need to sort out in CAD before cutting any metal.
 
-The engine and gearbox are the big one. It's a long package for a {{wheelbase}} wheelbase. In CAD the back of the engine and the front of the gearbox go right through the stock firewall and tunnel, so the firewall gets a recess and the tunnel gets bigger. The shifter has to be remote because the CD009's own lever ends up behind my hip.
+The engine and gearbox are the big one. It's a long package for a {{wheelbase}} wheelbase. In CAD the back of the engine and the front of the gearbox go right through the stock firewall and tunnel, so the firewall gets a recess and the tunnel gets bigger. The CD009's own lever ends up behind my hip, so the shifter moves forward with a relocation kit ([seats and seat belts](./seat-belts#room-for-a-seat)).
 
 The steering rack sits 95 mm further back than I first drew it ([steering](./steering#ackermann-and-rack-position)), which puts it right under the front of the engine. The stock SR20 pan won't clear it. So the engine goes up 20 mm and gets a one-piece pan: shallow at the front to pass over the rack, with the sump at the back.
 
@@ -34,11 +34,7 @@ The shocks are picked: Bilstein Miata coilovers front and rear ([springs and dam
 
 ## Seating
 
-The MR2 seats sit 50 mm lower than in the CAD. This section through the driver's side of the body scan places a 6 ft driver from the footwell. The heel sits on the floor just behind the toe board, and the slide range runs from a cramped to a stretched knee. A 6 ft passenger sits behind on a bench against the rear bulkhead. Headroom is measured to the outer roof skin, so the real number is a bit less once the headliner is in. The dashed line is the driver's eye line over the top of the scuttle.
-
-![Side section with the seats 50 mm lower, the driver at mid slide and a rear passenger](/garage/assets/projects/a40-austin/blog/scans/a40-seating-section.png "Driver side, seats 50 mm lower, 6 ft driver and 6 ft rear passenger. Faint figures are the slide ends.")
-
-Lowering the seats 50 mm buys headroom and a little CG while keeping a sports-car view of the road. At 100 mm the road would disappear for about 12 m ahead. The steering wheel can come down with the seat. In the back, a 6 ft passenger's knees run into the driver's seat back and their head is into the roof, so rear passengers will just be uncomfortable. How the belts mount is in [seat belt options](./seat-belts).
+The MR2 seats sit 50 mm lower than in the CAD. That fits a 6 ft driver with room overhead and a clear view over the hood, but rear passengers will just be uncomfortable. The seat position, the room around it and the belt mounting are in [seats and seat belts](./seat-belts).
 
 ## Everything else
 
