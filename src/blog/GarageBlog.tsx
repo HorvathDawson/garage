@@ -31,17 +31,23 @@ import 'katex/dist/katex.min.css';
    ============================================================ */
 
 
-/** The rendered post for `car/slug`, loaded lazily (undefined while loading). */
-function useLoadedPost(car: string, slug: string | undefined): BlogPost | undefined {
-  const [loaded, setLoaded] = useState<{ key: string; post?: BlogPost }>();
+/** The rendered post for `car/slug`, loaded lazily (undefined while loading), and `retry` once loading has failed. */
+function useLoadedPost(car: string, slug: string | undefined): { post?: BlogPost; retry?: () => void } {
+  const [loaded, setLoaded] = useState<{ key: string; post?: BlogPost; failed?: boolean }>();
+  const [attempt, setAttempt] = useState(0);
   const key = slug ? `${car}/${slug}` : '';
   useEffect(() => {
     if (!slug) return;
     let live = true;
-    loadPost(car, slug).then((post) => { if (live) setLoaded({ key: `${car}/${slug}`, post }); });
+    const settle = (result: { post?: BlogPost; failed?: boolean }) => { if (live) setLoaded({ key: `${car}/${slug}`, ...result }); };
+    loadPost(car, slug).then((post) => settle({ post }), () => settle({ failed: true }));
     return () => { live = false; };
-  }, [car, slug]);
-  return slug && loaded?.key === key ? loaded.post : undefined;
+  }, [car, slug, attempt]);
+  if (!slug || loaded?.key !== key) return {};
+  return {
+    post: loaded.post,
+    retry: loaded.failed ? () => { setLoaded(undefined); setAttempt((n) => n + 1); } : undefined,
+  };
 }
 
 export const GarageBlog: React.FC = () => {
@@ -54,7 +60,7 @@ const CarLog: React.FC<{ car: Car }> = ({ car }) => {
   const { slug } = useParams<{ slug: string }>();
   const sheet = slug ? sheetFor(car.id, slug) : undefined;
   const missing = Boolean(slug) && !sheet;
-  const post = useLoadedPost(car.id, sheet?.post.slug);
+  const { post, retry } = useLoadedPost(car.id, sheet?.post.slug);
 
   const path = sheet ? postPath(car.id, sheet.post.slug) : carPath(car.id);
   useCarFavicon(car.id);
@@ -90,7 +96,7 @@ const CarLog: React.FC<{ car: Car }> = ({ car }) => {
       <LogTop car={car} here={sheet ? 'post' : 'home'} />
       <main id="main" tabIndex={-1}>
         {missing && slug ? <PostNotFound car={car} slug={slug} />
-          : sheet ? <PostSheet car={car} sheet={sheet} post={post} />
+          : sheet ? <PostSheet car={car} sheet={sheet} post={post} retry={retry} />
             : <LogHome car={car} />}
       </main>
     </div>
@@ -100,7 +106,7 @@ const CarLog: React.FC<{ car: Car }> = ({ car }) => {
 /* ── A post as a drafting sheet ────────────────────── */
 
 
-const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost }> = ({ car, sheet, post }) => {
+const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost; retry?: () => void }> = ({ car, sheet, post, retry }) => {
   const bodyRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const { search } = useLocation();
@@ -171,11 +177,14 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost }> = ({ car,
           {when && <p className="log-date"><time dateTime={when}>{formatDate(when)}</time></p>}
           {decorated ? (
             <div className="prose" ref={bodyRef} onClick={onBodyClick} dangerouslySetInnerHTML={{ __html: decorated.html }} />
+          ) : retry ? (
+            <p role="alert">This post didn't download. <button type="button" className="log-retry" onClick={retry}>Try again</button></p>
           ) : (
             <SlimeLoader size={72} label="Loading post…" className="sheet-loading" />
           )}
         </article>
-        <aside className="log-aside" aria-label="About this post">
+        {/* Everything after the body waits for it, so nothing is pushed down the page. */}
+        {decorated && <aside className="log-aside" aria-label="About this post">
           <Numbers names={meta.numbers} />
           {toc.length > 0 && (
             <>
@@ -195,12 +204,12 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost }> = ({ car,
               </ul>
             </>
           )}
-        </aside>
+        </aside>}
       </div>
-      <nav className="log-pn" aria-label="More posts">
+      {(decorated || retry) && <nav className="log-pn" aria-label="More posts">
         {prev ? <Link to={postPath(car.id, prev.slug)} rel="prev">← {prev.title}</Link> : <span />}
         {next ? <Link to={postPath(car.id, next.slug)} rel="next">{next.title} →</Link> : <span />}
-      </nav>
+      </nav>}
       <Lightbox image={zoom} onClose={() => setZoom(null)} />
       <p className="toast" role="status" aria-live="polite">{notice ?? ''}</p>
     </>

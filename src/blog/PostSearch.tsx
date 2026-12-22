@@ -13,7 +13,14 @@ import { IconSearch } from './components/Icons';
    ============================================================ */
 
 let indexPromise: Promise<SearchDoc[]> | undefined;
-const loadIndex = () => (indexPromise ??= import('virtual:garage-search').then((m) => m.default));
+const loadIndex = () => {
+  if (!indexPromise) {
+    indexPromise = import('virtual:garage-search').then((m) => m.default);
+    // A dropped download isn't kept, so the next try starts over.
+    indexPromise.catch(() => { indexPromise = undefined; });
+  }
+  return indexPromise;
+};
 
 interface Hit {
   car: string;
@@ -96,7 +103,12 @@ export const PostSearch: React.FC<{ car: string; onPicked?: () => void; autoFocu
   const listId = useId();
   const multiCar = cars.length > 1;
 
-  const ensureIndex = () => { if (!docs) loadIndex().then(setDocs); };
+  const [failed, setFailed] = useState(false);
+  const ensureIndex = () => {
+    if (docs) return;
+    setFailed(false);
+    loadIndex().then(setDocs, () => setFailed(true));
+  };
   // The phone panel is always mounted, so `autoFocus` alone only works once.
   useEffect(() => { if (autoFocus) inputRef.current?.focus(); }, [autoFocus]);
   const count = postSlugs(car).length;
@@ -189,7 +201,7 @@ export const PostSearch: React.FC<{ car: string; onPicked?: () => void; autoFocu
           </label>
         )}
         <ul className="post-search-results" id={listId} ref={listRef} onKeyDown={onListKey} aria-label="Search results">
-          {!docs && <li className="post-search-empty">Loading…</li>}
+          {!docs && <li className="post-search-empty">{failed ? "Search didn't download. Type again to retry." : 'Loading…'}</li>}
           {docs && hits.length === 0 && <li className="post-search-empty">No matches.</li>}
           {hits.map((h) => (
             <li key={`${h.car}/${h.slug}#${h.id}`}>

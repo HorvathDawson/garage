@@ -22,6 +22,11 @@ The garage is its own Cloudflare Worker, named `garage`. The portfolio site's Wo
 - `vite.config.ts` builds everything under `/garage/` into `dist/garage/`, so bundles and
   `public/` files are served at `/garage/assets/…` and never clash with the portfolio's
   `/assets/`.
+- Loading (`vite.plugins.ts`, `src/boot.js`, `src/blog/pages.ts`): posts are turned into HTML when
+  the site is built; `index.html` starts everything the opened page needs at once; links fetch their
+  page on hover or touch; files that fail to download are tried again. `dist/_headers` lets browsers
+  keep hashed files for good and pictures for a week. Pictures get a `?v=` version from their
+  contents, so a redrawn one shows straight away under the same name.
 - `worker/index.js` serves the built files and answers every other `/garage/…` page with the
   app, whose router picks the car, post or roadmap.
 - The build also writes `/garage/sitemap.xml`; the portfolio's `robots.txt` lists it.
