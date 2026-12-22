@@ -830,7 +830,7 @@
   flex-wrap: wrap;
 }
 .rm-drawer-epic {
-  opacity: 0.7;
+  color: var(--ink-3);
   text-transform: uppercase;
   letter-spacing: 1px;
 }

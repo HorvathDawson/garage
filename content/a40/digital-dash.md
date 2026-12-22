@@ -50,7 +50,7 @@ What the dash takes from it, and what it falls back on if a channel isn't set up
 | Water, oil temp, air temp | Coolant, Oil and Air Temperature (0x3E0) | |
 | Boost | Manifold Pressure (0x360) minus Barometric Pressure (0x372) | 101.3 kPa if no baro |
 | A/F | Wideband Overall (0x470) × 14.7 | Wideband Sensor 1 (0x368) |
-| Fuel | Fuel Level Percentage 0 (0x6F8) | Fuel Level in litres (0x3E2) over an assumed 50 L tank (`TANK_L` in `dash/src/dash.rs`) |
+| Fuel | Fuel Level Percentage 0 (0x6F8) | Fuel Level in litres (0x3E2) over the 43 L tank (gross volume from the CAD, `TANK_L` in `dash/src/dash.rs`) |
 | Gear | Gear (0x470): 1-10, N, R, P, D | Low byte of Combined Gear (0x370) |
 | Oil lamp | Oil Pressure Light (0x3E4) | Also on below 7 psi with the engine running |
 | Temp lamp | | Water at 110 °C or more |
@@ -124,7 +124,7 @@ Fallback: if the Pi still reports undervoltage (`vcgencmd get_throttled` non-zer
 
 ## Hardware assembly
 
-Phase 1: bench: (official PSU)
+Phase 1, on the bench (official PSU):
 
 1. Fit the NVMe to the Freenove adapter.
 2. Fit the Active Cooler (pads on the SoC + PMIC, spring pins, fan lead to the 4-pin JST).
@@ -134,7 +134,7 @@ Phase 1: bench: (official PSU)
 6. Power the display. On the bench it's fine to use Waveshare's GPIO-pin cable (5 V/GND). In the car it moves to the DCDC-USB 5 V output, so it has one feed only.
 7. Power on with the 27 W PSU.
 
-Phase 2: car:
+Phase 2, in the car:
 
 1. Seat the FD Duo Isolated on the GPIO header.
 2. Wire the power and CAN runs from the table above.
@@ -517,7 +517,7 @@ An independent review of this post found the items below. The bring-up steps abo
 1. **Read-only root.** A master-switch cut, a cranking brown-out or the DCDC-USB's 11.2 V cut-off all drop power with no shutdown. Turn on raspi-config → Performance → **Overlay File System** once the dash works, and keep logs on a separate rw partition or in RAM.
 2. **Freeze the software.** A routine Mesa 26.2 update on 4 Dec 2026 stopped Godot 4.7.2 starting on Pi 5s ([forum thread](https://forum.godotengine.org/t/godot-4-7-2-stopped-working-on-raspberry-pi-5-after-standard-pi-software-updates/148084)), and Slint's GPU renderer uses the same Mesa. Commit `Cargo.lock`, `apt-mark hold` the Mesa packages, never `apt upgrade` in the car, and test updates on the bench against a backup image.
 3. **Know the real key state.** If the key comes back on between the shutdown pulse and the halt, the Pi halts anyway and the dash stays dark until the next key cycle. Wire IGN to a GPIO through an opto, set `HandlePowerKey=ignore` in logind, and have a small service shut down only when IGN is off (and reboot instead if it came back on). This also covers the "ignore the power key for 30 s after boot" case.
-4. **Stale-data indicator.** If no Haltech frame arrives for 500 ms, grey the needles so a dead bus can't look like a dead engine.
+4. **Stale-data indicator.** Done in the app: if no Haltech frame arrives for 500 ms, the needles go grey, so a dead bus can't look like a dead engine.
 5. **Heat and light.** The panel is rated 0-60 °C and the DCDC-USB wants to stay under 65 °C; a sunny dash pod exceeds both. Vent the pod, log `vcgencmd measure_temp` and the throttle flags, and soak-test at 50 °C. Waveshare gives no brightness figure, so check daylight readability in the bezel, and dim at night from the headlight switch or a light sensor via `/sys/class/backlight/*`.
 6. **Supply margin.** ±2.5 % regulation means "5 V" can be 4.875 V before cable drop. The DCDC-USB output can be set over USB in 0.25 V steps: set **5.25 V** (the top of the display's 4.75-5.25 V range) and confirm ≥5.0 V at the Pi under load.
 7. **Logging.** `candump -l` (or the sidecar) to the rw partition with rotation, plus a battery on the Pi 5's RTC header (J5) so log timestamps are right.

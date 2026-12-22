@@ -32,12 +32,13 @@ html:has(.log), html:has(.log) body { background: #0f172a; scroll-padding-top: 2
 
 /* ── Top line ── */
 .log-top { max-width: var(--lg-w); margin: 0 auto; padding: 22px 28px 0; font: 13px/1.5 var(--lg-mono); color: var(--lg-ink-3); }
-.log-top-row { display: flex; gap: 20px; align-items: baseline; }
-.log-crumbs { display: flex; gap: 8px; min-width: 0; }
+/* Where the links don't fit beside a long car name, they drop to their own line. */
+.log-top-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; align-items: baseline; }
+.log-crumbs { display: flex; gap: 8px; min-width: 0; white-space: nowrap; }
 .log-crumbs a { color: var(--lg-ink-3); text-decoration: none; }
 .log-crumbs a:hover { color: var(--lg-ink); }
 .log-crumbs [aria-current], .log-crumbs > a:last-child { color: var(--lg-ink); }
-.log-links { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+.log-links { display: flex; gap: 6px 18px; flex-wrap: wrap; }
 .log-links a, .log-search-btn { color: var(--lg-ink-3); text-decoration: none; }
 .log-links a:hover, .log-search-btn:hover { color: var(--lg-ink); }
 .log-links [aria-current] { color: var(--lg-ink); }
@@ -90,6 +91,9 @@ html:has(.log), html:has(.log) body { background: #0f172a; scroll-padding-top: 2
 .log-pn a:hover { text-decoration: underline; }
 .log-pn a[rel='next'] { text-align: right; }
 
+/* The post couldn't be downloaded. */
+.log-retry { padding: 0; border: 0; background: none; font: inherit; color: var(--lg-link); text-decoration: underline; text-underline-offset: 3px; }
+
 /* ── Post body: the garage .prose, made plain ── */
 .log .prose { max-width: none; color: var(--lg-ink-2); font: 400 17px/1.7 var(--lg-serif); }
 .log .prose > * + * { margin-top: 1em; }
@@ -130,6 +134,8 @@ html:has(.log), html:has(.log) body { background: #0f172a; scroll-padding-top: 2
   .log-wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .log-aside { position: static; margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--lg-line); }
   .log-pn { flex-direction: column; gap: 10px; }
+  /* Text columns keep a readable width; the table scrolls sideways instead. */
+  .log .prose .sheet-table .c-long { min-width: 160px; white-space: normal; }
 }
 
 /* Hardpoint plots are drawn at a fixed size; don't blow them up across the column. */

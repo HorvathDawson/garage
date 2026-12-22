@@ -1,0 +1,59 @@
+{
+  "base": "body",
+  "start": "B",
+  "view": {
+    "target": [
+      0,
+      1500,
+      480
+    ],
+    "radius": 1930,
+    "from": [
+      1.0,
+      1.25,
+      0.42
+    ]
+  },
+  "variants": [
+    {
+      "id": "S",
+      "label": "Stock",
+      "note": "Stock wing, tyre hits it"
+    },
+    {
+      "id": "A",
+      "label": "A",
+      "note": "A widened"
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "note": "B round flare"
+    },
+    {
+      "id": "C",
+      "label": "C",
+      "note": "C overfender"
+    },
+    {
+      "id": "D",
+      "label": "D",
+      "note": "D pontoon"
+    },
+    {
+      "id": "E",
+      "label": "E",
+      "note": "E race flare"
+    },
+    {
+      "id": "F",
+      "label": "F",
+      "note": "F vented"
+    },
+    {
+      "id": "G",
+      "label": "G",
+      "note": "G open back"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ tags: [purchase, to-do]
 summary: Picked it up. What I need to check and what gets done first.
 ---
 
-I'll write up how it looked on the day once I've been over it properly: odometer, rust in the sills, floor and door hinges, the gas struts, cold start, gearbox, brakes, tyres and whatever paperwork came with it.
+I'll write up how it looked on the day once I've been over it properly: odometer, rust in the sills and door hinges (the floor is [already fixed](./floor-repair)), the gas struts, cold start, gearbox, brakes, tyres and whatever paperwork came with it.
 
 ## First service
 

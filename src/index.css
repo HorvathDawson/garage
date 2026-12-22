@@ -53,15 +53,6 @@ button:focus {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
-}
-
 
 :root {
   --dark-blue: #0f172a;
@@ -82,6 +73,11 @@ button:focus {
   position: relative;
   max-width: 100%;
   box-sizing: border-box;
+}
+
+.not-found .project-cta-button {
+  color: inherit;
+  text-decoration: none;
 }
 
 .route-error-detail {
@@ -105,6 +101,9 @@ button:focus {
   padding: 24px;
 }
 
+/* The garage scene's own background, from the first paint (index.html sets the attribute). */
+:root[data-boot='scene'], :root[data-boot='scene'] body { background: #070b1b; }
+
 /* ── Loading icon (SlimeLoader) ─────────────────────── */
 .slime-loader {
   display: inline-flex;
@@ -113,21 +112,20 @@ button:focus {
   display: block;
   filter: drop-shadow(0 0 18px rgba(112, 56, 207, 0.45));
 }
-/* Route chunks: cover the page, but only show up if loading takes a moment. */
+/* Route chunks: the icon in the middle of the empty page (see SlimeLoader for the delay). */
 .page-loader {
   position: fixed;
   inset: 0;
   display: grid;
   place-items: center;
-  background: #0f1729;
-  animation: page-loader-in 0.3s ease-out 0.15s both;
 }
-@keyframes page-loader-in {
+.slime-loader picture { animation: slime-loader-in 0.3s ease-out both; }
+@keyframes slime-loader-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-loader { animation: none; }
+  .slime-loader picture { animation: none; }
 }
 
 html,

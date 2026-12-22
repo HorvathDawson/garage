@@ -5,7 +5,7 @@
   "year": "1950",
   "make": "Austin",
   "model": "A40 Devon",
-  "description": "The Miat-A40: a 1950 Austin A40 Devon body on a custom ladder frame with narrowed Miata suspension and an SR20DET.",
+  "description": "1950 Austin A40 Devon on a custom frame, with Miata suspension and an SR20DET.",
   "kind": "build",
   "status": "in-progress",
   "accent": "#f65e79",
@@ -108,11 +108,11 @@
       ]
     }
   ],
-  "intro": "1950 A40 Devon. I'm putting the body on a ladder frame I'm making myself, with an SR20DET and Miata suspension front and rear. Started in 2022. Right now I'm finishing the frame design so I can order steel.",
+  "intro": "1950 A40 Devon. I'm putting the body on a ladder frame I'm making myself, with an SR20DET and Miata suspension front and rear. Started in 2022. Right now I'm finishing the frame design so I can start cutting steel.",
   "facts": [
     [
       "engine",
-      "SR20DET, CD009 or Z32 box"
+      "SR20DET, CD009 6-speed"
     ],
     [
       "suspension",
@@ -167,6 +167,13 @@
         "frame-design",
         "design-overview",
         "design-finalization"
+      ]
+    },
+    {
+      "title": "Body",
+      "posts": [
+        "rear-fenders",
+        "seat-belts"
       ]
     },
     {

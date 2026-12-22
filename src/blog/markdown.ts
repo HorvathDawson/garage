@@ -72,6 +72,9 @@ function statusCell(html: string): string {
   return `<span class="chip chip--${STATUS_CLASS[word] ?? word}">${escapeHtml(word)}</span>${note}`;
 }
 
+/** Characters in a cell that make its column a text column, which keeps a readable width on phones. */
+const LONG_CELL = 40;
+
 const NUMERIC = /^[~≈<>±+−-]?\s?\d/;
 const isNumeric = (html: string) => {
   const t = plain(html);
@@ -87,9 +90,13 @@ function renderTable(this: { parser: { parseInline(tokens: Tokens.Generic[]): st
     const filled = rows.map((r) => r[i]).filter((c) => c && plain(c));
     const status = /^(status|check)$/i.test(plain(h));
     const numeric = !status && filled.length > 0 && filled.filter(isNumeric).length / filled.length >= 0.6;
-    return { status, numeric };
+    const long = !numeric && filled.some((c) => plain(c).length > LONG_CELL);
+    return { status, numeric, long };
   });
-  const cls = (i: number) => (cols[i].numeric ? ' class="c-num"' : cols[i].status ? ' class="c-st"' : '');
+  const cls = (i: number) => {
+    const names = [cols[i].numeric && 'c-num', cols[i].status && !cols[i].numeric && 'c-st', cols[i].long && 'c-long'].filter(Boolean);
+    return names.length ? ` class="${names.join(' ')}"` : '';
+  };
   const align = (i: number) => (!cols[i].numeric && token.align[i] ? ` style="text-align:${token.align[i]}"` : '');
   const th = head.map((h, i) => `<th scope="col"${cls(i)}${align(i)}>${h}</th>`).join('');
   const body = rows
@@ -108,7 +115,7 @@ function renderCode({ text, lang }: Tokens.Code): string {
   const langLabel = language ? `<span class="code-lang">${escapeHtml(language)}</span>` : '';
   return `<div class="code-block">`
     + `<div class="code-bar">${tab}${langLabel}<button type="button" class="code-copy" data-copy-code>Copy</button></div>`
-    + `<pre><code${language ? ` class="language-${escapeHtml(language)}"` : ''}>${escapeHtml(text.replace(/\n$/, ''))}</code></pre>`
+    + `<pre tabindex="0"><code${language ? ` class="language-${escapeHtml(language)}"` : ''}>${escapeHtml(text.replace(/\n$/, ''))}</code></pre>`
     + `</div>\n`;
 }
 
@@ -133,7 +140,7 @@ export function headingSlugger() {
 export function renderMarkdown(md: string): string {
   const slug = headingSlugger();
   const marked = new Marked()
-    .use(markedKatex({ throwOnError: false, nonStandard: true }))
+    .use(markedKatex({ throwOnError: false }))
     .use({
       renderer: {
         heading({ tokens, depth }) {

@@ -86,9 +86,14 @@ function render(name: string, mods: string[], where: string): string {
 
 const PLACEHOLDER = /\{\{\s*([a-z][a-z0-9_]*)((?::[a-z0-9]+)*)\s*\}\}/g;
 
+/** The quoted title of a Markdown image or link: ](url "title") */
+const TITLE = /(\]\([^\s)]+ ")([^"\n]*)("\))/g;
+
 /** Replace every {{placeholder}} in `text`. Throws on an unknown name; `where` names the post. */
 export function substituteConstants(text: string, where: string): string {
-  return text.replace(PLACEHOLDER, (_, name: string, mods: string) => render(name, mods.split(':').filter(Boolean), where));
+  const fill = (s: string) => s.replace(PLACEHOLDER, (_, name: string, mods: string) => render(name, mods.split(':').filter(Boolean), where));
+  // An inch mark (37") inside a quoted image or link title would end the title early, so escape it there.
+  return fill(text.replace(TITLE, (_, open: string, title: string, close: string) => open + fill(title).replace(/"/g, '\\"') + close));
 }
 
 /** Names used in `text` (for checks). */
@@ -100,7 +105,7 @@ export const k = (name: string, ...mods: string[]): string => render(name, mods,
 export const raw = (name: string, ...mods: string[]): string => render(name, ['raw', ...mods], 'roadmapData.ts');
 
 /**
- * The one hook every reader of post Markdown uses (blogData.ts parsePost, the
+ * The one hook every reader of post Markdown uses (renderPost.ts, the
  * search index in vite.plugins.ts): substitutes constants in A40 post bodies,
  * returns other cars' bodies unchanged.
  */

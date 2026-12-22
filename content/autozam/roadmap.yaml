@@ -164,7 +164,7 @@ jobs:
     phase: fixes
     status: planning
     posts: [body-and-paint]
-    summary: Borrowing a laser welder.
+    summary: Not started. Borrowing a laser welder.
 
   - id: az-deaden-strip
     title: Strip the old sound deadening
@@ -326,7 +326,7 @@ jobs:
     phase: checks
     status: planning
     posts: [wheels-and-tyres]
-    summary: Sets the 14x7 offset for flush.
+    summary: "To compare with 14x6 +38, the flush size."
 
   - id: az-wheels
     title: 14 in wheels, F40 style
@@ -336,6 +336,7 @@ jobs:
     status: planning
     needs: [az-offset]
     posts: [wheels-and-tyres]
+    summary: "14x6 +38, 4x114.3."
 
   - id: az-tyres
     title: Tyres
@@ -478,7 +479,7 @@ jobs:
     stream: engine
     phase: upgrades
     status: planning
-    needs: [az-fit-sensors, az-fit-afr]
+    needs: [az-fit-sensors, az-fit-afr, az-fit-hoses]
     posts: [ecu-plan]
     summary: On the stock ECU, before buying the Nexus.
 

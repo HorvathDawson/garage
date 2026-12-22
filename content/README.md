@@ -116,6 +116,8 @@ A 3D model (STL) the reader can turn; three.js is only loaded on posts that have
 
 For a stamping, `<div class="model-view" data-press="/garage/assets/…/press/">` plays a press animation from that folder (die-top.stl, die-bottom.stl, floor-patch-smooth.stl and press-hf.json); see `src/blog/pressViewer.ts`.
 
+For one model with parts to choose from (the rear fender styles), `<div class="model-view" data-variants="/garage/assets/…/viewer/">` loads `variants.json` and packed meshes from that folder; the format is described in `src/blog/variantViewer.ts`.
+
 Keep a figure's HTML free of blank lines, or Markdown splits it. Every figure gets a Zoom button (and clicking the image) to open it full screen. Put images under `public/assets/…` and always write alt text.
 
 ## Tables and status chips
@@ -140,7 +142,7 @@ shaft_drop:
 
 ## Maths
 
-`$inline$` and `$$display$$` are KaTeX. Display maths sits on a drafting panel and scrolls sideways on phones if it is wide.
+`$inline$` and `$$display$$` are KaTeX. Display maths sits on a drafting panel and scrolls sideways on phones if it is wide. A dollar sign in front of a price is fine as it is.
 
 ## Links
 
@@ -158,7 +160,7 @@ Link to another post with a relative path: `[geometry reference](./geometry-desi
   "year": "1990s",
   "make": "Mazda (Autozam)",
   "model": "AZ-1",
-  "description": "One line, shown on the garage and as the meta description.",
+  "description": "One short line (about 80 characters), shown on the garage and as the meta description.",
   "kind": "garage",
   "status": "in-progress",
   "accent": "#4978f4",

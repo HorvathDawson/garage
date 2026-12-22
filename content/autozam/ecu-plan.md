@@ -23,7 +23,7 @@ I'm not buying the ECU first. Every sensor goes on the car and gets checked agai
 - a missing-tooth wheel on the crank pulley (36-1 or 12-1) and a Hall or VR sensor on a bracket off the block
 - a cam sync. Either keep the distributor body as a one-pulse-per-cycle sensor, or put a single tooth on a cam pulley with its own sensor. Without one the Nexus can only run wasted spark and batch fire.
 
-**Ignition.** Coil-on-plug coils from a Suzuki K6A, which are the same family of three-cylinder engine. I want the ones with the igniter built in so the Nexus can drive them directly. Part number and fit on the F6A head still to check. Then new leads are gone and the distributor's only job is the cam signal, if I keep it.
+**Ignition.** Coil-on-plug coils from a Suzuki K6A, which are the same family of three-cylinder engine. I want the ones with the igniter built in so the Nexus can drive them directly. Part number and fit on the F6A head still to check. Then the plug leads are gone, and if I keep the distributor its only job is the cam signal.
 
 **Fuel.** The stock injectors stay for now. I need their flow and dead times for the map, which means measuring them or finding the data. A fuel pressure sensor on the rail so the ECU and I can see it.
 
@@ -49,9 +49,11 @@ I'm not buying the ECU first. Every sensor goes on the car and gets checked agai
 - Flex fuel sensor: only if I want E85. Not planned.
 - Speed: the stock speed sensor into a Nexus input so boost and launch can use it.
 - Fuel pump and fan relays switched by the ECU.
-- A new engine harness. The old one has been cut up by the tuner parts I took out, so I'd rather start clean than trust it.
+- A new engine harness, so I'm not trusting thirty-year-old wiring.
 
 ## Order
+
+The [new hoses](./seals-and-hoses) go on first, since the engine has to run for most of this.
 
 1. Wideband in, reading on its own gauge.
 2. Crank wheel, crank sensor and cam sync fitted. Check the signals on a scope with the engine cranking.

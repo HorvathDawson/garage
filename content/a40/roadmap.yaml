@@ -90,9 +90,8 @@ jobs:
     phase: research
     status: decided
     needs: [t-motor-research]
-    summary: "CD009 or Z32, whichever shows up first."
-    decision: "CD009 or Z32; both fit the same tunnel."
-    deferrable: "Either fits; it doesn't hold up the frame."
+    summary: "CD009 6-speed, on hand."
+    decision: "CD009, bought."
 
   - id: t-decide-rear-suspension
     title: Rear suspension and diff
@@ -139,13 +138,13 @@ jobs:
     summary: The scan that corrected the CAD points.
 
   - id: t-measure-donor-rear
-    title: Measure the donor Miata rear
+    title: Measure the Miata rear parts
     type: design
     stream: susp
     phase: narrowing
     status: planning
     needs: [t-buy-miata-rear]
-    summary: "Hub face width, pickups and motion ratio."
+    summary: "Subframe scanned; hub face width waits on the knuckles."
 
   - id: t-decide-tire-front
     title: Front tyre size
@@ -216,18 +215,22 @@ jobs:
     type: decide
     stream: susp
     phase: narrowing
-    status: planning
+    status: decided
     needs: [t-sa-v2]
-    summary: "Pick brand, length and stroke."
+    summary: Bilstein Miata coilover.
+    posts: [suspension-tuning]
+    decision: "Bilstein 24-014885, 12 kgf/mm spring."
 
   - id: t-decide-shocks-rear
     title: Rear coilovers
     type: decide
     stream: susp
     phase: narrowing
-    status: planning
+    status: decided
     needs: [t-sa-v2]
-    summary: "Pick brand, length and stroke."
+    summary: Bilstein Miata coilover.
+    posts: [suspension-tuning]
+    decision: "Bilstein 24-014892, 7 kgf/mm spring."
 
   - id: t-design-overview
     title: CAD model
@@ -246,8 +249,9 @@ jobs:
     phase: design
     status: decided
     needs: [t-scan-rear]
+    posts: [rear-fenders]
     summary: Widen the rear fenders.
-    decision: "Widen the rear fenders by shrinking the lip; no tubs."
+    decision: "New wider rear fenders in place of the stock ones; no tubs. Style not picked yet."
 
   - id: t-decide-engine-placement
     title: Engine position
@@ -257,17 +261,17 @@ jobs:
     status: complete
     needs: [t-motor-research]
     after: [t-design-overview, t-buy-engine]
-    summary: Locked in CAD.
+    summary: "Up 20 mm, level side to side, {{engine_angle}} tail-down."
 
   - id: t-exhaust-routing
     title: Exhaust route
     type: design
     stream: air
     phase: design
-    status: complete
+    status: in-progress
     needs: [t-decide-engine-placement, t-decide-turbo]
     posts: [design-overview]
-    summary: 3 in downpipe path locked in CAD.
+    summary: "3 in downpipe routed; the rear half waits on the tank."
 
   - id: t-decide-steering-route
     title: Steering column route
@@ -277,7 +281,7 @@ jobs:
     status: complete
     needs: [t-exhaust-routing, t-steering-research]
     after: [t-decide-firewall]
-    summary: Column to rack path locked in CAD.
+    summary: "Rerouted for the new rack spot, one middle joint."
 
   - id: t-decide-firewall
     title: Firewall position
@@ -297,7 +301,7 @@ jobs:
     status: planning
     needs: [t-decide-firewall]
     after: [t-hvac-design]
-    summary: Pass-throughs and heat shielding.
+    summary: "Engine recess, pass-throughs, heat shielding."
 
   - id: t-decide-pedal
     title: Pedal box position
@@ -335,20 +339,20 @@ jobs:
     type: decide
     stream: drive
     phase: design
-    status: planning
+    status: decided
     needs: [t-decide-engine-placement, t-decide-trans]
-    posts: [design-overview]
-    summary: "Remote likely; native lever lands behind the hip."
-    deferrable: Settle it at the trans mock-up.
+    posts: [design-overview, seat-belts]
+    summary: "The CD009's own lever lands behind the hip."
+    decision: "ASE CD009 front mount relocation kit, lever 680 mm behind the bellhousing face in the scan."
 
   - id: t-shifter-design
-    title: Shifter linkage CAD
+    title: Shifter position CAD
     type: design
     stream: drive
     phase: design
     status: planning
     needs: [t-decide-shifter]
-    summary: Only if remote.
+    summary: "ASE kit on the CD009: tunnel hole and clearance."
 
   - id: t-cooling-design
     title: Radiator and intercooler CAD
@@ -399,7 +403,7 @@ jobs:
     status: planning
     needs: [t-decide-steering-route]
     posts: [steering]
-    summary: "Rack 95 mm back; cut length from the CAD."
+    summary: "Position set, 95 mm back; mounts and cut length to do."
 
   - id: t-design-finalization
     title: Final design and cut list
@@ -410,7 +414,7 @@ jobs:
     needs: [t-measure-donor-rear, t-buy-seats, t-frame-design, t-sa-v2]
     after: [t-buy-steering-column]
     posts: [design-finalization]
-    summary: Ready to order steel.
+    summary: Ready to cut steel.
 
   - id: t-digital-dash-design
     title: Digital dash plan
@@ -461,7 +465,7 @@ jobs:
     needs: [t-fuel-design]
     after: [t-prep-fuel-tank]
     posts: [digital-dash]
-    summary: "Dash assumes 50 L; change TANK_L if the real tank differs."
+    summary: "Dash uses the 43 L gross volume; set TANK_L to the measured fill."
     deferrable: "Only matters if the ECU sends fuel in litres."
 
   - id: t-dash-bezel-scan
@@ -507,7 +511,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-design-finalization]
-    summary: "Tube, plate and bar."
+    summary: "Rail tube is bought. Bracket plate still to order."
 
   - id: t-buy-mandrel-tubes
     title: Mandrel-bent tubes
@@ -589,7 +593,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-rear-suspension]
-    summary: "Arms, toe links and knuckles."
+    summary: Arms and knuckles.
 
   - id: t-buy-rx8-diff
     title: RX-8 diff
@@ -598,7 +602,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-rear-suspension]
-    summary: Check ratio and LSD on the one bought.
+    summary: "2006 RX-8 6-speed manual: 4.44, with the LSD. Confirm on the unit."
 
   - id: t-buy-half-shafts
     title: Half-shafts
@@ -616,7 +620,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-frame-build, t-measure-donor-rear, t-buy-miata-rear, t-buy-rx8-diff]
-    summary: Narrowed Miata rear on the frame.
+    summary: "Miata pickups built onto the frame, no subframe."
 
   - id: t-buy-shocks-front
     title: Front shocks
@@ -625,7 +629,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-shocks-front]
-    summary: To the coilover spec.
+    summary: "Bilstein 24-014885, springs and sleeves."
 
   - id: t-buy-shocks-rear
     title: Rear shocks
@@ -634,7 +638,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-shocks-rear]
-    summary: To the coilover spec.
+    summary: "Bilstein 24-014892, springs and sleeves."
 
   - id: t-buy-epas
     title: EPAS column
@@ -698,7 +702,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-brake-system]
-    summary: "One or two, per the brake split."
+    summary: "Probably not needed: the Tilton pedals have a balance bar."
 
   - id: t-frame-build
     title: Build the frame
@@ -735,6 +739,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-tubbing, t-frame-build]
+    posts: [rear-fenders]
 
   - id: t-body-mount
     title: Mount the body
@@ -760,7 +765,7 @@ jobs:
     stream: drive
     phase: fabrication
     status: planning
-    needs: [t-frame-build, t-buy-engine, t-buy-clutch, t-trans-crossmember, t-engine-prep, t-frame-coatings, t-engine-mockup-on-frame]
+    needs: [t-frame-build, t-buy-engine, t-buy-clutch, t-trans-crossmember, t-engine-prep, t-oil-pan, t-frame-coatings, t-engine-mockup-on-frame]
     after: [t-firewall-build, t-buy-catch-can, t-buy-dbw-pedal]
 
   - id: t-cooling-install
@@ -1212,7 +1217,8 @@ jobs:
     phase: fabrication
     status: planning
     after: [t-decide-cage]
-    summary: "3-point, street legal."
+    posts: [seat-belts]
+    summary: "3-point, street legal. Mounting not picked yet."
 
   - id: t-seats-install
     title: Seats and belts in
@@ -1366,6 +1372,16 @@ jobs:
     status: planning
     needs: [t-buy-engine]
     summary: "Gaskets, bolts, checks before it goes in."
+
+  - id: t-oil-pan
+    title: Rear-sump oil pan
+    type: build
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-buy-engine, t-decide-engine-placement]
+    posts: [design-overview]
+    summary: "One piece, shallow over the rack."
 
   - id: t-decide-final-drive
     title: Final drive and LSD
@@ -1622,8 +1638,8 @@ jobs:
     stream: air
     phase: design
     status: decided
-    summary: External pump and surge tank.
-    decision: External Aeromotive 340 and surge tank.
+    summary: Pump inside a surge tank.
+    decision: Aeromotive 340 inside a surge tank, fed by a lift pump.
 
   - id: t-decide-steering-assist
     title: Manual steering or EPAS

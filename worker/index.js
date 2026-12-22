@@ -7,19 +7,29 @@
 // app's router takes over; unknown pages show the app's not-found page.
 // On this Worker's own workers.dev address the bare root redirects to /garage.
 const APP = '/garage/';
+const INDEX = '/garage/index.html';
+
+// _headers goes by path, so a missing build file would be answered "keep this
+// for a year"; browsers must ask again (its deploy may be on the way).
+function missing(asset) {
+  const res = new Response(asset.body, asset);
+  res.headers.set('Cache-Control', 'no-store');
+  return res;
+}
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/') return Response.redirect(new URL(APP, url), 302);
-    if (url.pathname === '/garage') url.pathname = APP;
+    // Answered here rather than with a redirect to /garage/, which would cost a round trip.
+    if (url.pathname === '/garage' || url.pathname === APP) url.pathname = INDEX;
 
     const asset = await env.ASSETS.fetch(new Request(url, request));
     if (asset.status !== 404 || !url.pathname.startsWith(APP)) return asset;
 
     // A missing file (it has an extension) stays a 404; a page route gets the app.
     const last = url.pathname.slice(url.pathname.lastIndexOf('/') + 1);
-    if (last.includes('.') || request.method !== 'GET' && request.method !== 'HEAD') return asset;
-    return env.ASSETS.fetch(new Request(new URL(APP, url), request));
+    if (last.includes('.') || request.method !== 'GET' && request.method !== 'HEAD') return missing(asset);
+    return env.ASSETS.fetch(new Request(new URL(INDEX, url), request));
   },
 };

@@ -41,47 +41,23 @@
 constants:
 
   # ── Mass ────────────────────────────────────────────────
-  operating_mass:
-    value: 950
-    unit: kg
-    status: working
-    label: Operating mass (driver + full tank)
-    note: Sum of the mass table in build-constants. Corner-weigh when rolling.
+  # Operating mass, front share, CG height and unsprung weights come from the mass budget
+  # (content/a40/hardpoint/mass.json, added up by Hardpoint); see derive() in scripts/a40_constants.py.
   driver_mass:
-    value: 75
+    value: 90
     unit: kg
     status: working
     note: Curb mass = operating mass minus the driver.
   fuel_mass:
-    value: 25
+    value: 32
     unit: kg
     status: working
-    note: Stock-size ~30-35 L tank, full. Verify the tank.
-  front_weight_fraction:
-    value: 55
-    unit: "%"
-    status: working
-    note: Static front share. Estimate; corner-weigh once rolling.
-  unsprung_front:
-    value: 30
-    unit: kg
-    status: working
-    note: Per corner. Miata corner + 205/65R15 + half the arms.
-  unsprung_rear:
-    value: 33
-    unit: kg
-    status: working
-    note: Per corner. As the front plus half a half-shaft. Diff, subframe and inner half-shaft are sprung.
-  cg_height:
-    value: 575
-    unit: mm
-    status: working
-    note: Miata 460 mm + ~115 mm for the taller body and seating. Refine from CAD.
+    note: 43 L tank, full, at 0.745 kg/L.
   cg_height_tol:
     value: 50
     unit: mm
     status: working
-    note: CG band used for sensitivity (525-625 mm).
+    note: CG band used for sensitivity.
   cg_height_miata:
     value: 460
     unit: mm
@@ -89,11 +65,11 @@ constants:
     note: Donor NA Miata CG height (published estimate).
 
   # ── Body and wheelbase ──────────────────────────────────
-  wheelbase:
+  a40_stock_wheelbase:
     value: 2350
     unit: mm
     status: locked
-    note: Stock A40 Devon.
+    note: Stock A40 Devon (published). The build's wheelbase comes from the A40 design in Hardpoint.
   wheelbase_miata:
     value: 2265
     unit: mm
@@ -112,15 +88,25 @@ constants:
 
   # ── Front: donor and narrowing ──────────────────────────
   front_track_miata:
-    value: 1420
+    value: 1405
     unit: mm
     status: measure
-    note: Donor NA front track at ET40. Published 1405-1425; 1420 matches the scan. Measure the donor hub-face width.
-  et_miata:
-    value: 40
+    note: Donor NA front track as published (1405-1425 depending on source). With ET45 the hub face lands within 2 mm of the subframe scan plus the measured arms.
+  front_lca_pivot_miata:
+    value: 330
     unit: mm
     status: locked
-    note: NA Miata wheel offset (published). Hub face sits ET outboard of the wheel centreline.
+    note: Donor front lower arm pivots from the centreline, half of 660 across (front subframe scan).
+  rack_length_miata:
+    value: 661
+    unit: mm
+    status: measure
+    note: Stock rack, inner ball joint centre to centre. 26.04 in measured on a 1997 power rack by a HybridZ builder; another source says a rounded 24 in. Measure the rack bought.
+  et_miata:
+    value: 45
+    unit: mm
+    status: locked
+    note: NA Miata wheel offset (ET45 on every factory NA wheel). Hub face sits ET outboard of the wheel centreline.
   hub_z_miata:
     value: 265
     unit: mm
@@ -170,194 +156,11 @@ constants:
     unit: mm
     status: measure
     note: Donor NA rear track as published. Measure hub face to hub face on the donor.
-  rear_et_miata_lo:
-    value: 40
+  rear_lca_pivot_miata:
+    value: 249.5
     unit: mm
     status: measure
-    note: If the published donor rear track is quoted at ET40.
-  rear_et_miata_hi:
-    value: 45
-    unit: mm
-    status: measure
-    note: If the published donor rear track is quoted at ET45.
-
-  # ── Front shock ─────────────────────────────────────────
-  shock_angle:
-    value: 80
-    unit: deg
-    status: working
-    note: Front shock angle to the LCA at the lower mount. Sets the motion ratio; lock with the shock-tower position.
-  shock_stroke:
-    value: 127
-    unit: mm
-    status: working
-    note: 5 in stroke, until the shock is chosen.
-  shock_bump_fraction:
-    value: 45
-    unit: "%"
-    status: working
-    note: Share of the stroke in bump at ride height (assumed, about the stock Miata split).
-  shock_length_ride:
-    value: 330
-    unit: mm
-    status: working
-    note: Eye-to-eye at ride height (assumed). Only affects how MR drifts through travel.
-  miata_wheel_travel_lo:
-    value: 155
-    unit: mm
-    status: working
-    note: Stock NA front wheel travel, bump + droop (70-75 + 85-90 mm), low end.
-  miata_wheel_travel_hi:
-    value: 165
-    unit: mm
-    status: working
-    note: Stock NA front wheel travel, high end.
-
-  # ── Ride ────────────────────────────────────────────────
-  ride_freq_front:
-    value: 1.4
-    unit: Hz
-    status: target
-    note: Front ride frequency. Springs are specified as wheel rates from this.
-  ride_freq_rear:
-    value: 1.5
-    unit: Hz
-    status: target
-    note: 0.1 Hz above the front so the body heaves flat instead of pitching.
-  ride_freq_front_lo:
-    value: 1.2
-    unit: Hz
-    status: target
-    note: Street band, front.
-  ride_freq_front_hi:
-    value: 1.6
-    unit: Hz
-    status: target
-    note: Street band, front.
-  ride_freq_rear_lo:
-    value: 1.3
-    unit: Hz
-    status: target
-    note: Street band, rear.
-  ride_freq_rear_hi:
-    value: 1.7
-    unit: Hz
-    status: target
-    note: Street band, rear.
-  rear_mr_lo:
-    value: 0.65
-    unit: ""
-    status: measure
-    note: Rear motion ratio sensitivity case. Measure on the donor (shock travel vs wheel travel).
-  rear_mr_mid:
-    value: 0.75
-    unit: ""
-    status: measure
-    note: Rear motion ratio sensitivity case.
-  rear_mr_hi:
-    value: 0.85
-    unit: ""
-    status: measure
-    note: Rear motion ratio sensitivity case.
-
-  # ── Roll ────────────────────────────────────────────────
-  rear_rc_lo:
-    value: 80
-    unit: mm
-    status: measure
-    note: Rear roll centre, low end of the assumed band. Model or measure the narrowed Miata rear.
-  rear_rc_nom:
-    value: 100
-    unit: mm
-    status: measure
-    note: Rear roll centre used where one number is needed.
-  rear_rc_hi:
-    value: 150
-    unit: mm
-    status: measure
-    note: Rear roll centre, high end of the assumed band.
-  lateral_accel:
-    value: 0.8
-    unit: g
-    status: target
-    note: Load case for roll and weight transfer.
-  roll_target_lo:
-    value: 3
-    unit: deg
-    status: target
-    note: Body roll target at the load case, low end.
-  roll_target_nom:
-    value: 3.5
-    unit: deg
-    status: target
-    note: Body roll target used where one number is needed.
-  roll_target_hi:
-    value: 4
-    unit: deg
-    status: target
-    note: Body roll target, high end.
-  lltd_offset_lo:
-    value: 3
-    unit: "%"
-    status: target
-    note: Start LLTD this far above the front static weight fraction.
-  lltd_offset_hi:
-    value: 5
-    unit: "%"
-    status: target
-    note: Upper end of the LLTD start offset.
-  arb_ir_miata:
-    value: 1.977
-    unit: ""
-    status: working
-    note: ARB installation ratio on the Miata, back-calculated from "stock 19 mm bar adds ~10 kN·m/rad" (unsourced). Measure the end-link geometry.
-  arb_length:
-    value: 400
-    unit: mm
-    status: working
-    note: ARB effective torsional length (placeholder).
-  steel_shear_modulus:
-    value: 80
-    unit: GPa
-    status: locked
-    note: Steel, for bar stiffness.
-
-  # ── Damping and alignment targets ───────────────────────
-  damping_ride_lo:
-    value: 0.3
-    unit: ""
-    status: target
-    note: Ride damping ratio, low end.
-  damping_ride_hi:
-    value: 0.4
-    unit: ""
-    status: target
-    note: Ride damping ratio, high end.
-  road_input:
-    value: 20
-    unit: mm
-    status: working
-    note: Road bump amplitude for the front bump-travel budget (assumed).
-  damping_roll_lo:
-    value: 0.4
-    unit: ""
-    status: target
-    note: Roll damping ratio, low end.
-  damping_roll_hi:
-    value: 0.5
-    unit: ""
-    status: target
-    note: Roll damping ratio, high end.
-  caster_target_lo:
-    value: 4
-    unit: deg
-    status: target
-    note: Realistic caster target with about ±2° of adjustment from the scanned 3.62°.
-  caster_target_hi:
-    value: 5.5
-    unit: deg
-    status: target
-    note: Upper end of the caster target.
+    note: Donor rear lower arm pivots from the centreline, half of 499 across (NB rear subframe scan).
 
   # ── Steering ────────────────────────────────────────────
   lock_loss_lo:
@@ -404,11 +207,6 @@ constants:
     unit: ""
     status: working
     note: CD009 6th gear.
-  gear_z32_top:
-    value: 0.759
-    unit: ""
-    status: working
-    note: Z32 5-speed 5th gear (published; 4th is 1:1). Verify on the unit if the Z32 is the one bought.
   reference_speed:
     value: 100
     unit: km/h
@@ -419,26 +217,36 @@ constants:
     unit: deg
     status: locked
     note: Engine/gearbox down at the rear (tail-down), level side to side. Picked Dec 2026; the CAD had the engine rolled 4°, now levelled about the crank.
+  engine_plan_angle:
+    value: 0.33
+    unit: deg
+    status: working
+    note: How far the gearbox output points towards the passenger side, seen from above. From the scan placement.
   pinion_angle:
-    value: 2
+    value: 0.8
     unit: deg
     status: target
-    note: RX-8 pinion nose-up, parallel to the gearbox. The diff sits about 3° nose-down in the CAD, so the mounts tip it about 5° up.
+    note: RX-8 pinion nose-up. The diff scan sits 0.7° nose-down in the car; the nose mount lifts it 1.5° (about 6 mm at the nose bolt).
+  pinion_plan_angle:
+    value: 0.19
+    unit: deg
+    status: working
+    note: How far the pinion line is turned, seen from above. From the scan placement, with both rear ears square to the car.
   shaft_drop:
-    value: 0.41
+    value: 0.54
     unit: in
     status: working
-    note: Driveshaft vertical drop, gearbox output to pinion, from the CAD (engine up 20 mm, diff tipped parallel and raised 15 mm for ground clearance under the nose brace). Measure on the jig.
+    note: Driveshaft vertical drop, joint centre to joint centre, with the diff nose lifted 1.5°. Measure on the car.
   shaft_length:
-    value: 34.2
+    value: 31.9
     unit: in
     status: working
-    note: Driveshaft centre-to-centre run, from the CAD. Measure on the jig.
+    note: Driveshaft joint centre to joint centre, from the scans of the CD009 and the diff. Assumes the slip yoke sits 22 mm out from fully home. Measure on the car.
   shaft_offset:
-    value: 1.11
+    value: 0.65
     unit: in
     status: working
-    note: Driveshaft sideways step, gearbox output to pinion, from the CAD (the engine sits 34 mm right of the car's centreline; the diff sits 6 mm right so both ear bolts get the same 11 mm to the rails). Measure on the jig.
+    note: Driveshaft sideways step. The gearbox output is 35 mm right of the car's centreline and the pinion 18 mm. Measure on the car.
 
 # ============================================================
 # Tables for content/a40/build-constants.md ({{table:<name>}}).
@@ -462,7 +270,7 @@ tables:
       note: Miata corner + {{tyre_size}} + half the arms; rear adds half a half-shaft.
     - label: Sprung mass
       value: "~{{sprung_mass:r5}}"
-      note: Operating mass minus unsprung. Diff and rear subframe are sprung.
+      note: Operating mass minus unsprung. Diff and rear pickups are sprung.
     - label: Sprung corner mass
       value: "~{{corner_mass_front}} front, ~{{corner_mass_rear}} rear"
       note: Drives spring rates.
@@ -471,19 +279,19 @@ tables:
       note: Miata {{cg_height_miata}} + ~{{cg_height_miata_delta}} for the taller body and seating. Refine from CAD (below).
     - label: Wheelbase
       value: "{{wheelbase}}"
-      note: Stock A40 Devon.
+      note: From the model. Stock A40 Devon is {{a40_stock_wheelbase}}.
   wheels:
     - label: Front narrowing
       value: "{{front_narrowing:raw}} mm per side"
-      note: Hub face {{front_hub_face_miata:raw}} on the donor, {{front_hub_face}} in the model ({{front_hub_face_shift}} in). Rack cut {{rack_narrowing}} total.
+      note: Lower arm pivots {{front_lca_pivot_miata:raw}} on the donor, {{hp_lca_pivot}} in the model. Rack finishes at {{rack_length}} between inner joints, about {{rack_narrowing}} cut.
     - label: Front track
       value: "~{{front_track_nominal}} ({{front_track:raw}} at ET{{wheel_et:raw}})"
-      note: "Track = 2 × (hub face − ET). Stock A40 is {{a40_stock_track}}. Donor baseline (1405 published vs {{front_track_miata:raw}} used) is unverified: measure the donor hub faces."
+      note: "Track = 2 × (hub face − ET). Stock A40 is {{a40_stock_track}}. The Miata is {{front_track_miata:raw}} at ET{{et_miata:raw}}."
     - label: Rear track
       value: "{{rear_track}}"
       note: From the model, hub face {{rear_hub_face}} from centreline.
     - label: Rear narrowing
-      value: "~{{rear_narrowing_lo:raw}}–{{rear_narrowing_hi:raw}} mm per side"
+      value: "~{{rear_narrowing}} per side"
       note: Stock rear hub-face distance − {{rear_hub_face}}. See [rear suspension](./rear-suspension).
     - label: Tyre
       value: "{{tyre_size}}, OD {{tyre_od}}"
@@ -521,9 +329,9 @@ tables:
       status: locked
       note: Mounted {{engine_angle}} down at the rear (tail-down).
     - label: Transmission
-      value: CD009 or Z32 (Nissan 6-/5-speed)
-      status: decided shortlist
-      note: OEM 5-speed rejected. Remote shifter expected. See the roadmap.
+      value: CD009 (Nissan 6-speed)
+      status: locked
+      note: On hand. OEM 5-speed rejected. Shifter moves forward with the ASE front mount kit.
     - label: Differential
       value: Mazda RX-8 rear diff
       status: decided
@@ -533,6 +341,6 @@ tables:
       status: to order
       note: RX-8 flanges to Miata hubs.
     - label: Driveshaft
-      value: One-piece, 1330 joints
+      value: One-piece, 2.5 in tube, 1310 joints
       status: to order
-      note: "{{shaft_angle_3d}} shaft angle, {{ujoint_front}} per joint, pinion parallel to the gearbox."
+      note: "{{shaft_angle_3d}} shaft angle, joints at {{ujoint_front}} and {{ujoint_rear}}. Not cut until it is measured on the car."

@@ -43,9 +43,9 @@ def axis_lines(ax, y0, y1, slope_box, slope_pin):
     ax.axhline(y0, color=GRID, lw=1, ls=":")
 
 
-# Side view: the gearbox goes down to the rear, the pinion is parallel.
+# Side view: the gearbox goes down to the rear, the pinion points slightly up at the nose.
 axis_lines(ax1, 0, -drop, math.tan(ea), math.tan(pa))
-ax1.set_title(f"Side view: gearbox {C.engine_angle:g}° tail-down, pinion {C.pinion_angle:g}° nose-up (parallel)",
+ax1.set_title(f"Side view: gearbox {C.engine_angle:g}° tail-down, pinion {C.pinion_angle:g}° nose-up",
               color=FG, fontsize=15, loc="left")
 ax1.annotate("", xy=(L + 2.5, -drop), xytext=(L + 2.5, 0), arrowprops=dict(arrowstyle="<->", color=FG, lw=1.5))
 ax1.text(L + 3.2, -drop / 2, f'{drop:g}" drop', va="center", color=FG)
@@ -55,7 +55,7 @@ ax1.set_ylim(-4, 3)
 ax1.set_ylabel("Up (in)")
 
 # Top view: the engine sits right of the pinion, so the shaft also steps sideways.
-axis_lines(ax2, 0, off, 0.0, 0.0)
+axis_lines(ax2, 0, off, math.tan(math.radians(C.engine_plan_angle)), math.tan(math.radians(C.pinion_plan_angle)))
 ax2.set_title(f'Top view: the shaft steps {off:g}" sideways (engine right of centre)', color=FG, fontsize=15,
               loc="left")
 ax2.annotate("", xy=(L + 2.5, off), xytext=(L + 2.5, 0), arrowprops=dict(arrowstyle="<->", color=FG, lw=1.5))
@@ -71,7 +71,7 @@ for ax in (ax1, ax2):
     ax.set_facecolor(BG)
     ax.set_xlim(-E - 1, L + 10)
     ax.grid(color=GRID, lw=0.6, alpha=0.6)
-fig.text(0.07, 0.04, f"Both ends parallel, so the joints are equal ({jf:.1f}° and {jr:.1f}°) and cancel. "
+fig.text(0.07, 0.04, f"The joints are within {abs(jf - jr):.1f}° of each other, so they nearly cancel. "
          "Vertical scale stretched; angles are true in the numbers.", color="#94a3b8", fontsize=12)
 fig.savefig(OUT, dpi=150, facecolor=BG)
 print("wrote", os.path.relpath(OUT))

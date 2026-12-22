@@ -22,6 +22,11 @@ The garage is its own Cloudflare Worker, named `garage`. The portfolio site's Wo
 - `vite.config.ts` builds everything under `/garage/` into `dist/garage/`, so bundles and
   `public/` files are served at `/garage/assets/…` and never clash with the portfolio's
   `/assets/`.
+- Loading (`vite.plugins.ts`, `src/boot.js`, `src/blog/pages.ts`): posts are turned into HTML when
+  the site is built; `index.html` starts everything the opened page needs at once; links fetch their
+  page on hover or touch; files that fail to download are tried again. `dist/_headers` lets browsers
+  keep hashed files for good and pictures for a week. Pictures get a `?v=` version from their
+  contents, so a redrawn one shows straight away under the same name.
 - `worker/index.js` serves the built files and answers every other `/garage/…` page with the
   app, whose router picks the car, post or roadmap.
 - The build also writes `/garage/sitemap.xml`; the portfolio's `robots.txt` lists it.
@@ -48,6 +53,10 @@ dawsonhorvath.com.
   stale or a post uses a constant that doesn't exist.
 - `scripts/`: the A40 constants and dash scripts (Python), the Hardpoint plot generator
   (`scripts/hardpoint/`, run by `npm run build`; the engine is the `vendor/hardpoint` submodule) and the build checks.
+- `content/models/models.json`: the models at `/garage/models`. Each `id` needs `<id>.step`, `<id>.stl` and `<id>.webp`
+  in `public/assets/garage/models/` (the build fails if one is missing). `mesh: true` means STL only; `inCar: true` adds
+  `<id>-in-a40.step`. Only our own models go here, and the A40's own cleaned body scans: no bought scan files, no
+  downloaded CAD, also inside combined files.
 - `content/a40/hardpoint/`: the A40 suspension design (hardpoints + setup), the source of truth for Hardpoint.
 - `src/blog/`: the garage app (selector, logs, roadmap). `src/components/`, `src/utils/` and
   `src/data/site.ts` are small pieces copied from the portfolio site.

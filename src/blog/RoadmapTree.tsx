@@ -58,8 +58,6 @@ const TaskPicker: React.FC<{ focus: RoadmapTask; onPick: (id: TaskId) => void }>
         placeholder={focus.title}
         value={query}
         autoComplete="off"
-        aria-controls="rv-picker-list"
-        aria-expanded={open && results.length > 0}
         onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
         onKeyDown={(e) => {
@@ -298,7 +296,7 @@ export const TreeView: React.FC<Props> = ({ focusId, onFocus, onInfo, activeId, 
   const downCount = down.col.size;
 
   return (
-    <div className="rv-tree">
+    <main className="rv-tree">
       <div className="rv-tree-controls">
         <TaskPicker focus={focus} onPick={onFocus} />
         <div className="rv-toggles" role="group" aria-label="Tree options">
@@ -385,6 +383,6 @@ export const TreeView: React.FC<Props> = ({ focusId, onFocus, onInfo, activeId, 
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 };
