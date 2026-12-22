@@ -7,6 +7,7 @@
 import type React from 'react';
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
+import { retry } from './retryImport';
 
 /** Posts with at least this many h2/h3 headings get a table of contents. */
 export const TOC_MIN = 4;
@@ -166,10 +167,10 @@ export function useModelViewers(root: React.RefObject<HTMLElement | null>, html:
         io.unobserve(view);
         const { stl, press, variants } = view.dataset;
         const mount = press
-          ? import('./pressViewer').then(({ mountPress }) => () => mountPress(view, press))
+          ? retry(() => import('./pressViewer')).then(({ mountPress }) => () => mountPress(view, press))
           : variants
-            ? import('./variantViewer').then(({ mountVariants }) => () => mountVariants(view, variants))
-            : import('./modelViewer').then(({ mountModel }) => () => mountModel(view, stl!));
+            ? retry(() => import('./variantViewer')).then(({ mountVariants }) => () => mountVariants(view, variants))
+            : retry(() => import('./modelViewer')).then(({ mountModel }) => () => mountModel(view, stl!));
         mount.then((go) => { if (!cancelled) cleanups.push(go()); }, () => { view.textContent = 'The 3D viewer could not be loaded.'; });
       }
     }, { rootMargin: '400px 0px' });
@@ -191,7 +192,7 @@ export function useFlushCalcs(root: React.RefObject<HTMLElement | null>, html: s
     if (!calcs.length) return;
     const cleanups: (() => void)[] = [];
     let cancelled = false;
-    import('./flushCalc').then(({ mountFlush }) => {
+    void retry(() => import('./flushCalc')).then(({ mountFlush }) => {
       if (cancelled) return;
       calcs.forEach((c) => cleanups.push(mountFlush(c, c.dataset.flush!)));
     });

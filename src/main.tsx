@@ -5,7 +5,7 @@ import './index.css'
 import { NotFound } from './components/NotFound.tsx'
 import { RouteErrorBoundary } from './components/RouteErrorBoundary.tsx'
 import { PageLoader } from './components/SlimeLoader.tsx'
-import { logPage, prefetchOnIntent, prefetchPath, roadmapPage, selectorPage } from './blog/pages.ts'
+import { logPage, modelPage, modelsPage, prefetchOnIntent, prefetchPath, roadmapPage, selectorPage } from './blog/pages.ts'
 
 // Each page is split into its own chunk, and post bodies further, one chunk
 // per post (see cars.ts). index.html starts the first page's chunks right
@@ -13,6 +13,8 @@ import { logPage, prefetchOnIntent, prefetchPath, roadmapPage, selectorPage } fr
 const GarageSelector = selectorPage.Component
 const GarageBlog = logPage.Component
 const CarRoadmap = roadmapPage.Component
+const ModelsPage = modelsPage.Component
+const ModelPage = modelPage.Component
 // Dev-only component and token reference; not routed (or bundled) in production.
 const StyleGuide = import.meta.env.DEV
   ? lazy(() => import('./blog/StyleGuide.tsx').then((m) => ({ default: m.StyleGuide })))
@@ -38,6 +40,8 @@ void firstPage.then(() => createRoot(root).render(
           <Routes>
             <Route path="/garage" element={<GarageSelector />} />
             {StyleGuide && <Route path="/garage/_styleguide" element={<StyleGuide />} />}
+            <Route path="/garage/models" element={<ModelsPage />} />
+            <Route path="/garage/models/:id" element={<ModelPage />} />
             <Route path="/garage/:car" element={<GarageBlog />} />
             <Route path="/garage/:car/roadmap" element={<CarRoadmap />} />
             <Route path="/garage/:car/:slug" element={<GarageBlog />} />

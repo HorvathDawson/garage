@@ -31,11 +31,18 @@ function page(load: () => Promise<Page>) {
 export const selectorPage = page(() => import('./GarageSelector').then((m) => ({ default: m.GarageSelector })));
 export const logPage = page(() => import('./GarageBlog').then((m) => ({ default: m.GarageBlog })));
 export const roadmapPage = page(() => import('./RoadmapViews').then((m) => ({ default: m.CarRoadmap })));
+export const modelsPage = page(() => import('./ModelsPage').then((m) => ({ default: m.ModelsPage })));
+export const modelPage = page(() => import('./ModelsPage').then((m) => ({ default: m.ModelPage })));
 
 /** Fetch what `pathname` needs. Failures are ignored: the real navigation tries again. */
 export async function prefetchPath(pathname: string): Promise<void> {
   const [base, carId, slug] = pathname.split('/').filter(Boolean);
-  if (base !== 'garage' || (carId && !getCar(carId))) return;
+  if (base !== 'garage') return;
+  if (carId === 'models') {
+    await Promise.allSettled([slug ? modelPage.load() : modelsPage.load()]);
+    return;
+  }
+  if (carId && !getCar(carId)) return;
   const parts: Promise<unknown>[] = !carId ? [selectorPage.load()]
     : slug === 'roadmap' ? [roadmapPage.load()]
       : slug ? [logPage.load(), loadPost(carId, slug)]

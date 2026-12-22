@@ -201,12 +201,13 @@ export function routePreload(): Plugin {
           scene: route('/src/blog/GarageSelector.tsx', ROUTE_FONTS.scene),
           log: route('/src/blog/GarageBlog.tsx', ROUTE_FONTS.log),
           roadmap: route('/src/blog/RoadmapViews.tsx', ROUTE_FONTS.roadmap),
+          models: route('/src/blog/ModelsPage.tsx', ROUTE_FONTS.log),
           cars, posts,
         }
         const script = `(function (d) {
   var p = location.pathname.split('/').filter(Boolean), car = p[1], slug = p[2];
-  if (car && d.cars.indexOf(car) < 0) return;
-  var kind = !car ? 'scene' : slug === 'roadmap' ? 'roadmap' : 'log', r = d[kind];
+  if (car && car !== 'models' && d.cars.indexOf(car) < 0) return;
+  var kind = !car ? 'scene' : car === 'models' ? 'models' : slug === 'roadmap' ? 'roadmap' : 'log', r = d[kind];
   document.documentElement.dataset.boot = kind;
   function add(href, attrs) { document.head.append(Object.assign(document.createElement('link'), attrs, { href: href })); }
   function each(list, attrs) { list.forEach(function (f) { add('/garage/assets/build/' + f, attrs); }); }
@@ -319,9 +320,42 @@ export function garageSearch(contentDir: string): Plugin {
   }
 }
 
+const MODEL_FILES_ID = 'virtual:garage-model-files'
+
+/** The models in content/models/models.json, in page order. */
+const listedModels = (contentDir: string) =>
+  (JSON.parse(fs.readFileSync(path.join(contentDir, 'models', 'models.json'), 'utf8')) as { groups: { models: { id: string; mesh?: boolean; inCar?: boolean }[] }[] })
+    .groups.flatMap((g) => g.models)
+
 /**
- * Emit sitemap.xml (served at /garage/sitemap.xml): the garage, and every
- * car's log, roadmap and posts. The portfolio's robots.txt points to it.
+ * `virtual:garage-model-files` → for /garage/models: `sizes`, the bytes of each
+ * download, and `pictures`, each model's picture with its version.
+ * A model listed without all of its files fails the build.
+ */
+export function garageModelFiles(contentDir: string, filesDir: string): Plugin {
+  const resolved = '\0' + MODEL_FILES_ID
+  return {
+    name: 'garage-model-files',
+    resolveId: (id) => (id === MODEL_FILES_ID ? resolved : undefined),
+    load(id) {
+      if (id !== resolved) return
+      const models = listedModels(contentDir)
+      const files = models.flatMap(({ id: m, mesh, inCar }) =>
+        [`${m}.stl`, ...(mesh ? [] : [`${m}.step`]), ...(inCar ? [`${m}-in-a40.step`] : [])])
+      const sizes = Object.fromEntries(files.map((f) => [f, fs.statSync(path.join(filesDir, f)).size]))
+      const pictures = Object.fromEntries(models.map(({ id: m }) => {
+        const src = `/garage/${path.posix.relative('public', filesDir)}/${m}.webp`
+        if (!publicFile(src)) this.error(`no picture for the model ${m}`)
+        return [m, versioned(src)]
+      }))
+      return `export const sizes = ${JSON.stringify(sizes)}\nexport const pictures = ${JSON.stringify(pictures)}`
+    },
+  }
+}
+
+/**
+ * Emit sitemap.xml (served at /garage/sitemap.xml): the garage, its
+ * models, and every car's log, roadmap and posts. The portfolio's robots.txt points to it.
  */
 export function sitemap(contentDir: string): Plugin {
   return {
@@ -329,6 +363,7 @@ export function sitemap(contentDir: string): Plugin {
     apply: 'build',
     generateBundle() {
       const urls: { path: string; lastmod?: string }[] = [{ path: '/garage' }]
+      urls.push({ path: '/garage/models' }, ...listedModels(contentDir).map(({ id }) => ({ path: `/garage/models/${id}` })))
       const carDirs = fs.readdirSync(contentDir).filter((d) => fs.existsSync(path.join(contentDir, d, 'car.json'))).sort()
       for (const car of carDirs) {
         const dir = path.join(contentDir, car)
