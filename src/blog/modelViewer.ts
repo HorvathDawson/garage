@@ -11,8 +11,12 @@
 import * as THREE from 'three';
 import { createStage, loadStl, reducedMotion } from './modelStage';
 
-/** Mounts a viewer in `el` for the STL at `url`. Returns a cleanup function. */
-export function mountModel(el: HTMLElement, url: string): () => void {
+/**
+ * Mounts a viewer in `el` for the STL at `url`. Returns a cleanup function.
+ * `whole` stands far enough back that no part of the model is ever cropped,
+ * even in a tall box (posts sit closer, for flat parts in a wide figure).
+ */
+export function mountModel(el: HTMLElement, url: string, whole = false): () => void {
   let disposed = false;
   const stage = createStage(el, () => { disposed = true; });
   stage.controls.autoRotate = !reducedMotion();
@@ -30,7 +34,8 @@ export function mountModel(el: HTMLElement, url: string): () => void {
       stage.scene.add(mesh);
       stage.status();
       // Look down at it from the front-left, like a drawing's isometric view.
-      stage.frame(new THREE.Vector3(), geometry.boundingSphere!.radius, new THREE.Vector3(-0.55, -0.8, 1.05));
+      const back = whole ? 1.25 / Math.min(1, el.clientWidth / el.clientHeight) : 1;
+      stage.frame(new THREE.Vector3(), geometry.boundingSphere!.radius * back, new THREE.Vector3(-0.55, -0.8, 1.05));
     },
     () => stage.status('The model could not be loaded.'),
   );

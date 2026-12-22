@@ -1,0 +1,59 @@
+{
+  "groups": [
+    {
+      "title": "Miata suspension",
+      "note": "NA/NB arms, left side. Mirror them for the right.",
+      "models": [
+        {
+          "id": "miata-front-lower-arm",
+          "name": "Miata front lower control arm",
+          "short": "Front lower arm",
+          "about": "The front lower arm with its bushing sleeves, ball joint socket and shock mount.",
+          "origin": "On the inner pivot axis, square to the ball joint. X points out to the wheel, Y to the back of the car, Z up.",
+          "dims": [
+            ["Pivot axis to ball joint", "332 mm"],
+            ["Between inner sleeve centres", "321 mm"],
+            ["Inner sleeve lengths, front and rear", "70 / 54 mm"]
+          ]
+        },
+        {
+          "id": "miata-front-upper-arm",
+          "name": "Miata front upper control arm",
+          "short": "Front upper arm",
+          "about": "The front upper arm with its bushing sleeves and ball joint housing.",
+          "origin": "On the inner pivot axis, square to the ball joint. X points out to the wheel, Y to the back of the car, Z up.",
+          "dims": [
+            ["Pivot axis to ball joint", "251 mm"],
+            ["Between inner sleeve centres", "216 mm"],
+            ["Inner sleeve length", "57 mm"]
+          ]
+        },
+        {
+          "id": "miata-rear-lower-arm",
+          "name": "Miata rear lower control arm",
+          "short": "Rear lower arm",
+          "about": "The rear lower arm with its inner and outer bushing sleeves and the opening the shock passes through.",
+          "origin": "On the inner pivot axis, square to the middle of the outer bolt. X points out to the wheel, Y to the back of the car, Z up.",
+          "dims": [
+            ["Inner pivot axis to outer bolt", "392 mm"],
+            ["Between inner sleeve centres", "324 mm"],
+            ["Between outer eye centres", "140 mm"],
+            ["Inner sleeve length", "70 mm"]
+          ]
+        },
+        {
+          "id": "miata-rear-upper-arm",
+          "name": "Miata rear upper control arm",
+          "short": "Rear upper arm",
+          "about": "The rear upper arm with its inner bushing sleeves and the fork that bolts to the upright.",
+          "origin": "On the inner pivot axis, square to the middle of the outer bolt. X points out to the wheel, Y to the back of the car, Z up.",
+          "dims": [
+            ["Inner pivot axis to outer bolt", "217 mm"],
+            ["Between inner sleeve centres", "154 mm"],
+            ["Inner sleeve length", "56 mm"]
+          ]
+        }
+      ]
+    }
+  ]
+}

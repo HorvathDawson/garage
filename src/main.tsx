@@ -12,6 +12,8 @@ import { PageLoader } from './components/SlimeLoader.tsx'
 const GarageSelector = lazy(() => import('./blog/GarageSelector.tsx').then((m) => ({ default: m.GarageSelector })))
 const GarageBlog = lazy(() => import('./blog/GarageBlog.tsx').then((m) => ({ default: m.GarageBlog })))
 const CarRoadmap = lazy(() => import('./blog/RoadmapViews.tsx').then((m) => ({ default: m.CarRoadmap })))
+const ModelsPage = lazy(() => import('./blog/ModelsPage.tsx').then((m) => ({ default: m.ModelsPage })))
+const ModelPage = lazy(() => import('./blog/ModelsPage.tsx').then((m) => ({ default: m.ModelPage })))
 // Dev-only component and token reference; not routed (or bundled) in production.
 const StyleGuide = import.meta.env.DEV
   ? lazy(() => import('./blog/StyleGuide.tsx').then((m) => ({ default: m.StyleGuide })))
@@ -27,6 +29,8 @@ createRoot(document.getElementById('root')!).render(
           <Routes>
             <Route path="/garage" element={<GarageSelector />} />
             {StyleGuide && <Route path="/garage/_styleguide" element={<StyleGuide />} />}
+            <Route path="/garage/models" element={<ModelsPage />} />
+            <Route path="/garage/models/:id" element={<ModelPage />} />
             <Route path="/garage/:car" element={<GarageBlog />} />
             <Route path="/garage/:car/roadmap" element={<CarRoadmap />} />
             <Route path="/garage/:car/:slug" element={<GarageBlog />} />
