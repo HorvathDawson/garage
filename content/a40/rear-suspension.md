@@ -42,14 +42,14 @@ An independent rear rides and grips better on real roads, and unsprung mass drop
 
 ## Brake split (open)
 
-So far it's manual brakes, no booster, dual circuit. A diagonal split has no rear-only circuit, so one rear proportioning valve can't work with it. My options:
+It'll be dual circuit. Manual or boosted is still open. A diagonal split has no rear-only circuit, so one rear proportioning valve can't work with it. My options:
 
 | Split | What it needs |
 |---|---|
 | Front/rear with one adjustable rear valve | Nothing else. Simplest, and what I'll probably do. |
 | Diagonal with two valves | One valve in each circuit's rear line, set the same, and near-zero scrub radius so a failed circuit doesn't pull the car. The front scrub radius is {{hp_scrub}}. |
 
-Miata rear brakes are sized for a 1000 kg car near 50/50. The A40 is about {{operating_mass}} at {{front_weight_fraction:raw}}/{{rear_weight_fraction:raw}}, so I expect to turn the rear down at shakedown.
+Miata rear brakes are sized for a 1000 kg car near 50/50. The A40 is about {{operating_mass}} at {{front_weight_fraction:raw}}/{{rear_weight_fraction:raw}}, so I expected to have to turn the rear down. The sums say otherwise. With stock Miata calipers and no valve, about 72 % of the braking is at the front, and at 0.9 g the car wants about 69 %. So the fronts lock first, which is the safe way round, but not by much. A rear valve can only take rear brake away, so it starts wide open and only comes in if the rears lock early at shakedown. The pad grip is a guess until then.
 
 ## Diff and final drive
 

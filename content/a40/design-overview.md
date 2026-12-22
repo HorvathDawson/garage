@@ -14,7 +14,7 @@ The engine and gearbox are the big one. It's a long package for a {{wheelbase}} 
 
 The steering rack sits 95 mm further back than I first drew it ([steering](./steering#ackermann-and-rack-position)), which puts it right under the front of the engine. The stock SR20 pan won't clear it. So the engine goes up 20 mm and gets a one-piece pan: shallow at the front to pass over the rack, with the sump at the back.
 
-The pedal box is tight too. The firewall is close to the front axle and the brakes are manual, so I'm looking at an engine-bay box, an underfloor one, or one recessed into the bulkhead. The throttle will be drive-by-wire, so it only needs a wire through.
+The pedal box is tight too. The firewall is close to the front axle, and manual or boosted brakes is still open, so I'm looking at an engine-bay box, an underfloor one, or one recessed into the bulkhead. The throttle will be drive-by-wire, so it only needs a wire through.
 
 ## Exhaust and intake
 
