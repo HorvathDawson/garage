@@ -45,12 +45,6 @@ B is the one I'd make first. One part, pulls straight out sideways with at least
 
 ![Option B from the rear three-quarter](/garage/assets/projects/a40-austin/blog/fenders/b-rear34.jpg)
 
-## Wheel position
-
-The stock arch peaks about 44 mm ahead of the Miata wheel centre, so I tried moving the wheel 45 mm forward to centre it. It gives every style 5 to 9 mm more clearance and stops the tyre touching the inner wheel tub at full bump. On the whole car it looked worse. The wheel stays where it is.
-
-![Every style with the wheel where it is and 45 mm forward](/garage/assets/projects/a40-austin/blog/fenders/wheel-position.jpg "Left: wheel where it is. Right: 45 mm forward. Not doing it.")
-
 ## Cleaned-up body scan
 
 The body scan is heavy and full of tears. I first tried rebuilding it as smooth surfaces, but they were more than 10 mm off in places, which is no good for checking clearance. So this is the scan itself, cleaned: tears and small holes closed, ragged edges tidied and 58 % fewer triangles. Half of it is within 0.2 mm of the scan and over 90 % is within 1 mm.
