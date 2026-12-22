@@ -50,7 +50,7 @@ What the dash takes from it, and what it falls back on if a channel isn't set up
 | Water, oil temp, air temp | Coolant, Oil and Air Temperature (0x3E0) | |
 | Boost | Manifold Pressure (0x360) minus Barometric Pressure (0x372) | 101.3 kPa if no baro |
 | A/F | Wideband Overall (0x470) × 14.7 | Wideband Sensor 1 (0x368) |
-| Fuel | Fuel Level Percentage 0 (0x6F8) | Fuel Level in litres (0x3E2) over an assumed 50 L tank (`TANK_L` in `dash/src/dash.rs`) |
+| Fuel | Fuel Level Percentage 0 (0x6F8) | Fuel Level in litres (0x3E2) over the 52 L tank (gross volume from the CAD, `TANK_L` in `dash/src/dash.rs`) |
 | Gear | Gear (0x470): 1-10, N, R, P, D | Low byte of Combined Gear (0x370) |
 | Oil lamp | Oil Pressure Light (0x3E4) | Also on below 7 psi with the engine running |
 | Temp lamp | | Water at 110 °C or more |
