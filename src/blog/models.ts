@@ -5,11 +5,11 @@
    public/assets/garage/models/: <id>.step, <id>.stl (also what the
    viewer shows) and <id>.webp (card picture). A `mesh` has no STEP;
    an `inCar` model also has <id>-in-a40.step.
-   File sizes come from vite.plugins.ts at build time.
+   File sizes and picture addresses come from vite.plugins.ts at build time.
    ============================================================ */
 
 import data from '../../content/models/models.json';
-import sizes from 'virtual:garage-model-sizes';
+import { pictures, sizes } from 'virtual:garage-model-files';
 
 export interface Model {
   id: string;
@@ -42,7 +42,7 @@ export const getModel = (id: string | undefined): Model | undefined =>
 
 const modelUrl = (file: string) => `${import.meta.env.BASE_URL}assets/garage/models/${file}`;
 export const modelStl = (m: Model) => modelUrl(`${m.id}.stl`);
-export const modelPicture = (m: Model) => modelUrl(`${m.id}.webp`);
+export const modelPicture = (m: Model) => pictures[m.id];
 
 export interface Download {
   label: string;

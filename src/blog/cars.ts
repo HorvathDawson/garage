@@ -7,8 +7,8 @@
 
    Post bodies are lazy imports (one chunk per post), so only
    the post being read is downloaded. Metadata for lists comes
-   from postIndex.ts. This module needs no Vite plugin, so the
-   roadmap check script (configFile: false) can load it.
+   from postIndex.ts. Importing this module needs no Vite plugin,
+   so the roadmap check script (configFile: false) can load it.
    ============================================================ */
 
 import { carAndSlug, type Status } from './frontmatter';
@@ -99,9 +99,17 @@ export const roadmapPath = (car: string) => `${GARAGE_PATH}/${car}/roadmap`;
 
 /* ── Lazy post bodies ──────────────────────────────── */
 
-const postModules = import.meta.glob<string>('/content/*/*.md', { query: '?raw', import: 'default' });
+/** A post's text, rendered from Markdown when the site is built. */
+export interface PostBody {
+  html: string;
+  /** Plain-text opening of the post, for meta descriptions. */
+  excerpt: string;
+}
 
-const loaders = new Map<string, () => Promise<string>>();
+// `?post` is served by the garagePosts() plugin in vite.plugins.ts.
+const postModules = import.meta.glob<PostBody>('/content/*/*.md', { query: '?post', import: 'default' });
+
+const loaders = new Map<string, () => Promise<PostBody>>();
 const slugsByCar = new Map<string, string[]>();
 for (const [path, load] of Object.entries(postModules)) {
   const { car, slug } = carAndSlug(path);
@@ -112,7 +120,7 @@ for (const [path, load] of Object.entries(postModules)) {
 /** Slugs of a car's posts (from filenames only; no post is loaded). */
 export const postSlugs = (car: string): string[] => slugsByCar.get(car) ?? [];
 
-/** Raw Markdown of one post, or undefined if the car has no such post. */
-export function loadPostRaw(car: string, slug: string): Promise<string> | undefined {
+/** The body of one post, or undefined if the car has no such post. */
+export function loadPostBody(car: string, slug: string): Promise<PostBody> | undefined {
   return loaders.get(`${car}/${slug}`)?.();
 }

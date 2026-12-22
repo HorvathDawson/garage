@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { NotFound } from '../components/NotFound';
 import { usePageMeta } from '../utils/usePageMeta';
@@ -6,6 +6,7 @@ import { GARAGE_PATH } from './cars';
 import { MODELS_PATH, modelPath } from './modelPaths';
 import { getModel, modelDownloads, modelGroups, modelPicture, modelStl, type Model } from './models';
 import { useScrollMemory } from './postDom';
+import { retry } from './retryImport';
 import './styles/garage.css';
 import './styles/log.css';
 import './styles/models.css';
@@ -83,23 +84,30 @@ export const ModelsPage: React.FC = () => {
   );
 };
 
-/** The model's STL in the shared viewer; its picture shows until three.js has loaded. */
+/** The model's STL in the shared viewer; its picture stands in until the model is drawn (some are 6 MB). */
 const Viewer: React.FC<{ model: Model }> = ({ model }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || failed) return;
     let cancelled = false;
     let cleanup: (() => void) | undefined;
-    import('./modelViewer').then(
+    retry(() => import('./modelViewer')).then(
       ({ mountModel }) => { if (!cancelled) cleanup = mountModel(el, modelStl(model), true); },
-      () => { if (!cancelled) el.textContent = 'The 3D viewer could not be loaded.'; },
+      () => { if (!cancelled) setFailed(true); },
     );
     return () => { cancelled = true; cleanup?.(); };
-  }, [model]);
+  }, [model, failed]);
   return (
     <div className="fig-card fig-card--model models-stage">
       <div className="model-view" ref={ref} role="img" aria-label={`3D model of the ${model.name}`} />
+      <img className="models-poster" src={modelPicture(model)} alt="" width={800} height={600} />
+      {failed && (
+        <p className="models-failed" role="alert">
+          The 3D viewer didn't download. <button type="button" className="log-retry" onClick={() => setFailed(false)}>Try again</button>
+        </p>
+      )}
     </div>
   );
 };

@@ -1,13 +1,16 @@
 // Build-time plugins: <head> metadata, garage post index, search index, sitemap.
 import fs from 'node:fs'
 import path from 'node:path'
-import type { Plugin } from 'vite'
+import { createHash } from 'node:crypto'
+import { imageSize } from 'image-size'
+import { transformWithEsbuild, type Plugin } from 'vite'
 import { Marked, type Token } from 'marked'
 import markedKatex from 'marked-katex-extension'
 import { GARAGE_DESCRIPTION, GARAGE_TITLE, SITE_NAME, absoluteUrl } from './src/data/site'
 import { carAndSlug, parseFrontmatter, toPostMeta } from './src/blog/frontmatter'
 import { substitutePostBody } from './src/blog/a40Constants'
 import { headingSlugger } from './src/blog/markdown'
+import { renderPost } from './src/blog/renderPost'
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -63,6 +66,182 @@ export function garageMeta(): Plugin {
       const { car, slug } = carAndSlug(file)
       const { meta } = parseFrontmatter(fs.readFileSync(file, 'utf8'))
       return `export default ${JSON.stringify(toPostMeta(meta, car, slug))}`
+    },
+  }
+}
+
+/* ── Public images ────────────────────────────────── */
+
+/** `/garage/assets/x.jpg` → its file in public/, if there is one. */
+const publicFile = (src: string) => {
+  const file = path.resolve('public', src.replace(/^\/garage\//, ''))
+  return src.startsWith('/garage/assets/') && fs.existsSync(file) ? file : undefined
+}
+
+/**
+ * Adds a content version (`?v=1a2b3c4d`) to a public image's address. Its name
+ * stays the same when it is redrawn, so without this a browser that kept the
+ * old picture (see cacheHeaders) would go on showing it.
+ */
+const versioned = (src: string) => {
+  const file = publicFile(src)
+  return file ? `${src}?v=${createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 8)}` : src
+}
+
+/** `<img src="…">` of a post → the same with its version and its size, so the page doesn't move when it arrives. */
+function withSize(tag: string): string {
+  const src = tag.match(/\ssrc="([^"]+)"/)?.[1]
+  const file = src && publicFile(src)
+  if (!src || !file) return tag
+  const { width, height, orientation = 1 } = imageSize(fs.readFileSync(file))
+  const [w, h] = orientation >= 5 ? [height, width] : [width, height]
+  const size = /\s(width|height)=/.test(tag) ? '' : ` width="${Math.round(w)}" height="${Math.round(h)}"`
+  return tag.replace(`src="${src}"`, `src="${versioned(src)}"${size}`)
+}
+
+/** `/content/<car>/<post>.md?post` → the post as finished HTML (src/blog/cars.ts). */
+export function garagePosts(): Plugin {
+  return {
+    name: 'garage-posts',
+    enforce: 'pre',
+    load(id) {
+      const [file, query] = id.split('?')
+      if (query !== 'post' || !file.endsWith('.md')) return
+      this.addWatchFile(file)
+      const { car, slug } = carAndSlug(file)
+      return `export default ${JSON.stringify(renderPost(fs.readFileSync(file, 'utf8'), car, slug, withSize))}`
+    },
+  }
+}
+
+/** Versions the car art named in content/<car>/car.json. */
+export function artVersions(): Plugin {
+  return {
+    name: 'art-versions',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/\/content\/[^/]+\/car\.json$/.test(id)) return
+      return { code: code.replace(/"(\/garage\/assets\/[^"]+)"/g, (_, src: string) => `"${versioned(src)}"`), map: null }
+    },
+  }
+}
+
+/* ── First load ───────────────────────────────────── */
+
+/** Inlines src/boot.js (retries for dropped connections) at the top of <head>. */
+export function bootScript(): Plugin {
+  return {
+    name: 'boot-script',
+    async transformIndexHtml(html) {
+      const { code } = await transformWithEsbuild(fs.readFileSync('src/boot.js', 'utf8'), 'boot.js', { minify: true, target: 'es2019' })
+      return html.replace('<!-- boot-script -->', () => `<script>${code.trim()}</script>`)
+    },
+  }
+}
+
+/** Fonts each kind of page starts with (fontsource file names, latin). */
+const ROUTE_FONTS = {
+  scene: ['space-mono-latin-400-normal', 'playfair-display-latin-700-italic'],
+  log: ['space-mono-latin-400-normal', 'space-mono-latin-700-normal', 'lora-latin-400-normal', 'lora-latin-700-normal'],
+  roadmap: ['space-mono-latin-400-normal', 'space-mono-latin-700-normal', 'inter-latin-400-normal'],
+}
+
+/**
+ * An inline script that starts everything the opened page needs at once: its
+ * chunk, styles and fonts, and the post's text. Without it the browser finds
+ * them one after another, a round trip each time. The car art isn't listed:
+ * on a slow connection it would hold back the page around it.
+ */
+export function routePreload(): Plugin {
+  return {
+    name: 'route-preload',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const bundle = ctx.bundle!
+        const chunks = Object.values(bundle).filter((f) => f.type === 'chunk')
+        const chunkOf = (module: string) => {
+          const found = chunks.find((c) => c.facadeModuleId?.endsWith(module))
+          if (!found) this.error(`route-preload: no chunk for ${module}`)
+          return found
+        }
+        const entry = chunks.find((c) => c.isEntry)!
+        /** A chunk with everything it imports, minus what index.html loads anyway. */
+        const filesOf = (module: string) => {
+          const seen = new Set<string>()
+          const css = new Set<string>()
+          const visit = (name: string) => {
+            const c = bundle[name]
+            if (seen.has(name) || name === entry.fileName || c?.type !== 'chunk') return
+            seen.add(name)
+            c.imports.forEach(visit)
+            c.viteMetadata?.importedCss.forEach((f) => css.add(f))
+          }
+          visit(chunkOf(module).fileName)
+          return { js: [...seen], css: [...css] }
+        }
+        const fontFiles = (names: string[]) => names.map((n) => {
+          const file = Object.keys(bundle).find((f) => f.includes(`/${n}-`) && f.endsWith('.woff2'))
+          if (!file) this.error(`route-preload: no font ${n}`)
+          return file
+        })
+        const short = (f: string) => f.replace('assets/build/', '')
+        const route = (module: string, fonts: string[]) => {
+          const { js, css } = filesOf(module)
+          return { js: js.map(short), css: css.map(short), font: fontFiles(fonts).map(short) }
+        }
+        const cars = fs.readdirSync('content').filter((d) => fs.existsSync(path.join('content', d, 'car.json')))
+        const posts: Record<string, string> = {}
+        for (const c of chunks) {
+          const m = c.facadeModuleId?.match(/\/content\/([^/]+)\/([^/]+)\.md\?post$/)
+          if (m) posts[`${m[1]}/${m[2]}`] = short(c.fileName)
+        }
+        const data = {
+          scene: route('/src/blog/GarageSelector.tsx', ROUTE_FONTS.scene),
+          log: route('/src/blog/GarageBlog.tsx', ROUTE_FONTS.log),
+          roadmap: route('/src/blog/RoadmapViews.tsx', ROUTE_FONTS.roadmap),
+          models: route('/src/blog/ModelsPage.tsx', ROUTE_FONTS.log),
+          cars, posts,
+        }
+        const script = `(function (d) {
+  var p = location.pathname.split('/').filter(Boolean), car = p[1], slug = p[2];
+  if (car && car !== 'models' && d.cars.indexOf(car) < 0) return;
+  var kind = !car ? 'scene' : car === 'models' ? 'models' : slug === 'roadmap' ? 'roadmap' : 'log', r = d[kind];
+  document.documentElement.dataset.boot = kind;
+  function add(href, attrs) { document.head.append(Object.assign(document.createElement('link'), attrs, { href: href })); }
+  function each(list, attrs) { list.forEach(function (f) { add('/garage/assets/build/' + f, attrs); }); }
+  each(r.css, { rel: 'preload', as: 'style' });
+  each(r.js, { rel: 'modulepreload' });
+  if (slug && d.posts[car + '/' + slug]) each([d.posts[car + '/' + slug]], { rel: 'modulepreload' });
+  each(r.font, { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: '', fetchPriority: 'low' });
+})(${JSON.stringify(data)})`
+        return html.replace('<!-- route-preload -->', () => `<script>${script}</script>`)
+      },
+    },
+  }
+}
+
+/**
+ * dist/_headers: how long browsers keep each file (Cloudflare's default is to
+ * ask about every file again on every visit).
+ * - build/ files have a hash in their name: kept for good.
+ * - pictures: used straight from the browser's copy for a week, and refreshed
+ *   behind the scenes. They carry a version (see `versioned`), so a redrawn
+ *   one still shows at once.
+ * - other public files (3D models, the dash demo): still checked every time.
+ */
+export function cacheHeaders(): Plugin {
+  return {
+    name: 'cache-headers',
+    apply: 'build',
+    writeBundle({ dir }) {
+      const soft = 'public, max-age=600, stale-while-revalidate=604800'
+      const rules = [
+        ['/garage/assets/build/*', 'public, max-age=31536000, immutable'],
+        ...['jpg', 'jpeg', 'png', 'svg', 'webp'].map((ext) => [`/garage/assets/*.${ext}`, soft]),
+      ]
+      fs.writeFileSync(path.join(dir!, '..', '_headers'), rules.map(([p, v]) => `${p}\n  Cache-Control: ${v}\n`).join(''))
     },
   }
 }
@@ -141,7 +320,7 @@ export function garageSearch(contentDir: string): Plugin {
   }
 }
 
-const MODEL_SIZES_ID = 'virtual:garage-model-sizes'
+const MODEL_FILES_ID = 'virtual:garage-model-files'
 
 /** The models in content/models/models.json, in page order. */
 const listedModels = (contentDir: string) =>
@@ -149,19 +328,27 @@ const listedModels = (contentDir: string) =>
     .groups.flatMap((g) => g.models)
 
 /**
- * `virtual:garage-model-sizes` → bytes of each download on /garage/models.
+ * `virtual:garage-model-files` → for /garage/models: `sizes`, the bytes of each
+ * download, and `pictures`, each model's picture with its version.
  * A model listed without all of its files fails the build.
  */
-export function garageModelSizes(contentDir: string, filesDir: string): Plugin {
-  const resolved = '\0' + MODEL_SIZES_ID
+export function garageModelFiles(contentDir: string, filesDir: string): Plugin {
+  const resolved = '\0' + MODEL_FILES_ID
   return {
-    name: 'garage-model-sizes',
-    resolveId: (id) => (id === MODEL_SIZES_ID ? resolved : undefined),
+    name: 'garage-model-files',
+    resolveId: (id) => (id === MODEL_FILES_ID ? resolved : undefined),
     load(id) {
       if (id !== resolved) return
-      const files = listedModels(contentDir).flatMap(({ id: m, mesh, inCar }) =>
-        [`${m}.stl`, `${m}.webp`, ...(mesh ? [] : [`${m}.step`]), ...(inCar ? [`${m}-in-a40.step`] : [])])
-      return `export default ${JSON.stringify(Object.fromEntries(files.map((f) => [f, fs.statSync(path.join(filesDir, f)).size])))}`
+      const models = listedModels(contentDir)
+      const files = models.flatMap(({ id: m, mesh, inCar }) =>
+        [`${m}.stl`, ...(mesh ? [] : [`${m}.step`]), ...(inCar ? [`${m}-in-a40.step`] : [])])
+      const sizes = Object.fromEntries(files.map((f) => [f, fs.statSync(path.join(filesDir, f)).size]))
+      const pictures = Object.fromEntries(models.map(({ id: m }) => {
+        const src = `/garage/${path.posix.relative('public', filesDir)}/${m}.webp`
+        if (!publicFile(src)) this.error(`no picture for the model ${m}`)
+        return [m, versioned(src)]
+      }))
+      return `export const sizes = ${JSON.stringify(sizes)}\nexport const pictures = ${JSON.stringify(pictures)}`
     },
   }
 }

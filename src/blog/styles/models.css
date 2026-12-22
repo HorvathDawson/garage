@@ -16,6 +16,13 @@
 
 .models-stage { margin-top: 26px; border: 0; border-radius: 3px; box-shadow: none; }
 .models-stage .model-view { aspect-ratio: auto; height: clamp(300px, 62vh, 620px); }
+/* The card picture, until the model is drawn. */
+.models-stage { position: relative; }
+.models-stage .models-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.models-stage .is-drawn + .models-poster { visibility: hidden; opacity: 0; transition: opacity 250ms ease-out, visibility 0s 250ms; }
+.models-stage .model-status,
+.models-failed { position: absolute; inset: auto 0 46px; margin: 0; text-align: center; font: 14px/1.5 var(--lg-mono); }
+.models-failed { color: var(--ink-2); }
 
 .models-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 60px; }
 .models-files { list-style: none; margin: 8px 0 14px; padding: 0; font: 14px/1.5 var(--lg-mono); }
