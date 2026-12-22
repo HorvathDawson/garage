@@ -342,8 +342,8 @@ jobs:
     phase: design
     status: planning
     needs: [t-decide-engine-placement, t-decide-trans]
-    posts: [design-overview]
-    summary: "Remote likely; native lever lands behind the hip."
+    posts: [design-overview, seat-belts]
+    summary: "Remote; native lever lands behind the hip. ASE front mount fits a 6 ft driver best."
     deferrable: Settle it at the trans mock-up.
 
   - id: t-shifter-design
