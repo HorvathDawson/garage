@@ -17,7 +17,7 @@ These are the parts and settings I'm starting with. The geometry behind them is 
 
 ## Dampers
 
-Bilstein NA/NB Miata dampers: 24-014885 front at 400 mm ride length, 24-014892 rear at 305 mm. They're adjustable, which I want because the valving can't be settled until the car drives. The A40 has more roll inertia than a Miata, so I'll set them on this car rather than copy Miata settings.
+Bilstein NA/NB Miata dampers: 24-014885 front at 400 mm ride length, 24-014892 rear at 305 mm. They're Bilstein's B6, so the valving is fixed and changing it means a revalve. I won't know if it suits until the car drives. The A40 has more roll inertia than a Miata, so what works on a Miata might not work here.
 
 ## Anti-roll bars
 
@@ -33,12 +33,12 @@ Starting from [Flyin' Miata](https://help.flyinmiata.com/)'s NA/NB street number
 | Toe | 1/16" in, total | 1/16" in, total |
 | Caster | as built: {{hp_caster}} | |
 
-Lower arm cam bolts set camber and tie-rod ends set toe. Caster is fixed by the upper mount position.
+Lower arm cam bolts set camber and tie-rod ends set toe. Caster comes from the upper mount position, and turning the two front cams opposite ways trims it.
 
-The rear lower arm cams set toe as well as camber, so thrust angle gets set on the rack. I'll still check the rear pickups are symmetric before welding them. A 0.1° skew is about 4 mm over the {{wheelbase}} wheelbase, and that's enough to make it pull.
+The rear lower arm cams set toe as well as camber, so thrust angle gets set on the alignment rack. I'll still check the rear pickups are symmetric before welding them. A 0.1° skew is about 4 mm over the {{wheelbase}} wheelbase, and that's enough to make it pull.
 
 ## Still to do
 
 1. Corner-weigh the rolling chassis, measure the CG and put it in Hardpoint.
 2. Size the bars and check ride frequencies. Look at the spring split again: the front is stiffer than the rear in ride frequency, and something like 9k front may ride better.
-3. Set damper valving on the road.
+3. Drive it and see if the dampers need a revalve.

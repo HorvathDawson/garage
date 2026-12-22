@@ -10,7 +10,7 @@ summary: The reference numbers for the Miata front end that led to the CAD model
 
 The reference numbers I had for the Miata front end before the CAD model was finished. What it means for the car is in [suspension geometry](./geometry-design-reference), and tyre and offset are in [narrowing and tyre fit](./narrowing-analysis).
 
-The car itself is modelled in Onshape now, and [Hardpoint](/hardpoint/) runs the ride-height points from that model. The CAD is the source of truth now: its arms, knuckles and pivots were checked against the real parts. This page keeps the older numbers and where they came from. They agree with the CAD on the ball joints (228.8 mm apart against 228.7 mm); where they differ, the CAD wins.
+The car itself is modelled in Onshape now, and [Hardpoint](/hardpoint/) runs the ride-height points from that model. The CAD is the source of truth now: its arms, knuckles and pivots were checked against the real parts. This page keeps the older numbers and where they came from. They agree with the CAD on the ball joints (229.2 mm apart against 228.7 mm); where they differ, the CAD wins.
 
 ## How it's measured
 

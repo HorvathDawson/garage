@@ -19,7 +19,7 @@ It'll run a standalone ECU, a Haltech Nexus S2, from the start (see [wiring](./w
 ## Before it goes in
 
 1. Basic rebuild: gaskets throughout, check the bores (hone or bore as needed), new head and main bolts.
-2. The "dual guide valve mod" from my old notes. I need to check what that actually is and whether this head needs it before buying anything.
+2. The "dual guide" mod from my old notes. Each rocker sits on a guide at one valve and a plain shim at the other, and the mod swaps the shim for a second guide so the rocker is less likely to fall off at high rpm. I still have to decide if this head needs it.
 3. A wideband O2 bung welded into the downpipe.
 4. Silicone coolant hoses for all the rubber lines.
 5. Standalone ECU and a new engine harness.

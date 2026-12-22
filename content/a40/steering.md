@@ -55,17 +55,17 @@ Things I looked at and didn't pick:
 
 ## Narrowing the rack
 
-The rack comes in by exactly the suspension narrowing, {{front_narrowing}} per side or {{rack_narrowing}} ({{rack_narrowing_in}}) total, so the inner tie-rod joints stay in line with the arm pivots. In [Hardpoint](/hardpoint/) the inner joints now sit 246 mm either side of centre, set for zero bump steer with the measured arms, so that's the length to cut the bar to. The old 175 mm figure came from the 1405 mm donor track. A stock NA housing is about 578 mm long (to check on the rack).
+The rack comes in by exactly the suspension narrowing, {{front_narrowing}} per side or {{rack_narrowing}} ({{rack_narrowing_in}}) total, so the inner tie-rod joints stay in line with the arm pivots. In [Hardpoint](/hardpoint/) the inner joints now sit 246 mm either side of centre, set for zero bump steer with the measured arms, so that's the length to cut the bar to. A stock NA housing is about 578 mm long (to check on the rack).
 
 From builder numbers on [LocostUSA](https://www.locostusa.com/forums/viewtopic.php?t=2773), under 6" (152 mm) is routine, 6 to 8" is moderate and 10 to 11" is about the limit, so {{rack_narrowing}} is moderate.
 
-![Rack narrowing needed against front track, from the {{front_track_miata}} donor. The build needs {{rack_narrowing}}. Matching the stock A40 tyre width would need 260 mm, past the limit.](/garage/assets/projects/a40-austin/blog/plots/rack_narrowing.png "Rack narrowing needed against front track, from the {{front_track_miata}} donor. The build needs {{rack_narrowing}}. Matching the stock A40 tyre width would need 260 mm, past the limit.")
+![Rack narrowing needed against front track, from the {{front_track_miata}} donor. The build needs {{rack_narrowing}}. Matching the stock A40 tyre width would need about 264 mm, right at the limit.](/garage/assets/projects/a40-austin/blog/plots/rack_narrowing.png "Rack narrowing needed against front track, from the {{front_track_miata}} donor. The build needs {{rack_narrowing}}. Matching the stock A40 tyre width would need about 264 mm, right at the limit.")
 
 How I'll do it, leaving the toothed part of the bar alone:
 
 1. Measure the stock rack: housing, bar, lock-to-lock travel, inner tie-rod thread.
 2. Mark the pinion centre and keep the toothed section and its travel intact.
-3. Take {{front_narrowing}} off each end to keep the pinion where it is, or all {{rack_narrowing}} off one end, which moves the pinion {{front_narrowing}} sideways (check the column route first).
+3. Work out the cut from the measured bar, so the inner joints end up 246 mm either side of centre. It should be about {{front_narrowing}} off each end, which keeps the pinion where it is, or {{rack_narrowing}} off one end, which moves the pinion {{front_narrowing}} sideways (check the column route first).
 4. Shorten the plain end of the bar and re-cut the tie-rod thread.
 5. Shorten the housing the same amount at the same end, welded or sleeved in a V-block so it stays straight.
 6. Clamp a copper heat sink along the bar if welding anywhere near it. A bent bar binds.

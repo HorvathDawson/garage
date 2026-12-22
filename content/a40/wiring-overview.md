@@ -17,16 +17,16 @@ This is the starting point for the engine harness: the ECU choice, the decisions
 | ECU | Haltech Nexus S2 | Chosen |
 | Throttle | Drive-by-wire (Z33/350Z-style TB + pedal) | Chosen |
 | Air metering | Speed density: MAP + added IAT, MAF deleted | Chosen |
-| MAP | Nexus internal 3.5 bar abs (about 36 psi of boost at sea level) | Chosen; external MAP only if the target goes past that |
+| MAP | Nexus internal 4 bar abs (about 43 psi of boost at sea level) | Chosen; external MAP only if the target goes past that |
 | Injectors | 1000-1100 cc/min high-impedance EV14-style (keeps E85 open) | Size chosen, part not picked |
 | Coils | Smart coils: LS truck (4-pin) or R35 GT-R | Open |
-| Wideband | Bosch LSU 4.9 on the Nexus wideband controller | Chosen (verify the S2 has the internal WB) |
+| Wideband | Bosch LSU 4.9 on the Nexus wideband controller | Chosen. The S2 has it built in |
 | Harness | Built from scratch: Wiring Specialties connectors, self-terminated, self-loomed | Decided |
 | Battery | Probably the boot (not final) | Cable sizing below assumes the boot. Under-floor / footwell still possible |
 
 ### Why the Nexus S2
 
-- ECU plus power outputs in one sealed box, so fewer external relays and fuses. Verify the S2's output count and per-channel current against the Haltech spec sheet before assigning loads.
+- ECU plus power outputs in one sealed box, so fewer external relays and fuses. The S2 has four injector and four ignition outputs, plus four 8 A half-bridge outputs for everything else, so the pump, fan and starter still get relays.
 - Native CAN broadcast for the dash and the gateway. The Slint dash reads SocketCAN directly from Rust. That's a dash-side job, not a harness one ([digital dash](./digital-dash)).
 - DBW pedal and throttle body handled natively, with no external module.
 - The Elite 2500 was the alternative, but it needs a separate fuse/relay block and harness.
@@ -54,7 +54,7 @@ These set the wire gauge, the fuses and which loads get a relay instead of an EC
 | Battery + to starter / main bus (assumes the battery in the boot, about 4 m; not final, resize if it moves) | Main fuse or breaker within ~300 mm of the battery | 4 AWG (6 AWG minimum) | Matching ground: battery - to chassis in the boot, plus engine-to-chassis strap of the same size. About 4 m each way, so don't undersize it. Master switch on this run. |
 | Starter solenoid | Relay (ECU or ignition switch drives the coil) | 12 AWG to solenoid | The solenoid pull-in current is too high for an ECU output. Not a PDM channel. |
 | Fuel pump (external Aeromotive 340 + surge tank) | Relay or a high-current output, own fuse | 10-12 AWG | Size for the pump at full voltage and pressure (verify the pump's current draw). Lift pump for the surge tank is a separate small branch if used. |
-| Radiator fans (2, staged) | Relay or high-current outputs | Sized to fuse | Start-up inrush is several times the running current. Size fuses and relays for the inrush, or soft-start with PWM. |
+| Radiator fan (12 in puller) | Relay | Sized to fuse | Start-up inrush is several times the running current. Size the fuse and relay for the inrush. |
 | EPAS column motor (if EPAS) | Own fuse at the battery, ~50-80 A (verify against the donor Prius fuse box rating) | Sized to that fuse (about 8 AWG class for a few metres; verify) | Heavy chassis ground at the column. Not through the ECU. |
 | EPAS IG wake (if EPAS) | Ignition-switched, small fuse | 18-20 AWG | Hard-wired. The column has to wake with the engine stopped, the same as in a Prius. See [EPAS CAN gateway](./epas-can-gateway). |
 | EPAS CAN (`can1`, if EPAS) | From the dash Pi | 22 AWG twisted pair + ground, about 1-1.5 m | 120 Ω at each end. Separate from the Haltech bus. |
@@ -67,9 +67,9 @@ Each branch is a connector and a run of wire to budget for in the bulkhead.
 - Engine management: crank trigger (CAS or wheel + sensor, decide when the front cover is off), cam trigger, coolant temp, IAT (added), MAP (internal), knock (1-2, depending on channel allocation), 4 injectors, 4 coils, DBW TB (6-pin) and pedal (6-pin, the pedal run goes through the bulkhead).
 - Pressures (3-pin ratiometric, 5 V / signal / ground): oil pressure (0-150 psi transducer such as AEM 30-2130-150, not the OEM switch, teed at the block boss) and fuel pressure (rail).
 - Wideband: LSU 4.9, 6-pin Bosch connector. Mounting rules are in the dash post.
-- Power: fuel pump, 2 fans, starter relay, ignition/crank signal, EPAS motor + IG wake (only if EPAS is fitted).
+- Power: fuel pump, radiator fan, starter relay, ignition/crank signal, EPAS motor + IG wake (only if EPAS is fitted).
 - Gearbox: reverse light, neutral safety switch.
-- Dash adds: (signals the stock SR20 doesn't have):
+- Added for the dash (signals the stock SR20 doesn't have):
 
 | Signal | Sensor | Wiring |
 |---|---|---|

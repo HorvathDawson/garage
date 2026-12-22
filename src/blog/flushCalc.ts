@@ -28,6 +28,8 @@ function geo(w: FlushWheel) {
   return { outer: half - w.et, inner: -(half + w.et), centre: -w.et, tyreOut: t ? t.sw / 2 - w.et : null, tyreIn: t ? -t.sw / 2 - w.et : null, t };
 }
 
+/** Distance inboard of a reference, in words: positive is further in. */
+const side = (v: number) => (Math.round(v) === 0 ? 'same' : `${Math.abs(Math.round(v))} mm further ${v > 0 ? 'in' : 'out'}`);
 const fmt = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : '±'}${Math.abs(Math.round(v))} mm`;
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -129,7 +131,7 @@ export function mountFlush(root: HTMLElement, json: string): () => void {
 
     const rows: [string, string][] = [
       ['Rim lip vs flush wheel', fmt(g.outer - r.outer)],
-      ['Inner rim vs stock wheel', fmt(-(g.inner - s.inner)) + ' further in'],
+      ['Inner rim vs stock wheel', side(s.inner - g.inner)],
     ];
     if (g.tyreOut != null && r.tyreOut != null) rows.unshift(['Tyre face vs flush line', fmt(g.tyreOut - r.tyreOut)]);
     if (g.t && s.t) rows.push(['Tyre diameter vs stock', fmt(g.t.od - s.t.od).replace(' mm', ` mm (${Math.round(g.t.od)} mm)`)]);

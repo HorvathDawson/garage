@@ -414,7 +414,7 @@ jobs:
     needs: [t-measure-donor-rear, t-buy-seats, t-frame-design, t-sa-v2]
     after: [t-buy-steering-column]
     posts: [design-finalization]
-    summary: Ready to order steel.
+    summary: Ready to cut steel.
 
   - id: t-digital-dash-design
     title: Digital dash plan
@@ -511,7 +511,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-design-finalization]
-    summary: "Tube, plate and bar."
+    summary: "Rail tube is bought. Bracket plate still to order."
 
   - id: t-buy-mandrel-tubes
     title: Mandrel-bent tubes
@@ -602,7 +602,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-rear-suspension]
-    summary: Check ratio and LSD on the one bought.
+    summary: "2006 RX-8 6-speed manual: 4.44, with the LSD. Confirm on the unit."
 
   - id: t-buy-half-shafts
     title: Half-shafts

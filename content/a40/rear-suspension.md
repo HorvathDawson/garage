@@ -22,7 +22,7 @@ It's the same idea as the front: keep the Miata geometry and move every inner pi
 | Inner pickups moved in | about {{rear_pickup_shift}} a side | model against the subframe scan |
 | Hub face moved in | about {{rear_narrowing_lo:raw}}–{{rear_narrowing_hi}} a side | check on the real knuckles |
 | Diff | RX-8 | decided |
-| Final drive | about {{final_drive}}, stock RX-8 6-speed | check on the unit |
+| Final drive | {{final_drive}}, 2006 RX-8 6-speed manual | count the turns to confirm |
 | Half-shafts | custom, RX-8 flanges to Miata hubs | to order |
 
 The pickup number is solid: I scanned a Miata rear subframe and compared it to my model. The hub-face one depends on which offset the published Miata rear track ({{rear_track_miata}}) was quoted at: {{rear_narrowing_lo}} per side at ET{{rear_et_miata_lo:raw}}, {{rear_narrowing_hi}} at ET{{rear_et_miata_hi:raw}}. I still need to buy the rear arms and knuckles, and I'll measure hub face to hub face on those.
@@ -55,7 +55,7 @@ Miata rear brakes are sized for a 1000 kg car near 50/50. The A40 is about {{ope
 
 The NA Miata diff won't live behind a 300 whp SR20DET, and the RX-8 unit is the usual upgrade on high-power Miata builds. I'll weigh it when it arrives and add it to the [mass table](./build-constants).
 
-The stock RX-8 6-speed ratio is about {{final_drive}} (to be checked on the unit). Engine speed at {{reference_speed}} on {{tyre_size}} ({{tyre_circumference}} around):
+The diff is from a 2006 RX-8 6-speed manual, which is {{final_drive}}. I'll count the turns to be sure. Engine speed at {{reference_speed}} on {{tyre_size}} ({{tyre_circumference}} around):
 
 | Final drive | CD009 5th ({{gear_5th}}) | CD009 6th ({{gear_6th}}) |
 |---|---|---|
@@ -65,7 +65,7 @@ The stock RX-8 6-speed ratio is about {{final_drive}} (to be checked on the unit
 
 Sixth is an overdrive, so {{final_drive}} cruises at {{rpm_fd_6th}}. Other ratios exist for this diff family; I'd check they fit the RX-8 case before buying.
 
-Some RX-8 trims came with a Torsen-type LSD (check on the unit). It does nothing much with one wheel unloaded, which is fine on the street. A clutch LSD is the upgrade if it turns out to matter.
+The 6-speed cars came with a Torsen-type LSD, so this one should have it. It does nothing much with one wheel unloaded, which is fine on the street. A clutch LSD is the upgrade if it turns out to matter.
 
 ## Driveshaft and U-joint angles
 
