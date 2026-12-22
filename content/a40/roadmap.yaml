@@ -340,20 +340,20 @@ jobs:
     type: decide
     stream: drive
     phase: design
-    status: planning
+    status: decided
     needs: [t-decide-engine-placement, t-decide-trans]
     posts: [design-overview, seat-belts]
-    summary: "Remote; native lever lands behind the hip. ASE front mount fits a 6 ft driver best."
-    deferrable: Settle it at the trans mock-up.
+    summary: "The CD009's own lever lands behind the hip."
+    decision: "ASE CD009 front mount relocation kit, lever 680 mm behind the bellhousing face in the scan."
 
   - id: t-shifter-design
-    title: Shifter linkage CAD
+    title: Shifter position CAD
     type: design
     stream: drive
     phase: design
     status: planning
     needs: [t-decide-shifter]
-    summary: Only if remote.
+    summary: "ASE kit on the CD009: tunnel hole and clearance."
 
   - id: t-cooling-design
     title: Radiator and intercooler CAD

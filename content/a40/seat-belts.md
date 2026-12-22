@@ -1,18 +1,44 @@
 ---
-title: "Seat belt options"
+title: "Seats and seat belts"
 date: 2026-12-21
 status: in-progress
 epic: design
 kind: log
 tags: [safety, seats, frame, cad]
-summary: Three ways to mount three-point front belts in a car that never had them, donor seats with the belt built in, and the space the seats and shifter have to share.
+summary: Where the seats sit, how much room any seat has, and three ways to mount front belts in a car that never had them.
 ---
 
-The A40 never had seat belts, so there's nothing to bolt a three-point belt to. The lap half is easy, because it can go straight to the frame. The shoulder half is the problem. It needs an anchor behind and above the shoulder, and the door pillar is about 100 mm too far forward for that.
+Where the front seats go decides where the belts go, so both are here. The seat position is set. The belt mounting isn't picked yet, and it might change which seats I use.
 
-I drew three layouts in the body scan with the MR2 seats 50 mm lower and 6 ft people. **I haven't picked one yet.** None of them has been strength checked in this form.
+## Where the seats go
 
-## What it has to hold
+The MR2 seats sit 50 mm lower than in the CAD. This section through the driver's side of the body scan places a 6 ft driver from the footwell. The heel sits on the floor just behind the toe board, and the slide range runs from a cramped to a stretched knee. A 6 ft passenger sits behind on a bench against the rear bulkhead.
+
+![Side section with the seats 50 mm lower, the driver at mid slide and a rear passenger](/garage/assets/projects/a40-austin/blog/scans/a40-seating-section.png "Driver side, seats 50 mm lower, 6 ft driver and 6 ft rear passenger. Faint figures are the slide ends.")
+
+Headroom is measured to the outer roof skin, so the real number is a bit less once the headliner is in. The dashed line is the driver's eye line over the scuttle, and the hood sits just under it. At 100 mm lower the road would disappear for about 13 m ahead, so 50 mm is the compromise. The steering wheel can come down with the seat.
+
+In the back, a 6 ft passenger's knees run into the driver's seat back and their head is into the roof, so rear passengers will just be uncomfortable.
+
+## Room for a seat
+
+The door pillar limits the outside and the gearbox limits the inside. These limits are for any seat, with the hip in the same place as the lowered MR2 seat.
+
+![Seats, gearbox and shifter from above and from the side](/garage/assets/projects/a40-austin/blog/seat-belts/seat-space.png "Blue is the room for any seat. The dashed outline is the MR2 seat.")
+
+| Measure on the seat | Driver | Passenger |
+|---|---|---|
+| Base, beside the gearbox | 525 mm wide | 435 mm at the front edge, 470 mm behind that |
+| Above the gearbox | 535 mm wide | 535 mm wide |
+| Mounting feet up to the hip | 230 mm at most | 230 mm at most |
+
+The gearbox sits right of centre, so the passenger side is the tight one. The MR2 seats are 552 mm wide and don't quite fit either limit. The driver's bolster gets to 2 mm from the door pillar, so that seat comes in a little. The passenger's base is 4 mm from the bare gearbox, so that seat goes about 120 mm further back.
+
+The shifter goes between the seats. The CD009's own lever would end up behind my hip, so I'm using the [ASE front mount relocation kit](https://www.autosportsengineering.com/products/autosports-engineering-cd009-shifter-relocation-front-mount). The kit is already on the gearbox in my scan, where the lever stands 680 mm behind the bellhousing face. That's about 260 mm ahead of my hip and 26 mm right of the centreline.
+
+## What the belts have to hold
+
+The A40 never had seat belts, so there's nothing to bolt a three-point belt to. The lap half is easy, because it can go straight to the frame. The shoulder half needs an anchor behind and above the shoulder, and the door pillar is about 100 mm too far forward for that.
 
 I'm designing to the US anchor test, [FMVSS 210](https://www.law.cornell.edu/cfr/text/49/571.210). It pulls 13.3 kN (3,000 lb) on the lap belt and 13.3 kN on the shoulder belt at the same time and holds them for 10 seconds. That's per seat, and both front seats could see it together. Lap belts should run between 30° and 75° from horizontal.
 
@@ -24,19 +50,23 @@ That's too much for old floor sheet metal, so everything ties to the frame:
 
 I still have to ask the inspection facility what BC wants to see.
 
-## 1. Seats with the belt built in
+## Three ways to mount them
+
+None of these has been strength checked in this form.
+
+### 1. Seats with the belt built in
 
 ![Seats with built-in belts, at an angle and from the side](/garage/assets/projects/a40-austin/blog/seat-belts/belts-in-seats.jpg "The MR2 seat is a stand-in here. All three belt anchors are on the seat, and the seat feet bolt to the frame.")
 
 The belt, reel and buckle are all part of the seat, so there are no tubes and both doorways stay clear. The catch is that the seat feet carry the whole load, including the shoulder pull at the top of the seat back. The feet need to land on the X and the rail arms, not on the floor.
 
-## 2. Tubes in the pillars and along the roof edge
+### 2. Tubes in the pillars and along the roof edge
 
 ![Tubes up the door pillars and along the roof edge](/garage/assets/projects/a40-austin/blog/seat-belts/belts-pillars-roof.jpg "The shoulder belt hangs from the roof edge behind the driver.")
 
 This keeps the MR2 seats and both doorways. A tube goes up behind the front door pillar, back along the roof edge and down behind the rear door to the rail. The rear leg is tight against a rear passenger's hip, so it needs a better bend, and the roof tube needs padding near heads.
 
-## 3. Hoop behind the front seats
+### 3. Hoop behind the front seats
 
 ![Hoop behind the front seats with braces to the rear cross tube](/garage/assets/projects/a40-austin/blog/seat-belts/belts-hoop.jpg "The bar clears the seat back by 40 mm.")
 
@@ -44,7 +74,7 @@ This keeps the MR2 seats too, but it can't be a plain hoop. In a beam model of a
 
 ## Seats with built-in belts
 
-I couldn't find published widths or weights for any of these, so **measure one before buying** and check it against [the space for a seat](#the-space-for-a-seat) below.
+I couldn't find published widths or weights for any of these, so **measure one before buying** and check it against [the room for a seat](#room-for-a-seat).
 
 | Seat | Look, in my view | What I found |
 |---|---|---|
@@ -59,49 +89,8 @@ I couldn't find published widths or weights for any of these, so **measure one b
 
 Not every convertible has them. The Infiniti G37 convertible has its belts [on the body](https://www.thetruthaboutcars.com/2011/06/review-2011-infiniti-g37-convertible-limited-edition/). Ordinary E46 coupe and sedan seats look a lot like the convertible ones too, so check that the belt comes out of the top of the seat back.
 
-## The space for a seat
+The E46 convertible seat is the first one to measure. Besides the size, I need to check its weight, where its feet land against the X and the rail arms, and the side airbags and belt pretensioners. Those are explosive charges, so they need to be dealt with properly before the seat is wired or cut.
 
-These are for any seat, not only the MR2 ones. They come from the body scan and the gearbox in CAD, with the hip in the same place as the lowered MR2 seat.
+## Where I'm leaning on belts
 
-![Seats, gearbox and shifter positions from above and from the side](/garage/assets/projects/a40-austin/blog/seat-belts/seat-space.png "Room for any seat, and where each shifter lands for a 6 ft driver.")
-
-| Measure on the seat | Limit |
-|---|---|
-| Driver's side, base and bolsters | 525 mm wide, or 535 mm above the gearbox |
-| Passenger side, base beside the gearbox | 435 mm at the front edge, 470 mm behind that |
-| Passenger side, above the gearbox | 535 mm |
-| Seat back, 850 to 950 mm above the rail underside | outer edge within 590 mm of the centreline |
-| Mounting feet up to the hip, seat loaded | about 190 mm on the MR2 seats, 230 mm at most |
-| Rail spacing | anything, because the seat bolts to an adapter on the X and the rail arms |
-
-The door pillar sets the outside and the gearbox sets the inside. The gearbox sits to the right of centre and is widest right where the passenger seat starts, so the passenger side is the tight one.
-
-The MR2 seats don't quite meet this. They're 552 mm wide, and at one point in the slide the bolster is 2 mm from the door pillar, so the driver's needs to come in a little. The passenger's base is 4 mm from the bare gearbox, before there's any tunnel over it. Bolting that seat about 120 mm further back opens it to 34 mm, at the cost of rear legroom. Seats with rails as wide as the E46's would need the same.
-
-On a seat with built-in belts, also check:
-
-1. Weight.
-2. Where the feet land against the X and the rail arms.
-3. The side airbags and belt pretensioners. Those are explosive charges, so they need to be dealt with properly before the seat is wired or cut.
-
-## The shifter
-
-The gearbox's own lever is too far back, whichever seat I use. With a 6 ft driver at mid slide:
-
-| Shifter | From the bellhousing | Against the hip | Elbow |
-|---|---|---|---|
-| CD009 as it comes | about 38.5 in | 38 mm behind | 65°, jammed |
-| Z32 as it comes | [34.1 in](https://lojkits.com/products/300zx-shortened-shifter-bracket-z32-manual-transmissions-1) | 73 mm ahead | 80°, cramped |
-| Z32 with the LOJ bracket, $320 | [31.75 in](https://lojkits.com/products/300zx-shortened-shifter-bracket-z32-manual-transmissions-1) | 134 mm ahead | 90° |
-| CD009 with GKTech, $419 | [154 mm forward of stock](https://us.gktech.com/blogs/news/cd009-transmission-shifter-relocation-setup-v2-z33-z34-gearbox-s-chassis) | 116 mm ahead | 85° |
-| CD009 with SerialNine, $600 | [29.5 to 33.5 in](https://www.507garage.com/product/serialnine-zero-division-professional-shifter-relocation-system-cd-jk-transmission/) | up to 191 mm ahead | up to 95° |
-| CD009 with ASE rear mount, $550 | [28.5 to 31.5 in](https://www.autosportsengineering.com/products/ase-cd009-shifter-relocation-rear-mount) | up to 216 mm ahead | up to 100° |
-| CD009 with ASE front mount, $550 | [26 in](https://www.autosportsengineering.com/products/autosports-engineering-cd009-shifter-relocation-front-mount) | 280 mm ahead | 115° |
-
-Prices are US dollars from December 2026. The elbow angles assume a knob about 520 mm above the rail underside. The CD009's stock position is worked back from SerialNine saying theirs is 5 to 9 in shorter.
-
-Around 95° to 120° at the elbow feels natural, so the ASE front mount fits best, then the rear mount set fully forward. Not picked yet. The front mount also leaves the gap between the seats free. If I end up with a Z32 box, the bracket isn't enough on its own, and it would need a lever bent about 80 mm forward or a remote linkage. Any of them needs a rebuilt tunnel, and the shifter hole gets cut after the seat is bolted in.
-
-## Where I'm leaning
-
-Built-in belts, if a seat fits the space above. It's the least new steel and it keeps the car a usable four-door. If nothing fits or I want to keep the MR2 seats, it's the pillar and roof tubes.
+Built-in belts, if a seat fits. It's the least new steel and it keeps the car a usable four-door. If nothing fits or I want to keep the MR2 seats, it's the pillar and roof tubes.

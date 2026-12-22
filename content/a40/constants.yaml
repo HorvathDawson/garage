@@ -321,7 +321,7 @@ tables:
     - label: Transmission
       value: CD009 or Z32 (Nissan 6-/5-speed)
       status: decided shortlist
-      note: OEM 5-speed rejected. Remote shifter expected. See the roadmap.
+      note: OEM 5-speed rejected. CD009 shifter moves forward with the ASE front mount kit.
     - label: Differential
       value: Mazda RX-8 rear diff
       status: decided
