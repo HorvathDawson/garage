@@ -8,6 +8,7 @@
 # Front lower arm (Dec 21 2026): Dawson's front LCA scan has the two bushing housings 322.7 mm apart on one axis, and his front subframe scan has the cam-slot ear pairs 322 apart (323.5 L / 320.5 R). The CAD/hardpoints had 330 (CAD eyes 335). fl1 kept (ball joint relation from the CAD), fl2_y 360 -> 352.7. Same axis, so the kinematics do not change; only the rear lower arm bracket moves 7.3 mm forward.
 # Front lower arm (Dec 22 2026): the scanned arm fitted to the frame with its ball joint at y 0 puts the bushing centres at y 22.5 and 345, so fl1_y 30 -> 22.5 and fl2_y 352.7 -> 345. Same axis, kinematics unchanged; the front brackets (v8) are drawn to these.
 # Arms measured (Dec 22 2026): scans of all four arms and both knuckles, cylinders fitted to the bushings, bolts and ball joints. This replaces the two front lower arm notes and the rear upper arm note above. The ball joints and wheels stay put; the inner pivots move to where the real arms reach. Pivot axis to ball joint: front lower 332 mm (CAD had 344.6), front upper 250.5 (matches), rear lower 391.5 (393.7), rear upper 216.9 (212.8). Sleeve centres apart: front lower 320.7, rear lower 323.7, rear upper 154.4. fsl and rsl are now the shock bolt holes in the real arms. Rack inner balls move out with the front lower pivots (fti_x 233.9 -> 246) to keep bump steer at 0.01 deg over +-50 mm.
+# Rear upper pivots (Dec 22 2026, Dawson: trust the scan): ru1_y and ru2_y moved 5.2 mm rearward, from 2259.7 and 2414.1. The scanned arm's two bushings sit that far behind the middle of its outer end. The pivot axis runs straight fore-aft, so only the bracket ears move; camber, toe and roll centre stay the same.
 # REAR UPPER PIVOT, how it moved (ru1/ru2 x, mm from centreline; z 210 throughout):
 #   334.5  original, from the CAD arm (212.8 mm long) and the CAD outer bolt
 #   330.4  Dec 22 2026, first try with the measured arm (216.9 mm): pivot moved 4.1 in, outer bolt left at 546.8. Never built.
@@ -58,10 +59,10 @@ fwc_x,632.2
 fwc_y,1.1
 fwc_z,99.3
 ru1_x,334.4
-ru1_y,2259.7
+ru1_y,2264.9
 ru1_z,210.0
 ru2_x,334.4
-ru2_y,2414.1
+ru2_y,2419.3
 ru2_z,210.0
 ruo_x,550.8
 ruo_y,2336.9
