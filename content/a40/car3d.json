@@ -1,6 +1,6 @@
 {
   "about": "Turn it round, take it apart, or tap a part to see what it is.",
-  "caveat": "This is the CAD model, so some of it will change. The engine isn't drawn, and the doors, boot lid and glass were never scanned.",
+  "caveat": "Only the parts I've settled on are here. The brackets, crossmembers, exhaust and seats join once they're final. The engine isn't drawn, and the doors, boot lid and glass were never scanned.",
   "systems": [
     {
       "id": "body", "name": "Body", "apart": [0, 0, 1750], "from": [-0.8, -1, 0.42],
@@ -19,29 +19,13 @@
     },
     {
       "id": "frame", "name": "Frame", "apart": [0, 0, 0], "from": [-0.75, -0.8, 0.75],
-      "text": "A ladder frame in 2×3 tube, drawn from scratch around the suspension and the drivetrain, with an X in the middle against twist.",
-      "note": "The see-through blue parts are the brackets and the gearbox crossmember. I'm still redrawing those, so they won't look like this in the end.",
+      "text": "A ladder frame in 2×3 tube, drawn from scratch around the suspension and the drivetrain.",
+      "note": "The brackets and crossmembers that join it all up are still being designed, so they aren't here yet.",
       "posts": ["frame-design", "frame-jig", "design-finalization"],
       "models": [],
       "parts": [
         { "id": "frame/rails", "name": "Rails", "look": "steel", "tris": 9000 },
-        { "id": "frame/lower-tubes", "name": "Lower front tubes", "look": "steel", "apart": [0, 0, -220] },
-        { "id": "frame/x-brace", "name": "X-brace", "look": "steel", "apart": [0, 0, -260] },
-        { "id": "frame/rear-cross-tube", "name": "Rear cross tube", "look": "steel", "apart": [0, 0, 260] },
-        { "id": "brackets-front/side-sheets", "name": "Front side sheets", "draft": true, "apart": [0, -60, 330] },
-        { "id": "brackets-front/shock-tops", "name": "Front shock tops", "draft": true, "apart": [0, 0, 560] },
-        { "id": "brackets-front/arm-ears", "name": "Front arm brackets", "draft": true, "apart": [0, 0, -260] },
-        { "id": "brackets-front/rack-bracket", "name": "Steering rack bracket", "draft": true, "apart": [0, -260, 0] },
-        { "id": "brackets-front/strut-bar", "name": "Strut bar", "draft": true, "apart": [0, 0, 760] },
-        { "id": "brackets-middle/crossmember", "name": "Gearbox crossmember", "draft": true, "apart": [0, 0, -330] },
-        { "id": "brackets-middle/driveshaft-loop", "name": "Driveshaft loop", "draft": true, "apart": [0, 0, 300] },
-        { "id": "brackets-rear/rear-plate", "name": "Rear plate, behind the diff", "draft": true, "apart": [0, 380, 0] },
-        { "id": "brackets-rear/front-plate", "name": "Rear plate, ahead of the diff", "draft": true, "apart": [0, -380, 0] },
-        { "id": "brackets-rear/lower-ears", "name": "Rear lower arm brackets", "draft": true, "apart": [0, 0, -330] },
-        { "id": "brackets-rear/upper-ears", "name": "Rear upper arm brackets", "draft": true, "apart": [0, 0, 300] },
-        { "id": "brackets-rear/shock-tops", "name": "Rear shock tops", "draft": true, "apart": [0, 0, 480] },
-        { "id": "brackets-rear/diff-hangers", "name": "Diff hangers", "draft": true, "apart": [0, 250, 250] },
-        { "id": "brackets-rear/diff-nose", "name": "Diff nose mount", "draft": true, "apart": [0, -250, 200] }
+        { "id": "frame/rear-cross-tube", "name": "Rear cross tube", "look": "steel", "apart": [0, 0, 260] }
       ]
     },
     {
@@ -49,7 +33,7 @@
       "text": "Miata double wishbones at both ends, with every inner mount moved in because the A40 is much narrower. The front comes in {{front_narrowing}} a side and the rear track is {{rear_track}}. The arms, knuckles, hubs and brakes stay stock.",
       "posts": ["geometry-design-reference", "suspension-options", "rear-suspension", "suspension-tuning"],
       "models": ["a40-front-corner-left", "a40-rear-corner-left", "bilstein-front-coilover"],
-      "with": ["frame/rails", "frame/lower-tubes"],
+      "with": ["frame/rails"],
       "parts": [
         { "id": "suspension/front-lower-arm", "name": "Front lower arm", "look": "arm", "tris": 9000, "pair": true, "moves": "F.lower", "apart": [190, 0, -190] },
         { "id": "suspension/front-upper-arm", "name": "Front upper arm", "look": "arm", "tris": 6000, "pair": true, "moves": "F.upper", "apart": [190, 0, 260] },
@@ -84,7 +68,6 @@
         { "id": "steering/tie-rod", "name": "Tie rods", "look": "arm", "pair": true, "moves": "tie", "apart": [160, -420, -80] },
         { "id": "steering/shaft", "name": "Steering shaft", "look": "shock", "tris": 7000, "apart": [0, 0, 60] },
         { "id": "steering/pedals", "name": "Pedals and master cylinders", "look": "alloy", "tris": 14000, "apart": [0, -80, 330] },
-        { "id": "steering/pedal-plate", "name": "Pedal plate", "draft": true, "tris": 4000, "apart": [0, -220, 200] },
         { "id": "steering/column", "name": "Steering column", "look": "cast", "apart": [0, 150, 280] },
         { "id": "steering/wheel", "name": "Steering wheel", "look": "cream", "tris": 9000, "apart": [0, 420, 420] }
       ]
@@ -94,7 +77,7 @@
       "text": "Behind the SR20DET there's a Nissan CD009 6-speed, because the SR20's own 5-speed has a weak third gear. It drives an RX-8 diff with a {{final_drive}} final drive, and custom half shafts take it out to the Miata hubs.",
       "posts": ["motor-selection", "rear-suspension"],
       "models": ["cd009", "cd009-to-rx8-driveshaft", "rx8-diff", "rx8-to-miata-half-shaft"],
-      "with": ["frame/rails", "frame/x-brace", "wheels/rear-wheel", "wheels/rear-tyre"],
+      "with": ["frame/rails", "wheels/rear-wheel", "wheels/rear-tyre"],
       "parts": [
         { "id": "driveline/gearbox", "name": "CD009 gearbox", "look": "alloy", "tris": 32000, "apart": [0, -200, 0] },
         { "id": "driveline/driveshaft", "name": "Driveshaft", "look": "steel", "tris": 9000 },
@@ -104,60 +87,26 @@
       ]
     },
     {
-      "id": "exhaust", "name": "Turbo and exhaust", "apart": [0, 0, -880], "from": [0.8, -0.7, 0.4],
-      "text": "The turbo sits on the driver's side. A 3 in pipe drops down inside the rail, runs straight back under the floor and goes under the diff to the back of the car.",
-      "note": "The route isn't final yet.",
-      "posts": ["design-overview", "motor-selection"],
-      "models": ["turbo-tubular-manifold", "borla-40359-muffler"],
-      "with": ["frame/rails"],
-      "parts": [
-        { "id": "exhaust/turbo", "name": "Turbo", "look": "alloy", "tris": 13000, "apart": [120, -160, 260] },
-        { "id": "exhaust/manifold", "name": "Exhaust manifold", "look": "hot", "tris": 14000, "apart": [-60, 0, 200] },
-        { "id": "exhaust/pipe", "name": "Exhaust pipe", "look": "hot", "tris": 8000 },
-        { "id": "exhaust/clamps", "name": "Clamps and hangers", "look": "dark", "tris": 8000, "apart": [0, 0, 160] },
-        { "id": "exhaust/muffler", "name": "Muffler", "look": "alloy", "apart": [220, 0, 0] },
-        { "id": "exhaust/shields", "name": "Heat shields", "look": "alloy", "apart": [0, 0, 260] }
-      ]
-    },
-    {
       "id": "cooling", "name": "Cooling", "apart": [0, -900, 0], "from": [0.7, -0.95, 0.4],
       "text": "A half-size Civic radiator with a 12 in fan, because the A40's grille opening is small. The intercooler hangs below it under the nose.",
-      "note": "The pipes to the turbo and the throttle aren't final.",
+      "note": "The pipes aren't here yet, and where these sit can still change a little.",
       "posts": ["motor-selection", "design-overview"],
       "models": ["radiator-civic-half", "fan-spal-12in", "intercooler-vibrant-12800"],
       "with": ["frame/rails"],
       "parts": [
         { "id": "cooling/radiator", "name": "Radiator and fan", "look": "alloy", "tris": 14000, "apart": [0, 60, 260] },
-        { "id": "cooling/intercooler", "name": "Intercooler", "look": "alloy", "tris": 5000, "apart": [0, -200, 0] },
-        { "id": "cooling/pipes", "name": "Intercooler pipes", "look": "alloy", "tris": 7000 },
-        { "id": "cooling/couplers", "name": "Silicone couplers", "look": "dark", "apart": [0, -90, 0] }
+        { "id": "cooling/intercooler", "name": "Intercooler", "look": "alloy", "tris": 5000, "apart": [0, -200, 0] }
       ]
     },
     {
       "id": "fuel", "name": "Fuel tank", "apart": [0, 750, 0], "from": [-0.7, 0.9, 0.55],
-      "text": "A 43 L tank under the boot floor, held by two straps, with a bar behind it across the ends of the rails.",
-      "note": "The straps and guards aren't final.",
+      "text": "A 43 L tank under the boot floor.",
+      "note": "The mounts aren't here yet, and where it sits can still change a little.",
       "posts": ["design-overview"],
       "models": ["a40-fuel-tank"],
       "with": ["frame/rails"],
       "parts": [
-        { "id": "fuel/tank", "name": "Tank", "look": "alloy" },
-        { "id": "fuel/straps", "name": "Straps", "look": "dark", "apart": [0, 0, 200] },
-        { "id": "fuel/guards", "name": "Stone plate and heat shield", "look": "steel", "apart": [0, 0, -180] },
-        { "id": "fuel/bars", "name": "Front tube and rear bar", "look": "steel", "apart": [0, 220, 0] }
-      ]
-    },
-    {
-      "id": "cabin", "name": "Cabin", "apart": [0, 0, 700], "from": [0.85, -0.6, 0.45],
-      "text": "Two front seats either side of the gearbox, with a 6 ft driver to check there's room. The door pillars and the gearbox decide how wide a seat can be.",
-      "note": "These seats are plain stand-ins. I haven't picked the real ones, or where the belts mount.",
-      "posts": ["seat-belts", "digital-dash"],
-      "models": ["seat-500", "driver-6ft"],
-      "with": ["frame/rails", "steering/wheel", "steering/column", "steering/pedals", "driveline/gearbox"],
-      "parts": [
-        { "id": "cabin/seat-driver", "name": "Driver's seat", "look": "leather", "tris": 7000 },
-        { "id": "cabin/seat-passenger", "name": "Passenger seat", "look": "leather", "tris": 7000 },
-        { "id": "cabin/driver", "name": "6 ft driver", "look": "figure", "tris": 9000, "only": true, "apart": [0, 0, 420] }
+        { "id": "fuel/tank", "name": "Tank", "look": "alloy" }
       ]
     }
   ]

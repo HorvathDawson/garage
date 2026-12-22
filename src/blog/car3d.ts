@@ -1,7 +1,8 @@
 /* ============================================================
    A car taken apart in 3D (/garage/<car>/3d)
    ------------------------------------------------------------
-   content/a40/car3d.json lists the car's systems and their parts.
+   content/a40/car3d.json lists the car's systems and their parts,
+   only the ones that are settled.
    The meshes are public/assets/garage/a40-3d/<file>.bin, packed by
    scripts/car3d/pack.mjs. vite.plugins.ts (car3d) checks the list,
    fills in its {{constants}} and adds the files' addresses.
@@ -16,23 +17,19 @@ export const LOCK = 30; // about where the rack's 56 mm runs out
 export type Vec3 = [number, number, number];
 
 /** What a part is made of (colours in carStage.ts). */
-export type Look = 'paint' | 'steel' | 'arm' | 'cast' | 'alloy' | 'brake' | 'shock' | 'spring' | 'dark' | 'wheel' | 'tyre' | 'hot' | 'cream' | 'chrome' | 'glass' | 'leather' | 'figure';
+export type Look = 'paint' | 'steel' | 'arm' | 'cast' | 'alloy' | 'brake' | 'shock' | 'spring' | 'dark' | 'wheel' | 'tyre' | 'cream' | 'chrome' | 'glass';
 
 export interface Part {
   /** `<file>/<part>`. */
   id: string;
   name: string;
   look?: Look;
-  /** Still being designed: drawn see-through, like a drawing. */
-  draft?: boolean;
   /** Drawn on the left, mirrored for the right. */
   pair?: boolean;
   /** How far it moves when the car is taken apart (mm; for a pair, on the left). */
   apart?: Vec3;
   /** What moves it when the wheels travel or steer: `<axle>.<link>` in the motion file, `rack` or `tie`. */
   moves?: string;
-  /** Only shown when its own system is picked. */
-  only?: boolean;
   /** A size or so, after its name. */
   info?: string;
 }

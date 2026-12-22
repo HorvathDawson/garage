@@ -5,8 +5,8 @@
 // The parts folder has one STL per part, <file>/<part>.stl, in the car's origin
 // (mm, x left, y back, z up). content/a40/car3d.json says which parts there are;
 // each <file> becomes public/assets/garage/a40-3d/<file>.bin. Name files to redo
-// only those, so swapping a bracket is: replace its STL, then
-//   node scripts/car3d/pack.mjs <parts folder> brackets-rear
+// only those, so swapping a part is: replace its STL, then
+//   node scripts/car3d/pack.mjs <parts folder> frame
 //
 // Only our own models and the A40's own cleaned body scans may go in here. The
 // engine never does, not even our own model of it (ENGINE below stops the build).

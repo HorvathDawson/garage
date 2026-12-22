@@ -54,14 +54,10 @@ const LOOKS: Record<Look, THREE.MeshStandardMaterialParameters> = {
   dark: { color: 0x3b4152, metalness: 0.2, roughness: 0.65 },
   wheel: { color: 0xa9aeb8, metalness: 0.6, roughness: 0.4 },
   tyre: { color: 0x1b1c20, metalness: 0, roughness: 0.85 },
-  hot: { color: 0xb98a68, metalness: 0.5, roughness: 0.42 },
   cream: { color: 0xe9dfc8, metalness: 0.05, roughness: 0.5 },
   chrome: { color: 0xd3d7de, metalness: 0.8, roughness: 0.25 },
   glass: { color: 0xe8ecf2, metalness: 0.1, roughness: 0.15 },
-  leather: { color: 0x7a4b34, metalness: 0, roughness: 0.75 },
-  figure: { color: 0x8a93ad, metalness: 0, roughness: 0.9 },
 };
-const DRAFT = 0x7cc4ff;
 const DIM = new THREE.Color(0x222c49);
 const FIRST_FILES = ['body', 'wheels'];
 const WHOLE_FROM = new THREE.Vector3(-0.85, -1, 0.4).normalize();
@@ -72,7 +68,6 @@ interface Drawn {
   meshes: { mesh: THREE.Mesh; right: boolean }[];
   material: THREE.MeshStandardMaterial;
   color: THREE.Color;
-  edges?: THREE.LineBasicMaterial;
   /** A sample of its surface, for fitting it in the picture. */
   points: THREE.Vector3[];
   /** Where it is on its way to, and where it is now. */
@@ -172,7 +167,7 @@ export function mountCar(el: HTMLElement, car: Car3d, events: CarStageEvents): C
 
   function shownAs({ part, system: own }: Drawn): Drawn['shown'] {
     const picked = system();
-    if (!picked) return part.only ? 'off' : 'full';
+    if (!picked) return 'full';
     return own === picked ? 'full' : picked.with?.includes(part.id) ? 'dim' : 'off';
   }
 
@@ -187,9 +182,8 @@ export function mountCar(el: HTMLElement, car: Car3d, events: CarStageEvents): C
 
   function paint(d: Drawn) {
     const lit = d.part.id === state.part;
-    const { material: m, edges } = d;
-    const base = d.part.draft ? 0.2 : 1;
-    m.opacity = d.opacity * (lit && d.part.draft ? 0.5 : base);
+    const m = d.material;
+    m.opacity = d.opacity;
     const clear = m.opacity < 1;
     if (m.transparent !== clear) { m.transparent = clear; m.needsUpdate = true; }
     m.depthWrite = !clear;
@@ -197,7 +191,6 @@ export function mountCar(el: HTMLElement, car: Car3d, events: CarStageEvents): C
     if (d.shown === 'dim') m.color.lerp(DIM, 0.86);
     m.emissive.set(lit ? 0xf3de40 : 0);
     m.emissiveIntensity = lit ? 0.38 : 0;
-    if (edges) edges.opacity = d.opacity * 0.75;
     for (const { mesh } of d.meshes) mesh.visible = d.opacity > 0.01;
   }
 
@@ -298,21 +291,17 @@ export function mountCar(el: HTMLElement, car: Car3d, events: CarStageEvents): C
 
   function add(id: string, geometry: THREE.BufferGeometry) {
     const { part, system: own } = owners.get(id)!;
-    const color = new THREE.Color(part.draft ? DRAFT : LOOKS[part.look ?? 'steel'].color);
-    const material = new THREE.MeshStandardMaterial({
-      ...(part.draft ? { metalness: 0, roughness: 1 } : LOOKS[part.look ?? 'steel']), color, side: THREE.DoubleSide,
-    });
-    const edges = part.draft ? new THREE.LineBasicMaterial({ color: DRAFT, transparent: true }) : undefined;
-    const lines = edges && new THREE.EdgesGeometry(geometry, 30);
+    const look = LOOKS[part.look ?? 'steel'];
+    const color = new THREE.Color(look.color);
+    const material = new THREE.MeshStandardMaterial({ ...look, color, side: THREE.DoubleSide });
     const meshes = (part.pair ? [false, true] : [false]).map((right) => {
       const mesh = new THREE.Mesh(geometry, material);
       mesh.matrixAutoUpdate = false;
       mesh.userData.id = id;
-      if (edges && lines) mesh.add(new THREE.LineSegments(lines, edges));
       scene.add(mesh);
       return { mesh, right };
     });
-    const d: Drawn = { part, system: own, meshes, material, color, edges, points: sample(geometry), goal: new THREE.Vector3(), offset: new THREE.Vector3(), shown: 'off', opacity: 0 };
+    const d: Drawn = { part, system: own, meshes, material, color, points: sample(geometry), goal: new THREE.Vector3(), offset: new THREE.Vector3(), shown: 'off', opacity: 0 };
     drawn.set(id, d);
     d.goal = goalOf(d);
     d.offset.copy(d.goal);
@@ -451,7 +440,6 @@ export function mountCar(el: HTMLElement, car: Car3d, events: CarStageEvents): C
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerleave', onLeave);
       drawn.forEach((d) => {
-        d.edges?.dispose();
         d.meshes.forEach(({ mesh }) => mesh.children.forEach((c) => (c as THREE.LineSegments).geometry.dispose()));
       });
       stage.dispose();
