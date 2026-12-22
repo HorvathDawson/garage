@@ -55,7 +55,7 @@ Things I looked at and didn't pick:
 
 ## Narrowing the rack
 
-The rack comes in by exactly the suspension narrowing, {{front_narrowing}} per side or {{rack_narrowing}} ({{rack_narrowing_in}}) total, so the inner tie-rod joints stay in line with the arm pivots. The old 175 mm figure came from the 1405 mm donor track. A stock NA housing is about 578 mm long (to check on the rack).
+The rack comes in by exactly the suspension narrowing, {{front_narrowing}} per side or {{rack_narrowing}} ({{rack_narrowing_in}}) total, so the inner tie-rod joints stay in line with the arm pivots. In [Hardpoint](/hardpoint/) the inner joints now sit 246 mm either side of centre, set for zero bump steer with the measured arms, so that's the length to cut the bar to. The old 175 mm figure came from the 1405 mm donor track. A stock NA housing is about 578 mm long (to check on the rack).
 
 From builder numbers on [LocostUSA](https://www.locostusa.com/forums/viewtopic.php?t=2773), under 6" (152 mm) is routine, 6 to 8" is moderate and 10 to 11" is about the limit, so {{rack_narrowing}} is moderate.
 

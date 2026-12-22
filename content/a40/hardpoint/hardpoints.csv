@@ -7,6 +7,14 @@
 # Rear upper arm (Dec 21 2026): Dawson's NB rear subframe scan puts the upper arm bolt holes 151.5 mm apart (lower arm cam slots 321 mm apart, matching the CAD 320.7; height and width offsets also match). The CAD arm's eyes are 172.4 mm apart (eye centres y 2250.7 / 2423.1), so ru1/ru2 move 10.75 mm each toward their midpoint (2336.9, kept): 2261.4 / 2412.4. Same pivot axis, so the kinematics do not change; only the mount positions do.
 # Front lower arm (Dec 21 2026): Dawson's front LCA scan has the two bushing housings 322.7 mm apart on one axis, and his front subframe scan has the cam-slot ear pairs 322 apart (323.5 L / 320.5 R). The CAD/hardpoints had 330 (CAD eyes 335). fl1 kept (ball joint relation from the CAD), fl2_y 360 -> 352.7. Same axis, so the kinematics do not change; only the rear lower arm bracket moves 7.3 mm forward.
 # Front lower arm (Dec 22 2026): the scanned arm fitted to the frame with its ball joint at y 0 puts the bushing centres at y 22.5 and 345, so fl1_y 30 -> 22.5 and fl2_y 352.7 -> 345. Same axis, kinematics unchanged; the front brackets (v8) are drawn to these.
+# Arms measured (Dec 22 2026): scans of all four arms and both knuckles, cylinders fitted to the bushings, bolts and ball joints. This replaces the two front lower arm notes and the rear upper arm note above. The ball joints and wheels stay put; the inner pivots move to where the real arms reach. Pivot axis to ball joint: front lower 332 mm (CAD had 344.6), front upper 250.5 (matches), rear lower 391.5 (393.7), rear upper 216.9 (212.8). Sleeve centres apart: front lower 320.7, rear lower 323.7, rear upper 154.4. fsl and rsl are now the shock bolt holes in the real arms. Rack inner balls move out with the front lower pivots (fti_x 233.9 -> 246) to keep bump steer at 0.01 deg over +-50 mm.
+# REAR UPPER PIVOT, how it moved (ru1/ru2 x, mm from centreline; z 210 throughout):
+#   334.5  original, from the CAD arm (212.8 mm long) and the CAD outer bolt
+#   330.4  Dec 22 2026, first try with the measured arm (216.9 mm): pivot moved 4.1 in, outer bolt left at 546.8. Never built.
+#   334.4  Dec 22 2026, now (Dawson OK'd): pivot moved 4.0 back out, and the outer bolt follows, ruo x 546.8 -> 550.8, z 223.9 -> 224.7.
+#   Why: at 330.4 the wheel sat at -2.5 deg camber with the cams centred, so the cams (about 1.5 deg each way) would have used 1 deg just to reach -1.5. At 334.4 it sits at -1.5 deg with the cams centred. Upper minus lower pivot is 134.2 mm; the stock subframe scan has 137.
+#   The two bolt centres also moved with the measured sleeve spacing: y 2261.4 / 2412.4 -> 2259.7 / 2414.1.
+# REAR WHEEL CENTRE: rwc 665.3, 2373.9, 102.1 -> 669.1, 2373.9, 100.8. The upright turns 1.04 deg about the lower bolt with the change above, and the upright scan has the hub about 2 mm further out than the CAD.
 # Rear shock: proposed Bilstein 24-014892 (NA/NB rear, 368/246, 12.5 eye, stem top) at 305 mm ride length, lower eye in the lower arm's rear opening (bolt along y), leaning 10 deg inboard at the top. Rear tie rod: none.
 # Tyre: 205/65R15 from the STEP part name.
 name,value
@@ -19,16 +27,16 @@ fu2_z,190.9
 fuo_x,537.4
 fuo_y,26.6
 fuo_z,235.6
-fl1_x,242.0
-fl1_y,22.5
+fl1_x,254.5
+fl1_y,31.0
 fl1_z,25.0
-fl2_x,242.0
-fl2_y,345.0
+fl2_x,254.5
+fl2_y,351.7
 fl2_z,25.0
 flo_x,586.4
 flo_y,0.0
 flo_z,13.7
-fti_x,233.9
+fti_x,246.0
 fti_y,-65.3
 fti_z,41.5
 fto_x,597.6
@@ -37,9 +45,9 @@ fto_z,36.5
 fsu_x,387.4
 fsu_y,36.3
 fsu_z,446.1
-fsl_x,481.1
-fsl_y,3.7
-fsl_z,32.8
+fsl_x,489.2
+fsl_y,5.6
+fsl_z,43.0
 fpu_x,391.0
 fpu_y,35.1
 fpu_z,430.5
@@ -49,20 +57,20 @@ fpl_z,310.0
 fwc_x,632.2
 fwc_y,1.1
 fwc_z,99.3
-ru1_x,334.5
-ru1_y,2261.4
+ru1_x,334.4
+ru1_y,2259.7
 ru1_z,210.0
-ru2_x,334.5
-ru2_y,2412.4
+ru2_x,334.4
+ru2_y,2414.1
 ru2_z,210.0
-ruo_x,546.8
+ruo_x,550.8
 ruo_y,2336.9
-ruo_z,223.9
-rl1_x,198.0
-rl1_y,2215.2
+ruo_z,224.7
+rl1_x,200.2
+rl1_y,2213.7
 rl1_z,25.0
-rl2_x,198.0
-rl2_y,2535.9
+rl2_x,200.2
+rl2_y,2537.4
 rl2_z,25.0
 rlo_x,591.2
 rlo_y,2375.6
@@ -73,15 +81,15 @@ rloa_z,4.7
 rlob_x,591.2
 rlob_y,2446.2
 rlob_z,4.7
-rwc_x,665.3
+rwc_x,669.1
 rwc_y,2373.9
-rwc_z,102.1
+rwc_z,100.8
 rsu_x,444.7
 rsu_y,2428.0
 rsu_z,333.0
-rsl_x,502.0
-rsl_y,2428.0
-rsl_z,8.0
+rsl_x,510.7
+rsl_y,2429.1
+rsl_z,8.9
 rpu_x,447.5
 rpu_y,2428.0
 rpu_z,317.2
@@ -92,7 +100,7 @@ wb,2374
 # Ground (Dec 21 2026): the car stands on the loaded tyre, 300 mm, so ground_f/r = wheel centre z - 300 (they used
 # to sit at the free radius, 323.75, which put the car 24 mm too high). tire_d stays the free size, for tyre clearance.
 ground_f,-200.7
-ground_r,-197.9
+ground_r,-199.2
 tire_d,647.5
 tire_rl,300
 tire_w,205.0
