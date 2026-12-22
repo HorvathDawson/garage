@@ -38,7 +38,7 @@ The MR2 seats sit 50 mm lower than in the CAD. This section through the driver's
 
 ![Side section with the seats 50 mm lower, the driver at mid slide and a rear passenger](/garage/assets/projects/a40-austin/blog/scans/a40-seating-section.png "Driver side, seats 50 mm lower, 6 ft driver and 6 ft rear passenger. Faint figures are the slide ends.")
 
-Lowering the seats 50 mm buys headroom and a little CG while keeping a sports-car view of the road. At 100 mm the road would disappear for about 12 m ahead. The steering wheel can come down with the seat. In the back, a 6 ft passenger's knees run into the driver's seat back and their head is into the roof, so rear passengers will just be uncomfortable.
+Lowering the seats 50 mm buys headroom and a little CG while keeping a sports-car view of the road. At 100 mm the road would disappear for about 12 m ahead. The steering wheel can come down with the seat. In the back, a 6 ft passenger's knees run into the driver's seat back and their head is into the roof, so rear passengers will just be uncomfortable. How the belts mount is in [seat belt options](./seat-belts).
 
 ## Everything else
 

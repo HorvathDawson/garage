@@ -6,6 +6,7 @@
 # Rear: checked Dec 20 against the STEP: arm and knuckle points are the bushing centres (the rear has no ball joints), rigid and mirror-consistent both sides. rwc = rotor hat outer face (703.3 old x) minus ET38, like the front (was the rotor's mid-plane, 25 mm too far out). Miata NA/NB style double wishbone, no separate toe link (toe set at the lower arm inner bushings). Lower arm has two outer bushings: rloa, rlob; rlo is their midpoint. Left rear corner in the STEP is already at ride (lower arm 2.9 deg down).
 # Rear upper arm (Dec 21 2026): Dawson's NB rear subframe scan puts the upper arm bolt holes 151.5 mm apart (lower arm cam slots 321 mm apart, matching the CAD 320.7; height and width offsets also match). The CAD arm's eyes are 172.4 mm apart (eye centres y 2250.7 / 2423.1), so ru1/ru2 move 10.75 mm each toward their midpoint (2336.9, kept): 2261.4 / 2412.4. Same pivot axis, so the kinematics do not change; only the mount positions do.
 # Front lower arm (Dec 21 2026): Dawson's front LCA scan has the two bushing housings 322.7 mm apart on one axis, and his front subframe scan has the cam-slot ear pairs 322 apart (323.5 L / 320.5 R). The CAD/hardpoints had 330 (CAD eyes 335). fl1 kept (ball joint relation from the CAD), fl2_y 360 -> 352.7. Same axis, so the kinematics do not change; only the rear lower arm bracket moves 7.3 mm forward.
+# Front lower arm (Dec 22 2026): the scanned arm fitted to the frame with its ball joint at y 0 puts the bushing centres at y 22.5 and 345, so fl1_y 30 -> 22.5 and fl2_y 352.7 -> 345. Same axis, kinematics unchanged; the front brackets (v8) are drawn to these.
 # Rear shock: proposed Bilstein 24-014892 (NA/NB rear, 368/246, 12.5 eye, stem top) at 305 mm ride length, lower eye in the lower arm's rear opening (bolt along y), leaning 10 deg inboard at the top. Rear tie rod: none.
 # Tyre: 205/65R15 from the STEP part name.
 name,value
@@ -19,10 +20,10 @@ fuo_x,537.4
 fuo_y,26.6
 fuo_z,235.6
 fl1_x,242.0
-fl1_y,30.0
+fl1_y,22.5
 fl1_z,25.0
 fl2_x,242.0
-fl2_y,352.7
+fl2_y,345.0
 fl2_z,25.0
 flo_x,586.4
 flo_y,0.0

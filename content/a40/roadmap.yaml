@@ -1218,7 +1218,8 @@ jobs:
     phase: fabrication
     status: planning
     after: [t-decide-cage]
-    summary: "3-point, street legal."
+    posts: [seat-belts]
+    summary: "3-point, street legal. Mounting not picked yet."
 
   - id: t-seats-install
     title: Seats and belts in
