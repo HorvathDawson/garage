@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { GARAGE_PATH, carPath, cars, roadmapPath, type Car } from '../cars';
+import { GARAGE_PATH, car3dPath, carPath, cars, roadmapPath, type Car } from '../cars';
 import { MODELS_PATH } from '../modelPaths';
 import { PostSearch } from '../PostSearch';
 
@@ -10,7 +10,7 @@ import { PostSearch } from '../PostSearch';
  * underneath. Plain text links; on phones only the car name and the links
  * stay. "/" opens the search from anywhere on the page.
  */
-export const LogTop: React.FC<{ car: Car; here: 'home' | 'post' | 'roadmap' }> = ({ car, here }) => {
+export const LogTop: React.FC<{ car: Car; here: 'home' | 'post' | 'roadmap' | '3d' }> = ({ car, here }) => {
   const [searching, setSearching] = useState(false);
   const searchBtn = useRef<HTMLButtonElement>(null);
 
@@ -45,6 +45,7 @@ export const LogTop: React.FC<{ car: Car; here: 'home' | 'post' | 'roadmap' }> =
         <nav className="log-links" aria-label={car.name}>
           {here !== 'home' && <Link to={carPath(car.id)}>posts</Link>}
           {car.roadmap && (here === 'roadmap' ? <span aria-current="page">roadmap</span> : <Link to={roadmapPath(car.id)}>roadmap</Link>)}
+          {car.threeD && (here === '3d' ? <span aria-current="page">3d</span> : <Link to={car3dPath(car.id)}>3d</Link>)}
           <Link to={MODELS_PATH}>models</Link>
           {car.links?.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
           {other.map((c) => <Link key={c.id} className="log-link-other" to={carPath(c.id)}>{c.name.toLowerCase()}</Link>)}

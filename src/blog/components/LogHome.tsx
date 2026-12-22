@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { BayHero } from '../GarageScene';
-import { carPath, cars, postPath, roadmapPath, type Car } from '../cars';
+import { car3dPath, carPath, cars, postPath, roadmapPath, type Car } from '../cars';
 import { formatDate } from '../format';
 import { latestPosts, logSections } from '../postIndex';
 import type { PostMeta } from '../frontmatter';
@@ -42,6 +42,7 @@ export const LogHome: React.FC<{ car: Car }> = ({ car }) => {
               {car.facts.map(([k, v]) => <div key={k}><dt>{k}</dt> <dd>{v}</dd></div>)}
             </dl>
           )}
+          {car.threeD && <p className="log-3d"><Link to={car3dPath(car.id)}>Take it apart in 3D</Link></p>}
         </div>
       </section>
 

@@ -8,7 +8,7 @@ import { Marked, type Token } from 'marked'
 import markedKatex from 'marked-katex-extension'
 import { GARAGE_DESCRIPTION, GARAGE_TITLE, SITE_NAME, absoluteUrl } from './src/data/site'
 import { carAndSlug, parseFrontmatter, toPostMeta } from './src/blog/frontmatter'
-import { substitutePostBody } from './src/blog/a40Constants'
+import { substituteConstants, substitutePostBody } from './src/blog/a40Constants'
 import { headingSlugger } from './src/blog/markdown'
 import { renderPost } from './src/blog/renderPost'
 
@@ -126,6 +126,45 @@ export function artVersions(): Plugin {
   }
 }
 
+/* ── The car in 3D ────────────────────────────────── */
+
+/** Where scripts/car3d/pack.mjs puts a car's 3D files. */
+const car3dFolder = (car: string) => `assets/garage/${car}-3d`
+
+/**
+ * content/<car>/car3d.json (src/blog/car3d.ts): fills in {{constants}}, adds
+ * the addresses of its files and the names of its models, and stops the build
+ * when it names a post, model, part or file that doesn't exist.
+ */
+export function car3d(): Plugin {
+  return {
+    name: 'car3d',
+    enforce: 'pre',
+    transform(code, id) {
+      const car = id.match(/\/content\/([^/]+)\/car3d\.json$/)?.[1]
+      if (!car) return
+      const where = `content/${car}/car3d.json`
+      interface Listed { id: string; posts: string[]; models: string[]; with?: string[]; parts: { id: string }[] }
+      const data = JSON.parse(code, (_, v) => (typeof v === 'string' && car === 'a40' ? substituteConstants(v, where) : v)) as { systems: Listed[] }
+      const parts = new Set(data.systems.flatMap((s) => s.parts.map((p) => p.id)))
+      const models = new Map(listedModels('content').map((m) => [m.id, m.name]))
+      for (const s of data.systems) {
+        for (const p of s.posts) if (!fs.existsSync(`content/${car}/${p}.md`)) this.error(`${where}: ${s.id}: no post ${p}`)
+        for (const m of s.models) if (!models.has(m)) this.error(`${where}: ${s.id}: no model ${m}`)
+        for (const p of s.with ?? []) if (!parts.has(p)) this.error(`${where}: ${s.id}: no part ${p}`)
+      }
+      const url = (file: string) => {
+        const src = `/garage/${car3dFolder(car)}/${file}`
+        if (!publicFile(src)) this.error(`${where}: ${src} is missing (scripts/car3d/pack.mjs)`)
+        return versioned(src)
+      }
+      const files = Object.fromEntries([...new Set([...parts].map((p) => p.split('/')[0]))].map((f) => [f, url(`${f}.bin`)]))
+      const systems = data.systems.map((s) => ({ ...s, models: s.models.map((m) => ({ id: m, name: models.get(m) })) }))
+      return { code: JSON.stringify({ ...data, systems, files, poster: url('poster.webp') }), map: null }
+    },
+  }
+}
+
 /* ── First load ───────────────────────────────────── */
 
 /** Inlines src/boot.js (retries for dropped connections) at the top of <head>. */
@@ -201,13 +240,14 @@ export function routePreload(): Plugin {
           scene: route('/src/blog/GarageSelector.tsx', ROUTE_FONTS.scene),
           log: route('/src/blog/GarageBlog.tsx', ROUTE_FONTS.log),
           roadmap: route('/src/blog/RoadmapViews.tsx', ROUTE_FONTS.roadmap),
+          car3d: route('/src/blog/Car3dPage.tsx', ROUTE_FONTS.log),
           models: route('/src/blog/ModelsPage.tsx', ROUTE_FONTS.log),
           cars, posts,
         }
         const script = `(function (d) {
   var p = location.pathname.split('/').filter(Boolean), car = p[1], slug = p[2];
   if (car && car !== 'models' && d.cars.indexOf(car) < 0) return;
-  var kind = !car ? 'scene' : car === 'models' ? 'models' : slug === 'roadmap' ? 'roadmap' : 'log', r = d[kind];
+  var kind = !car ? 'scene' : car === 'models' ? 'models' : slug === 'roadmap' ? 'roadmap' : slug === '3d' ? 'car3d' : 'log', r = d[kind];
   document.documentElement.dataset.boot = kind;
   function add(href, attrs) { document.head.append(Object.assign(document.createElement('link'), attrs, { href: href })); }
   function each(list, attrs) { list.forEach(function (f) { add('/garage/assets/build/' + f, attrs); }); }
@@ -229,6 +269,7 @@ export function routePreload(): Plugin {
  * - pictures: used straight from the browser's copy for a week, and refreshed
  *   behind the scenes. They carry a version (see `versioned`), so a redrawn
  *   one still shows at once.
+ * - the parts of the 3D car: the same, they carry a version too.
  * - other public files (3D models, the dash demo): still checked every time.
  */
 export function cacheHeaders(): Plugin {
@@ -240,6 +281,7 @@ export function cacheHeaders(): Plugin {
       const rules = [
         ['/garage/assets/build/*', 'public, max-age=31536000, immutable'],
         ...['jpg', 'jpeg', 'png', 'svg', 'webp'].map((ext) => [`/garage/assets/*.${ext}`, soft]),
+        ['/garage/assets/garage/a40-3d/*.bin', soft],
       ]
       fs.writeFileSync(path.join(dir!, '..', '_headers'), rules.map(([p, v]) => `${p}\n  Cache-Control: ${v}\n`).join(''))
     },
@@ -324,7 +366,7 @@ const MODEL_FILES_ID = 'virtual:garage-model-files'
 
 /** The models in content/models/models.json, in page order. */
 const listedModels = (contentDir: string) =>
-  (JSON.parse(fs.readFileSync(path.join(contentDir, 'models', 'models.json'), 'utf8')) as { groups: { models: { id: string; mesh?: boolean; inCar?: boolean }[] }[] })
+  (JSON.parse(fs.readFileSync(path.join(contentDir, 'models', 'models.json'), 'utf8')) as { groups: { models: { id: string; name: string; mesh?: boolean; inCar?: boolean }[] }[] })
     .groups.flatMap((g) => g.models)
 
 /**
@@ -367,9 +409,10 @@ export function sitemap(contentDir: string): Plugin {
       const carDirs = fs.readdirSync(contentDir).filter((d) => fs.existsSync(path.join(contentDir, d, 'car.json'))).sort()
       for (const car of carDirs) {
         const dir = path.join(contentDir, car)
-        const config = JSON.parse(fs.readFileSync(path.join(dir, 'car.json'), 'utf8')) as { roadmap?: boolean }
+        const config = JSON.parse(fs.readFileSync(path.join(dir, 'car.json'), 'utf8')) as { roadmap?: boolean; threeD?: boolean }
         urls.push({ path: `/garage/${car}` })
         if (config.roadmap) urls.push({ path: `/garage/${car}/roadmap` })
+        if (config.threeD) urls.push({ path: `/garage/${car}/3d` })
         for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
           const meta = toPostMeta(parseFrontmatter(fs.readFileSync(path.join(dir, file), 'utf8')).meta, car, file)
           urls.push({ path: `/garage/${car}/${carAndSlug(`${car}/${file}`).slug}`, lastmod: meta.updated || meta.date || undefined })

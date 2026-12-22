@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { artVersions, bootScript, cacheHeaders, garageMeta, garageMetaTags, garageModelFiles, garagePosts, garageSearch, routePreload, sitemap } from './vite.plugins'
+import { artVersions, bootScript, cacheHeaders, car3d, garageMeta, garageMetaTags, garageModelFiles, garagePosts, garageSearch, routePreload, sitemap } from './vite.plugins'
 
 // The garage is served at dawsonhorvath.com/garage/, so everything it builds
 // (bundles and public/ files) lives under /garage/. The build is nested in
@@ -8,7 +8,7 @@ import { artVersions, bootScript, cacheHeaders, garageMeta, garageMetaTags, gara
 export default defineConfig({
   base: '/garage/',
   plugins: [
-    react(), bootScript(), garageMetaTags(), routePreload(), garageMeta(), garagePosts(), artVersions(),
+    react(), bootScript(), garageMetaTags(), routePreload(), garageMeta(), garagePosts(), artVersions(), car3d(),
     garageSearch('content'), garageModelFiles('content', 'public/assets/garage/models'), sitemap('content'), cacheHeaders(),
   ],
   assetsInclude: ['**/*.md'],

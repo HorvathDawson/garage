@@ -54,6 +54,8 @@ interface CarFile {
   facts?: [string, string][];
   /** Extra links in the top bar, e.g. Hardpoint. */
   links?: { label: string; href: string }[];
+  /** The car has a 3D page (content/<car>/car3d.json). */
+  threeD?: boolean;
   /** Reading order, grouped: each section lists post slugs. Posts not listed go in a last "Other" section. Without it, posts are grouped like the sheet index. */
   sections?: { title: string; posts: string[] }[];
 }
@@ -96,6 +98,7 @@ export const GARAGE_PATH = '/garage';
 export const carPath = (car: string) => `${GARAGE_PATH}/${car}`;
 export const postPath = (car: string, slug: string) => `${GARAGE_PATH}/${car}/${slug}`;
 export const roadmapPath = (car: string) => `${GARAGE_PATH}/${car}/roadmap`;
+export const car3dPath = (car: string) => `${GARAGE_PATH}/${car}/3d`;
 
 /* ── Lazy post bodies ──────────────────────────────── */
 

@@ -1,0 +1,103 @@
+{
+  "about": "Turn it round, take it apart, or tap a part to see what it is.",
+  "caveat": "Only the parts I've settled on are here. The brackets, crossmembers, exhaust, cooling, fuel tank and seats join once they're final. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
+  "systems": [
+    {
+      "id": "body", "name": "Body", "apart": [0, 0, 1750], "from": [-0.8, -1, 0.42],
+      "text": "The 1950 Austin A40 Devon body, from my own scans of the car, cleaned up. It goes onto a new frame, and the stock rear wings can't stay because the rear tyres are too wide for them.",
+      "posts": ["teardown", "rear-fenders"],
+      "models": ["a40-body-shell", "a40-front-clip", "a40-hood"],
+      "parts": [
+        { "id": "body/shell", "name": "Body shell", "look": "paint", "tris": 46000, "crease": 50 },
+        { "id": "body/front", "name": "Front wings", "look": "paint", "tris": 27000, "crease": 50, "apart": [0, -650, -750] },
+        { "id": "body/hood", "name": "Hood", "look": "paint", "tris": 16000, "crease": 50, "apart": [0, -350, 350] },
+        { "id": "body/grille-hood", "name": "Upper grille", "look": "chrome", "tris": 12000, "crease": 50, "apart": [0, -350, 350] },
+        { "id": "body/grille-front", "name": "Lower grille", "look": "chrome", "tris": 9000, "crease": 50, "apart": [0, -650, -750] },
+        { "id": "body/lamps", "name": "Headlights", "look": "glass", "crease": 50, "apart": [0, -650, -750] },
+        { "id": "body/wing", "file": "wing-left", "name": "Rear wings", "look": "paint", "tris": 4000, "crease": 50, "pair": true, "apart": [420, 150, -850] }
+      ]
+    },
+    {
+      "id": "frame", "name": "Frame", "apart": [0, 0, 0], "from": [-0.75, -0.8, 0.75],
+      "text": "A ladder frame in 2×3 tube, drawn from scratch around the suspension and the drivetrain.",
+      "note": "The brackets and crossmembers that join it all up are still being designed, so they aren't here yet.",
+      "posts": ["frame-design", "frame-jig", "design-finalization"],
+      "models": [],
+      "parts": [
+        { "id": "frame/rails", "name": "Rails", "look": "steel", "tris": 9000 },
+        { "id": "frame/rear-cross-tube", "name": "Rear cross tube", "look": "steel", "apart": [0, 0, 260] }
+      ]
+    },
+    {
+      "id": "suspension", "name": "Suspension", "apart": [0, 0, 0], "from": [-0.7, -0.95, 0.5], "motion": "travel",
+      "text": "Miata double wishbones at both ends, with every inner mount moved in because the A40 is much narrower. The front comes in {{front_narrowing}} a side and the rear track is {{rear_track}}. The arms, knuckles, hubs and brakes stay stock.",
+      "posts": ["geometry-design-reference", "suspension-options", "rear-suspension", "suspension-tuning"],
+      "models": ["a40-front-corner-left", "a40-rear-corner-left", "bilstein-front-coilover"],
+      "with": ["frame/rails"],
+      "parts": [
+        { "id": "suspension/front-lower-arm", "name": "Front lower arm", "look": "arm", "tris": 9000, "pair": true, "moves": "F.lower", "apart": [190, 0, -190] },
+        { "id": "suspension/front-upper-arm", "name": "Front upper arm", "look": "arm", "tris": 6000, "pair": true, "moves": "F.upper", "apart": [190, 0, 260] },
+        { "id": "suspension/front-knuckle", "name": "Front knuckle and hub", "look": "cast", "tris": 10000, "pair": true, "moves": "F.up", "apart": [360, 0, 0] },
+        { "id": "suspension/front-brake", "name": "Front brake", "look": "brake", "tris": 9000, "pair": true, "moves": "F.up", "apart": [520, 0, 0] },
+        { "id": "suspension/front-shock", "name": "Front shock", "look": "shock", "pair": true, "moves": "F.lo", "apart": [120, 0, 420] },
+        { "id": "suspension/front-spring", "name": "Front spring", "look": "spring", "pair": true, "moves": "F.sp", "apart": [120, 0, 560] },
+        { "id": "suspension/front-top-hat", "name": "Front top hat", "look": "dark", "pair": true, "moves": "F.hi", "apart": [120, 0, 700] },
+        { "id": "wheels/front-wheel", "name": "Front wheel", "look": "wheel", "tris": 9000, "pair": true, "moves": "F.up", "apart": [800, 0, 0] },
+        { "id": "wheels/front-tyre", "name": "Front tyre", "look": "tyre", "tris": 6000, "pair": true, "moves": "F.up", "apart": [980, 0, 0], "info": "{{tyre_size}}" },
+        { "id": "suspension/rear-lower-arm", "name": "Rear lower arm", "look": "arm", "tris": 9000, "pair": true, "moves": "R.lower", "apart": [190, 0, -190] },
+        { "id": "suspension/rear-upper-arm", "name": "Rear upper arm", "look": "arm", "tris": 6000, "pair": true, "moves": "R.upper", "apart": [190, 0, 260] },
+        { "id": "suspension/rear-knuckle", "name": "Rear knuckle and hub", "look": "cast", "tris": 10000, "pair": true, "moves": "R.up", "apart": [360, 0, 0] },
+        { "id": "suspension/rear-brake", "name": "Rear brake", "look": "brake", "tris": 9000, "pair": true, "moves": "R.up", "apart": [520, 0, 0] },
+        { "id": "suspension/rear-shock", "name": "Rear shock", "look": "shock", "pair": true, "moves": "R.lo", "apart": [120, 0, 420] },
+        { "id": "suspension/rear-spring", "name": "Rear spring", "look": "spring", "pair": true, "moves": "R.sp", "apart": [120, 0, 560] },
+        { "id": "suspension/rear-top-hat", "name": "Rear top hat", "look": "dark", "pair": true, "moves": "R.hi", "apart": [120, 0, 700] },
+        { "id": "wheels/rear-wheel", "name": "Rear wheel", "look": "wheel", "tris": 9000, "pair": true, "moves": "R.up", "apart": [800, 0, 0] },
+        { "id": "wheels/rear-tyre", "name": "Rear tyre", "look": "tyre", "tris": 6000, "pair": true, "moves": "R.up", "apart": [980, 0, 0], "info": "{{tyre_size}}" }
+      ]
+    },
+    {
+      "id": "steering", "name": "Steering and pedals", "apart": [0, -80, 420], "from": [0.75, -0.75, 0.5], "motion": "steer",
+      "text": "A Miata rack cut down to {{rack_length}} between its inner joints, about {{rack_narrowing}} shorter than stock. The shaft takes three joints to get round the exhaust. The pedals are a Tilton floor box and the brakes are manual.",
+      "note": "The column drawn here is an electric one from a Prius. I haven't settled on power assist yet.",
+      "posts": ["steering", "epas-can-gateway"],
+      "models": ["miata-steering-rack-narrowed", "steering-shaft-three-joint", "tilton-72-607-pedal-box", "stock-a40-steering-wheel"],
+      "with": ["frame/rails", "suspension/front-knuckle", "wheels/front-wheel", "wheels/front-tyre"],
+      "parts": [
+        { "id": "steering/rack", "name": "Rack", "look": "cast", "apart": [0, -260, -80] },
+        { "id": "steering/rack-bar", "name": "Rack bar and boots", "look": "dark", "moves": "rack", "apart": [0, -420, -80] },
+        { "id": "steering/tie-rod", "name": "Tie rods", "look": "arm", "pair": true, "moves": "tie", "apart": [160, -420, -80] },
+        { "id": "steering/shaft", "name": "Steering shaft", "look": "shock", "tris": 7000, "apart": [0, 0, 60] },
+        { "id": "steering/pedals", "name": "Pedals and master cylinders", "look": "alloy", "tris": 14000, "apart": [0, -80, 330] },
+        { "id": "steering/column", "name": "Steering column", "look": "cast", "apart": [0, 150, 280] },
+        { "id": "steering/wheel", "name": "Steering wheel", "look": "cream", "tris": 9000, "apart": [0, 420, 420] }
+      ]
+    },
+    {
+      "id": "engine", "name": "Engine", "apart": [0, -430, -330], "from": [0.8, -0.8, 0.4],
+      "text": "A Nissan SR20DET, level side to side and tipped slightly down at the back to line up with the driveline. The oil pan is one piece with its sump at the back, to leave room for the steering rack under the front.",
+      "note": "This is a simplified shape, close to the real one in size and outline, with the main faces things bolt to.",
+      "posts": ["motor-selection", "design-overview"],
+      "models": [],
+      "with": ["frame/rails", "steering/rack", "driveline/gearbox"],
+      "parts": [
+        { "id": "engine-plain/engine", "name": "Block and head", "look": "cast" },
+        { "id": "engine-plain/cam-cover", "name": "Cam cover", "look": "brake", "apart": [0, 0, 170] },
+        { "id": "engine-plain/oil-pan", "name": "Oil pan", "look": "alloy", "apart": [0, 0, -190] }
+      ]
+    },
+    {
+      "id": "driveline", "name": "Driveline", "apart": [0, 0, -560], "from": [-0.85, -0.6, 0.55],
+      "text": "Behind the SR20DET there's a Nissan CD009 6-speed, because the SR20's own 5-speed has a weak third gear. It drives an RX-8 diff with a {{final_drive}} final drive, and custom half shafts take it out to the Miata hubs.",
+      "posts": ["motor-selection", "rear-suspension"],
+      "models": ["cd009", "cd009-to-rx8-driveshaft", "rx8-diff", "rx8-to-miata-half-shaft"],
+      "with": ["frame/rails", "wheels/rear-wheel", "wheels/rear-tyre"],
+      "parts": [
+        { "id": "driveline/gearbox", "name": "CD009 gearbox", "look": "alloy", "tris": 32000, "apart": [0, -200, 0] },
+        { "id": "driveline/driveshaft", "name": "Driveshaft", "look": "steel", "tris": 9000 },
+        { "id": "driveline/diff", "name": "RX-8 diff", "look": "cast", "tris": 24000, "apart": [0, 200, 0] },
+        { "id": "driveline/half-shaft-left", "name": "Left half shaft", "look": "steel", "tris": 9000, "apart": [260, 200, 0] },
+        { "id": "driveline/half-shaft-right", "name": "Right half shaft", "look": "steel", "tris": 9000, "apart": [-260, 200, 0] }
+      ]
+    }
+  ]
+}

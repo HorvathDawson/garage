@@ -55,6 +55,7 @@
     }
   ],
   "badge": "SR20 powered",
+  "threeD": true,
   "constantsPost": "build-constants",
   "keyNumbers": [
     {
