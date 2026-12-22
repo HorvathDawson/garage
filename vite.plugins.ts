@@ -141,9 +141,34 @@ export function garageSearch(contentDir: string): Plugin {
   }
 }
 
+const MODEL_SIZES_ID = 'virtual:garage-model-sizes'
+
+/** The models in content/models/models.json, in page order. */
+const listedModels = (contentDir: string) =>
+  (JSON.parse(fs.readFileSync(path.join(contentDir, 'models', 'models.json'), 'utf8')) as { groups: { models: { id: string; mesh?: boolean; inCar?: boolean }[] }[] })
+    .groups.flatMap((g) => g.models)
+
 /**
- * Emit sitemap.xml (served at /garage/sitemap.xml): the garage, and every
- * car's log, roadmap and posts. The portfolio's robots.txt points to it.
+ * `virtual:garage-model-sizes` → bytes of each download on /garage/models.
+ * A model listed without all of its files fails the build.
+ */
+export function garageModelSizes(contentDir: string, filesDir: string): Plugin {
+  const resolved = '\0' + MODEL_SIZES_ID
+  return {
+    name: 'garage-model-sizes',
+    resolveId: (id) => (id === MODEL_SIZES_ID ? resolved : undefined),
+    load(id) {
+      if (id !== resolved) return
+      const files = listedModels(contentDir).flatMap(({ id: m, mesh, inCar }) =>
+        [`${m}.stl`, `${m}.webp`, ...(mesh ? [] : [`${m}.step`]), ...(inCar ? [`${m}-in-a40.step`] : [])])
+      return `export default ${JSON.stringify(Object.fromEntries(files.map((f) => [f, fs.statSync(path.join(filesDir, f)).size])))}`
+    },
+  }
+}
+
+/**
+ * Emit sitemap.xml (served at /garage/sitemap.xml): the garage, its
+ * models, and every car's log, roadmap and posts. The portfolio's robots.txt points to it.
  */
 export function sitemap(contentDir: string): Plugin {
   return {
@@ -151,6 +176,7 @@ export function sitemap(contentDir: string): Plugin {
     apply: 'build',
     generateBundle() {
       const urls: { path: string; lastmod?: string }[] = [{ path: '/garage' }]
+      urls.push({ path: '/garage/models' }, ...listedModels(contentDir).map(({ id }) => ({ path: `/garage/models/${id}` })))
       const carDirs = fs.readdirSync(contentDir).filter((d) => fs.existsSync(path.join(contentDir, d, 'car.json'))).sort()
       for (const car of carDirs) {
         const dir = path.join(contentDir, car)
