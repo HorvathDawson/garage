@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { GarageScene } from './GarageScene';
 import { returningCar } from './garageSceneTransition';
 import { GARAGE_PATH, carPath, cars, type Car } from './cars';
-import { loadLog, prefetchPath } from './pages';
+import { logPage, prefetchPath } from './pages';
 import { postsFor } from './postIndex';
 import { kindLabel } from './format';
 import { usePageMeta } from '../utils/usePageMeta';
@@ -29,7 +29,7 @@ export const GarageSelector: React.FC = () => {
   const [back] = useState(returningCar);
   // Every way on from here is a car's log: fetch its code once the scene has settled.
   useEffect(() => {
-    const t = setTimeout(() => prefetchPath(carPath(cars[0].id)), 1500);
+    const t = setTimeout(() => void prefetchPath(carPath(cars[0].id)), 1500);
     return () => clearTimeout(t);
   }, []);
 
@@ -42,7 +42,7 @@ export const GarageSelector: React.FC = () => {
         <p className="garage-select-lede">Build logs and maintenance logs. Pick a bay.</p>
       </header>
       <main>
-      <GarageScene cars={cars} returning={back} onLeave={loadLog} onEnter={(id) => navigate(carPath(id))} signLine={signLine} />
+      <GarageScene cars={cars} returning={back} onLeave={logPage.load} onEnter={(id) => navigate(carPath(id))} signLine={signLine} />
       </main>
     </div>
   );

@@ -6,72 +6,48 @@
    follow a link, so the page is there by the time they click.
    ============================================================ */
 
-import { getCar, loadPostBody } from './cars';
+import { lazy, type ComponentType } from 'react';
+import { getCar } from './cars';
+import { loadPost } from './blogData';
+import { retryImport } from './retryImport';
 
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-const RELOAD_KEY = 'garage:chunk-reload';
+interface Page { default: ComponentType }
 
 /**
- * Runs a dynamic import, trying again when the connection drops. A chunk
- * that keeps failing while online has usually been replaced by a newer
- * deploy, so the page is reloaded once to pick up the new file names.
+ * A page component in its own chunk. Like React.lazy, except that a chunk
+ * already downloaded renders at once: lazy() alone always shows the loading
+ * state first, and React then keeps that up for at least 300 ms.
  */
-export async function retryImport<T>(load: () => Promise<T>): Promise<T> {
-  for (const ms of [400, 1500]) {
-    try {
-      return await load();
-    } catch {
-      await wait(ms);
-    }
-  }
-  try {
-    return await load();
-  } catch (error) {
-    if (navigator.onLine && Date.now() - reloadedAt() > 60_000) {
-      try {
-        sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
-        window.location.reload();
-        await new Promise(() => undefined); // the page is going away
-      } catch {
-        /* storage blocked: don't risk a reload loop */
-      }
-    }
-    throw error;
-  }
+function page(load: () => Promise<Page>) {
+  let ready: Page | undefined;
+  const fetchPage = () => load().then((m) => (ready = m));
+  const Component = lazy(() => {
+    const m = ready;
+    return m ? ({ then: (done: (m: Page) => void) => done(m) } as Promise<Page>) : retryImport(fetchPage);
+  });
+  return { Component, load: fetchPage };
 }
 
-function reloadedAt(): number {
-  try {
-    return Number(sessionStorage.getItem(RELOAD_KEY)) || 0;
-  } catch {
-    return Date.now();
-  }
-}
-
-export const loadSelector = () => import('./GarageSelector').then((m) => ({ default: m.GarageSelector }));
-export const loadLog = () => import('./GarageBlog').then((m) => ({ default: m.GarageBlog }));
-export const loadRoadmap = () => import('./RoadmapViews').then((m) => ({ default: m.CarRoadmap }));
+export const selectorPage = page(() => import('./GarageSelector').then((m) => ({ default: m.GarageSelector })));
+export const logPage = page(() => import('./GarageBlog').then((m) => ({ default: m.GarageBlog })));
+export const roadmapPage = page(() => import('./RoadmapViews').then((m) => ({ default: m.CarRoadmap })));
 
 /** Fetch what `pathname` needs. Failures are ignored: the real navigation tries again. */
-export function prefetchPath(pathname: string): void {
+export async function prefetchPath(pathname: string): Promise<void> {
   const [base, carId, slug] = pathname.split('/').filter(Boolean);
-  if (base !== 'garage') return;
-  const ignore = () => undefined;
-  if (!carId) loadSelector().catch(ignore);
-  else if (!getCar(carId)) return;
-  else if (slug === 'roadmap') loadRoadmap().catch(ignore);
-  else {
-    loadLog().catch(ignore);
-    if (slug) loadPostBody(carId, slug)?.catch(ignore);
-  }
+  if (base !== 'garage' || (carId && !getCar(carId))) return;
+  const parts: Promise<unknown>[] = !carId ? [selectorPage.load()]
+    : slug === 'roadmap' ? [roadmapPage.load()]
+      : slug ? [logPage.load(), loadPost(carId, slug)]
+        : [logPage.load()];
+  await Promise.allSettled(parts);
 }
 
 /** Prefetch in-app links on hover, touch or keyboard focus. */
 export function prefetchOnIntent(): void {
   const onIntent = (e: Event) => {
     const a = (e.target as Element | null)?.closest?.('a');
-    if (a && a.origin === window.location.origin) prefetchPath(a.pathname);
+    if (a && a.origin === window.location.origin) void prefetchPath(a.pathname);
   };
   for (const type of ['pointerover', 'touchstart', 'focusin']) document.addEventListener(type, onIntent, { passive: true });
 }

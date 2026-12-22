@@ -4,7 +4,7 @@ import { SlimeLoader } from '../components/SlimeLoader';
 import { NotFound } from '../components/NotFound';
 import { usePageMeta } from '../utils/usePageMeta';
 import { SITE_NAME, SITE_URL, absoluteUrl } from '../data/site';
-import { loadPost, type BlogPost } from './blogData';
+import { loadPost, readyPost, type BlogPost } from './blogData';
 import { carPath, getCar, postPath, type Car } from './cars';
 import { formatDate } from './format';
 import { a40Constants, hardpointCommit } from './a40Constants';
@@ -43,7 +43,8 @@ function useLoadedPost(car: string, slug: string | undefined): { post?: BlogPost
     loadPost(car, slug).then((post) => settle({ post }), () => settle({ failed: true }));
     return () => { live = false; };
   }, [car, slug, attempt]);
-  if (!slug || loaded?.key !== key) return {};
+  if (!slug) return {};
+  if (loaded?.key !== key) return { post: readyPost(car, slug) };
   return {
     post: loaded.post,
     retry: loaded.failed ? () => { setLoaded(undefined); setAttempt((n) => n + 1); } : undefined,
