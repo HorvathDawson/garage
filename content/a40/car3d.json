@@ -28,7 +28,7 @@
         { "id": "frame/lower-tubes", "name": "Lower front tubes", "look": "steel", "apart": [0, 0, -220] },
         { "id": "frame/x-brace", "name": "X-brace", "look": "steel", "apart": [0, 0, -260] },
         { "id": "frame/rear-cross-tube", "name": "Rear cross tube", "look": "steel", "apart": [0, 0, 260] },
-        { "id": "brackets-front/bulkheads", "name": "Front bulkheads", "draft": true, "apart": [0, -60, 330] },
+        { "id": "brackets-front/side-sheets", "name": "Front side sheets", "draft": true, "apart": [0, -60, 330] },
         { "id": "brackets-front/shock-tops", "name": "Front shock tops", "draft": true, "apart": [0, 0, 560] },
         { "id": "brackets-front/arm-ears", "name": "Front arm brackets", "draft": true, "apart": [0, 0, -260] },
         { "id": "brackets-front/rack-bracket", "name": "Steering rack bracket", "draft": true, "apart": [0, -260, 0] },
