@@ -1,6 +1,6 @@
 {
   "about": "Turn it round, take it apart, or tap a part to see what it is.",
-  "caveat": "Only the parts I've settled on are here. The brackets, crossmembers, exhaust and seats join once they're final. The engine isn't drawn, and the doors, boot lid and glass were never scanned.",
+  "caveat": "Only the parts I've settled on are here. The brackets, crossmembers, exhaust, cooling, fuel tank and seats join once they're final. The engine isn't drawn, and the doors, boot lid and glass were never scanned.",
   "systems": [
     {
       "id": "body", "name": "Body", "apart": [0, 0, 1750], "from": [-0.8, -1, 0.42],
@@ -84,29 +84,6 @@
         { "id": "driveline/diff", "name": "RX-8 diff", "look": "cast", "tris": 24000, "apart": [0, 200, 0] },
         { "id": "driveline/half-shaft-left", "name": "Left half shaft", "look": "steel", "tris": 9000, "apart": [260, 200, 0] },
         { "id": "driveline/half-shaft-right", "name": "Right half shaft", "look": "steel", "tris": 9000, "apart": [-260, 200, 0] }
-      ]
-    },
-    {
-      "id": "cooling", "name": "Cooling", "apart": [0, -900, 0], "from": [0.7, -0.95, 0.4],
-      "text": "A half-size Civic radiator with a 12 in fan, because the A40's grille opening is small. The intercooler hangs below it under the nose.",
-      "note": "The pipes aren't here yet, and where these sit can still change a little.",
-      "posts": ["motor-selection", "design-overview"],
-      "models": ["radiator-civic-half", "fan-spal-12in", "intercooler-vibrant-12800"],
-      "with": ["frame/rails"],
-      "parts": [
-        { "id": "cooling/radiator", "name": "Radiator and fan", "look": "alloy", "tris": 14000, "apart": [0, 60, 260] },
-        { "id": "cooling/intercooler", "name": "Intercooler", "look": "alloy", "tris": 5000, "apart": [0, -200, 0] }
-      ]
-    },
-    {
-      "id": "fuel", "name": "Fuel tank", "apart": [0, 750, 0], "from": [-0.7, 0.9, 0.55],
-      "text": "A 43 L tank under the boot floor.",
-      "note": "The mounts aren't here yet, and where it sits can still change a little.",
-      "posts": ["design-overview"],
-      "models": ["a40-fuel-tank"],
-      "with": ["frame/rails"],
-      "parts": [
-        { "id": "fuel/tank", "name": "Tank", "look": "alloy" }
       ]
     }
   ]
