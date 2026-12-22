@@ -147,15 +147,15 @@ if (typeof window !== 'undefined') {
 }
 
 /**
- * Mounts the 3D viewer in each `.model-view` (`data-stl` model or `data-press`
- * animation) of the post body once
+ * Mounts the 3D viewer in each `.model-view` (`data-stl` model, `data-press`
+ * animation or `data-variants` parts to choose from) of the post body once
  * it comes near the screen. three.js is fetched only when a post has one.
  */
 export function useModelViewers(root: React.RefObject<HTMLElement | null>, html: string | undefined) {
   useEffect(() => {
     const el = root.current;
     if (!el || !html) return;
-    const views = [...el.querySelectorAll<HTMLElement>('.model-view[data-stl], .model-view[data-press]')];
+    const views = [...el.querySelectorAll<HTMLElement>('.model-view[data-stl], .model-view[data-press], .model-view[data-variants]')];
     if (!views.length) return;
     const cleanups: (() => void)[] = [];
     let cancelled = false;
@@ -164,10 +164,12 @@ export function useModelViewers(root: React.RefObject<HTMLElement | null>, html:
         if (!entry.isIntersecting) continue;
         const view = entry.target as HTMLElement;
         io.unobserve(view);
-        const { stl, press } = view.dataset;
+        const { stl, press, variants } = view.dataset;
         const mount = press
           ? import('./pressViewer').then(({ mountPress }) => () => mountPress(view, press))
-          : import('./modelViewer').then(({ mountModel }) => () => mountModel(view, stl!));
+          : variants
+            ? import('./variantViewer').then(({ mountVariants }) => () => mountVariants(view, variants))
+            : import('./modelViewer').then(({ mountModel }) => () => mountModel(view, stl!));
         mount.then((go) => { if (!cancelled) cleanups.push(go()); }, () => { view.textContent = 'The 3D viewer could not be loaded.'; });
       }
     }, { rootMargin: '400px 0px' });
