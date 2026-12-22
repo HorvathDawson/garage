@@ -38,7 +38,7 @@
   {"name": "Fan, SPAL 30102038 12 in puller, and 3 mm shroud", "kg": 3.5, "at": [0, -210, 431], "group": "powertrain", "source": "estimate; placed cooling model"},
   {"name": "Intercooler, Vibrant 12800", "kg": 5, "at": [0, -428, 60], "group": "powertrain", "source": "estimate (no published weight); placed cooling model, under the nose"},
   {"name": "Intercooler pipes 2.5 in, couplers, clamps", "kg": 2.5, "at": [4, -236, 220], "group": "powertrain", "source": "CAD pipe volume x aluminium 1.5 kg + couplers 1; placed cooling model"},
-  {"name": "Fuel tank and fuel, full", "kg": 46.7, "at": [-61, 2881, 51], "group": "fuel", "source": "52 L at 0.745 kg/L = 38.7 + ~8 kg tank; centroid of the under-floor tank drawn with the rear carrier (Dec 22)"},
+  {"name": "Fuel tank and fuel, full", "kg": 39, "at": [-68, 2865, 63], "group": "fuel", "source": "43 L at 0.745 kg/L = 32 + ~7 kg tank; centre of the 735 x 250 x 235 mm under-floor tank (Dec 22)"},
   {"name": "Battery", "kg": 15, "at": [0, 2950, 150], "group": "electrical", "source": "estimate, position guessed (boot)"},
   {"name": "Steering rack and tie rods", "kg": 6.5, "at": [0, -65, 41], "group": "steering", "source": "estimate, hardpoint rack position"},
   {"name": "Driver", "kg": 90, "at": [350, 1303, 565], "group": "people", "source": "driver_mass; 6 ft (1829 mm) male, seats 50 mm lower (Dawson): heel at y 620 on the footwell floor (70 behind the toe board, from the body scan), knee 125 deg -> H-point (350, 1352, 345), slide y 1312-1386 (knee 115-135 deg); body CG from segment masses = H-point + 49 forward, 220 up"},
