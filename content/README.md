@@ -142,7 +142,7 @@ shaft_drop:
 
 ## Maths
 
-`$inline$` and `$$display$$` are KaTeX. Display maths sits on a drafting panel and scrolls sideways on phones if it is wide.
+`$inline$` and `$$display$$` are KaTeX. Display maths sits on a drafting panel and scrolls sideways on phones if it is wide. A dollar sign in front of a price is fine as it is.
 
 ## Links
 

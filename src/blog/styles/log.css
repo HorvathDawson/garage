@@ -134,6 +134,8 @@ html:has(.log), html:has(.log) body { background: #0f172a; scroll-padding-top: 2
   .log-wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .log-aside { position: static; margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--lg-line); }
   .log-pn { flex-direction: column; gap: 10px; }
+  /* Text columns keep a readable width; the table scrolls sideways instead. */
+  .log .prose .sheet-table .c-long { min-width: 160px; white-space: normal; }
 }
 
 /* Hardpoint plots are drawn at a fixed size; don't blow them up across the column. */

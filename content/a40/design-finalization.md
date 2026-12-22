@@ -5,14 +5,14 @@ status: planning
 epic: design
 kind: log
 tags: [frame, planning, materials]
-summary: What has to be settled before I buy metal, what the frame is made of, and the order it goes together.
+summary: What has to be settled before I cut metal, what the frame is made of, and the order it goes together.
 ---
 
-This is the last pass before I buy metal. It follows the [frame design](./frame-design) and the [design overview](./design-overview). The frame goes together on the [jig](./frame-jig).
+This is the last pass before I cut metal. The tube is already bought; the bracket plate isn't. It follows the [frame design](./frame-design) and the [design overview](./design-overview). The frame goes together on the [jig](./frame-jig).
 
 The cut list is the parts list. Each line gets the section and wall, the cut length with weld and mitre allowance, the quantity, and the CAD number for the notch.
 
-## Still open before I order
+## Still open before I cut
 
 | Input | Where it stands |
 |---|---|
@@ -41,7 +41,7 @@ The SR20 sits on its stock mounts on frame pads. The gearbox crossmember bolts i
 
 ## Build order
 
-1. Sign off the cut list and order metal.
+1. Sign off the cut list and order the bracket plate.
 2. Cut and notch the tubes.
 3. Set the rails in the jig and tack them.
 4. Tack the crossmembers in. Check the diagonals and flatness before going further.

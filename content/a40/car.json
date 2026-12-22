@@ -108,7 +108,7 @@
       ]
     }
   ],
-  "intro": "1950 A40 Devon. I'm putting the body on a ladder frame I'm making myself, with an SR20DET and Miata suspension front and rear. Started in 2022. Right now I'm finishing the frame design so I can order steel.",
+  "intro": "1950 A40 Devon. I'm putting the body on a ladder frame I'm making myself, with an SR20DET and Miata suspension front and rear. Started in 2022. Right now I'm finishing the frame design so I can start cutting steel.",
   "facts": [
     [
       "engine",
@@ -172,7 +172,8 @@
     {
       "title": "Body",
       "posts": [
-        "rear-fenders"
+        "rear-fenders",
+        "seat-belts"
       ]
     },
     {

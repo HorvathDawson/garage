@@ -15,24 +15,24 @@ How far the Miata front comes in, what wheel and tyre go on it, and where that p
 
 | Item | Value | Status |
 |---|---|---|
-| Front narrowing | {{front_narrowing:raw}} mm per side | from the model |
+| Front narrowing | {{front_narrowing}} per side | model against the subframe scan |
 | Hub face from centreline | {{front_hub_face_miata:raw}} on the donor, {{front_hub_face}} in the model | the model is what I build to |
 | Wheel and tyre | 15×6 ET{{wheel_et:raw}}, 4×100, {{tyre_size}} (OD {{tyre_od}}) | chosen |
 | Front track | 2 × ({{front_hub_face:raw}} − {{wheel_et:raw}}) = {{front_track}} (about {{front_track_nominal}}) | follows from hub face and ET |
-| Rack narrowing | {{rack_narrowing}} total | see [steering](./steering) |
+| Rack | {{rack_length}} between inner joints, about {{rack_narrowing}} cut | see [steering](./steering) |
 
-The CAD model sets the pickups and the hub face, and the narrowing is whatever it does: the whole corner comes in {{front_narrowing}} from the donor. Track is whatever the wheel offset then makes it. An older plan said 95 mm; the model never did that.
+The CAD model sets the pickups and the hub face, and the narrowing is whatever it does. The lower arm pivots go from {{front_lca_pivot_miata:raw}} mm out on the Miata to {{hp_lca_pivot}}, so the whole corner comes in {{front_narrowing}}. Track is whatever the wheel offset then makes it. An older plan said 95 mm; the model never did that.
 
-The donor baseline ({{front_track_miata}} track at ET{{et_miata:raw}}, so hub face at {{front_hub_face_miata}}) comes from the scan. Published NA numbers run 1405 to 1425 mm, so I need to measure the donor hub face to hub face before cutting anything.
+The Miata's {{front_track_miata}} track at ET{{et_miata:raw}} puts its hub face at {{front_hub_face_miata}}. The subframe scan plus the measured arms says about 746, so the two agree within 2 mm. I had ET40 and 1420 here before, which made the narrowing look like 80.
 
 ## The two cars
 
-| | A40 Devon | Miata NA | A40 − Miata |
+| Item | A40 Devon | Miata NA | A40 − Miata |
 |---|---|---|---|
 | Wheelbase | {{a40_stock_wheelbase}} (mine is {{wheelbase}} in the model) | {{wheelbase_miata}} | +85 mm |
-| Front track | {{a40_stock_track}} | {{front_track_miata}} | −188 mm |
+| Front track | {{a40_stock_track}} | {{front_track_miata}} | −173 mm |
 | Stock tyre | 5.25-16 ({{a40_stock_tyre_width:raw}} × 646 mm) | {{tyre_size_miata}} ({{tyre_width_miata:raw}} × {{tyre_od_miata}}) | 52 mm narrower, 68 mm taller |
-| Outside to outside | {{a40_stock_outer}} | 1605 mm | −240 mm |
+| Outside to outside | {{a40_stock_outer}} | 1590 mm | −225 mm |
 | Stock wheel | 16 in steel, no offset | 14×6 ET{{et_miata:raw}} | |
 | Bolt pattern | 4-stud | 4×100 | going to 4×100 |
 | Mass | about {{curb_mass}} curb, {{operating_mass}} with me and fuel ([build constants](./build-constants)) | | |

@@ -18,7 +18,7 @@ The stock A40 steering has no assist, and the column is a solid shaft pointed at
 | Assist | Manual Miata rack, or a Gen 4 Prius (2016–2022) EPAS column | open |
 | Assist control | Pi CAN gateway, only with EPAS ([EPAS CAN gateway](./epas-can-gateway)) | only with EPAS |
 | Column | Collapsible (the Prius one if EPAS), adapted to the A40 dash | required |
-| Rack | Miata NA manual or depowered, narrowed {{rack_narrowing}} total ({{rack_narrowing_in}}, {{front_narrowing}} per side) | locked with the suspension narrowing |
+| Rack | Miata NA manual or depowered, cut to {{rack_length}} between inner joints, about {{rack_narrowing}} ({{rack_narrowing_in}}) out | length set, measure the rack before cutting |
 | Steering arms | Stock Miata knuckle arms | keeping them |
 | Steering stops | Adjustable hard stops | required |
 
@@ -55,17 +55,19 @@ Things I looked at and didn't pick:
 
 ## Narrowing the rack
 
-The rack comes in by exactly the suspension narrowing, {{front_narrowing}} per side or {{rack_narrowing}} ({{rack_narrowing_in}}) total, so the inner tie-rod joints stay in line with the arm pivots. In [Hardpoint](/hardpoint/) the inner joints now sit 246 mm either side of centre, set for zero bump steer with the measured arms, so that's the length to cut the bar to. The old 175 mm figure came from the 1405 mm donor track. A stock NA housing is about 578 mm long (to check on the rack).
+The number that matters is the finished length: {{rack_length}} between the inner tie-rod joints, {{hp_rack_inner}} either side of centre. That's where [Hardpoint](/hardpoint/) puts them for zero bump steer with the measured arms.
+
+How much comes out depends on the stock rack. The best measurement I've found is {{rack_length_miata}} (26.04") between the joints, on a [1997 power rack](https://forums.hybridz.org/topic/123856-modifyed-miata-power-steering-rack-for-240z/), so about {{rack_narrowing}} ({{rack_narrowing_in}}). It fits my subframe scan too: it puts the joints right in line with the lower arm pivots. But [Keith Tanner says 24"](https://grassrootsmotorsports.com/forum/grm/steering-rack-dimensions/109818/page1/), which would only be about 118 mm. So I measure my own rack before I cut it. A stock NA housing is about 578 mm long (to check on the rack).
 
 From builder numbers on [LocostUSA](https://www.locostusa.com/forums/viewtopic.php?t=2773), under 6" (152 mm) is routine, 6 to 8" is moderate and 10 to 11" is about the limit, so {{rack_narrowing}} is moderate.
 
-![Rack narrowing needed against front track, from the {{front_track_miata}} donor. The build needs {{rack_narrowing}}. Matching the stock A40 tyre width would need 260 mm, past the limit.](/garage/assets/projects/a40-austin/blog/plots/rack_narrowing.png "Rack narrowing needed against front track, from the {{front_track_miata}} donor. The build needs {{rack_narrowing}}. Matching the stock A40 tyre width would need 260 mm, past the limit.")
+![Rack narrowing needed against front track, from a {{rack_length_miata}} stock rack. The build needs about {{rack_narrowing}}. Matching the stock A40 tyre width would need about 273 mm, right at the limit.](/garage/assets/projects/a40-austin/blog/plots/rack_narrowing.png "Rack narrowing needed against front track, from a {{rack_length_miata}} stock rack. The build needs about {{rack_narrowing}}. Matching the stock A40 tyre width would need about 273 mm, right at the limit.")
 
 How I'll do it, leaving the toothed part of the bar alone:
 
 1. Measure the stock rack: housing, bar, lock-to-lock travel, inner tie-rod thread.
 2. Mark the pinion centre and keep the toothed section and its travel intact.
-3. Take {{front_narrowing}} off each end to keep the pinion where it is, or all {{rack_narrowing}} off one end, which moves the pinion {{front_narrowing}} sideways (check the column route first).
+3. Subtract {{rack_length}} from the measured joint spacing. That's the cut. Take half off each end to keep the pinion where it is, or all of it off one end, which moves the pinion about {{rack_narrowing_side}} sideways (check the column route first).
 4. Shorten the plain end of the bar and re-cut the tie-rod thread.
 5. Shorten the housing the same amount at the same end, welded or sleeved in a V-block so it stays straight.
 6. Clamp a copper heat sink along the bar if welding anywhere near it. A bent bar binds.
