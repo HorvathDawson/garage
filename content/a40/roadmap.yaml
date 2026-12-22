@@ -90,9 +90,8 @@ jobs:
     phase: research
     status: decided
     needs: [t-motor-research]
-    summary: "CD009 or Z32, whichever shows up first."
-    decision: "CD009 or Z32; both fit the same tunnel."
-    deferrable: "Either fits; it doesn't hold up the frame."
+    summary: "CD009 6-speed, on hand."
+    decision: "CD009, bought."
 
   - id: t-decide-rear-suspension
     title: Rear suspension and diff

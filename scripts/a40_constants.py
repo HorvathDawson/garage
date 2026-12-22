@@ -228,7 +228,7 @@ def derive(i):
     # Drivetrain: rpm at the reference speed, U-joint angles
     wheel_rpm = put("wheel_rpm_ref", i["reference_speed"] / 3.6 / circ * 60, "rpm", decimals=0)
     for fd_key, fd_tag in (("final_drive", "fd"), ("final_drive_alt1", "alt1"), ("final_drive_alt2", "alt2")):
-        for gear in ("5th", "6th", "z32_top"):
+        for gear in ("5th", "6th"):
             put(f"rpm_{fd_tag}_{gear}", wheel_rpm * i[fd_key] * i[f"gear_{gear}"], "rpm",
                 note=f"Engine rpm at {i['reference_speed']:.0f} km/h, {gear} gear, final drive {i[fd_key]}.",
                 round_to=10)
@@ -414,7 +414,6 @@ A40_000_INPUTS = dict(
     a40_stock_track=1232, a40_stock_tyre_width=133, rear_track_miata=1420,
     rear_et_miata_lo=40, rear_et_miata_hi=45, rear_lca_pivot_miata=249.5, hp_rear_lca_pivot=198, hp_wheelbase=2374,
     final_drive=4.44, final_drive_alt1=4.10, final_drive_alt2=3.91, gear_5th=1.0, gear_6th=0.794,
-    gear_z32_top=0.759,
     reference_speed=100, engine_angle=3, pinion_angle=3, shaft_drop=3.5, shaft_length=37,
     wheelbase_miata=2265, hp_front_half_track=617, hp_rear_half_track=670,
 )

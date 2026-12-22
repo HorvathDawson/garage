@@ -207,11 +207,6 @@ constants:
     unit: ""
     status: working
     note: CD009 6th gear.
-  gear_z32_top:
-    value: 0.759
-    unit: ""
-    status: working
-    note: Z32 5-speed 5th gear (published; 4th is 1:1). Verify on the unit if the Z32 is the one bought.
   reference_speed:
     value: 100
     unit: km/h
@@ -319,9 +314,9 @@ tables:
       status: locked
       note: Mounted {{engine_angle}} down at the rear (tail-down).
     - label: Transmission
-      value: CD009 or Z32 (Nissan 6-/5-speed)
-      status: decided shortlist
-      note: OEM 5-speed rejected. CD009 shifter moves forward with the ASE front mount kit.
+      value: CD009 (Nissan 6-speed)
+      status: locked
+      note: On hand. OEM 5-speed rejected. Shifter moves forward with the ASE front mount kit.
     - label: Differential
       value: Mazda RX-8 rear diff
       status: decided

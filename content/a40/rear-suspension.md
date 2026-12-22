@@ -57,13 +57,13 @@ The NA Miata diff won't live behind a 300 whp SR20DET, and the RX-8 unit is the 
 
 The stock RX-8 6-speed ratio is about {{final_drive}} (to be checked on the unit). Engine speed at {{reference_speed}} on {{tyre_size}} ({{tyre_circumference}} around):
 
-| Final drive | CD009 5th ({{gear_5th}}) | CD009 6th ({{gear_6th}}) | Z32 5th ({{gear_z32_top}}, check) |
-|---|---|---|---|
-| {{final_drive}} | {{rpm_fd_5th}} | {{rpm_fd_6th}} | {{rpm_fd_z32_top}} |
-| {{final_drive_alt1}} | {{rpm_alt1_5th}} | {{rpm_alt1_6th}} | {{rpm_alt1_z32_top}} |
-| {{final_drive_alt2}} | {{rpm_alt2_5th}} | {{rpm_alt2_6th}} | {{rpm_alt2_z32_top}} |
+| Final drive | CD009 5th ({{gear_5th}}) | CD009 6th ({{gear_6th}}) |
+|---|---|---|
+| {{final_drive}} | {{rpm_fd_5th}} | {{rpm_fd_6th}} |
+| {{final_drive_alt1}} | {{rpm_alt1_5th}} | {{rpm_alt1_6th}} |
+| {{final_drive_alt2}} | {{rpm_alt2_5th}} | {{rpm_alt2_6th}} |
 
-Both boxes have an overdrive top gear, so {{final_drive}} cruises at {{rpm_fd_z32_top:raw}}–{{rpm_fd_6th}} either way. Other ratios exist for this diff family; I'd check they fit the RX-8 case before buying.
+Sixth is an overdrive, so {{final_drive}} cruises at {{rpm_fd_6th}}. Other ratios exist for this diff family; I'd check they fit the RX-8 case before buying.
 
 Some RX-8 trims came with a Torsen-type LSD (check on the unit). It does nothing much with one wheel unloaded, which is fine on the street. A clutch LSD is the upgrade if it turns out to matter.
 

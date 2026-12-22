@@ -19,7 +19,7 @@ The frame is a ladder: two main rails and a set of crossmembers, drawn from scra
 | Rear track | {{rear_track}}, hub face {{rear_hub_face}} from the centreline |
 | Front inner pivots | lower arm {{hp_lca_pivot}}, upper arm {{hp_uca_pivot}} from the centreline, from the Onshape ride-height points |
 | Rear inner pivots | lower arm {{hp_rear_lca_pivot}} from the centreline. Every Miata rear pickup moves in about {{rear_pickup_shift}} a side |
-| Engine and gearbox | SR20DET, CD009 or Z32, sitting {{engine_angle}} tail-down |
+| Engine and gearbox | SR20DET and CD009, sitting {{engine_angle}} tail-down |
 | Diff | RX-8, pinion parallel to the gearbox |
 | Rack | narrowed Miata, 95 mm further back than first drawn, mounted with ±15 mm of height adjustment for bump steer |
 | Body mounts | measured off the old A40 frame |
@@ -40,6 +40,6 @@ The rear pickups get built straight onto my frame. A Miata rear subframe won't w
 
 ## Still open
 
-How the body mounts: welded, rubber or a mix, so the rails have to take either. Where the upper steering column mounts. The gearbox choice only moves the crossmember and the shifter hole, since the tunnel fits either box.
+How the body mounts: welded, rubber or a mix, so the rails have to take either. Where the upper steering column mounts.
 
 Body-to-frame clearance gets checked against the laser scan of the shell. The rest of the clearance list is in the [design overview](./design-overview).

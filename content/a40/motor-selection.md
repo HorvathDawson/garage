@@ -12,7 +12,7 @@ It's an SR20DET. The other engine I seriously looked at was the KA24DE. A Honda 
 
 Why the SR20DET: it's turbo from the factory, about 200 to 220 hp stock, and the bottom end takes a lot more with the right supporting parts. I'm aiming for about 300 whp, with injectors and fuel sized for 350. Everything for it (ECUs, turbos, intercoolers) is out there and well documented from decades of Silvias and 240SXs. And it's compact enough to fit the A40's bay with room for the exhaust.
 
-The gearbox plan has changed since I first wrote this. I was going to use the SR20's own 5-speed, but its third gear doesn't hold up to real boost. Now it'll be a CD009 or a Z32 box on an adapter, whichever clean one turns up first.
+The gearbox plan has changed since I first wrote this. I was going to use the SR20's own 5-speed, but its third gear doesn't hold up to real boost. Now it's a CD009 6-speed on an adapter, which I've already bought.
 
 It'll run a standalone ECU, a Haltech Nexus S2, from the start (see [wiring](./wiring-overview)), so there's no splicing into a Nissan harness.
 

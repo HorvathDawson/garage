@@ -22,7 +22,6 @@ The cut list is the parts list. Each line gets the section and wall, the cut len
 | Rear pickups | built onto the frame, no subframe. Brackets still being drawn. |
 | Frame and brackets checked for strength | brackets done, rear rail kick-up still open |
 | RX-8 diff in hand for the mounts | to buy |
-| Gearbox | CD009 or Z32, whichever turns up first. Only the crossmember moves. |
 | Body mounting: welded, rubber or both | open |
 | Rear fenders | new wider ones, no tubs, see [rear fender options](./rear-fenders) |
 
