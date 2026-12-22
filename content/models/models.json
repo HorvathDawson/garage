@@ -428,7 +428,7 @@
           "dims": [
             [
               "Parts",
-              "74, each named"
+              "70, each named"
             ],
             [
               "Between joint centres",
@@ -472,7 +472,7 @@
           "id": "rx8-diff",
           "name": "Mazda RX-8 rear diff",
           "short": "RX-8 diff",
-          "about": "The rear diff from a 2006 RX-8 with the 6-speed manual, drawn from measurements of a scan. The case, cover, mount arm, bushings and bolts are separate parts.",
+          "about": "The rear diff from a 2006 RX-8 with the 6-speed manual, drawn from measurements of a scan. The case, cover, mount arm, bushings and bolts are separate parts. The four nose studs are left off, so a mount can bolt on from above.",
           "origin": "In the middle of the pinion flange's face, on the pinion axis. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
