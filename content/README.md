@@ -116,6 +116,8 @@ A 3D model (STL) the reader can turn; three.js is only loaded on posts that have
 
 For a stamping, `<div class="model-view" data-press="/garage/assets/…/press/">` plays a press animation from that folder (die-top.stl, die-bottom.stl, floor-patch-smooth.stl and press-hf.json); see `src/blog/pressViewer.ts`.
 
+For one model with parts to choose from (the rear fender styles), `<div class="model-view" data-variants="/garage/assets/…/viewer/">` loads `variants.json` and packed meshes from that folder; the format is described in `src/blog/variantViewer.ts`.
+
 Keep a figure's HTML free of blank lines, or Markdown splits it. Every figure gets a Zoom button (and clicking the image) to open it full screen. Put images under `public/assets/…` and always write alt text.
 
 ## Tables and status chips
