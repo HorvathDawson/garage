@@ -463,7 +463,7 @@
           "id": "wilwood-340-16384-pedal-box",
           "name": "Wilwood 340-16384 pedal box",
           "short": "Pedal box",
-          "about": "Brake and clutch pedals with a 7/8 in brake master, a 3/4 in clutch master and their reservoirs. It's my own model of the Wilwood parts, drawn from their dimension sheets.",
+          "about": "Brake and clutch pedals with a 7/8 in brake master and a 3/4 in clutch master. It's my own model of the Wilwood parts, drawn from their dimension sheets. The fluid reservoirs are a separate model.",
           "origin": "On the brake master's axis, at the bracket's flange face. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
@@ -483,8 +483,26 @@
               "166 mm"
             ]
           ],
-          "caveat": "Bracket ribs, arm shapes and reservoir positions are approximate, within about 2 mm for the bracket and arms.",
+          "caveat": "One option for my A40, not the final choice. Bracket ribs and arm shapes are approximate, within about 2 mm.",
           "inCar": true
+        },
+        {
+          "id": "brake-fluid-reservoir",
+          "name": "7 oz remote fluid reservoir",
+          "short": "Fluid reservoir",
+          "about": "A remote brake or clutch fluid reservoir with its bracket, in the size of Wilwood's 260-10204. My own model, drawn from their dimension sheet. The pedal box needs three.",
+          "origin": "At the foot of the neck. Z points up.",
+          "dims": [
+            [
+              "Body",
+              "59.7 × 84.1 mm"
+            ],
+            [
+              "Height without the bracket",
+              "94 mm"
+            ]
+          ],
+          "caveat": "The corner radii and neck position are guesses, and the bracket's holes aren't drawn."
         }
       ]
     },
