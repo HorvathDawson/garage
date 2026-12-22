@@ -54,6 +54,8 @@ export function decoratePost(html: string, path: string): { html: string; toc: T
     .replace(/<table class="sheet-table">/g, '<div class="scroll-x" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="sheet-table">')
     .replace(/<table>/g, '<div class="scroll-x" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table class="sheet-table">')
     .replace(/<\/table>/g, '</table></div>')
+    // Markdown task lists: say what the bare checkbox means.
+    .replace(/<input (checked="" )?disabled="" type="checkbox">/g, (_, done?: string) => `<input ${done ?? ''}disabled="" type="checkbox" aria-label="${done ? 'Done' : 'To do'}">`)
     // Figures: inline styles from older posts are dropped (the figure component sets the frame).
     .replace(/<figure([^>]*)>([\s\S]*?)<\/figure>/g, (_, attrs: string, inner: string) => {
       fig++;
@@ -61,7 +63,8 @@ export function decoratePost(html: string, path: string): { html: string; toc: T
       const body = inner
         .replace(/\sstyle="[^"]*"/g, '')
         .replace(/(<img[^>]*>)/g, `<span class="fig-card">$1<button type="button" class="fig-zoom" data-zoom aria-label="Enlarge figure ${fig}">Zoom</button></span>`)
-        .replace(/(<div class="model-view"[^>]*><\/div>)/, '<span class="fig-card fig-card--model">$1</span>')
+        // The viewer holds buttons, which role="img" would hide from screen readers.
+        .replace(/(<div class="model-view"[^>]*><\/div>)/, (view: string) => `<span class="fig-card fig-card--model">${view.replace('role="img"', 'role="group"')}</span>`)
         .replace(/<figcaption>/, `<figcaption><span class="fig-no">Fig. ${fig}</span> `);
       return `<figure class="fig${cls ? ` fig--${cls}` : ''}">${body}</figure>`;
     });
@@ -99,10 +102,20 @@ export function useOverflowHints(root: React.RefObject<HTMLElement | null>, html
 /** Window scroll offset of each history entry, by location.key. */
 const positions = new Map<string, number>();
 
+/** The element a `#hash` points at. A malformed hash (`#%E0`) matches nothing. */
+function hashTarget(hash: string): HTMLElement | null {
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Garage pages scroll the window. Remembers the offset per history entry,
  * restores it on Back/Forward, jumps to #hash targets, and starts new pages
- * at the top. `ready` is anything that changes once the content is in the DOM.
+ * at the top. After a link to another page, focus moves to <main>, so keyboard
+ * and screen reader users start at the new page. `ready` is anything that changes once the content is in the DOM.
  */
 export function useScrollMemory(ready: unknown) {
   const location = useLocation();
@@ -120,6 +133,7 @@ export function useScrollMemory(ready: unknown) {
     if (!ready) return;
     const newPage = lastPath.current !== location.pathname;
     lastPath.current = location.pathname;
+    if (newPage && navType !== 'POP') document.getElementById('main')?.focus({ preventScroll: true });
     const saved = positions.get(location.key);
     if (navType === 'POP' && saved !== undefined) {
       window.scrollTo(0, saved);
@@ -127,8 +141,7 @@ export function useScrollMemory(ready: unknown) {
       requestAnimationFrame(() => window.scrollTo(0, saved));
       return;
     }
-    const hash = decodeURIComponent(location.hash.slice(1));
-    const target = hash ? document.getElementById(hash) : null;
+    const target = hashTarget(location.hash);
     if (target) target.scrollIntoView();
     else if (newPage) window.scrollTo(0, 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs per history entry / content, not per render
@@ -170,7 +183,15 @@ export function useModelViewers(root: React.RefObject<HTMLElement | null>, html:
           : variants
             ? import('./variantViewer').then(({ mountVariants }) => () => mountVariants(view, variants))
             : import('./modelViewer').then(({ mountModel }) => () => mountModel(view, stl!));
-        mount.then((go) => { if (!cancelled) cleanups.push(go()); }, () => { view.textContent = 'The 3D viewer could not be loaded.'; });
+        mount
+          .then((go) => { if (!cancelled) cleanups.push(go()); })
+          // The download failed, or the browser has no WebGL.
+          .catch(() => {
+            const note = document.createElement('p');
+            note.className = 'model-status';
+            note.textContent = 'The 3D viewer could not be loaded.';
+            view.replaceChildren(note);
+          });
       }
     }, { rootMargin: '400px 0px' });
     views.forEach((v) => io.observe(v));

@@ -32,12 +32,13 @@ html:has(.log), html:has(.log) body { background: #0f172a; scroll-padding-top: 2
 
 /* ── Top line ── */
 .log-top { max-width: var(--lg-w); margin: 0 auto; padding: 22px 28px 0; font: 13px/1.5 var(--lg-mono); color: var(--lg-ink-3); }
-.log-top-row { display: flex; gap: 20px; align-items: baseline; }
-.log-crumbs { display: flex; gap: 8px; min-width: 0; }
+/* Where the links don't fit beside a long car name, they drop to their own line. */
+.log-top-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; align-items: baseline; }
+.log-crumbs { display: flex; gap: 8px; min-width: 0; white-space: nowrap; }
 .log-crumbs a { color: var(--lg-ink-3); text-decoration: none; }
 .log-crumbs a:hover { color: var(--lg-ink); }
 .log-crumbs [aria-current], .log-crumbs > a:last-child { color: var(--lg-ink); }
-.log-links { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+.log-links { display: flex; gap: 6px 18px; flex-wrap: wrap; }
 .log-links a, .log-search-btn { color: var(--lg-ink-3); text-decoration: none; }
 .log-links a:hover, .log-search-btn:hover { color: var(--lg-ink); }
 .log-links [aria-current] { color: var(--lg-ink); }

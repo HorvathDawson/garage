@@ -108,6 +108,9 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost }> = ({ car,
   const shown = post?.slug === meta.slug ? post : undefined;
   const path = postPath(car.id, meta.slug);
   const decorated = useMemo(() => (shown ? decoratePost(shown.html, path) : undefined), [shown, path]);
+  // One object per post: React rewrites the whole body whenever this object changes, which would
+  // wipe the 3D viewers and calculators mounted in it (and the focused button) on any re-render.
+  const bodyHtml = useMemo(() => (decorated ? { __html: decorated.html } : undefined), [decorated]);
   const toc = decorated && decorated.toc.filter((t) => t.level === 2).length >= 3 ? decorated.toc : [];
   const [notice, setNotice] = useState<string>();
   const [zoom, setZoom] = useState<LightboxImage | null>(null);
@@ -169,8 +172,8 @@ const PostSheet: React.FC<{ car: Car; sheet: Sheet; post?: BlogPost }> = ({ car,
         <article className="log-post">
           <h1>{meta.title}</h1>
           {when && <p className="log-date"><time dateTime={when}>{formatDate(when)}</time></p>}
-          {decorated ? (
-            <div className="prose" ref={bodyRef} onClick={onBodyClick} dangerouslySetInnerHTML={{ __html: decorated.html }} />
+          {bodyHtml ? (
+            <div className="prose" ref={bodyRef} onClick={onBodyClick} dangerouslySetInnerHTML={bodyHtml} />
           ) : (
             <SlimeLoader size={72} label="Loading post…" className="sheet-loading" />
           )}
@@ -243,13 +246,15 @@ const Numbers: React.FC<{ names: string[] }> = ({ names }) => {
 
 /** In-layout message for /garage/<car>/<unknown-slug>. */
 const PostNotFound: React.FC<{ car: Car; slug: string }> = ({ car, slug }) => (
-  <article className="sheet sheet--plain">
-    <h1 className="sheet-title">Post not found</h1>
-    <div className="prose">
-      <p>
-        There is no post called <code>{slug}</code> in the {car.logTitle}. It may have been renamed.
-        Try the search or the sheet index, or go to the <Link to={carPath(car.id)}>{car.logTitle}</Link>.
-      </p>
-    </div>
-  </article>
+  <div className="log-wrap">
+    <article className="log-post">
+      <h1>Post not found</h1>
+      <div className="prose">
+        <p>
+          There is no post called <code>{slug}</code> in the {car.logTitle}. It may have been renamed.
+          Try the search, or go to <Link to={carPath(car.id)}>the list of posts</Link>.
+        </p>
+      </div>
+    </article>
+  </div>
 );

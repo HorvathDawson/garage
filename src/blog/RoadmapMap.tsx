@@ -19,6 +19,7 @@ import {
 } from './roadmapData';
 import { computeLayout } from './roadmapLayout';
 import { useBreakpoint } from '../utils/useBreakpoint';
+import { prefersReducedMotion } from '../utils/reducedMotion';
 import { usePageMeta } from '../utils/usePageMeta';
 import { LogTop } from './components/LogTop';
 import './styles/garage.css';
@@ -952,7 +953,7 @@ export const RoadmapMap: React.FC<{ toolbar?: React.ReactNode }> = ({ toolbar })
       const targetTop =
         scroll.scrollTop + (cardRect.top - scrollRect.top) -
         scrollRect.height / 2 + cardRect.height / 2;
-      scroll.scrollTo({ left: Math.max(0, targetLeft), top: Math.max(0, targetTop), behavior: 'smooth' });
+      scroll.scrollTo({ left: Math.max(0, targetLeft), top: Math.max(0, targetTop), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     }, 80);
     return () => clearTimeout(t);
   }, [activeId, isolatedId, edgeGeoms.length]);
@@ -1026,6 +1027,21 @@ export const RoadmapMap: React.FC<{ toolbar?: React.ReactNode }> = ({ toolbar })
     return computeLayout({ ...roadmap, tasks: stripped, edges });
   }, [isolatedSet, layout]);
 
+  // Closing the drawer gives focus back to the card it was about.
+  const closeDrawer = useCallback(() => {
+    const card = activeId ? cardRefs.current.get(activeId) : null;
+    setActiveId(null);
+    card?.focus({ preventScroll: true });
+  }, [activeId]);
+
+  // Escape closes the drawer (as in the tree view).
+  useEffect(() => {
+    if (!activeId) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented) closeDrawer(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeId, closeDrawer]);
+
   const activeTask = activeId ? getTask(activeId) ?? null : null;
 
   // Group nodes by (lane, col) for stacking.
@@ -1071,7 +1087,7 @@ export const RoadmapMap: React.FC<{ toolbar?: React.ReactNode }> = ({ toolbar })
       ].join(' ').trim()}
     >
       <LogTop car={roadmapCar} here="roadmap" />
-      <header className="rm-topbar">
+      <div className="rm-topbar">
         <h1 className="rm-topbar-title">Roadmap</h1>
         {toolbar}
 
@@ -1164,9 +1180,9 @@ export const RoadmapMap: React.FC<{ toolbar?: React.ReactNode }> = ({ toolbar })
             )}
           </div>
         )}
-      </header>
+      </div>
 
-      <div className="rm-scroll" ref={scrollRef}>
+      <main className="rm-scroll" ref={scrollRef}>
         {!isMobile && isolatedSet && (
           <div className="rm-isolate-controls">
             <button
@@ -1299,19 +1315,19 @@ export const RoadmapMap: React.FC<{ toolbar?: React.ReactNode }> = ({ toolbar })
           )}
         </div>
         </div>
-      </div>
+      </main>
 
       {activeTask && (
         <>
           {isMobile && (
             <div
               className="rm-drawer-backdrop"
-              onClick={() => { setActiveId(null); }}
+              onClick={closeDrawer}
             />
           )}
           <TaskDrawer
             task={activeTask}
-            onClose={() => { setActiveId(null); }}
+            onClose={closeDrawer}
             onSelectTask={(id) => { setActiveId(id); setIsolatedId(id); }}
             isMobile={isMobile}
             isolated={isolatedId === activeTask.id}

@@ -64,6 +64,8 @@
 
 /* Top line spans the full width here (the views are full-bleed). */
 .rv-log .log-top { max-width: none; }
+/* The open drawer sits beside the top bars, not over their links, filters and zoom. */
+.rm-page--drawer-open.rv-log :is(.log-top, .rm-topbar) { padding-right: calc(min(420px, 92vw) + 20px); }
 
 /* Map: grey edges, brighter when on the picked job's path. */
 .rv-log .rm-edge { stroke: rgba(252, 247, 240, 0.22) !important; color: rgba(252, 247, 240, 0.22) !important; }
@@ -88,6 +90,5 @@
 .rv-log .rv-col--empty { justify-content: flex-start; padding-top: 12px; }
 .rv-log .log-top-row { max-width: none; }
 .rv-log .log-top { width: 100%; align-self: stretch; padding-bottom: 4px; }
-.rv-log .log-links { margin-left: auto; }
 .rv-log .rm-drawer-h3 { font: 12.5px var(--lg-mono); color: var(--lg-ink-3); text-transform: none; letter-spacing: 0; }
 .rv-log .rm-drawer :is(.status-pill, .rm-status, [class*="pill"]) { text-transform: none; letter-spacing: 0; }
