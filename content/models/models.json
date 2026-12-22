@@ -627,36 +627,9 @@
           "inCar": true
         },
         {
-          "id": "wilwood-340-16384-pedal-box",
-          "name": "Wilwood 340-16384 pedal box",
-          "short": "Wilwood pedal box",
-          "about": "Brake and clutch pedals with a 7/8 in brake master and a 3/4 in clutch master. It's my own model of the Wilwood parts, drawn from their dimension sheets. The fluid reservoirs are a separate model.",
-          "origin": "On the brake master's axis, at the bracket's flange face. X points to the left of the car, Y to the back, Z up.",
-          "dims": [
-            [
-              "Pedal ratio as drawn",
-              "7:1"
-            ],
-            [
-              "Between pedal centres",
-              "100 mm"
-            ],
-            [
-              "Master cylinder stroke",
-              "28 mm"
-            ],
-            [
-              "Brake master ahead of the firewall",
-              "166 mm"
-            ]
-          ],
-          "caveat": "One option for my A40, not the final choice. Bracket ribs and arm shapes are approximate, within about 2 mm.",
-          "inCar": true
-        },
-        {
           "id": "tilton-72-607-pedal-box",
           "name": "Tilton 72-607 pedal box",
-          "short": "Tilton pedal box",
+          "short": "Pedal box",
           "about": "Brake and clutch pedals with a balance bar, two 5/8 in brake masters and a 3/4 in clutch master. My own model, drawn from Tilton's product sheet. The fluid reservoirs are a separate model.",
           "origin": "On the brake pedal's centreline, at the bracket's master cylinder face. X points to the left of the car, Y to the back, Z up.",
           "dims": [
@@ -673,7 +646,8 @@
               "190.5 × 76.2 mm"
             ]
           ],
-          "caveat": "One option for my A40, not the final choice. The master cylinder bodies are assumed, and the bracket and arm shapes are within about 2 mm."
+          "caveat": "The master cylinder bodies are assumed, and the bracket and arm shapes are within about 2 mm.",
+          "inCar": true
         },
         {
           "id": "brake-fluid-reservoir",
