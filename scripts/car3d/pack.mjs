@@ -9,7 +9,8 @@
 //   node scripts/car3d/pack.mjs <parts folder> frame
 //
 // Only our own models and the A40's own cleaned body scans may go in here. The
-// engine never does, not even our own model of it (ENGINE below stops the build).
+// engine is only the plain shape in engine-plain/. The detailed models of it never
+// go public, not even our own (plainOnly below stops them).
 //
 // A .bin is gzip of: u32 header length, header JSON (one entry per part: vertex and
 // triangle counts, byte lengths, origin and scale), then per part the meshopt-coded
@@ -20,6 +21,11 @@ import zlib from 'node:zlib';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 
 const ENGINE = /engine|sr20|block|cam-?cover|oil-?pan|alternator/i;
+/** Stops anything named like the engine, unless it's the plain shape and simple enough to be it. */
+function plainOnly(part, triangles) {
+  const plain = part.id.startsWith('engine-plain/') && !part.file && triangles < 8000;
+  if (!plain && ENGINE.test(`${part.id} ${part.file ?? ''}`)) throw new Error(`${part.id}: the detailed engine model must not be published`);
+}
 const OUT = 'public/assets/garage/a40-3d';
 const [dir, ...only] = process.argv.slice(2);
 if (!dir) throw new Error('usage: node scripts/car3d/pack.mjs <parts folder> [file ...]');
@@ -82,6 +88,7 @@ function crease({ position: p, index }, degrees) {
 function pack(part, file) {
   let mesh = readStl(file);
   const before = mesh.index.length / 3;
+  plainOnly(part, before);
   if (part.tris && before > part.tris) {
     const [index] = MeshoptSimplifier.simplify(mesh.index, mesh.position, 3, part.tris * 3, 0.01, []);
     mesh = { ...mesh, index };
@@ -119,10 +126,7 @@ fs.mkdirSync(OUT, { recursive: true });
 let total = 0;
 for (const [name, parts] of files) {
   if (only.length && !only.includes(name)) continue;
-  const packed = parts.map((p) => {
-    if (ENGINE.test(p.id) || ENGINE.test(p.file ?? '')) throw new Error(`${p.id}: the engine model must not be published`);
-    return pack(p, path.join(dir, name, `${p.file ?? p.id.split('/')[1]}.stl`));
-  });
+  const packed = parts.map((p) => pack(p, path.join(dir, name, `${p.file ?? p.id.split('/')[1]}.stl`)));
   const json = Buffer.from(JSON.stringify(packed.map((p) => p.head)));
   const length = Buffer.alloc(4);
   length.writeUInt32LE(json.length);

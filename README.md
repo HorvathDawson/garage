@@ -61,7 +61,7 @@ dawsonhorvath.com.
   parts that are settled go in, so the page doesn't drift from the car. The meshes are `public/assets/garage/a40-3d/*.bin`. To
   swap a part, put its new STL (in the car's origin) in the parts folder and run
   `node scripts/car3d/pack.mjs <parts folder> <file>`, e.g. `frame`. Same rules as the models above, and the engine
-  is never in it. `car3d-motion.json` is the solved wheel travel. After a visible change, redraw the loading picture with
+  is only ever the plain shape in `engine-plain`, never a detailed model. `car3d-motion.json` is the solved wheel travel. After a visible change, redraw the loading picture with
   `node scripts/car3d/poster.mjs` while `npm run dev` runs.
 - `content/a40/hardpoint/`: the A40 suspension design (hardpoints + setup), the source of truth for Hardpoint.
 - `src/blog/`: the garage app (selector, logs, roadmap). `src/components/`, `src/utils/` and
