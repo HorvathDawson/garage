@@ -31,6 +31,7 @@ function page(load: () => Promise<Page>) {
 export const selectorPage = page(() => import('./GarageSelector').then((m) => ({ default: m.GarageSelector })));
 export const logPage = page(() => import('./GarageBlog').then((m) => ({ default: m.GarageBlog })));
 export const roadmapPage = page(() => import('./RoadmapViews').then((m) => ({ default: m.CarRoadmap })));
+export const car3dPage = page(() => import('./Car3dPage').then((m) => ({ default: m.Car3dPage })));
 export const modelsPage = page(() => import('./ModelsPage').then((m) => ({ default: m.ModelsPage })));
 export const modelPage = page(() => import('./ModelsPage').then((m) => ({ default: m.ModelPage })));
 
@@ -45,6 +46,7 @@ export async function prefetchPath(pathname: string): Promise<void> {
   if (carId && !getCar(carId)) return;
   const parts: Promise<unknown>[] = !carId ? [selectorPage.load()]
     : slug === 'roadmap' ? [roadmapPage.load()]
+      : slug === '3d' ? [car3dPage.load()]
       : slug ? [logPage.load(), loadPost(carId, slug)]
         : [logPage.load()];
   await Promise.allSettled(parts);

@@ -57,6 +57,12 @@ dawsonhorvath.com.
   in `public/assets/garage/models/` (the build fails if one is missing). `mesh: true` means STL only; `inCar: true` adds
   `<id>-in-a40.step`. Only our own models go here, and the A40's own cleaned body scans: no bought scan files, no
   downloaded CAD, also inside combined files.
+- `content/<car>/car3d.json`: the 3D page at `/garage/<car>/3d`: the car's systems, their words, links and parts (`draft`
+  parts are drawn see-through because they're still being designed). The meshes are `public/assets/garage/a40-3d/*.bin`. To
+  swap a part, put its new STL (in the car's origin) in the parts folder and run
+  `node scripts/car3d/pack.mjs <parts folder> <file>`, e.g. `brackets-rear`. Same rules as the models above, and the engine
+  is never in it. `car3d-motion.json` is the solved wheel travel. After a visible change, redraw the loading picture with
+  `node scripts/car3d/poster.mjs` while `npm run dev` runs.
 - `content/a40/hardpoint/`: the A40 suspension design (hardpoints + setup), the source of truth for Hardpoint.
 - `src/blog/`: the garage app (selector, logs, roadmap). `src/components/`, `src/utils/` and
   `src/data/site.ts` are small pieces copied from the portfolio site.

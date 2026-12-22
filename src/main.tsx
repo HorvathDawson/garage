@@ -5,7 +5,7 @@ import './index.css'
 import { NotFound } from './components/NotFound.tsx'
 import { RouteErrorBoundary } from './components/RouteErrorBoundary.tsx'
 import { PageLoader } from './components/SlimeLoader.tsx'
-import { logPage, modelPage, modelsPage, prefetchOnIntent, prefetchPath, roadmapPage, selectorPage } from './blog/pages.ts'
+import { car3dPage, logPage, modelPage, modelsPage, prefetchOnIntent, prefetchPath, roadmapPage, selectorPage } from './blog/pages.ts'
 
 // Each page is split into its own chunk, and post bodies further, one chunk
 // per post (see cars.ts). index.html starts the first page's chunks right
@@ -13,6 +13,7 @@ import { logPage, modelPage, modelsPage, prefetchOnIntent, prefetchPath, roadmap
 const GarageSelector = selectorPage.Component
 const GarageBlog = logPage.Component
 const CarRoadmap = roadmapPage.Component
+const Car3d = car3dPage.Component
 const ModelsPage = modelsPage.Component
 const ModelPage = modelPage.Component
 // Dev-only component and token reference; not routed (or bundled) in production.
@@ -44,6 +45,7 @@ void firstPage.then(() => createRoot(root).render(
             <Route path="/garage/models/:id" element={<ModelPage />} />
             <Route path="/garage/:car" element={<GarageBlog />} />
             <Route path="/garage/:car/roadmap" element={<CarRoadmap />} />
+            <Route path="/garage/:car/3d" element={<Car3d />} />
             <Route path="/garage/:car/:slug" element={<GarageBlog />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

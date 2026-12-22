@@ -1,0 +1,63 @@
+/* /garage/:car/3d (Car3dPage.tsx), on top of log.css. */
+
+.c3 { display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 560px; }
+.c3 .log-top { box-sizing: border-box; width: 100%; max-width: none; padding-bottom: 14px; }
+.c3-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 0; }
+
+.c3-view { position: relative; min-width: 0; min-height: 0; background: radial-gradient(ellipse at 50% 45%, #202b50 0%, var(--lg-bg) 72%); }
+.c3-stage { position: absolute; inset: 0; cursor: grab; }
+.c3-stage:active { cursor: grabbing; }
+.c3-stage .model-bar { display: none; }
+.c3-stage .model-caption { left: 28px; bottom: 22px; color: var(--lg-ink); font: 13px/1.5 var(--lg-mono); letter-spacing: 0; text-transform: none; }
+.c3-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.c3-status { position: absolute; left: 0; right: 0; top: 10px; margin: 0; padding: 0 20px; text-align: center; font: 13px/1.5 var(--lg-mono); color: var(--lg-ink-3); pointer-events: none; }
+.c3-status button { pointer-events: auto; cursor: pointer; }
+.c3-reset { position: absolute; right: 20px; bottom: 14px; padding: 8px; border: 0; background: none; color: var(--lg-ink-3); font: 13px/1.5 var(--lg-mono); cursor: pointer; }
+.c3-reset:hover { color: var(--lg-ink); }
+
+.c3-side { overflow-y: auto; padding: 6px 28px 40px; }
+.log .c3-side h1 { margin: 26px 0 8px; font-size: 24px; }
+.log .c3-side h2 { margin: 26px 0 4px; color: var(--lg-ink); font: 700 15px/1.4 var(--lg-mono); }
+.c3-side p { margin: 0 0 12px; }
+
+.c3-slider { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 4px 0; font: 13px/1.5 var(--lg-mono); color: var(--lg-ink-3); }
+.c3-slider-name { grid-column: 1 / -1; color: var(--lg-ink); }
+.c3-slider input { width: 100%; height: 32px; margin: 0; accent-color: var(--lg-link); color-scheme: dark; cursor: pointer; }
+
+/* Every system in view at once: a thumb can reach any of them in one tap. */
+.c3-systems { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 12px; padding: 8px 0; border: solid var(--lg-line); border-width: 1px 0; }
+.c3-systems button,
+.c3-parts button { padding: 7px 0; border: 0; background: none; color: var(--lg-ink-3); font: 14px/1.5 var(--lg-mono); text-align: left; cursor: pointer; }
+.c3-systems button:hover,
+.c3-parts button:hover { color: var(--lg-ink); }
+.c3-systems button[aria-pressed='true'] { color: var(--lg-ink); text-decoration: underline 2px; text-underline-offset: 6px; }
+.c3-parts { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 20px; }
+.c3-parts li { break-inside: avoid; }
+.c3-parts button { padding: 4px 0; font-size: 13px; }
+.c3-parts button[aria-pressed='true'] { color: var(--accent); }
+.c3-parts small { font-size: inherit; }
+
+.log-3d { margin-top: 16px; font: 14px/1.5 var(--lg-mono); }
+
+/* Phones: the car on top and kept there, the text scrolls under it. */
+@media (max-width: 900px) {
+  .c3 { display: block; height: auto; }
+  .c3 .log-top { padding: 16px 18px 10px; }
+  .c3-main { display: block; }
+  .c3-view { position: sticky; top: 0; z-index: 1; height: 41vh; height: 41svh; min-height: 260px; background: radial-gradient(ellipse at 50% 45%, #202b50 0%, var(--lg-bg) 78%), var(--lg-bg); }
+  .c3-stage .model-caption { left: 18px; bottom: 10px; }
+  .c3-reset { right: 10px; bottom: 2px; }
+  .c3-side { overflow: visible; padding: 6px 18px 60px; }
+  .c3-parts button { padding: 8px 0; }
+  .c3-slider { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+  .c3-slider-name { grid-column: auto; }
+}
+@media (max-width: 480px) {
+  .c3-slider { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .c3-slider-name { grid-column: 1 / -1; }
+}
+/* A phone on its side: side by side again. */
+@media (max-width: 900px) and (max-height: 480px) and (orientation: landscape) {
+  .c3-main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+  .c3-view { height: 100svh; }
+}
