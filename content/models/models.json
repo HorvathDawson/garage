@@ -331,6 +331,92 @@
       ]
     },
     {
+      "title": "Wheels and coilovers",
+      "models": [
+        {
+          "id": "wheel-15x6-tyre-205-65r15",
+          "name": "15×6 wheel with a 205/65R15 tyre",
+          "short": "Wheel and tyre",
+          "about": "A 15×6 ET38 wheel and its tyre as two parts, for checking clearance. The A40 file has all four in place.",
+          "origin": "In the middle of the hub face. X points out of the car.",
+          "dims": [
+            [
+              "Wheel",
+              "15 × 6, ET38"
+            ],
+            [
+              "Wheel bolts",
+              "4 × 100 mm"
+            ],
+            [
+              "Centre bore",
+              "54.1 mm"
+            ],
+            [
+              "Tyre diameter, unloaded",
+              "648 mm"
+            ]
+          ],
+          "caveat": "The wheel face is a plain disc, not the real design. The tyre is drawn round, so in the car it dips about 24 mm into the ground.",
+          "inCar": true
+        },
+        {
+          "id": "bilstein-front-coilover",
+          "name": "Bilstein front coilover, 24-014885",
+          "short": "Front coilover",
+          "about": "A Miata front Bilstein with a coilover sleeve and spring, at ride height. The A40 file has both sides in place. The A40 corners have a simpler stand-in for it, so hide that one if you use both.",
+          "origin": "In the middle of the lower eye. Z points up the shock, Y along the lower bolt.",
+          "dims": [
+            [
+              "Eye to top plate, as drawn",
+              "417 mm"
+            ],
+            [
+              "Shortest to longest",
+              "359 to 481 mm"
+            ],
+            [
+              "Spring",
+              "12 kgf/mm, 6 in"
+            ],
+            [
+              "Between top studs",
+              "119 mm"
+            ]
+          ],
+          "caveat": "The body and eye-to-eye lengths are Bilstein's. The top hat, its studs, the perch heights and the spring wire are assumed.",
+          "inCar": true
+        },
+        {
+          "id": "bilstein-rear-coilover",
+          "name": "Bilstein rear coilover, 24-014892",
+          "short": "Rear coilover",
+          "about": "A Miata rear Bilstein with a coilover sleeve and spring, at ride height. The A40 file has both sides in place. The A40 corners have a simpler stand-in for it, so hide that one if you use both.",
+          "origin": "In the middle of the lower eye. Z points up the shock, Y along the lower bolt.",
+          "dims": [
+            [
+              "Eye to top plate, as drawn",
+              "331 mm"
+            ],
+            [
+              "Shortest to longest",
+              "271 to 393 mm"
+            ],
+            [
+              "Spring",
+              "7 kgf/mm, 7 in"
+            ],
+            [
+              "Between top studs",
+              "119 mm"
+            ]
+          ],
+          "caveat": "The body and eye-to-eye lengths are Bilstein's. The top hat, its studs, the perch heights and the spring wire are assumed.",
+          "inCar": true
+        }
+      ]
+    },
+    {
       "title": "Drivetrain and exhaust",
       "models": [
         {
@@ -457,33 +543,110 @@
       ]
     },
     {
-      "title": "Controls",
+      "title": "Steering and pedals",
       "models": [
         {
-          "id": "wilwood-340-16384-pedal-box",
-          "name": "Wilwood 340-16384 pedal box",
-          "short": "Pedal box",
-          "about": "Brake and clutch pedals with a 7/8 in brake master and a 3/4 in clutch master. It's my own model of the Wilwood parts, drawn from their dimension sheets. The fluid reservoirs are a separate model.",
-          "origin": "On the brake master's axis, at the bracket's flange face. X points to the left of the car, Y to the back, Z up.",
+          "id": "miata-steering-rack-narrowed",
+          "name": "Miata steering rack, narrowed",
+          "short": "Steering rack",
+          "about": "A Miata manual rack narrowed for my A40, with its tie rods and boots. The A40 file leaves out the tie rods, because the front corners have them, and adds SNAP cones for the joints.",
+          "origin": "In the middle of the rack bar, axes parallel to the car: X left, Y back, Z up.",
           "dims": [
             [
-              "Pedal ratio as drawn",
-              "7:1"
+              "Between inner tie rod balls",
+              "492 mm"
+            ],
+            [
+              "Tie rod, ball to ball",
+              "354 mm"
+            ],
+            [
+              "Travel each way",
+              "56 mm"
+            ],
+            [
+              "Mount holes",
+              "68 mm apart"
+            ]
+          ],
+          "caveat": "A plain shape. The right clamp's position, the boots and the tie rod sizes are guesses.",
+          "inCar": true
+        },
+        {
+          "id": "steering-shaft-three-joint",
+          "name": "Steering shaft with three joints",
+          "short": "Steering shaft",
+          "about": "A 3/4 in double-D shaft with three U-joints and a support bearing, routed around the turbo pipe.",
+          "origin": "On the rack joint, axes parallel to the car: X left, Y back, Z up.",
+          "dims": [
+            [
+              "Shaft",
+              "3/4 in double-D"
+            ],
+            [
+              "Upper joint to middle joint",
+              "411 mm"
+            ],
+            [
+              "Middle joint to rack joint",
+              "221 mm"
+            ],
+            [
+              "Joint angles",
+              "26 to 27°"
+            ]
+          ],
+          "caveat": "For this exact route: if a joint moves, set the twist between the yokes again. The splines and the bearing's bracket aren't drawn.",
+          "inCar": true
+        },
+        {
+          "id": "steering-column-prius-eps",
+          "name": "Prius electric power steering column",
+          "short": "Steering column",
+          "about": "A Toyota Prius type electric steering column with a 350 mm wheel, as simple shapes.",
+          "origin": "On the lower joint. Z points up the column to the driver.",
+          "dims": [
+            [
+              "Joint to top of shaft",
+              "478 mm"
+            ],
+            [
+              "Gearbox",
+              "125 mm"
+            ],
+            [
+              "Motor",
+              "89 mm"
+            ],
+            [
+              "Between bracket holes",
+              "111 mm"
+            ]
+          ],
+          "caveat": "Rough. Check a real column before making brackets. The splines, tilt lever and electronics aren't drawn.",
+          "inCar": true
+        },
+        {
+          "id": "tilton-72-607-pedal-box",
+          "name": "Tilton 72-607 pedal box",
+          "short": "Pedal box",
+          "about": "Brake and clutch pedals with a balance bar, two 5/8 in brake masters and a 3/4 in clutch master. My own model, drawn from Tilton's product sheet. The fluid reservoirs are a separate model.",
+          "origin": "On the brake pedal's centreline, at the bracket's master cylinder face. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Pedal ratio",
+              "5.0 to 6.2:1"
             ],
             [
               "Between pedal centres",
               "100 mm"
             ],
             [
-              "Master cylinder stroke",
-              "28 mm"
-            ],
-            [
-              "Brake master ahead of the firewall",
-              "166 mm"
+              "Mounting holes",
+              "190.5 × 76.2 mm"
             ]
           ],
-          "caveat": "One option for my A40, not the final choice. Bracket ribs and arm shapes are approximate, within about 2 mm.",
+          "caveat": "The master cylinder bodies are assumed, and the bracket and arm shapes are within about 2 mm.",
           "inCar": true
         },
         {
@@ -503,6 +666,76 @@
             ]
           ],
           "caveat": "The corner radii and neck position are guesses, and the bracket's holes aren't drawn."
+        }
+      ]
+    },
+    {
+      "title": "Cabin and fuel",
+      "models": [
+        {
+          "id": "seat-500",
+          "name": "Front seat, 500 mm wide",
+          "short": "Seat",
+          "about": "A plain seat with a headrest and sliders, for checking space. The A40 file has both seats.",
+          "origin": "At the driver's hip. Y points to the back of the car, Z up.",
+          "dims": [
+            [
+              "Width",
+              "500 mm"
+            ],
+            [
+              "Hip above floor",
+              "245 mm"
+            ],
+            [
+              "Between floor rails",
+              "360 mm"
+            ]
+          ],
+          "caveat": "Not a real product. The shape and rail spacing are typical values, and the belt parts are blocks.",
+          "inCar": true
+        },
+        {
+          "id": "driver-6ft",
+          "name": "6 ft driver",
+          "short": "Driver",
+          "about": "A seated 6 ft driver with hands on the wheel and feet on the pedals, for checking space.",
+          "origin": "At the hip. Y points to the back of the car, Z up.",
+          "dims": [
+            [
+              "Height",
+              "1,829 mm"
+            ],
+            [
+              "Knee angle",
+              "93°"
+            ],
+            [
+              "Elbow angle",
+              "155°"
+            ]
+          ],
+          "caveat": "Average limb lengths. Body widths are approximate.",
+          "inCar": true
+        },
+        {
+          "id": "a40-fuel-tank",
+          "name": "A40 fuel tank, 43 L",
+          "short": "Fuel tank",
+          "about": "An under-floor tank with its straps and mounting tabs. The pump hatch, sender, filler and vent are blocks to mark their space.",
+          "origin": "At the bottom front edge, in the middle of the tank, axes parallel to the car: X left, Y back, Z up.",
+          "dims": [
+            [
+              "Volume, outside",
+              "43 L"
+            ],
+            [
+              "Size",
+              "735 × 250 × 235 mm"
+            ]
+          ],
+          "caveat": "The tank is one solid, so shell it to your sheet thickness. The fittings, straps and tabs are not final.",
+          "inCar": true
         }
       ]
     },
