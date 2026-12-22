@@ -18,6 +18,11 @@ I rebuilt the stock wing from the body scan as a clean surface (0.9 mm average f
 
 All of them keep the stock wing's top edge, front and back, so they bolt to the body where the original does. Each is a 2 mm skin with a turned-in lip on the arch.
 
+<figure class="wide">
+  <div class="model-view" data-variants="/garage/assets/projects/a40-austin/blog/fenders/viewer/" role="group" aria-label="The A40 body with a choice of rear fender styles"></div>
+  <figcaption>Pick a style, then drag to turn the car. The body is the cleaned scan, so there are no doors, bonnet, boot lid or glass. The wheels are at ride height.</figcaption>
+</figure>
+
 ![All seven styles from the side, rear three-quarter and behind](/garage/assets/projects/a40-austin/blog/fenders/styles.jpg "Top to bottom: stock, A widened, B round flare, C overfender, D pontoon, E race flare, F vented, G open back.")
 
 | Style | What it is | Out from centreline | Tyre gap, skin / lip |
@@ -47,7 +52,7 @@ B is the one I'd make first. One part, pulls straight out sideways with at least
 
 ## Cleaned-up body scan
 
-The body scan is heavy and full of tears. I first tried rebuilding it as smooth surfaces, but they were more than 10 mm off in places, which is no good for checking clearance. So this is the scan itself, cleaned: tears and small holes closed, ragged edges tidied and 58 % fewer triangles. Half of it is within 0.2 mm of the scan and over 90 % is within 1 mm.
+The body scan is heavy and full of tears. I first tried rebuilding it as smooth surfaces, but they were more than 10 mm off in places, which is no good for checking clearance. So this is the scan itself, cleaned. Tears are closed, ragged edges tidied and the window glass is cut out. The steps where separate scans were stitched together, the worst one about 6 mm high above the left rear wing, are smoothed out. The scan only caught parts of each door pillar, but different parts on each side, so each side's gaps are filled with the mirrored metal from the other. It has 57 % fewer triangles. Half of it is within 0.2 mm of the scan and about 90 % is within 1 mm. The rest is mostly metal the scan missed.
 
 ![The scan and the cleaned version side by side](/garage/assets/projects/a40-austin/blog/fenders/scan-before-after.jpg "Scan on the left, cleaned on the right.")
 
