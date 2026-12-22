@@ -466,7 +466,7 @@
               "M22 × 1.5"
             ]
           ],
-          "caveat": "Provisional. The length can change by about 20 mm a side, and the joint and boot sizes are partly guessed, so don't order shafts from it.",
+          "caveat": "The joint and boot sizes are partly guessed, so don't order shafts from it.",
           "inCar": true
         },
         {
@@ -538,6 +538,114 @@
             ]
           ],
           "caveat": "The neck offset (66 mm), neck wall and end caps are guesses, so check them on the real one.",
+          "inCar": true
+        }
+      ]
+    },
+    {
+      "title": "Cooling",
+      "models": [
+        {
+          "id": "a40-cooling",
+          "name": "A40 cooling parts, placed together",
+          "short": "All together",
+          "about": "The radiator, fan, shroud and intercooler in one file, where they sit in my A40.",
+          "origin": "On the car's centreline at the front axle, level with the underside of the frame rails.",
+          "dims": [
+            [
+              "Parts",
+              "13, each named"
+            ],
+            [
+              "Size",
+              "660 × 288 × 719 mm"
+            ]
+          ],
+          "caveat": "The intercooler pipes and radiator hoses aren't included. Pegs, necks and brackets are guesses."
+        },
+        {
+          "id": "radiator-civic-half",
+          "name": "Half-size Civic radiator",
+          "short": "Radiator",
+          "about": "A Mishimoto MMRAD-CIV-92 drawn from its published sizes, with a flat fan shroud I drew for it.",
+          "origin": "In the middle of the bottom tank's lower face, axes parallel to the car: X left, Y back, Z up.",
+          "dims": [
+            [
+              "Width",
+              "370.8 mm"
+            ],
+            [
+              "Height of core and tanks",
+              "469.9 mm"
+            ],
+            [
+              "Depth",
+              "54.6 mm"
+            ],
+            [
+              "Hose necks",
+              "31.75 mm"
+            ]
+          ],
+          "caveat": "The pegs, necks and cap are placed like a stock Civic's, not measured.",
+          "inCar": true
+        },
+        {
+          "id": "fan-spal-12in",
+          "name": "SPAL 12 in puller fan",
+          "short": "Fan",
+          "about": "A SPAL 30102038 drawn from the maker's drawing.",
+          "origin": "In the middle of the ring, on its mounting face, axes parallel to the car: X left, Y back, Z up.",
+          "dims": [
+            [
+              "Ring",
+              "335 mm"
+            ],
+            [
+              "Depth",
+              "87.5 mm"
+            ],
+            [
+              "Motor",
+              "126 mm"
+            ],
+            [
+              "Mount holes",
+              "168 × 291 mm"
+            ]
+          ],
+          "caveat": "The blades and struts are drawn to look right, not measured.",
+          "inCar": true
+        },
+        {
+          "id": "intercooler-vibrant-12800",
+          "name": "Vibrant 12800 intercooler",
+          "short": "Intercooler",
+          "about": "A Vibrant 12800 drawn from its published sizes, with end brackets.",
+          "origin": "In the middle of the core, axes parallel to the car: X left, Y back, Z up.",
+          "dims": [
+            [
+              "Core length",
+              "508 mm"
+            ],
+            [
+              "Overall length",
+              "660.4 mm"
+            ],
+            [
+              "Height",
+              "165.2 mm"
+            ],
+            [
+              "Thickness",
+              "82.6 mm"
+            ],
+            [
+              "Necks",
+              "63.5 mm"
+            ]
+          ],
+          "caveat": "The end tank shape, bar count and brackets are guesses.",
           "inCar": true
         }
       ]
@@ -624,6 +732,29 @@
             ]
           ],
           "caveat": "Rough. Check a real column before making brackets. The splines, tilt lever and electronics aren't drawn.",
+          "inCar": true
+        },
+        {
+          "id": "stock-a40-steering-wheel",
+          "name": "Stock-style Austin A40 steering wheel",
+          "short": "Stock steering wheel",
+          "about": "The A40's three-spoke wheel with wire spokes, drawn from a photo.",
+          "origin": "In the middle of the rim. Z points up the column to the driver.",
+          "dims": [
+            [
+              "Rim",
+              "432 mm (assumed)"
+            ],
+            [
+              "Grip",
+              "24 mm"
+            ],
+            [
+              "Hub",
+              "92 mm"
+            ]
+          ],
+          "caveat": "The 432 mm (17 in) rim is assumed, and every other size is scaled from it. The hub is drawn to sit on the electric column: an original one needs an adapter. In the A40, hide the column's own 350 mm wheel and boss.",
           "inCar": true
         },
         {
@@ -722,7 +853,7 @@
           "id": "a40-fuel-tank",
           "name": "A40 fuel tank, 43 L",
           "short": "Fuel tank",
-          "about": "An under-floor tank with its straps and mounting tabs. The pump hatch, sender, filler and vent are blocks to mark their space.",
+          "about": "An under-floor tank with its two straps, top clips and rubber strips. The pump hatch, sender, filler and vent are blocks to mark their space.",
           "origin": "At the bottom front edge, in the middle of the tank, axes parallel to the car: X left, Y back, Z up.",
           "dims": [
             [
@@ -734,7 +865,7 @@
               "735 × 250 × 235 mm"
             ]
           ],
-          "caveat": "The tank is one solid, so shell it to your sheet thickness. The fittings, straps and tabs are not final.",
+          "caveat": "The tank is one solid, so shell it to your sheet thickness. The fittings, straps and clips are not final, and the cross tubes the straps bolt to aren't included.",
           "inCar": true
         }
       ]
