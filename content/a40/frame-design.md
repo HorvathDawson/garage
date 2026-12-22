@@ -20,7 +20,7 @@ The frame is a ladder: two main rails and a set of crossmembers, drawn from scra
 | Front inner pivots | lower arm {{hp_lca_pivot}}, upper arm {{hp_uca_pivot}} from the centreline, from the Onshape ride-height points |
 | Rear inner pivots | lower arm {{hp_rear_lca_pivot}} from the centreline. Every Miata rear pickup moves in about {{rear_pickup_shift}} a side |
 | Engine and gearbox | SR20DET and CD009, sitting {{engine_angle}} tail-down |
-| Diff | RX-8, pinion parallel to the gearbox |
+| Diff | RX-8, pinion {{pinion_angle}} nose-up |
 | Rack | narrowed Miata, 95 mm further back than first drawn, on a bracket welded to the front cross tube |
 | Body mounts | measured off the old A40 frame |
 
@@ -38,7 +38,7 @@ The rails run full length, parallel and at the same height through the middle so
 
 I went through a lot of versions of these. The big plates won because there are fewer pieces to cut and line up, and no sheets lapped over each other to trap water and rust.
 
-The CG sits higher than a Miata's (about {{cg_height}} against {{cg_height_miata}}), so there's more weight transfer, and the upper arm mounts, tower tops and rear pickups see the most of it. Hardpoint puts {{hp_pitch_braking}} of pitch per g of braking on it with the weights from the parts list, and that gets checked again once the car's been weighed. Tube sizes are in the cut list in [design finalization](./design-finalization).
+The CG sits higher than a Miata's (about {{cg_height}} against {{cg_height_miata}}), so there's more weight transfer, and the upper arm mounts, tower tops and rear pickups see the most of it. Hardpoint puts {{hp_pitch_braking}} of pitch under braking on it with the weights from the parts list, and that gets checked again once the car's been weighed. Tube sizes are in the cut list in [design finalization](./design-finalization).
 
 ## Rear pickups
 

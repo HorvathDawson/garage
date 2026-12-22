@@ -134,7 +134,8 @@ def derive(i):
                          "CG height above the ground, from the mass budget.", decimals=0)
     put("curb_mass", i["operating_mass"] - i["driver_mass"], "kg", note="Operating mass minus the driver.")
     ff = i["front_weight_fraction"] / 100
-    put("rear_weight_fraction", 100 - i["front_weight_fraction"], "%", decimals=0)
+    put("rear_weight_fraction", 100 - math.floor(i["front_weight_fraction"] + 0.5), "%", decimals=0,
+        note="100 minus the rounded front share, so the two always add up to 100.")
     put("front_weight_ratio", ff, "", decimals=2, note="Front fraction as a ratio.")
     put("rear_weight_ratio", 1 - ff, "", decimals=2)
     put("axle_load_front", i["operating_mass"] * ff, "kg", decimals=0, note="Operating mass × front fraction.")
