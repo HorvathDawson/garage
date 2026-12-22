@@ -518,6 +518,33 @@
           "caveat": "The flange thickness, outside diameter, pilot height and ear shapes are guesses."
         },
         {
+          "id": "turbo-tubular-manifold",
+          "name": "SR20 turbo with a tubular manifold",
+          "short": "Turbo and manifold",
+          "about": "A turbo with its wastegate actuator and a four-runner exhaust manifold for an SR20, each part separate. The engine is not included.",
+          "origin": "In the middle of the manifold's face on the head, square to the engine. X points left, Y back and Z up.",
+          "dims": [
+            [
+              "Head flange",
+              "382 × 78 mm"
+            ],
+            [
+              "Ports",
+              "4, 42 × 30 mm"
+            ],
+            [
+              "Port spacing",
+              "97.5 mm"
+            ],
+            [
+              "Outlet",
+              "for a 3 in V-band"
+            ]
+          ],
+          "caveat": "For checking space, not for making a manifold: check the bolt holes and ports on a real head.",
+          "inCar": true
+        },
+        {
           "id": "borla-40359-muffler",
           "name": "Borla ProXS 40359 muffler",
           "short": "Muffler",
