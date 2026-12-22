@@ -21,6 +21,11 @@
     addEventListener('online', go);
   }
 
+  // Replaces the browser's cached copy, in case what it kept is a bad answer.
+  function refresh(url) {
+    return fetch(url, { cache: 'reload' }).catch(function () {});
+  }
+
   addEventListener('error', function (e) {
     var el = e.target;
     if (!el || !el.tagName) return;
@@ -39,9 +44,11 @@
       });
     } else if (isStyle) {
       later(WAITS[n], function () {
-        var copy = el.cloneNode();
-        tries.set(copy, n + 1);
-        el.replaceWith(copy);
+        refresh(el.href).then(function () {
+          var copy = el.cloneNode();
+          tries.set(copy, n + 1);
+          el.replaceWith(copy);
+        });
       });
     } else {
       var count = 0;
@@ -49,8 +56,7 @@
       if (count >= WAITS.length) return;
       later(WAITS[count], function () {
         sessionStorage.setItem('boot-reloads', String(count + 1));
-        // Refresh the cached copy too, in case what is cached is a bad answer.
-        fetch(el.src, { cache: 'reload' }).catch(function () {}).then(function () { location.reload(); });
+        refresh(el.src).then(function () { location.reload(); });
       });
     }
   }, true);
