@@ -722,7 +722,7 @@
           "id": "a40-fuel-tank",
           "name": "A40 fuel tank, 43 L",
           "short": "Fuel tank",
-          "about": "An under-floor tank with its straps and mounting tabs. The pump hatch, sender, filler and vent are blocks to mark their space.",
+          "about": "An under-floor tank with its two straps, top clips and rubber strips. The pump hatch, sender, filler and vent are blocks to mark their space.",
           "origin": "At the bottom front edge, in the middle of the tank, axes parallel to the car: X left, Y back, Z up.",
           "dims": [
             [
@@ -734,7 +734,7 @@
               "735 × 250 × 235 mm"
             ]
           ],
-          "caveat": "The tank is one solid, so shell it to your sheet thickness. The fittings, straps and tabs are not final.",
+          "caveat": "The tank is one solid, so shell it to your sheet thickness. The fittings, straps and clips are not final, and the cross tubes the straps bolt to aren't included.",
           "inCar": true
         }
       ]
