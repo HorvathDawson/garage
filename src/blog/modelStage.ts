@@ -11,6 +11,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { retry } from './retryImport';
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -202,6 +203,9 @@ export function createStage(el: HTMLElement, onDispose: () => void = () => undef
 /**
  * Loads an STL with smooth normals that stay sharp at real edges (STL
  * triangles share no vertices, so plain vertex normals would look faceted).
+ * `onPercent` hears how much of the file is here.
  */
-export const loadStl = (url: string) =>
-  new STLLoader().loadAsync(url).then((g) => toCreasedNormals(g, THREE.MathUtils.degToRad(35)));
+export const loadStl = (url: string, onPercent?: (percent: number) => void) =>
+  retry(() => new STLLoader().loadAsync(url, (e) => {
+    if (e.lengthComputable) onPercent?.(Math.floor((100 * e.loaded) / e.total));
+  })).then((g) => toCreasedNormals(g, THREE.MathUtils.degToRad(35)));

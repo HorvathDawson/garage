@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GARAGE_PATH, carPath, cars, roadmapPath, type Car } from '../cars';
+import { MODELS_PATH } from '../modelPaths';
 import { PostSearch } from '../PostSearch';
 
 /**
@@ -44,6 +45,7 @@ export const LogTop: React.FC<{ car: Car; here: 'home' | 'post' | 'roadmap' }> =
         <nav className="log-links" aria-label={car.name}>
           {here !== 'home' && <Link to={carPath(car.id)}>posts</Link>}
           {car.roadmap && (here === 'roadmap' ? <span aria-current="page">roadmap</span> : <Link to={roadmapPath(car.id)}>roadmap</Link>)}
+          <Link to={MODELS_PATH}>models</Link>
           {car.links?.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
           {other.map((c) => <Link key={c.id} className="log-link-other" to={carPath(c.id)}>{c.name.toLowerCase()}</Link>)}
           <button type="button" ref={searchBtn} className="log-search-btn" aria-expanded={searching} onClick={() => setSearching((s) => !s)}>

@@ -91,6 +91,9 @@ html:has(.log), html:has(.log) body { background: #0f172a; scroll-padding-top: 2
 .log-pn a:hover { text-decoration: underline; }
 .log-pn a[rel='next'] { text-align: right; }
 
+/* The post couldn't be downloaded. */
+.log-retry { padding: 0; border: 0; background: none; font: inherit; color: var(--lg-link); text-decoration: underline; text-underline-offset: 3px; }
+
 /* ── Post body: the garage .prose, made plain ── */
 .log .prose { max-width: none; color: var(--lg-ink-2); font: 400 17px/1.7 var(--lg-serif); }
 .log .prose > * + * { margin-top: 1em; }

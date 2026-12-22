@@ -591,6 +591,9 @@
   transform-origin: 50% 100%;
 }
 
+.gs-car-body.is-fading { transition: opacity 0.3s ease; }
+.gs-car-body.is-loading, .gs-reflect.is-loading { opacity: 0; }
+
 .gs-art { isolation: isolate; }
 .gs-art img { opacity: 1 !important; transition: none !important; }
 .gs-art--outline { opacity: 1; transition: opacity 0.45s ease 0.1s; }
@@ -1000,7 +1003,7 @@
 .is-leaving .gs-reflect { opacity: 0; }
 .is-leaving .gs-car { animation: gs-roll-out var(--gs-out) cubic-bezier(0.5, 0, 0.2, 1) both; }
 .is-leaving .gs-car-body { animation: gs-pull-away var(--gs-out) linear both; }
-.is-leaving .gs-lamp { animation: gs-beam var(--gs-out) ease-out both; }
+.is-leaving .gs-lamp { animation: gs-beam var(--gs-out) ease-out both, gs-wait 1.1s ease-in-out calc(var(--gs-out) + 0.3s) infinite alternate; }
 
 @keyframes gs-roll-out {
   from { transform: none; }
@@ -1020,6 +1023,12 @@
   0% { opacity: 0.9; scale: 1; }
   60% { opacity: 1; scale: 1.5; }
   100% { opacity: 1; scale: 1.25; }
+}
+
+/* Rolled out, page still downloading. */
+@keyframes gs-wait {
+  from { opacity: 1; }
+  to { opacity: 0.35; }
 }
 
 /* ── Drive in (returning) ───────────────────────── */
@@ -1273,6 +1282,8 @@
 
 /* ── Hero: one bay held lit on a car's home page, with the billboard roof ── */
 .gs--hero { --gs-rise: var(--gs-rise-tower); }
+/* Its lights are already on: no stutter while the page is opening. */
+.gs--hero :is(.gs-light, .gs-walllamp-glow, .gs-sign-text--on, .gs-sign::before, .gs-sign::after) { animation: none !important; }
 .gs--hero .gs-building { padding: 0 var(--s-2h); }
 .gs--hero .gs-bay { padding-bottom: 0; }
 .gs--hero .gs-bay .gs-facade { border-right: var(--bw-3) solid var(--gs-line); }

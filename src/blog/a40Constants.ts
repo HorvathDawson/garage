@@ -100,7 +100,7 @@ export const k = (name: string, ...mods: string[]): string => render(name, mods,
 export const raw = (name: string, ...mods: string[]): string => render(name, ['raw', ...mods], 'roadmapData.ts');
 
 /**
- * The one hook every reader of post Markdown uses (blogData.ts parsePost, the
+ * The one hook every reader of post Markdown uses (renderPost.ts, the
  * search index in vite.plugins.ts): substitutes constants in A40 post bodies,
  * returns other cars' bodies unchanged.
  */

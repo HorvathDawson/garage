@@ -55,6 +55,8 @@ const WIDE_QUERY = '(min-width: 800px)';
 
 export interface GarageSceneProps {
   cars: Car[];
+  /** Called when a car starts to roll out: fetch what its page needs. The scene holds until this settles. */
+  onLeave?: (carId: string) => Promise<unknown>;
   /** Called after the roll-out. May return a promise; the view transition waits for it and for the scene to unmount. */
   onEnter?: (carId: string) => void | Promise<unknown>;
   /** Link target for each bay (default /garage/<id>). Without onEnter the page navigates here after the roll-out. */
@@ -95,22 +97,30 @@ const floorNo = (i: number) => String(i + 1).padStart(2, '0');
 
 const reducedMotion = () => matches('(prefers-reduced-motion: reduce)');
 
-/** Resolves when `done()` is true (checked each frame) or after `ms`. */
-const until = (done: () => boolean, ms: number) =>
+/**
+ * Resolves when `el` has left the page, or after `ms`. Watches the DOM rather
+ * than polling on animation frames: the browser runs none while a view
+ * transition waits for its update, so polling there hung the page until the
+ * browser gave up after four seconds.
+ */
+const untilRemoved = (el: Element | null, ms: number) =>
   new Promise<void>((resolve) => {
-    const end = performance.now() + ms;
-    const tick = () => (done() || performance.now() > end ? resolve() : requestAnimationFrame(tick));
-    tick();
+    if (!el?.isConnected) return resolve();
+    const finish = () => { clearTimeout(timer); mo.disconnect(); resolve(); };
+    const mo = new MutationObserver(() => { if (!el.isConnected) finish(); });
+    const timer = setTimeout(finish, ms);
+    mo.observe(document.body, { childList: true, subtree: true });
   });
 
 /* ── Art ───────────────────────────────────────────── */
 
-const Art: React.FC<{ car: Car; onMissing?: () => void }> = ({ car, onMissing }) => (
+/** `litOnly`: a bay that is always lit never shows the line art, so it isn't downloaded. */
+const Art: React.FC<{ car: Car; litOnly?: boolean; onReady?: () => void; onMissing?: () => void }> = ({ car, litOnly, onReady, onMissing }) => (
   <>
-    <LayeredArt className="gs-art gs-art--outline" width={car.art.width} height={car.art.height}
-      layers={[{ layer: 'background', src: car.art.outline, onError: onMissing }]} />
+    {!litOnly && <LayeredArt className="gs-art gs-art--outline" width={car.art.width} height={car.art.height}
+      layers={[{ layer: 'background', src: car.art.outline, loading: 'eager', onLoad: onReady, onError: onMissing }]} />}
     <LayeredArt className="gs-art gs-art--colored" width={car.art.width} height={car.art.height}
-      layers={[{ layer: 'foreground', src: car.art.colored }]} />
+      layers={[{ layer: 'foreground', src: car.art.colored, loading: 'eager', ...(litOnly ? { onLoad: onReady, onError: onMissing } : { fetchPriority: 'low' as const }) }]} />
   </>
 );
 
@@ -214,11 +224,22 @@ interface StageProps {
   tower?: boolean;
   /** Desktop: the pole sign stands beside this bay. */
   pole?: string;
+  /** The bay is always lit (the car home's hero). */
+  litOnly?: boolean;
 }
 
 /** A bay's drawing: corrugated wall, wall lamp, hazard-striped door frame, lit interior, the car (+ reflection and lamps) and the roll-up door. */
-const BayStage: React.FC<StageProps> = ({ car, carRef, number, tower, pole }) => {
+const BayStage: React.FC<StageProps> = ({ car, carRef, number, tower, pole, litOnly }) => {
   const [missing, setMissing] = useState(false);
+  // The car, its lamps and its reflection show together once the art is here (no headlights floating in an empty bay).
+  const [ready, setReady] = useState(false);
+  // Art the browser already had appears at once; only a real wait ends in a fade.
+  const [fade, setFade] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setFade(true), 150);
+    return () => clearTimeout(t);
+  }, []);
+  const loading = `${ready || missing ? '' : ' is-loading'}${fade ? ' is-fading' : ''}`;
   const rig = RIGS[car.id] ?? DEFAULT_RIG;
   return (
     <div className="gs-stage" aria-hidden="true">
@@ -244,15 +265,15 @@ const BayStage: React.FC<StageProps> = ({ car, carRef, number, tower, pole }) =>
           <div className="gs-tube-glow" />
         </div>
         <div className="gs-tube" />
-        <div className="gs-reflect">
-          {!missing && <Art car={car} />}
+        <div className={`gs-reflect${loading}`}>
+          {!missing && <Art car={car} litOnly={litOnly} />}
         </div>
         <div className="gs-car" ref={carRef}>
-          <div className="gs-car-body">
+          <div className={`gs-car-body${loading}`}>
             {missing ? (
               <div className="gs-art-missing"><span>{car.model}</span><small>art coming soon</small></div>
             ) : (
-              <Art car={car} onMissing={() => setMissing(true)} />
+              <Art car={car} litOnly={litOnly} onReady={() => setReady(true)} onMissing={() => setMissing(true)} />
             )}
             {!missing && rig.lamps.map(([x, y], i) => (
               <span key={i} className="gs-lamp" style={{ left: `${x * 100}%`, top: `${y * 100}%` }} />
@@ -359,7 +380,7 @@ export const BayHero: React.FC<{ car: Car; sign: string }> = ({ car, sign }) => 
       <Roof sign={sign} />
       <ul className="gs-bays gs-bays--1">
         <li className="gs-bay is-lit" style={bayStyle(car)}>
-          <BayStage car={car} />
+          <BayStage car={car} litOnly />
         </li>
       </ul>
     </div>
@@ -370,6 +391,7 @@ export const BayHero: React.FC<{ car: Car; sign: string }> = ({ car, sign }) => 
 
 export const GarageScene: React.FC<GarageSceneProps> = ({
   cars,
+  onLeave,
   onEnter,
   hrefFor = (car) => carPath(car.id),
   returning,
@@ -546,8 +568,9 @@ export const GarageScene: React.FC<GarageSceneProps> = ({
     if (morph && el) el.style.setProperty('view-transition-name', carTransitionName(car.id));
     document.startViewTransition(async () => {
       await onEnter(car.id);
-      // Wait for the router to swap the page (lazy routes may take a moment).
-      await until(() => !root?.isConnected, 1000);
+      // Wait for the router to swap the page. The screen is frozen until then, so
+      // the page's code is fetched before this starts (onLeave).
+      await untilRemoved(root, 600);
     });
   };
 
@@ -567,13 +590,19 @@ export const GarageScene: React.FC<GarageSceneProps> = ({
       return;
     }
     if (tower) setFloor(i);
-    if (reducedMotion()) {
-      enter(car, false);
-      return;
+    const still = reducedMotion();
+    if (!still) {
+      setLit(i);
+      setLeaving(car.id);
     }
-    setLit(i);
-    setLeaving(car.id);
-    window.setTimeout(() => enter(car, true), ROLL_OUT_MS);
+    // The page's code downloads while the car rolls out. On a slow connection the car then
+    // waits at the door with its headlights pulsing; if the download fails, the browser
+    // opens the page itself.
+    const rolled = new Promise((resolve) => window.setTimeout(resolve, still ? 0 : ROLL_OUT_MS));
+    Promise.all([onLeave?.(car.id), rolled]).then(
+      () => enter(car, !still),
+      () => window.location.assign(hrefFor(car)),
+    );
   };
 
   /** Touch: a tap on a closed bay opens it and scrolls it to the middle (scroll picks wait for that). */

@@ -3,6 +3,9 @@ import { useLocation } from 'react-router-dom';
 
 interface State { error?: Error }
 
+/** What browsers (and Vite's preloader) say when a page's chunk can't be fetched. */
+const DOWNLOAD_ERROR = /dynamically imported module|importing a module script|unable to preload css/i;
+
 /**
  * Catches render / chunk-load errors (for example roadmapData.ts failing its
  * validation at import) so one broken page shows a message instead of a blank
@@ -23,6 +26,15 @@ class Boundary extends React.Component<{ children: React.ReactNode }, State> {
   render() {
     const { error } = this.state;
     if (!error) return this.props.children;
+    if (DOWNLOAD_ERROR.test(error.message)) {
+      return (
+        <main className="not-found route-error" role="alert">
+          <h1>This page didn't finish downloading</h1>
+          <p>The connection dropped partway.</p>
+          <p><button type="button" className="project-cta-button button" onClick={() => window.location.reload()}>Try again</button></p>
+        </main>
+      );
+    }
     return (
       <main className="not-found route-error" role="alert">
         <h1>This page failed to load</h1>
