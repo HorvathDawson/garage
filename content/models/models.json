@@ -585,15 +585,15 @@
             ],
             [
               "Upper joint to middle joint",
-              "411 mm"
+              "383 mm"
             ],
             [
               "Middle joint to rack joint",
-              "221 mm"
+              "331 mm"
             ],
             [
               "Joint angles",
-              "26 to 27°"
+              "21 to 31°"
             ]
           ],
           "caveat": "For this exact route: if a joint moves, set the twist between the yokes again. The splines and the bearing's bracket aren't drawn.",
@@ -708,11 +708,11 @@
             ],
             [
               "Knee angle",
-              "93°"
+              "110°"
             ],
             [
               "Elbow angle",
-              "155°"
+              "139°"
             ]
           ],
           "caveat": "Average limb lengths. Body widths are approximate.",
