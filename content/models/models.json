@@ -364,7 +364,7 @@
           "id": "bilstein-front-coilover",
           "name": "Bilstein front coilover, 24-014885",
           "short": "Front coilover",
-          "about": "A Miata front Bilstein with a coilover sleeve and spring, at ride height. The A40 file has both sides in place.",
+          "about": "A Miata front Bilstein with a coilover sleeve and spring, at ride height. The A40 file has both sides in place. The A40 corners have a simpler stand-in for it, so hide that one if you use both.",
           "origin": "In the middle of the lower eye. Z points up the shock, Y along the lower bolt.",
           "dims": [
             [
@@ -391,7 +391,7 @@
           "id": "bilstein-rear-coilover",
           "name": "Bilstein rear coilover, 24-014892",
           "short": "Rear coilover",
-          "about": "A Miata rear Bilstein with a coilover sleeve and spring, at ride height. The A40 file has both sides in place.",
+          "about": "A Miata rear Bilstein with a coilover sleeve and spring, at ride height. The A40 file has both sides in place. The A40 corners have a simpler stand-in for it, so hide that one if you use both.",
           "origin": "In the middle of the lower eye. Z points up the shock, Y along the lower bolt.",
           "dims": [
             [
@@ -549,7 +549,7 @@
           "id": "miata-steering-rack-narrowed",
           "name": "Miata steering rack, narrowed",
           "short": "Steering rack",
-          "about": "A Miata manual rack narrowed for my A40, with its tie rods and boots.",
+          "about": "A Miata manual rack narrowed for my A40, with its tie rods and boots. The A40 file leaves out the tie rods, because the front corners have them, and adds SNAP cones for the joints.",
           "origin": "In the middle of the rack bar, axes parallel to the car: X left, Y back, Z up.",
           "dims": [
             [
