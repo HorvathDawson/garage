@@ -7,10 +7,10 @@
 use crate::haltech::{Channels, ATM_KPA, KELVIN};
 use crate::sim::Values;
 
-/// A40 tank in litres, for the "Fuel Level" (L) fallback. 52 L is the
+/// A40 tank in litres, for the "Fuel Level" (L) fallback. 43 L is the
 /// gross volume of the tank in the CAD, so a real fill reads slightly under
 /// full; set this to the measured fill once the tank is built.
-pub const TANK_L: f64 = 52.0;
+pub const TANK_L: f64 = 43.0;
 pub const PSI_PER_KPA: f64 = 1.0 / 6.894_76;
 pub const STOICH_AFR: f64 = 14.7;
 /// Dash-side lamp thresholds (used on top of the ECU's own lights).
