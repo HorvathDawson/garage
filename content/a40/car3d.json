@@ -15,7 +15,9 @@
         { "id": "body/hood", "name": "Hood", "look": "paint", "tris": 16000, "apart": [0, -350, 350] },
         { "id": "body/grille-hood", "name": "Upper grille", "look": "chrome", "tris": 12000, "apart": [0, -350, 350] },
         { "id": "body/grille-front", "name": "Lower grille", "look": "chrome", "tris": 9000, "apart": [0, -650, -750] },
-        { "id": "body/lamps", "name": "Headlights", "look": "glass", "apart": [0, -650, -750] },
+        { "id": "body/mascot", "name": "Flying A", "look": "alloy", "apart": [0, -350, 350] },
+        { "id": "body/gas-cap", "name": "Gas cap", "look": "alloy" },
+        { "id": "body/lamps", "name": "Headlights", "look": "glass", "tris": 4000, "apart": [0, -650, -750] },
         { "id": "body/wing", "file": "wing-left", "name": "Rear wings", "look": "paint", "tris": 6000, "pair": true, "apart": [420, 150, -850] },
         { "id": "bumpers/front", "name": "Front bumper", "look": "chrome", "tris": 5000, "apart": [0, -900, -1100] },
         { "id": "bumpers/rear", "name": "Rear bumper", "look": "chrome", "tris": 5000, "apart": [0, 500, -1100] }

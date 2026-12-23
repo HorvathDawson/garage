@@ -1020,16 +1020,16 @@
           "id": "a40-body-shell",
           "name": "A40 body shell",
           "short": "Body shell",
-          "about": "The A40's outer body: roof, cowl, pillars, sills and tail, redrawn in CAD from my scan of the car. The doors and boot lid were never scanned, so they're missing.",
+          "about": "The A40's outer body: roof, cowl, pillars, sills, tail and gas cap, redrawn in CAD from my scan of the car. The doors and boot lid were never scanned, so they're missing.",
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
               "Usual distance from the scan",
-              "0.5 mm"
+              "1.5 mm"
             ],
             [
               "Across the shell",
-              "1,442 mm"
+              "1,439 mm"
             ]
           ],
           "caveat": "Surfaces without thickness, for looks and drawing. Edges can be several mm off, so measure the car where it is tight."
@@ -1043,14 +1043,14 @@
           "dims": [
             [
               "Usual distance from the scan",
-              "0.4 mm"
+              "0.7 mm"
             ],
             [
-              "Panels",
-              "49, each named"
+              "Length",
+              "2,848 mm"
             ]
           ],
-          "caveat": "Surfaces without thickness. Neighbouring panels can be up to 5 mm apart or overlap, and parts the scan missed are left open."
+          "caveat": "Surfaces without thickness, all in one part. Parts the scan missed are left open."
         },
         {
           "id": "a40-front-clip",
@@ -1074,12 +1074,12 @@
           "id": "a40-hood",
           "name": "A40 hood",
           "short": "Hood",
-          "about": "The hood and upper grille, redrawn in CAD from a scan and placed on the car.",
+          "about": "The hood, upper grille and Flying A badge, redrawn in CAD from a scan and placed on the car.",
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
               "Usual distance from the scan",
-              "0.5 mm"
+              "0.9 mm"
             ],
             [
               "Length",
@@ -1096,8 +1096,12 @@
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
+              "Usual distance from the scan",
+              "1.6 mm"
+            ],
+            [
               "Across both wings",
-              "1,555 mm"
+              "1,554 mm"
             ]
           ],
           "caveat": "Surfaces without thickness, for looks and drawing. Edges can be several mm off, so measure the car where it is tight. They don't clear the wheels; the options below do."
@@ -1123,7 +1127,7 @@
             ],
             [
               "Rear centre above the ground",
-              "382 mm"
+              "385 mm"
             ]
           ],
           "caveat": "Drawn from photos of stock cars, not measured. The bars are drawn solid, so don't go by their weight. The rear tubes need two slots in the body."
