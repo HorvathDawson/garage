@@ -652,19 +652,45 @@
           "id": "a40-cooling",
           "name": "A40 cooling parts, placed together",
           "short": "All together",
-          "about": "The radiator, fan, shroud and intercooler in one file, where they sit in my A40.",
-          "origin": "On the car's centreline at the front axle, level with the underside of the frame rails.",
+          "about": "The radiator, fan, intercooler, welded frame and stock horns in one file, where they sit in my A40.",
+          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
               "Parts",
-              "13, each named"
+              "40, each named"
             ],
             [
-              "Size",
-              "660 × 288 × 719 mm"
+              "Leaned back",
+              "7°"
             ]
           ],
-          "caveat": "This is my earlier layout. The intercooler has since moved up behind the grille and changed to a smaller one. The pipes and radiator hoses aren't included, and the pegs, necks and brackets are guesses."
+          "caveat": "The pipes, ducts and radiator hoses aren't included. The intercooler is scaled from photos, so measure a real one."
+        },
+        {
+          "id": "a40-radiator-frame",
+          "name": "A40 radiator and intercooler frame",
+          "short": "Radiator frame",
+          "about": "One welded frame that bolts between the front rails and holds the radiator and the intercooler, with a folded bracket over the top of the intercooler.",
+          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Cross tube",
+              "3 × 2 in, 0.083 wall"
+            ],
+            [
+              "Uprights",
+              "2 × 1½ in, 0.083 wall"
+            ],
+            [
+              "Shelf tube",
+              "3 × 1 in"
+            ],
+            [
+              "Weight",
+              "about 9.4 kg"
+            ]
+          ],
+          "caveat": "Not built yet. Measure the real intercooler and radiator before cutting anything."
         },
         {
           "id": "radiator-civic-half",
@@ -721,35 +747,45 @@
           "inCar": true
         },
         {
-          "id": "intercooler-vibrant-12800",
-          "name": "Vibrant 12800 intercooler",
+          "id": "cx-racing-ic0045-30",
+          "name": "CX Racing IC0045-30 intercooler",
           "short": "Intercooler",
-          "about": "A Vibrant 12800 drawn from its published sizes, with end brackets.",
+          "about": "A narrow, tall intercooler with both ports low on the sides, drawn from its published sizes and photos.",
           "origin": "In the middle of the core, axes parallel to the car: X left, Y back, Z up.",
           "dims": [
             [
-              "Core length",
-              "508 mm"
+              "Overall",
+              "18 × 12 × 4 in"
             ],
             [
-              "Overall length",
-              "660.4 mm"
+              "Core",
+              "11 × 12 × 4 in"
             ],
             [
-              "Height",
-              "165.2 mm"
-            ],
-            [
-              "Thickness",
-              "82.6 mm"
-            ],
-            [
-              "Necks",
-              "63.5 mm"
+              "Ports",
+              "3 in"
             ]
           ],
-          "caveat": "The end tank shape, bar count and brackets are guesses.",
+          "caveat": "The outline, port height and mounting posts are scaled from a photo, so measure a real one.",
           "inCar": true
+        },
+        {
+          "id": "a40-horns",
+          "name": "Stock A40 horns and their brackets",
+          "short": "Stock horns",
+          "about": "The car's original horns, moved inside the front wings on arms from the radiator frame.",
+          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Horn body",
+              "130 mm"
+            ],
+            [
+              "Mouth",
+              "124 × 96 mm"
+            ]
+          ],
+          "caveat": "The horn shape comes from a scan. Its two mounting bolts aren't measured yet."
         }
       ]
     },
@@ -954,73 +990,117 @@
         },
         {
           "id": "a40-fuel-tank",
-          "name": "A40 fuel tank, 43 L",
+          "name": "A40 fuel tank, 42 L",
           "short": "Fuel tank",
-          "about": "An under-floor tank with its two straps, top clips and rubber strips. The pump hatch, sender, filler and vent are blocks to mark their space.",
-          "origin": "At the bottom front edge, in the middle of the tank, axes parallel to the car: X left, Y back, Z up.",
+          "about": "A flat tank for the old spare tyre space, with its rail tabs, rubber bushes and bolts.",
+          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
-              "Volume, outside",
-              "43 L"
+              "Volume",
+              "42 L"
             ],
             [
               "Size",
-              "735 × 250 × 235 mm"
+              "780 × 317 × 181 mm"
+            ],
+            [
+              "Mounts",
+              "4 × M10 in rubber"
             ]
           ],
-          "caveat": "This is my earlier tank. I've since gone to a flatter one. It's one solid, so shell it to your sheet thickness. The fittings, straps and clips are not final, and the cross tubes the straps bolt to aren't included.",
-          "inCar": true
+          "caveat": "Not built yet. It's one solid, so shell it to your sheet thickness. The pump, sender, filler and vent aren't drawn."
         }
       ]
     },
     {
       "title": "A40 body",
-      "note": "In the car's origin.",
+      "note": "In the car's origin, so the panels land in place together.",
       "models": [
         {
           "id": "a40-body-shell",
           "name": "A40 body shell",
           "short": "Body shell",
-          "about": "The A40's body from the firewall back, cleaned up from a scan of the car. The doors and boot lid were never scanned, so they're missing.",
+          "about": "The A40's outer body: roof, cowl, pillars, sills and tail, redrawn in CAD from my scan of the car. The doors and boot lid were never scanned, so they're missing.",
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
-              "Triangles",
-              "105,000"
+              "Usual distance from the scan",
+              "0.5 mm"
+            ],
+            [
+              "Across the shell",
+              "1,442 mm"
             ]
           ],
-          "caveat": "A mesh, so there is no STEP. Onshape brings it in for checking clearances. The firewall, left footwell and boot floor still have gaps.",
-          "mesh": true
+          "caveat": "Surfaces without thickness, for looks and drawing. Edges can be several mm off, so measure the car where it is tight."
+        },
+        {
+          "id": "a40-floor",
+          "name": "A40 floor and firewall",
+          "short": "Floor and firewall",
+          "about": "The floor, tunnel, firewall, seat pan, wheel tubs and boot floor, redrawn in CAD from a scan. Each side follows its own scan, because the two differ.",
+          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Usual distance from the scan",
+              "0.4 mm"
+            ],
+            [
+              "Panels",
+              "49, each named"
+            ]
+          ],
+          "caveat": "Surfaces without thickness. Neighbouring panels can be up to 5 mm apart or overlap, and parts the scan missed are left open."
         },
         {
           "id": "a40-front-clip",
           "name": "A40 front wings and grille",
           "short": "Front wings and grille",
-          "about": "The front wings, lower grille and valance, cleaned up from a scan. They were scanned off the car and had twisted, so left and right were averaged. The stock horns and the two legs that ran to the old frame are taken off.",
+          "about": "The front wings, lower grille, valance and inner panels, redrawn in CAD from a scan. The stock horns and the two legs that ran to the old frame are left off.",
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
-              "Triangles",
-              "70,500"
+              "Usual distance from the scan",
+              "0.8 mm"
+            ],
+            [
+              "Across the wings",
+              "1,497 mm"
             ]
           ],
-          "caveat": "A mesh, so there is no STEP. The headlights and grille slats are redrawn, and the headlight glass is a guess.",
-          "mesh": true
+          "caveat": "Surfaces without thickness, for looks and drawing. Edges can be several mm off, so measure the car where it is tight. The headlight glass is a guess."
         },
         {
           "id": "a40-hood",
           "name": "A40 hood",
           "short": "Hood",
-          "about": "The hood and upper grille, cleaned up from a scan and placed on the car.",
+          "about": "The hood and upper grille, redrawn in CAD from a scan and placed on the car.",
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
-              "Triangles",
-              "121,000"
+              "Usual distance from the scan",
+              "0.5 mm"
+            ],
+            [
+              "Length",
+              "1,098 mm"
             ]
           ],
-          "caveat": "A mesh, so there is no STEP. The grille slats and outer edge are redrawn.",
-          "mesh": true
+          "caveat": "Surfaces without thickness, for looks and drawing. Edges can be several mm off, so measure the car where it is tight."
+        },
+        {
+          "id": "a40-rear-wings",
+          "name": "A40 original rear wings",
+          "short": "Rear wings",
+          "about": "The car's own rear wings, left and right, redrawn in CAD from a scan of the left one.",
+          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Across both wings",
+              "1,555 mm"
+            ]
+          ],
+          "caveat": "Surfaces without thickness, for looks and drawing. Edges can be several mm off, so measure the car where it is tight. They don't clear the wheels; the options below do."
         }
       ]
     },
