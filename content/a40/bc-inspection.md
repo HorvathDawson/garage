@@ -53,7 +53,7 @@ The [inspection manual](https://www.vsis.ca/introduction.htm) goes by the rules 
 | [Noise](https://www.vsis.ca/s1-power-train.htm) | A changed exhaust gets checked with a meter. [83 dBA for a light car](https://free.bcpublications.ca/civix/document/id/complete/statreg/26_58_04), and no cut-outs |
 | [Throttle](https://www.vsis.ca/s1-power-train.htm) | Always returns to idle |
 | [Fuel tank](https://www.vsis.ca/s1-power-train.htm) | Made for automotive fuel, well mounted, no cracked welds. A plastic one has to be OEM or equivalent |
-| [Bumpers](https://www.vsis.ca/s8-frame-and-body.htm) | A front bumper is required. Centre 400 to 560 mm off the ground, and solid from one frame rail to the other |
+| [Bumpers](https://www.vsis.ca/s8-frame-and-body.htm) | A front bumper is required. Centre 400 to 560 mm off the ground, or 180 to 560 mm for modified collector vehicles only. Solid from one frame rail to the other |
 | [Lamps](https://www.vsis.ca/s6-lamps.htm) | Headlamp centres 560 to 1370 mm up, turn and stop lamps 380 to 1830 mm. No LED or HID bulbs in a housing made for ordinary ones |
 | [Ground clearance](https://free.bcpublications.ca/civix/document/id/complete/statreg/26_58_04) | Nothing hangs below the lowest point of the wheel rims |
 | [Seats](https://www.vsis.ca/s8-frame-and-body.htm) | Meet the federal standards. The driver's seat slides and locks |
@@ -68,6 +68,7 @@ I didn't find a rule that asks for an engineer's stamp on the frame. The inspect
 - ICBC insures a modified car at a [declared value](https://assets.ctfassets.net/nnc41duedoho/4bYpswFaIjYOKJO2cDlysF/99f90e0af8c0b8a99a21ee91069bbb97/autoplan-insurance-brochure.pdf). Added parts are only covered if their value is included, so keep the receipts and think about an appraisal.
 - Basic insurance has to come from ICBC. Collision and comprehensive can come from a private insurer, and [some cover modified cars](https://www.hagerty.ca/lp/classic-car-insurance-vs-government-insurance) at an agreed value.
 - [Modified collector](https://icbc.com/vehicle-registration/collector-mods/Modified-collector-vehicles) plates are for 1974 or older cars in excellent shape. They're for pleasure driving only, so no commuting.
+- [Racing or speed tests](https://assets.ctfassets.net/nnc41duedoho/4bYpswFaIjYOKJO2cDlysF/99f90e0af8c0b8a99a21ee91069bbb97/autoplan-insurance-brochure.pdf) can cost you ICBC coverage in any class, so ask about autocross first.
 
 ## What to ask before welding
 
