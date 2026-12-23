@@ -1,31 +1,40 @@
 {
   "about": "Turn it round, take it apart, or tap a part to see what it is.",
-  "caveat": "Only the parts I've settled on are here. The exhaust, cooling, fuel tank and seats join once they're final. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
+  "caveat": "Only the parts I've settled on are here. The turbo, exhaust and seats join once they're final. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
   "systems": [
     {
       "id": "body", "name": "Body", "apart": [0, 0, 1750], "from": [-0.8, -1, 0.42],
-      "text": "The 1950 Austin A40 Devon body, from my own scans of the car, cleaned up. It goes onto a new frame, and the stock rear wings can't stay because the rear tyres are too wide for them.",
+      "text": "The 1950 Austin A40 Devon body, redrawn in CAD from my own scans of the car. It goes onto a new frame, and the stock rear wings can't stay because the rear tyres are too wide for them.",
+      "note": "It's drawn uncut, so a few parts still pass through panels that need trimming. The bumpers are drawn from photos of stock cars, not measured.",
       "posts": ["teardown", "rear-fenders"],
-      "models": ["a40-body-shell", "a40-front-clip", "a40-hood"],
+      "models": ["a40-body-shell", "a40-floor", "a40-front-clip", "a40-hood", "a40-bumpers"],
       "parts": [
-        { "id": "body/shell", "name": "Body shell", "look": "paint", "tris": 46000, "crease": 50 },
-        { "id": "body/front", "name": "Front wings", "look": "paint", "tris": 27000, "crease": 50, "apart": [0, -650, -750] },
-        { "id": "body/hood", "name": "Hood", "look": "paint", "tris": 16000, "crease": 50, "apart": [0, -350, 350] },
-        { "id": "body/grille-hood", "name": "Upper grille", "look": "chrome", "tris": 12000, "crease": 50, "apart": [0, -350, 350] },
-        { "id": "body/grille-front", "name": "Lower grille", "look": "chrome", "tris": 9000, "crease": 50, "apart": [0, -650, -750] },
-        { "id": "body/lamps", "name": "Headlights", "look": "glass", "crease": 50, "apart": [0, -650, -750] },
-        { "id": "body/wing", "file": "wing-left", "name": "Rear wings", "look": "paint", "tris": 4000, "crease": 50, "pair": true, "apart": [420, 150, -850] }
+        { "id": "body/shell", "name": "Body shell", "look": "paint", "tris": 44000 },
+        { "id": "body/floor", "name": "Floor and firewall", "look": "paint", "tris": 30000, "apart": [0, 0, -420] },
+        { "id": "body/front", "name": "Front wings", "look": "paint", "tris": 30000, "apart": [0, -650, -750] },
+        { "id": "body/hood", "name": "Hood", "look": "paint", "tris": 16000, "apart": [0, -350, 350] },
+        { "id": "body/grille-hood", "name": "Upper grille", "look": "chrome", "tris": 12000, "apart": [0, -350, 350] },
+        { "id": "body/grille-front", "name": "Lower grille", "look": "chrome", "tris": 9000, "apart": [0, -650, -750] },
+        { "id": "body/mascot", "name": "Flying A", "look": "alloy", "apart": [0, -350, 350] },
+        { "id": "body/gas-cap", "name": "Gas cap", "look": "alloy" },
+        { "id": "body/lamps", "name": "Headlights", "look": "glass", "tris": 4000, "apart": [0, -650, -750] },
+        { "id": "body/wing", "file": "wing-left", "name": "Rear wings", "look": "paint", "tris": 6000, "pair": true, "apart": [420, 150, -850] },
+        { "id": "bumpers/front", "name": "Front bumper", "look": "chrome", "tris": 5000, "apart": [0, -900, -1100] },
+        { "id": "bumpers/rear", "name": "Rear bumper", "look": "chrome", "tris": 5000, "apart": [0, 500, -1100] }
       ]
     },
     {
       "id": "frame", "name": "Frame", "apart": [0, 0, 0], "from": [-0.75, -0.8, 0.75],
       "text": "A ladder frame in 2×3 tube, drawn from scratch around the suspension and the drivetrain. At the front, one big folded sheet a side carries the arms and the shock. In the middle, a crossmember bolts in to hold the gearbox and stiffen the frame. At the back, two big plates tie the rails together and carry the rear arms and the diff.",
-      "note": "The strut bar and the rear shock tops wait until I have the real shocks to measure. The engine mounts and the piece across the nose aren't here yet either.",
+      "note": "The strut bar and the rear shock tops wait until I have the real shocks to measure. The engine mounts aren't here yet either.",
       "posts": ["frame-design", "frame-jig", "design-finalization"],
       "models": [],
       "parts": [
         { "id": "frame/rails", "name": "Rails", "look": "steel", "tris": 9000 },
+        { "id": "bumpers/front-arms", "name": "Front bumper arms", "look": "steel", "apart": [0, -300, 0] },
+        { "id": "bumpers/rear-arms", "name": "Rear bumper mounts", "look": "steel", "apart": [0, 420, 0] },
         { "id": "frame/rear-cross-tube", "name": "Rear cross tube", "look": "steel", "apart": [0, 0, 260] },
+        { "id": "fuel/rear-bar", "name": "Rear bar", "look": "steel", "apart": [0, 300, 0] },
         { "id": "brackets-front/side-sheets", "name": "Front side sheets", "look": "alloy", "apart": [0, 0, 380] },
         { "id": "brackets-front/towers", "name": "Front tower plates", "look": "alloy", "apart": [0, -330, 380] },
         { "id": "brackets-front/arm-ears", "name": "Front arm brackets", "look": "alloy", "apart": [0, 0, -260] },
@@ -100,6 +109,23 @@
       ]
     },
     {
+      "id": "cooling", "name": "Cooling", "apart": [0, -900, -250], "from": [0.7, -1, 0.35],
+      "text": "A half-size Civic radiator with a 12 in puller fan, and the intercooler up behind the grille where it leaves most of the radiator clear. One welded frame bolts between the front rails and holds them both, leaned back together. The car's original horns hang off it, hidden inside the front wings.",
+      "note": "The pipes and ducts aren't here, because they follow the turbo and that isn't settled.",
+      "posts": ["design-overview"],
+      "models": ["a40-cooling", "a40-radiator-frame", "cx-racing-ic0045-30", "a40-horns"],
+      "with": ["frame/rails"],
+      "parts": [
+        { "id": "cooling/frame", "name": "Radiator frame", "look": "steel" },
+        { "id": "cooling/radiator", "name": "Radiator", "look": "alloy", "tris": 9000, "apart": [0, 130, 0] },
+        { "id": "cooling/fan", "name": "Fan", "look": "dark", "tris": 6000, "apart": [0, 330, 0] },
+        { "id": "cooling/intercooler", "name": "Intercooler", "look": "alloy", "apart": [0, -200, 260] },
+        { "id": "cooling/top-bracket", "name": "Intercooler bracket", "look": "steel", "apart": [0, 0, 480] },
+        { "id": "cooling/horns", "name": "Stock horns", "look": "cast", "apart": [0, -260, -80] },
+        { "id": "cooling/horn-arms", "name": "Horn arms", "look": "steel", "apart": [0, -130, -40] }
+      ]
+    },
+    {
       "id": "driveline", "name": "Driveline", "apart": [0, 0, -560], "from": [-0.85, -0.6, 0.55],
       "text": "Behind the SR20DET there's a Nissan CD009 6-speed, because the SR20's own 5-speed has a weak third gear. It drives an RX-8 diff with a {{final_drive}} final drive, and custom half shafts take it out to the Miata hubs.",
       "posts": ["motor-selection", "rear-suspension"],
@@ -111,6 +137,17 @@
         { "id": "driveline/diff", "name": "RX-8 diff", "look": "cast", "tris": 24000, "apart": [0, 200, 0] },
         { "id": "driveline/half-shaft-left", "name": "Left half shaft", "look": "steel", "tris": 9000, "apart": [260, 200, 0] },
         { "id": "driveline/half-shaft-right", "name": "Right half shaft", "look": "steel", "tris": 9000, "apart": [-260, 200, 0] }
+      ]
+    },
+    {
+      "id": "fuel", "name": "Fuel tank", "apart": [0, 300, -330], "from": [-0.7, 0.9, 0.6],
+      "text": "A flat 42 L tank in the space that held the spare tyre. It hangs between the rear rails on four bolts in rubber and lifts out through the boot.",
+      "posts": ["design-overview"],
+      "models": ["a40-fuel-tank"],
+      "with": ["frame/rails", "fuel/rear-bar", "brackets-rear/rear-plate"],
+      "parts": [
+        { "id": "fuel/tank", "name": "Fuel tank", "look": "alloy" },
+        { "id": "fuel/mounts", "name": "Tank mounts", "look": "steel", "apart": [0, 0, -160] }
       ]
     }
   ]
