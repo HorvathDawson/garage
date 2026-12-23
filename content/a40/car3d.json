@@ -5,7 +5,7 @@
     {
       "id": "body", "name": "Body", "apart": [0, 0, 1750], "from": [-0.8, -1, 0.42],
       "text": "The 1950 Austin A40 Devon body, redrawn in CAD from my own scans of the car. It goes onto a new frame, and the stock rear wings can't stay because the rear tyres are too wide for them.",
-      "note": "It's drawn uncut, so a few parts still pass through panels that need trimming. The bumpers are my own shape at the stock height, not copies of the originals.",
+      "note": "It's drawn uncut, so a few parts still pass through panels that need trimming. The bumpers are drawn from photos of stock cars, not measured.",
       "posts": ["teardown", "rear-fenders"],
       "models": ["a40-body-shell", "a40-floor", "a40-front-clip", "a40-hood", "a40-bumpers"],
       "parts": [
