@@ -48,7 +48,7 @@ That's too much for old floor sheet metal, so everything ties to the frame:
 - The outer lap anchors go on short arms off the rails.
 - Anchor bolts are 7/16-20, the size in [FMVSS 209](https://www.law.cornell.edu/cfr/text/49/571.209).
 
-I still have to ask the inspection facility what BC wants to see.
+I still have to ask the inspection facility what BC wants to see. The rules I found are in [registering a custom-frame car in BC](./bc-inspection).
 
 ## Three ways to mount them
 

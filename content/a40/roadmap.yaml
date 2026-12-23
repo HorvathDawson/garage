@@ -1444,6 +1444,7 @@ jobs:
     status: planning
     needs: [t-final-reassembly, t-alignment, t-engine-tune, t-lighting-install, t-wipers-install, t-horn-install]
     after: [t-driveshaft-loop]
+    posts: [bc-inspection]
 
   - id: t-decide-turbo
     title: Turbo and manifold
