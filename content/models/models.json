@@ -996,12 +996,12 @@
           "id": "a40-front-clip",
           "name": "A40 front wings and grille",
           "short": "Front wings and grille",
-          "about": "The front wings, lower grille and valance, cleaned up from a scan. They were scanned off the car and had twisted, so left and right were averaged.",
+          "about": "The front wings, lower grille and valance, cleaned up from a scan. They were scanned off the car and had twisted, so left and right were averaged. The stock horns and the two legs that ran to the old frame are taken off.",
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
               "Triangles",
-              "79,000"
+              "70,500"
             ]
           ],
           "caveat": "A mesh, so there is no STEP. The headlights and grille slats are redrawn, and the headlight glass is a guess.",
