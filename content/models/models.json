@@ -1101,6 +1101,28 @@
             ]
           ],
           "caveat": "Surfaces without thickness, for looks and drawing. Edges can be several mm off, so measure the car where it is tight. They don't clear the wheels; the options below do."
+        },
+        {
+          "id": "a40-bumpers",
+          "name": "A40 bumpers and their mounts",
+          "short": "Bumpers",
+          "about": "Front and rear bumpers in the stock style and at the stock height, bolted to the frame. The front arms go to the radiator frame. The rear mounts are two crush tubes behind the frame's rear bar.",
+          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Front width",
+              "1,568 mm"
+            ],
+            [
+              "Rear width",
+              "1,538 mm"
+            ],
+            [
+              "Centre above the ground",
+              "305 mm"
+            ]
+          ],
+          "caveat": "My own shape, not a copy of the originals. The bars are drawn solid, so don't go by their weight. The rear tubes need two slots in the body, and the boot lid isn't drawn, so check that it opens."
         }
       ]
     },

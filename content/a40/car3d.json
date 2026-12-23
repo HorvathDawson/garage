@@ -5,9 +5,9 @@
     {
       "id": "body", "name": "Body", "apart": [0, 0, 1750], "from": [-0.8, -1, 0.42],
       "text": "The 1950 Austin A40 Devon body, redrawn in CAD from my own scans of the car. It goes onto a new frame, and the stock rear wings can't stay because the rear tyres are too wide for them.",
-      "note": "It's drawn uncut, so a few parts still pass through panels that need trimming.",
+      "note": "It's drawn uncut, so a few parts still pass through panels that need trimming. The bumpers are my own shape at the stock height, not copies of the originals.",
       "posts": ["teardown", "rear-fenders"],
-      "models": ["a40-body-shell", "a40-floor", "a40-front-clip", "a40-hood"],
+      "models": ["a40-body-shell", "a40-floor", "a40-front-clip", "a40-hood", "a40-bumpers"],
       "parts": [
         { "id": "body/shell", "name": "Body shell", "look": "paint", "tris": 44000 },
         { "id": "body/floor", "name": "Floor and firewall", "look": "paint", "tris": 30000, "apart": [0, 0, -420] },
@@ -16,7 +16,9 @@
         { "id": "body/grille-hood", "name": "Upper grille", "look": "chrome", "tris": 12000, "apart": [0, -350, 350] },
         { "id": "body/grille-front", "name": "Lower grille", "look": "chrome", "tris": 9000, "apart": [0, -650, -750] },
         { "id": "body/lamps", "name": "Headlights", "look": "glass", "apart": [0, -650, -750] },
-        { "id": "body/wing", "file": "wing-left", "name": "Rear wings", "look": "paint", "tris": 6000, "pair": true, "apart": [420, 150, -850] }
+        { "id": "body/wing", "file": "wing-left", "name": "Rear wings", "look": "paint", "tris": 6000, "pair": true, "apart": [420, 150, -850] },
+        { "id": "bumpers/front", "name": "Front bumper", "look": "chrome", "tris": 5000, "apart": [0, -900, -1100] },
+        { "id": "bumpers/rear", "name": "Rear bumper", "look": "chrome", "tris": 5000, "apart": [0, 500, -1100] }
       ]
     },
     {
@@ -27,6 +29,8 @@
       "models": [],
       "parts": [
         { "id": "frame/rails", "name": "Rails", "look": "steel", "tris": 9000 },
+        { "id": "bumpers/front-arms", "name": "Front bumper arms", "look": "steel", "apart": [0, -300, 0] },
+        { "id": "bumpers/rear-arms", "name": "Rear bumper mounts", "look": "steel", "apart": [0, 420, 0] },
         { "id": "frame/rear-cross-tube", "name": "Rear cross tube", "look": "steel", "apart": [0, 0, 260] },
         { "id": "fuel/rear-bar", "name": "Rear bar", "look": "steel", "apart": [0, 300, 0] },
         { "id": "brackets-front/side-sheets", "name": "Front side sheets", "look": "alloy", "apart": [0, 0, 380] },
