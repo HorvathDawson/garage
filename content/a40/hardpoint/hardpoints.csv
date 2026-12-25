@@ -2,7 +2,7 @@
 # Frame: origin front axle centreline, +x left, +y rearward, z up from rail underside (old Onshape z + 95)
 # Front (rebuilt Dec 20 2026 from the STEP's ball-joint spheres: LBJ 561.24,0,59.82 and UBJ 478.81,31.58,270.80 old frame, 228.7 mm apart): lower arm -24 deg from the STEP pose, upper arm then solved for the rigid knuckle (+33.1 deg), knuckle steered back 31.0 deg so the 362.5 mm tie rod meets the centred rack. fu1/fu2 = UCA bushing-tube centres, fti = rack inner ball centred. Rack moved 95 mm rearward (Dec 20, Dawson: stock Miata rack spot relative to the knuckle, from his subframe scan), 7.4 mm up and inner balls 11 mm closer for zero bump steer: Ackermann -14 % -> 36 %, bump steer 0.61 -> 0.01 deg at +-50 mm. Was 239.4,-160.3,31.2 (his STEP rack). fwc = hub face (rotor hat) minus ET38. Previous version (estimated ball joints, 194 mm apart) is old/a40-points-v1-estimated-bj.csv.
 # Caster (Dec 21 2026, Dawson): upper arm moved 8 mm rearward as a rigid body (fu1, fu2, fuo; fixed mounts, no slots), knuckle rotated 2.06 deg about the lower ball joint to follow it (fuo, fto, fwc; wheel centre 3.1 mm back), caster 4.8 -> 6.8 deg, trail 20 -> 28.5 mm. Rack inner balls raised 2.9 mm more (fti_z 38.6 -> 41.5) to keep bump steer under 0.03 deg at +-50 mm; Ackermann ~36 -> ~34 %.
-# Front shock: Bilstein 24-014885 at 400 mm ride length; fsu = proposed top hat stud plane, fsl = lower eye, fpu/fpl = spring seats (perch 285 mm above the eye). Not in your STEP; my proposal.
+# Front shock: Bilstein 24-014885 (ride length in the shock tops note below); fsu = proposed top hat stud plane, fsl = lower eye, fpu/fpl = spring seats (perch 285 mm above the eye). Not in your STEP; my proposal.
 # Rear: checked Dec 20 against the STEP: arm and knuckle points are the bushing centres (the rear has no ball joints), rigid and mirror-consistent both sides. rwc = rotor hat outer face (703.3 old x) minus ET38, like the front (was the rotor's mid-plane, 25 mm too far out). Miata NA/NB style double wishbone, no separate toe link (toe set at the lower arm inner bushings). Lower arm has two outer bushings: rloa, rlob; rlo is their midpoint. Left rear corner in the STEP is already at ride (lower arm 2.9 deg down).
 # Rear upper arm (Dec 21 2026): Dawson's NB rear subframe scan puts the upper arm bolt holes 151.5 mm apart (lower arm cam slots 321 mm apart, matching the CAD 320.7; height and width offsets also match). The CAD arm's eyes are 172.4 mm apart (eye centres y 2250.7 / 2423.1), so ru1/ru2 move 10.75 mm each toward their midpoint (2336.9, kept): 2261.4 / 2412.4. Same pivot axis, so the kinematics do not change; only the mount positions do.
 # Front lower arm (Dec 21 2026): Dawson's front LCA scan has the two bushing housings 322.7 mm apart on one axis, and his front subframe scan has the cam-slot ear pairs 322 apart (323.5 L / 320.5 R). The CAD/hardpoints had 330 (CAD eyes 335). fl1 kept (ball joint relation from the CAD), fl2_y 360 -> 352.7. Same axis, so the kinematics do not change; only the rear lower arm bracket moves 7.3 mm forward.
@@ -16,7 +16,13 @@
 #   Why: at 330.4 the wheel sat at -2.5 deg camber with the cams centred, so the cams (about 1.5 deg each way) would have used 1 deg just to reach -1.5. At 334.4 it sits at -1.5 deg with the cams centred. Upper minus lower pivot is 134.2 mm; the stock subframe scan has 137.
 #   The two bolt centres also moved with the measured sleeve spacing: y 2261.4 / 2412.4 -> 2259.7 / 2414.1.
 # REAR WHEEL CENTRE: rwc 665.3, 2373.9, 102.1 -> 669.1, 2373.9, 100.8. The upright turns 1.04 deg about the lower bolt with the change above, and the upright scan has the hub about 2 mm further out than the CAD.
-# Rear shock: proposed Bilstein 24-014892 (NA/NB rear, 368/246, 12.5 eye, stem top) at 305 mm ride length, lower eye in the lower arm's rear opening (bolt along y), leaning 10 deg inboard at the top. Rear tie rod: none.
+# Rear shock: proposed Bilstein 24-014892 (NA/NB rear, 368/246, 12.5 eye, stem top), lower eye in the lower arm's rear opening (bolt along y), leaning 10 deg inboard at the top. Rear tie rod: none.
+# Shock tops (Dec 24 2026, Dawson OK'd the higher tops): fsu and rsu are now the middle of the big hole on the underside of the final
+#   brackets' shock plates, where the hat sits. Up from 387.4, 36.3, 446.1 and 444.7, 2428.0, 333.0. The plates sit 14.6 mm (front) and
+#   15.0 mm (rear) above the old points, square to the plate. Lower eyes unchanged. Ride length, eye to plate: front 416.9 -> 431.6,
+#   rear 330.8 -> 345.8. Limits stay the shock's own: 359-480.5 front, 271-393 rear, with an assumed 25 mm hat.
+#   fpu/rpu move up with the tops. fpl/rpl are redrawn for the longer gap: a 7 in front spring (6 in would need its lower seat above the
+#   end of the shock body), and the same 7 in rear with its seat 15 mm up.
 # Tyre: 205/65R15 from the STEP part name.
 name,value
 fu1_x,289.0
@@ -43,18 +49,18 @@ fti_z,41.5
 fto_x,597.6
 fto_y,-104.1
 fto_z,36.5
-fsu_x,387.4
-fsu_y,36.3
-fsu_z,446.1
+fsu_x,384.2
+fsu_y,37.4
+fsu_z,460.4
 fsl_x,489.2
 fsl_y,5.6
 fsl_z,43.0
-fpu_x,391.0
-fpu_y,35.1
-fpu_z,430.5
-fpl_x,418.3
-fpl_y,25.6
-fpl_z,310.0
+fpu_x,388.1
+fpu_y,36.2
+fpu_z,444.9
+fpl_x,424.4
+fpl_y,25.2
+fpl_z,300.6
 fwc_x,632.2
 fwc_y,1.1
 fwc_z,99.3
@@ -85,18 +91,18 @@ rlob_z,4.7
 rwc_x,669.1
 rwc_y,2373.9
 rwc_z,100.8
-rsu_x,444.7
+rsu_x,442.1
 rsu_y,2428.0
-rsu_z,333.0
+rsu_z,347.8
 rsl_x,510.7
 rsl_y,2429.1
 rsl_z,8.9
-rpu_x,447.5
-rpu_y,2428.0
-rpu_z,317.2
-rpl_x,476.0
-rpl_y,2428.0
-rpl_z,155.7
+rpu_x,445.3
+rpu_y,2428.1
+rpu_z,332.1
+rpl_x,477.8
+rpl_y,2428.6
+rpl_z,171.4
 wb,2374
 # Ground (Dec 21 2026): the car stands on the loaded tyre, 300 mm, so ground_f/r = wheel centre z - 300 (they used
 # to sit at the free radius, 323.75, which put the car 24 mm too high). tire_d stays the free size, for tyre clearance.
