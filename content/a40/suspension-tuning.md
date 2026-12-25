@@ -13,11 +13,11 @@ These are the parts and settings I'm starting with. The geometry behind them is 
 
 ## Springs
 
-12 kgf/mm front and 7 kgf/mm rear, 2.5" ID coilover springs, 6" front and 7" rear. It's a casual-track starting point on the Bilstein coilovers. Tender springs keep them seated at full droop. Front motion ratio is {{hp_front_mr}} and rear is {{hp_rear_mr}}, which Hardpoint turns into [wheel rates](/hardpoint/#theory=wheel-rate). With the weights from the [parts list](./build-constants), the [ride frequencies](/hardpoint/#theory=natural-frequency) come out at {{hp_ride_freq_front}} front and {{hp_ride_freq_rear}} rear. That's firm for the street, so they're worth another look once the car's been weighed.
+12 kgf/mm front and 7 kgf/mm rear, 2.5" ID coilover springs, 7" long at both ends. It's a casual-track starting point on the Bilstein coilovers. Tender springs keep them seated at full droop. Front motion ratio is {{hp_front_mr}} and rear is {{hp_rear_mr}}, which Hardpoint turns into [wheel rates](/hardpoint/#theory=wheel-rate). With the weights from the [parts list](./build-constants), the [ride frequencies](/hardpoint/#theory=natural-frequency) come out at {{hp_ride_freq_front}} front and {{hp_ride_freq_rear}} rear. That's firm for the street, so they're worth another look once the car's been weighed.
 
 ## Dampers
 
-Bilstein NA/NB Miata dampers: 24-014885 front at 400 mm ride length, 24-014892 rear at 305 mm. They're Bilstein's B6, so the valving is fixed and changing it means a revalve. I won't know if it suits until the car drives. The A40 has more roll inertia than a Miata, so what works on a Miata might not work here.
+Bilstein NA/NB Miata dampers: 24-014885 front at about 407 mm ride length, 24-014892 rear at about 321 mm. The shock tops sit 15 mm higher than I first drew them, which leaves room for a longer bump stop. They're Bilstein's B6, so the valving is fixed and changing it means a revalve. I won't know if it suits until the car drives. The A40 has more roll inertia than a Miata, so what works on a Miata might not work here.
 
 ## Anti-roll bars
 
