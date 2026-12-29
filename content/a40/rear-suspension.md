@@ -25,7 +25,7 @@ It's the same idea as the front: keep the Miata geometry and move every inner pi
 | Final drive | {{final_drive}}, 2006 RX-8 6-speed manual | count the turns to confirm |
 | Half-shafts | custom, RX-8 splines at the diff to Miata splines at the hub | to order |
 
-The pickup number is solid: I scanned a Miata rear subframe and compared it to my model. The hub-face one comes from the published Miata rear track ({{rear_track_miata}} at ET{{et_miata:raw}}), and the two agree within a couple of mm. I still need to buy the rear arms and knuckles, and I'll measure hub face to hub face on those.
+The pickup number is solid: I scanned a Miata rear subframe and compared it to my model. The hub-face one comes from the published Miata rear track ({{rear_track_miata}} at ET{{et_miata:raw}}), and the two agree within a couple of mm. I have the diff but still need the rear arms and knuckles, and I'll measure hub face to hub face on those.
 
 ## Why I changed it
 
@@ -44,11 +44,11 @@ An independent rear rides and grips better on real roads, and unsprung mass drop
 
 It's manual brakes, no booster, with one circuit for the front and one for the rear. The pedals are Tilton's 72-607 set. It has a balance bar between two brake masters, so I can shift braking front to rear without a proportioning valve. A hard 0.9 g stop should take about 110 lb on the pedal.
 
-Miata rear brakes are sized for a 1000 kg car near 50/50. The A40 is about {{operating_mass}} at {{front_weight_fraction:raw}}/{{rear_weight_fraction:raw}}, so I expected to have to turn the rear down. The sums say otherwise. With stock Miata calipers and the same pressure at both ends, about 72 % of the braking is at the front, and at 0.9 g the car wants about 68 %. So the fronts lock first, which is the safe way round, but not by much. The balance bar starts centred and gets set at shakedown. The pad grip is a guess until then.
+Miata rear brakes are sized for a 1000 kg car near 50/50. The A40 is about {{operating_mass}} at {{front_weight_fraction:raw}}/{{rear_weight_fraction:raw}}, so I expected to have to turn the rear down. The sums say otherwise. With stock Miata calipers and the same pressure at both ends, about 72 % of the braking is at the front, and at 0.9 g the car wants about 68 %. So the fronts lock first, which is the safe way round, but not by much. BC doesn't want any axle doing more than 70 % ([BC inspection](./bc-inspection#what-the-inspector-checks)), so the balance bar starts a little toward the rear and gets set at shakedown. The pad grip is a guess until then.
 
 ## Diff and final drive
 
-The NA Miata diff won't live behind a 300 whp SR20DET, and the RX-8 unit is the usual upgrade on high-power Miata builds. I'll weigh it when it arrives and add it to the [mass table](./build-constants).
+The NA Miata diff won't live behind a 300 whp SR20DET, and the RX-8 unit is the usual upgrade on high-power Miata builds. I still have to weigh mine and add it to the [mass table](./build-constants).
 
 The diff is from a 2006 RX-8 6-speed manual, which is {{final_drive}}. I'll count the turns to be sure. Engine speed at {{reference_speed}} on {{tyre_size}} ({{tyre_circumference}} around):
 
@@ -81,8 +81,8 @@ When the engine, box and diff are in their final spots on the jig, I'll measure 
 ## Left to do
 
 1. Buy the rear arms and knuckles, and measure the hub-face width.
-2. Draw the rear shock tops once the shocks are here.
-3. Buy and weigh the diff, check its ratio and LSD.
+2. Finish the rear shock tops once I have a real top hat to measure.
+3. Weigh the diff, check its ratio and LSD.
 4. Check the nose mount height sets the pinion angle above.
 5. Order half-shafts.
 6. Measure and order the driveshaft.

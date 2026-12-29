@@ -8,7 +8,10 @@ tags: [electronics, can-bus, epas, steering, raspberry-pi, safety]
 summary: How the dash Pi would feed the Prius EPAS column the speed and rpm frames it needs, and how it fails safe.
 ---
 
-If power assist is chosen (manual steering is the other option), the column is a Gen 4 Prius (2016–2022) EPAS column (see the [steering post](./steering)), chosen because comma.ai's openpilot drives this car, so its CAN messages are decoded in [opendbc](https://github.com/commaai/opendbc). With no CAN traffic it runs a single fixed assist level. A level light enough for parking is too light and nervous at highway speed, and a level that suits the highway is heavy in a parking lot. To get speed-sensitive assist, the column has to see the Prius frames it expects. The dash Pi reads the Haltech broadcast and re-sends speed and rpm in Toyota format on a second, isolated bus.
+> [!note] Only if power assist goes in
+> The car might stay on manual steering. If it does, none of this gets built.
+
+With power assist, the column is a Gen 4 Prius (2016–2022) EPAS column (see the [steering post](./steering)), chosen because comma.ai's openpilot drives this car, so its CAN messages are decoded in [opendbc](https://github.com/commaai/opendbc). With no CAN traffic it runs a single fixed assist level. A level light enough for parking is too light and nervous at highway speed, and a level that suits the highway is heavy in a parking lot. To get speed-sensitive assist, the column has to see the Prius frames it expects. The dash Pi reads the Haltech broadcast and re-sends speed and rpm in Toyota format on a second, isolated bus.
 
 The dash is a UI and the gateway is part of the steering, so they share a Pi and a power supply but nothing else.
 

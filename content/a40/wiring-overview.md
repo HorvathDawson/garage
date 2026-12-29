@@ -15,14 +15,14 @@ This is the starting point for the engine harness: the ECU choice, the decisions
 | Item | Decision | Status |
 |---|---|---|
 | ECU | Haltech Nexus S2 | Chosen |
-| Throttle | Drive-by-wire (Z33/350Z-style TB + pedal) | Chosen |
+| Throttle | Drive-by-wire: Bosch 74 mm throttle (0 280 750 474) with a 350Z/G35 pedal | Chosen |
 | Air metering | Speed density: MAP + added IAT, MAF deleted | Chosen |
 | MAP | Nexus internal 4 bar abs (about 43 psi of boost at sea level) | Chosen; external MAP only if the target goes past that |
-| Injectors | 1000-1100 cc/min high-impedance EV14-style (keeps E85 open) | Size chosen, part not picked |
+| Injectors | 1000-1100 cc/min high-impedance top-feed EV14 (keeps E85 open) | Size chosen, part not picked |
 | Coils | Smart coils: LS truck (4-pin) or R35 GT-R | Open |
 | Wideband | Bosch LSU 4.9 on the Nexus wideband controller | Chosen. The S2 has it built in |
 | Harness | Built from scratch: Wiring Specialties connectors, self-terminated, self-loomed | Decided |
-| Battery | Probably the boot (not final) | Cable sizing below assumes the boot. Under-floor / footwell still possible |
+| Battery | Probably the boot (not final) | Cable sizing below assumes the boot. The old battery shelf probably goes to the new heater |
 
 ### Why the Nexus S2
 

@@ -377,14 +377,14 @@
             ],
             [
               "Spring",
-              "12 kgf/mm, 7 in"
+              "7 kgf/mm"
             ],
             [
               "Between top studs",
               "119 mm"
             ]
           ],
-          "caveat": "The body and eye-to-eye lengths are Bilstein's. The top hat, its studs, the perch heights and the spring wire are assumed.",
+          "caveat": "The body and eye-to-eye lengths are Bilstein's. The top hat, its studs and the perch heights are assumed, and the spring is only drawn to look right.",
           "inCar": true
         },
         {
@@ -404,14 +404,14 @@
             ],
             [
               "Spring",
-              "7 kgf/mm, 7 in"
+              "8 kgf/mm"
             ],
             [
               "Between top studs",
               "119 mm"
             ]
           ],
-          "caveat": "The body and eye-to-eye lengths are Bilstein's. The top hat, its studs, the perch heights and the spring wire are assumed.",
+          "caveat": "The body and eye-to-eye lengths are Bilstein's. The top hat, its studs and the perch heights are assumed, and the spring is only drawn to look right.",
           "inCar": true
         }
       ]
@@ -990,14 +990,14 @@
         },
         {
           "id": "a40-fuel-tank",
-          "name": "A40 fuel tank, 42 L",
+          "name": "A40 fuel tank, 41 L",
           "short": "Fuel tank",
           "about": "A flat tank for the old spare tyre space, with its rail tabs, rubber bushes and bolts.",
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
               "Volume",
-              "42 L"
+              "41 L"
             ],
             [
               "Size",

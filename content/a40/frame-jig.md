@@ -27,4 +27,4 @@ A bubble level only tells you about the spot it sits on. Twist and bow in betwee
 1. Run a string line or laser along each rail and across both diagonals, and shim out any twist.
 2. Measure both corner-to-corner diagonals. They should match within 1 to 2 mm.
 
-The frame's own weld order is in [cut list and build order](./design-finalization#build-order).
+The frame's own weld order is in [ladder frame](./frame-design#build-order).

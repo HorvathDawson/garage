@@ -316,13 +316,13 @@ tables:
       status: engine
       note: "Roll centre {{hp_rc_front}} F / {{hp_rc_rear}} R, spring motion ratio {{hp_front_mr}} F / {{hp_rear_mr}} R, caster {{hp_caster}}, KPI {{hp_kpi}}. See [suspension geometry](./geometry-design-reference)."
     - label: Springs
-      value: 12 kgf/mm F, 7 kgf/mm R
+      value: 7 kgf/mm F, 8 kgf/mm R
       status: working
-      note: 2.5" ID, 6" front / 7" rear. See [springs, bars, dampers & alignment](./suspension-tuning).
+      note: 2.5" ID, for street and some autocross. See [springs, bars, dampers & alignment](./suspension-tuning).
     - label: Dampers
       value: Bilstein NA/NB front and rear
       status: working
-      note: 24-014885 front at 400 mm ride length, 24-014892 rear at 305 mm.
+      note: 24-014885 front at 407 mm ride length, 24-014892 rear at 321 mm.
   drivetrain:
     - label: Engine
       value: SR20DET
