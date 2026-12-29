@@ -1,0 +1,33 @@
+{
+  "start": "scan",
+  "view": {
+    "target": [
+      0,
+      0,
+      3
+    ],
+    "radius": 250,
+    "from": [
+      -0.35,
+      -1,
+      0.9
+    ]
+  },
+  "variants": [
+    {
+      "id": "scan",
+      "label": "Scan",
+      "note": "The back, as scanned"
+    },
+    {
+      "id": "new",
+      "label": "Rebuilt",
+      "note": "Rebuilt straight"
+    },
+    {
+      "id": "pair",
+      "label": "Both sides",
+      "note": "As scanned (grey) and mirrored (tan)"
+    }
+  ]
+}

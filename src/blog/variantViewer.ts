@@ -1,6 +1,7 @@
 /* ============================================================
    A 3D figure with a row of buttons that swap one part of the
-   model (e.g. the A40 with each rear fender style).
+   model (e.g. the A40 with each rear fender style), or the whole
+   model when there is no base (e.g. the Autozam console options).
    ------------------------------------------------------------
    `<div class="model-view" data-variants="<folder>/">` loads from
    that folder: variants.json (which parts there are, see `Variants`)
@@ -17,8 +18,8 @@ import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.j
 import { createStage, reducedMotion } from './modelStage';
 
 interface Variants {
-  /** Part that is always shown. */
-  base: string;
+  /** Part that is always shown, if there is one. */
+  base?: string;
   /** Variant shown first. */
   start: string;
   /** Point the camera looks at, radius it frames and direction it looks from. */
@@ -32,6 +33,8 @@ const MATERIALS: Record<string, THREE.MeshStandardMaterialParameters> = {
   black: { color: 0x24262b, metalness: 0.2, roughness: 0.5 },
   tyre: { color: 0x1b1c20, metalness: 0, roughness: 0.85 },
   wheel: { color: 0xa9aeb8, metalness: 0.6, roughness: 0.4 },
+  part: { color: 0xaeb6c2, metalness: 0.1, roughness: 0.45 },
+  scan: { color: 0xc9a274, metalness: 0, roughness: 0.8 },
 };
 
 async function loadPart(url: string): Promise<THREE.Group> {
@@ -121,9 +124,9 @@ export function mountVariants(el: HTMLElement, base: string): () => void {
       }
     };
 
-    const [body] = await Promise.all([part(info.base), part(info.start)]);
+    const [body] = await Promise.all([info.base ? part(info.base) : undefined, part(info.start)]);
     if (disposed) return;
-    stage.scene.add(body);
+    if (body) stage.scene.add(body);
     await show(info.start);
     if (disposed) return;
     el.appendChild(bar);
