@@ -1,0 +1,28 @@
+{
+  "start": "scan",
+  "view": {
+    "target": [
+      -18,
+      -90,
+      -108
+    ],
+    "radius": 330,
+    "from": [
+      0.3,
+      -1,
+      0.3
+    ]
+  },
+  "variants": [
+    {
+      "id": "scan",
+      "label": "Scan",
+      "note": "The raw scan"
+    },
+    {
+      "id": "rebuilt",
+      "label": "Rebuilt",
+      "note": "Rebuilt as clean CAD"
+    }
+  ]
+}

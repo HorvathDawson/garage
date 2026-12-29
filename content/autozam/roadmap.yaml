@@ -319,6 +319,82 @@ jobs:
     after: [az-strip-elec]
     posts: [cabin]
 
+  - id: az-trim-cad
+    title: Scan and redraw the trim strips
+    type: design
+    stream: cabin
+    phase: fixes
+    status: complete
+    posts: [trim]
+    summary: Straightened, with a left and a right.
+
+  - id: az-trim-test
+    title: Test print the trim strips
+    type: build
+    stream: cabin
+    phase: fixes
+    status: planning
+    needs: [az-trim-cad]
+    posts: [trim]
+    summary: PLA, to check the clips and the fit.
+
+  - id: az-trim
+    title: Final trim strips
+    type: build
+    stream: cabin
+    phase: body
+    status: planning
+    needs: [az-trim-test]
+    posts: [trim]
+    summary: "Polycarbonate, welded, filled and painted."
+
+  - id: az-console-cad
+    title: Scan and rebuild the console
+    type: design
+    stream: cabin
+    phase: fixes
+    status: complete
+    posts: [console]
+
+  - id: az-console-gauges
+    title: Design the three-gauge console
+    type: design
+    stream: cabin
+    phase: upgrades
+    status: in-progress
+    needs: [az-console-cad]
+    posts: [console]
+    summary: D1 wide gets printed first.
+
+  - id: az-console-test
+    title: Test print the console
+    type: build
+    stream: cabin
+    phase: upgrades
+    status: planning
+    needs: [az-console-gauges]
+    posts: [console]
+    summary: "Two pieces, bolted together, to check the fit."
+
+  - id: az-console-back
+    title: Scan the back of the console
+    type: design
+    stream: cabin
+    phase: upgrades
+    status: planning
+    posts: [console]
+    summary: For the dash clips.
+
+  - id: az-console-make
+    title: Composite console
+    type: build
+    stream: cabin
+    phase: upgrades
+    status: planning
+    needs: [az-console-test, az-console-back]
+    posts: [console]
+    summary: "Printed plug, mould, fibreglass first, then carbon."
+
   - id: az-offset
     title: Read the current wheel offsets
     type: decide

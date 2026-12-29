@@ -1,0 +1,43 @@
+{
+  "start": "d1-wide",
+  "view": {
+    "target": [
+      -18,
+      -90,
+      -108
+    ],
+    "radius": 330,
+    "from": [
+      0.35,
+      -1,
+      0.4
+    ]
+  },
+  "variants": [
+    {
+      "id": "d1-wide",
+      "label": "D1 wide",
+      "note": "Three low round pods"
+    },
+    {
+      "id": "d1-tall",
+      "label": "D1 tall",
+      "note": "Deeper pods, a brow over each gauge"
+    },
+    {
+      "id": "d2",
+      "label": "D2",
+      "note": "One pill-shaped recess"
+    },
+    {
+      "id": "d3",
+      "label": "D3",
+      "note": "Set back under a small hood"
+    },
+    {
+      "id": "c2",
+      "label": "C2",
+      "note": "One flat gauge face"
+    }
+  ]
+}

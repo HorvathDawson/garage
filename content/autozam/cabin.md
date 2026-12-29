@@ -22,7 +22,7 @@ The old deadening on the floor holds water against the steel, which is part of w
 
 ## Radio
 
-I want Bluetooth but something that looks like it came with the car. Blaupunkt's retro line is the first place to look: models like the Bremen, Frankfurt and Hamburg look like 80s and 90s head units and do Bluetooth. I need to check that the depth fits behind the AZ-1's dash, and wire it on its own fused feed.
+I want Bluetooth but something that looks like it came with the car. Blaupunkt's retro line is the first place to look: models like the Bremen, Frankfurt and Hamburg look like 80s and 90s head units and do Bluetooth. I need to check that the depth fits behind the AZ-1's dash, and wire it on its own fused feed. It stays in the [new console](./console) too.
 
 ## Shifter and clutch
 
