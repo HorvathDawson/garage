@@ -1,14 +1,15 @@
 ---
 title: "Seats and seat belts"
 date: 2026-12-21
+updated: 2026-12-29
 status: in-progress
 epic: design
 kind: log
 tags: [safety, seats, frame, cad]
-summary: Where the seats sit, how much room any seat has, and three ways to mount front belts in a car that never had them.
+summary: Where the seats sit, how much room any seat has, and how belts get mounted in a car that never had them.
 ---
 
-Where the front seats go decides where the belts go, so both are here. The seat position is set. The belt mounting isn't picked yet, and it might change which seats I use.
+Where the front seats go decides where the belts go, so both are here. The seat position is set. The plan is front seats with the belt built in. The MR2 seats I already have are the fallback.
 
 ## Where the seats go
 
@@ -44,33 +45,31 @@ I'm designing to the US anchor test, [FMVSS 210](https://www.law.cornell.edu/cfr
 
 That's too much for old floor sheet metal, so everything ties to the frame:
 
-- Buckles go down to the frame between the rails, at the gearbox crossmember.
-- The outer lap anchors go on short arms off the rails.
-- Anchor bolts are 7/16-20, the size in [FMVSS 209](https://www.law.cornell.edu/cfr/text/49/571.209).
+- The front seats bolt to the gearbox crossmember and to stubs off the rails.
+- The rear belts bolt to the rear suspension brackets and cross tube.
+- Belt anchor bolts are 7/16-20, the size in [FMVSS 209](https://www.law.cornell.edu/cfr/text/49/571.209).
 
 The BC rules I found are in [registering a custom-frame car in BC](./bc-inspection).
 
-## Three ways to mount them
+I ran the belt loads through the computer model of the whole frame. All four belts at once hold about 1.3 times the test load, the front pair about 1.6 and the rear pair about 1.2. It's a calculation, not a pull test, and I still want someone qualified to check the anchors before I trust them.
 
-The pictures are from before I replaced the X in the middle of the frame with the [gearbox crossmember](./frame-design#layout), so the seats and buckles would land on that instead. The anchors aren't final, and I want someone qualified to check them before I trust them.
+## How the front belts mount
 
-### 1. Seats with the belt built in
+![Seats with built-in belts, at an angle and from the side](/garage/assets/projects/a40-austin/blog/seat-belts/belts-in-seats.jpg "The MR2 seat is a stand-in here, and the frame is an older version. All three belt anchors are on the seat, and the seat feet bolt to the frame.")
 
-![Seats with built-in belts, at an angle and from the side](/garage/assets/projects/a40-austin/blog/seat-belts/belts-in-seats.jpg "The MR2 seat is a stand-in here. All three belt anchors are on the seat, and the seat feet bolt to the frame.")
+**Seats with the belt built in** are the plan. The belt, reel and buckle are all part of the seat, so there are no tubes and both doorways stay clear. The catch is that the seat feet carry the whole load, including the shoulder pull at the top of the seat back, so they land on the crossmember and the rails, not on the floor.
 
-The belt, reel and buckle are all part of the seat, so there are no tubes and both doorways stay clear. The catch is that the seat feet carry the whole load, including the shoulder pull at the top of the seat back. The feet need to land on the crossmember and the rails, not on the floor.
+The other way I'd consider is a seat with a shoulder guide on it and the reel down at the floor, tied to the frame beside the seat.
 
-### 2. Tubes in the pillars and along the roof edge
+I also drew tubes up the door pillars and along the roof edge, and a hoop behind the front seats. Both keep the MR2 seats, but the roof tube sits near heads and the hoop sits right in front of the rear passengers.
 
-![Tubes up the door pillars and along the roof edge](/garage/assets/projects/a40-austin/blog/seat-belts/belts-pillars-roof.jpg "The shoulder belt hangs from the roof edge behind the driver.")
+## Bolting through the floor
 
-This keeps the MR2 seats and both doorways. A tube goes up behind the front door pillar, back along the roof edge and down behind the rear door to the rail. The rear leg is tight against a rear passenger's hip, so it needs a better bend, and the roof tube needs padding near heads.
+The body sits on rubber mounts, 15 to 45 mm above the steel the seats bolt to, so the bolts can't just clamp the floor. Each one goes into a solid 1 in steel bar that's welded to the frame and stands up through a bigger hole in the floor. The bolt pulls the seat foot, a wide washer and the bar together, so the floor carries none of the belt load. A rubber ring squashed between the washer and the floor keeps water out.
 
-### 3. Hoop behind the front seats
+![One front seat bolt, put together and taken apart](/garage/assets/projects/a40-austin/blog/seat-belts/seat-bolt.webp "Outer front bolt on the left seat, sizes in mm. The green sheet is the car's floor.")
 
-![Hoop behind the front seats with braces to the rear cross tube](/garage/assets/projects/a40-austin/blog/seat-belts/belts-hoop.jpg "The bar clears the seat back by 40 mm.")
-
-This keeps the MR2 seats too, but it can't be a plain hoop. In a beam model of an earlier position, a hoop with no rear braces folded under the belt load. The braces run down the middle so the doors stay clear. The bar still sits right in front of the rear passengers, and the legs take the back edge of the rear doorways.
+The seats use M12 bolts and the belts use 7/16-20.
 
 ## Seats with built-in belts
 
@@ -91,6 +90,6 @@ Not every convertible has them. The Infiniti G37 convertible has its belts [on t
 
 The E46 convertible seat is the first one to measure. Besides the size, I need to check its weight, where its feet land against the crossmember and the rails, and the side airbags and belt pretensioners. Those are explosive charges, so they need to be dealt with properly before the seat is wired or cut.
 
-## Where I'm leaning on belts
+## If no seat fits
 
-Built-in belts, if a seat fits. It's the least new steel and it keeps the car a usable four-door. If nothing fits or I want to keep the MR2 seats, it's the pillar and roof tubes.
+Built-in belts are the least new steel and keep the car a usable four-door. If nothing fits the room above, it's back to the MR2 seats with one of the other mounts.

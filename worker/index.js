@@ -8,6 +8,8 @@
 // On this Worker's own workers.dev address the bare root redirects to /garage.
 const APP = '/garage/';
 const INDEX = '/garage/index.html';
+// Posts that were merged into another one.
+const MOVED = { '/garage/a40/design-finalization': '/garage/a40/frame-design' };
 
 // _headers goes by path, so a missing build file would be answered "keep this
 // for a year"; browsers must ask again (its deploy may be on the way).
@@ -21,6 +23,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/') return Response.redirect(new URL(APP, url), 302);
+    const moved = MOVED[url.pathname.replace(/\/$/, '')];
+    if (moved) return Response.redirect(new URL(moved, url), 301);
     // Answered here rather than with a redirect to /garage/, which would cost a round trip.
     if (url.pathname === '/garage' || url.pathname === APP) url.pathname = INDEX;
 

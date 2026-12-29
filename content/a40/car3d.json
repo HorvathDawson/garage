@@ -1,6 +1,6 @@
 {
   "about": "Turn it round, take it apart, or tap a part to see what it is.",
-  "caveat": "Only the parts I've settled on are here. The turbo, exhaust and seats join once they're final. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
+  "caveat": "Only the parts I've settled on are here. The turbo, exhaust and seats join once their positions are final. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
   "systems": [
     {
       "id": "body", "name": "Body", "apart": [0, 0, 1750], "from": [-0.8, -1, 0.42],
@@ -25,9 +25,9 @@
     },
     {
       "id": "frame", "name": "Frame", "apart": [0, 0, 0], "from": [-0.75, -0.8, 0.75],
-      "text": "A ladder frame in 2×3 tube, drawn from scratch around the suspension and the drivetrain. At the front, one big folded sheet a side carries the arms and the shock. In the middle, a crossmember bolts in to hold the gearbox and stiffen the frame. At the back, two big plates tie the rails together and carry the rear arms and the diff.",
-      "note": "The strut bar and the rear shock tops wait until I have the real shocks to measure. The engine mounts aren't here yet either.",
-      "posts": ["frame-design", "frame-jig", "design-finalization"],
+      "text": "A ladder frame in 2×3 tube, drawn from scratch around the suspension and the drivetrain. At the front, flat plates that slot together on each side carry the arms and the shock. In the middle, a crossmember bolts in to hold the gearbox and stiffen the frame. At the back, two big plates tie the rails together and carry the rear arms and the diff.",
+      "note": "The rear shock tops still need a real top hat before their holes are final. The strut bar, engine mounts and the body's rubber mounts aren't on here yet.",
+      "posts": ["frame-design", "frame-jig", "parts-and-materials"],
       "models": [],
       "parts": [
         { "id": "frame/rails", "name": "Rails", "look": "steel", "tris": 9000 },
@@ -47,6 +47,7 @@
         { "id": "brackets-rear/front-plate", "name": "Rear plate, ahead of the diff", "look": "alloy", "apart": [0, -380, 0] },
         { "id": "brackets-rear/lower-ears", "name": "Rear lower arm brackets", "look": "alloy", "apart": [0, 0, -330] },
         { "id": "brackets-rear/upper-ears", "name": "Rear upper arm brackets", "look": "alloy", "apart": [0, 0, 300] },
+        { "id": "brackets-rear/shock-tops", "name": "Rear shock tops", "look": "alloy", "apart": [0, 0, 420] },
         { "id": "brackets-rear/diff-hangers", "name": "Diff hangers", "look": "alloy", "apart": [0, 250, 250] },
         { "id": "brackets-rear/diff-nose", "name": "Diff nose mount", "look": "alloy", "apart": [0, -250, 200] }
       ]
@@ -80,7 +81,7 @@
     },
     {
       "id": "steering", "name": "Steering and pedals", "apart": [0, -80, 420], "from": [0.75, -0.75, 0.5], "motion": "steer",
-      "text": "A Miata rack cut down to {{rack_length}} between its inner joints, about {{rack_narrowing}} shorter than stock. The shaft takes three joints to get round the exhaust. The pedals are a Tilton floor box and the brakes are manual.",
+      "text": "A Miata rack cut down to {{rack_length}} between its inner joints, about {{rack_narrowing}} shorter than stock. The shaft takes three joints to get round the exhaust. The pedals are a hanging Tilton set on the firewall and the brakes are manual.",
       "note": "The column drawn here is an electric one from a Prius. I haven't settled on power assist yet.",
       "posts": ["steering", "epas-can-gateway"],
       "models": ["miata-steering-rack-narrowed", "steering-shaft-three-joint", "tilton-72-607-pedal-box", "stock-a40-steering-wheel"],
@@ -111,7 +112,7 @@
     {
       "id": "cooling", "name": "Cooling", "apart": [0, -900, -250], "from": [0.7, -1, 0.35],
       "text": "A half-size Civic radiator with a 12 in puller fan, and the intercooler up behind the grille where it leaves most of the radiator clear. One welded frame bolts between the front rails and holds them both, leaned back together. The car's original horns hang off it, hidden inside the front wings.",
-      "note": "The pipes and ducts aren't here, because they follow the turbo and that isn't settled.",
+      "note": "The pipes and ducts aren't here, because their route isn't final yet.",
       "posts": ["design-overview"],
       "models": ["a40-cooling", "a40-radiator-frame", "cx-racing-ic0045-30", "a40-horns"],
       "with": ["frame/rails"],
@@ -141,7 +142,7 @@
     },
     {
       "id": "fuel", "name": "Fuel tank", "apart": [0, 300, -330], "from": [-0.7, 0.9, 0.6],
-      "text": "A flat 42 L tank in the space that held the spare tyre. It hangs between the rear rails on four bolts in rubber and lifts out through the boot.",
+      "text": "A flat 41 L tank in the space that held the spare tyre. It hangs between the rear rails on four bolts in rubber and comes out downwards.",
       "posts": ["design-overview"],
       "models": ["a40-fuel-tank"],
       "with": ["frame/rails", "fuel/rear-bar", "brackets-rear/rear-plate"],

@@ -26,7 +26,7 @@
   {"name": "Rear bumper and lights", "kg": 9, "at": [0, 3200, 245], "group": "body", "source": "estimate, chrome steel bumper"},
   {"name": "EPAS column", "kg": 7, "at": [286, 658, 635], "group": "body", "source": "estimate, CAD position"},
   {"name": "SR20DET with intake, alternator and accessories", "kg": 158.2, "at": [-17, 166, 314], "group": "powertrain", "source": "~450 lb engine + gearbox (HybridZ) less the gearbox, turbo and manifold; CAD centroid, engine +20"},
-  {"name": "Turbo (T28)", "kg": 6.5, "at": [252, 4, 631], "group": "powertrain", "source": "estimate (~14 lb); CAD centroid of the T28 in the model"},
+  {"name": "Turbo (EFR 6258)", "kg": 6.5, "at": [252, 4, 631], "group": "powertrain", "source": "estimate (~14 lb); position from the T28 first modelled"},
   {"name": "Exhaust manifold", "kg": 5.3, "at": [167, 120, 455], "group": "powertrain", "source": "CAD volume x cast iron"},
   {"name": "Engine oil and coolant", "kg": 10, "at": [-17, 166, 265], "group": "powertrain", "source": "estimate"},
   {"name": "Flywheel and clutch", "kg": 12, "at": [-20, 430, 188], "group": "powertrain", "source": "estimate"},
@@ -55,7 +55,7 @@
   {"name": "Front hub and bearing", "kg": 2.5, "at": [600, 1, 99], "group": "unsprung", "source": "estimate", "unsprung": 1, "mirror": true},
   {"name": "Front lower arm with ball joint", "kg": 4.8, "at": [312, 131, 53], "group": "arms", "source": "CAD volume x steel", "unsprung": 0.5, "mirror": true},
   {"name": "Front upper arm with ball joint", "kg": 2.6, "at": [364, 22, 270], "group": "arms", "source": "CAD volume x steel", "unsprung": 0.5, "mirror": true},
-  {"name": "Front coil-over", "kg": 4.0, "at": [434, 20, 239], "group": "arms", "source": "Bilstein B6 24-014885 ~1.8 + 6 in 12k spring 1.2 + sleeve, perches, tender 1.0 (estimates); mid shock eyes", "unsprung": 0.5, "mirror": true},
+  {"name": "Front coil-over", "kg": 4.0, "at": [434, 20, 239], "group": "arms", "source": "Bilstein B6 24-014885 ~1.8 + 7k spring 1.2 + sleeve, perches, tender 1.0 (estimates); mid shock eyes", "unsprung": 0.5, "mirror": true},
   {"name": "Rear wheel, 15 in steel", "kg": 7.5, "at": [669, 2374, 101], "group": "unsprung", "source": "typical 15x6 steel wheel", "unsprung": 1, "mirror": true},
   {"name": "Rear tyre 205/65R15", "kg": 9.5, "at": [669, 2374, 101], "group": "unsprung", "source": "typical for the size", "unsprung": 1, "mirror": true},
   {"name": "Rear rotor", "kg": 3.3, "at": [640, 2374, 102], "group": "unsprung", "source": "CAD volume x iron", "unsprung": 1, "mirror": true},
@@ -64,6 +64,6 @@
   {"name": "Rear hub and bearing", "kg": 2, "at": [630, 2374, 102], "group": "unsprung", "source": "estimate", "unsprung": 1, "mirror": true},
   {"name": "Rear lower arm", "kg": 3.2, "at": [400, 2378, 15], "group": "arms", "source": "CAD volume x steel", "unsprung": 0.5, "mirror": true},
   {"name": "Rear upper arm", "kg": 3.2, "at": [410, 2337, 235], "group": "arms", "source": "CAD volume x steel", "unsprung": 0.5, "mirror": true},
-  {"name": "Rear coil-over", "kg": 3.9, "at": [473, 2428, 170], "group": "arms", "source": "Bilstein B6 24-014892 ~1.8 + 7 in 7k spring 1.1 + sleeve, perches, tender 1.0 (estimates); mid shock eyes", "unsprung": 0.5, "mirror": true}
+  {"name": "Rear coil-over", "kg": 3.9, "at": [473, 2428, 170], "group": "arms", "source": "Bilstein B6 24-014892 ~1.8 + 8k spring 1.1 + sleeve, perches, tender 1.0 (estimates); mid shock eyes", "unsprung": 0.5, "mirror": true}
  ]
 }

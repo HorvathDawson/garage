@@ -1,15 +1,15 @@
 {
   "chassis": "Austin Miat-A40",
-  "comments": "Austin Miat-A40 with SR20, double wishbones front and rear, at ride height (lower arms level). Front points rebuilt from the STEP ball-joint spheres (228.7 mm apart). Shock points are a proposal; the spring rows are the coil-over eye mounts: Bilstein 24-014885 front at 407 mm, 24-014892 rear at 321 mm, tops 15 mm higher (Dec 24 2026). Springs 12k front / 7k rear (kgf/mm, casual track), Flyin' Miata alignment -1.0/-1.5 camber. Corner weights, CG and unsprung weight come from the mass budget (mass.json) until the car is weighed. Roll bars are a first pass on the shock line. Rear upper pivot (Dec 22 2026): x 334.4, z 210. It was 334.5 with the CAD arm, briefly 330.4 with the measured arm, then moved 4 mm back out so the rear wheel sits at -1.5 deg camber with the cam bolts centred (at 330.4 it was -2.5).",
+  "comments": "Austin Miat-A40 with SR20, double wishbones front and rear, at ride height (lower arms level). Front points rebuilt from the STEP ball-joint spheres (228.7 mm apart). Shock points are a proposal; the spring rows are the coil-over eye mounts: Bilstein 24-014885 front at 407 mm, 24-014892 rear at 321 mm, tops 15 mm higher (Dec 24 2026). Springs 7k front / 8k rear (kgf/mm, street and some autocross, picked Dec 27 2026), Flyin' Miata alignment -1.0/-1.5 camber. Corner weights, CG and unsprung weight come from the mass budget (mass.json) until the car is weighed. Roll bars are a first pass on the shock line. Rear upper pivot (Dec 22 2026): x 334.4, z 210. It was 334.5 with the CAD arm, briefly 330.4 with the measured arm, then moved 4 mm back out so the rear wheel sits at -1.5 deg camber with the cam bolts centred (at 330.4 it was -2.5).",
   "front": {
     "camber": -1.0,
     "toeIn": 0.075,
-    "spring": 120
+    "spring": 70
   },
   "rear": {
     "camber": -1.5,
     "toeIn": 0.075,
-    "spring": 70
+    "spring": 80
   },
   "frontBrakingPct": 65,
   "generator": "scripts/make-a40.ts",
@@ -20,7 +20,7 @@
     "RR": 235
   },
   "cgHeight": 50,
-  "_notes": "Springs 12k F / 7k R kgf/mm (casual track) as kg/cm; Flyin' Miata alignment (Dawson's pick): -1.0/-1.5 camber, 1/16 in total toe-in each end. cornerWeights (kg) and cgHeight (cm) here are only used if mass.json is missing or has useForCornerWeights false (put scale weights here then). rollBars: first-pass anti-roll bar rates, kg/cm on the shock line, picked in Hardpoint for about 56 % front LLTD and ~1.4 deg/g with the mass budget.",
+  "_notes": "Springs 7k F / 8k R kgf/mm (street and some autocross) as kg/cm; Flyin' Miata alignment (Dawson's pick): -1.0/-1.5 camber, 1/16 in total toe-in each end. cornerWeights (kg) and cgHeight (cm) here are only used if mass.json is missing or has useForCornerWeights false (put scale weights here then). rollBars: first-pass anti-roll bar rates, kg/cm on the shock line, picked in Hardpoint with the older 12k / 7k springs; the bars are still being designed.",
   "rollBars": {
     "front": 90,
     "rear": 60

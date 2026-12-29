@@ -81,7 +81,7 @@ jobs:
     phase: research
     status: complete
     posts: [motor-selection]
-    summary: SR20DET.
+    summary: "SR20DET, the S13 high-port one."
 
   - id: t-decide-trans
     title: Transmission
@@ -92,6 +92,15 @@ jobs:
     needs: [t-motor-research]
     summary: "CD009 6-speed, on hand."
     decision: "CD009, bought."
+
+  - id: t-buy-gearbox
+    title: CD009 gearbox
+    type: buy
+    stream: drive
+    phase: fabrication
+    status: complete
+    needs: [t-decide-trans]
+    summary: "Nissan 6-speed, on hand."
 
   - id: t-decide-rear-suspension
     title: Rear suspension and diff
@@ -219,7 +228,7 @@ jobs:
     needs: [t-sa-v2]
     summary: Bilstein Miata coilover.
     posts: [suspension-tuning]
-    decision: "Bilstein 24-014885, 12 kgf/mm spring."
+    decision: "Bilstein 24-014885, 7 kgf/mm spring."
 
   - id: t-decide-shocks-rear
     title: Rear coilovers
@@ -230,7 +239,7 @@ jobs:
     needs: [t-sa-v2]
     summary: Bilstein Miata coilover.
     posts: [suspension-tuning]
-    decision: "Bilstein 24-014892, 7 kgf/mm spring."
+    decision: "Bilstein 24-014892, 8 kgf/mm spring."
 
   - id: t-design-overview
     title: CAD model
@@ -291,7 +300,7 @@ jobs:
     status: planning
     needs: [t-decide-engine-placement, t-decide-trans]
     after: [t-decide-turbo]
-    summary: Where the firewall sits.
+    summary: "Where the firewall sits. A recess round the engine is being drawn."
 
   - id: t-firewall-design
     title: Firewall CAD
@@ -364,7 +373,7 @@ jobs:
     status: in-progress
     needs: [t-decide-engine-placement]
     after: [t-decide-turbo, t-decide-ac-scope]
-    summary: "Intercooler behind the grille, ahead of the radiator. Mount still being drawn."
+    summary: "Intercooler behind the grille, ahead of the radiator. Frame drawn; check it on the real parts."
     posts: [design-overview]
 
   - id: t-intake-piping-design
@@ -374,7 +383,7 @@ jobs:
     phase: design
     status: planning
     needs: [t-decide-engine-placement, t-cooling-design, t-decide-turbo]
-    summary: Turbo to intercooler to throttle.
+    summary: "Turbo to intercooler to throttle, and the welded intake."
 
   - id: t-decide-brake-system
     title: Brake hydraulics
@@ -397,7 +406,7 @@ jobs:
     needs: [t-decide-rear-suspension, t-decide-shocks-front, t-decide-shocks-rear, t-decide-engine-placement, t-decide-body-mounting]
     after: [t-firewall-design, t-pedal-box-design, t-decide-seat-position, t-steering-rack-design, t-cooling-design, t-teardown, t-decide-tubbing, t-fuel-design, t-decide-trans, t-decide-arb, t-decide-cage, t-decide-battery-location, t-decide-arb-front]
     posts: [frame-design]
-    summary: "Front and rear brackets and gearbox crossmember drawn. Engine and body mounts left."
+    summary: "Brackets, crossmember, engine mounts and body mounts drawn. Rear shock tops wait on a real top hat."
 
   - id: t-steering-rack-design
     title: Rack narrowing CAD
@@ -417,8 +426,8 @@ jobs:
     status: planning
     needs: [t-measure-donor-rear, t-buy-seats, t-frame-design, t-sa-v2]
     after: [t-buy-steering-column]
-    posts: [design-finalization]
-    summary: Ready to cut steel.
+    posts: [frame-design]
+    summary: "Last checks, then order the plate."
 
   - id: t-digital-dash-design
     title: Digital dash plan
@@ -515,16 +524,18 @@ jobs:
     phase: fabrication
     status: in-progress
     needs: [t-design-finalization]
-    summary: "Rail tube is bought. Bracket plate and crossmember tube still to order."
+    summary: "Rail tube is here. Crossmember tube and bracket plate still to order."
+    posts: [parts-and-materials]
 
   - id: t-buy-mandrel-tubes
     title: Frame bends
     type: buy
     stream: frame
     phase: fabrication
-    status: in-progress
+    status: complete
     needs: [t-frame-design]
-    summary: "Bought, both directions. Count them against the cut plan."
+    summary: "11 ready-made curves in the rail size, on hand."
+    posts: [parts-and-materials]
 
   - id: t-buy-exhaust-manifold
     title: Exhaust manifold
@@ -533,7 +544,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-engine-placement, t-decide-turbo]
-    summary: "Top-mount. Check the turbo's flange first."
+    summary: "Twin-scroll top-mount for the EFR 6258."
 
   - id: t-buy-radiator
     title: Radiator
@@ -597,16 +608,25 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-rear-suspension]
-    summary: Arms and knuckles.
+    summary: "NA, both sides."
 
   - id: t-buy-rx8-diff
     title: RX-8 diff
     type: buy
     stream: drive
     phase: fabrication
-    status: planning
+    status: complete
     needs: [t-decide-rear-suspension]
-    summary: "2006 RX-8 6-speed manual: 4.44, with the LSD. Confirm on the unit."
+    summary: "From a 2006 6-speed manual, on hand. Count the turns to confirm 4.44."
+
+  - id: t-buy-gearbox-mount
+    title: "Gearbox mount"
+    type: buy
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-decide-trans]
+    summary: "Flat GM-style rubber mount."
 
   - id: t-buy-half-shafts
     title: Half-shafts
@@ -634,7 +654,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-shocks-front]
-    summary: "Bilstein 24-014885, springs and sleeves."
+    summary: "Bilstein 24-014885, 7 kgf/mm springs, sleeves, top hats, bump stops."
 
   - id: t-buy-shocks-rear
     title: Rear shocks
@@ -643,7 +663,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-shocks-rear]
-    summary: "Bilstein 24-014892, springs and sleeves."
+    summary: "Bilstein 24-014892, 8 kgf/mm springs, sleeves, top hats, bump stops."
 
   - id: t-buy-epas
     title: EPAS column
@@ -671,16 +691,16 @@ jobs:
     phase: fabrication
     status: complete
     needs: [t-decide-seat-position]
-    summary: "MR2 seats, on hand."
+    summary: "MR2 seats, on hand. The fallback if no seat with its own belt fits."
 
   - id: t-buy-brake-master
-    title: Brake master cylinder
+    title: "Pedals and master cylinders"
     type: buy
     stream: brake
     phase: fabrication
     status: planning
     needs: [t-decide-brake-system]
-    summary: Bore from the hydraulics calc.
+    summary: "Tilton 72-607 set."
 
   - id: t-buy-brake-lines
     title: Brake lines and fittings
@@ -716,7 +736,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-buy-wheels, t-buy-tires, t-jig-reference-points, t-buy-metal, t-buy-mandrel-tubes, t-design-finalization]
-    posts: [design-finalization]
+    posts: [frame-design]
     summary: "Cut, fit and weld on the jig."
 
   - id: t-firewall-build
@@ -770,7 +790,7 @@ jobs:
     stream: drive
     phase: fabrication
     status: planning
-    needs: [t-frame-build, t-buy-engine, t-buy-clutch, t-trans-crossmember, t-engine-prep, t-oil-pan, t-frame-coatings, t-engine-mockup-on-frame]
+    needs: [t-frame-build, t-buy-engine, t-buy-clutch, t-buy-oil-filter-relocation, t-trans-crossmember, t-engine-prep, t-oil-pan, t-frame-coatings, t-engine-mockup-on-frame]
     after: [t-firewall-build, t-buy-catch-can, t-buy-dbw-pedal]
 
   - id: t-cooling-install
@@ -783,12 +803,12 @@ jobs:
     summary: "Radiator, intercooler, hoses."
 
   - id: t-intake-install
-    title: Charge piping in
+    title: "Intake and charge piping in"
     type: build
     stream: air
     phase: fabrication
     status: planning
-    needs: [t-engine-install, t-buy-intake-piping]
+    needs: [t-engine-install, t-buy-intake-piping, t-intake-build]
 
   - id: t-exhaust-install
     title: Exhaust in
@@ -902,7 +922,7 @@ jobs:
     status: in-progress
     needs: [t-motor-research, t-decide-fuel-architecture]
     after: [t-design-overview]
-    summary: "Flat 42 L tank in the spare tyre space, pump in a surge tank. Filler, vent and lines to do."
+    summary: "Flat 41 L tank in the spare tyre space, pump in a surge tank. Filler, vent and lines to do."
     deferrable: "Lines and filler can wait for the frame."
     posts: [design-overview]
 
@@ -931,6 +951,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-fuel-design, t-decide-fuel-architecture]
+    summary: "Hard line, hose, surge tank."
 
   - id: t-fuel-install
     title: Fuel system in
@@ -1047,6 +1068,7 @@ jobs:
     needs: [t-decide-firewall, t-decide-ac-scope]
     after: [t-decide-engine-placement]
     deferrable: "Mid-build, if the firewall leaves room."
+    summary: "New heater; the old one is coming out."
 
   - id: t-buy-hvac
     title: Heater and AC parts
@@ -1055,6 +1077,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-hvac-design]
+    summary: "Heater core and blower. AC only if it fits."
 
   - id: t-hvac-install
     title: Heater and AC in
@@ -1153,7 +1176,7 @@ jobs:
     phase: fabrication
     status: complete
     needs: [t-motor-research]
-    summary: On hand.
+    summary: "S13, high-port head, on hand."
 
   - id: t-buy-clutch
     title: Clutch kit
@@ -1162,6 +1185,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-trans]
+    summary: "For the CD009."
 
   - id: t-buy-clutch-hyd
     title: Clutch hydraulics
@@ -1206,7 +1230,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-ebrake]
-    summary: Handle and cables.
+    summary: "Handle and cables."
 
   - id: t-ebrake-install
     title: Handbrake in
@@ -1224,7 +1248,7 @@ jobs:
     status: planning
     after: [t-decide-cage]
     posts: [seat-belts]
-    summary: "3-point, street legal. Mounting not picked yet."
+    summary: "3-point. Built into the seats if one fits, bolted to the frame if not."
 
   - id: t-seats-install
     title: Seats and belts in
@@ -1250,7 +1274,7 @@ jobs:
     stream: drive
     phase: fabrication
     status: planning
-    needs: [t-frame-build, t-decide-trans, t-decide-engine-placement, t-engine-mockup-on-frame]
+    needs: [t-frame-build, t-buy-gearbox, t-buy-gearbox-mount, t-decide-engine-placement, t-engine-mockup-on-frame]
     summary: "Bolt-in, drops out from below."
     posts: [frame-design]
 
@@ -1262,6 +1286,7 @@ jobs:
     status: planning
     needs: [t-cooling-design]
     after: [t-cooling-stack-fit]
+    summary: "12 in puller."
 
   - id: t-buy-coolant-hoses
     title: Coolant hoses
@@ -1286,14 +1311,46 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-engine-placement]
+    summary: "For the crankcase breather."
+
+  - id: t-buy-oil-filter-relocation
+    title: "Oil filter relocation"
+    type: buy
+    stream: drive
+    phase: fabrication
+    status: planning
+    needs: [t-decide-engine-placement]
+    posts: [motor-selection]
+    summary: "So the filter is easy to change."
 
   - id: t-buy-dbw-pedal
-    title: Drive-by-wire pedal
+    title: "Throttle and pedal"
     type: buy
     stream: brake
     phase: fabrication
     status: planning
     needs: [t-decide-pedal]
+    summary: "Bosch 74 mm drive-by-wire throttle and a 350Z/G35 pedal."
+
+  - id: t-buy-injectors
+    title: "Injectors and fuel rail"
+    type: buy
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-intake-piping-design]
+    posts: [motor-selection]
+    summary: "Top-feed, 1000 to 1100 cc/min."
+
+  - id: t-intake-build
+    title: "Weld the intake"
+    type: build
+    stream: air
+    phase: fabrication
+    status: planning
+    needs: [t-intake-piping-design, t-buy-dbw-pedal, t-buy-injectors]
+    posts: [motor-selection]
+    summary: "Aluminium, from bought bends and tube."
 
   - id: t-buy-wheels
     title: Wheels
@@ -1361,6 +1418,7 @@ jobs:
     stream: elec
     phase: fabrication
     status: planning
+    summary: "The wipers go electric."
 
   - id: t-wipers-install
     title: Wipers and mirrors in
@@ -1453,8 +1511,9 @@ jobs:
     phase: design
     status: decided
     after: [t-decide-engine-placement]
-    summary: "Top-mount, forward."
-    decision: Forward top-mount manifold.
+    summary: "EFR 6258, top-mount, forward."
+    decision: "BorgWarner EFR 6258, twin-scroll, on a forward top-mount manifold."
+    posts: [motor-selection]
 
   - id: t-decide-cage
     title: Roll cage
@@ -1462,16 +1521,18 @@ jobs:
     stream: frame
     phase: design
     status: decided
-    summary: "None for now; frame ready for one."
-    decision: "None for now; frame ready for one."
+    summary: "None for now."
+    decision: "None for now."
 
   - id: t-decide-body-mounting
     title: "Body to frame: welded or mounts"
     type: decide
     stream: frame
     phase: design
-    status: planning
-    deferrable: Can wait for the body trial fit.
+    status: decided
+    summary: "Rubber mounts."
+    decision: "Rubber mounts on the frame."
+    posts: [frame-design]
 
   - id: t-decide-harness-strategy
     title: Harness approach
@@ -1488,9 +1549,8 @@ jobs:
     type: decide
     stream: air
     phase: design
-    status: decided
-    summary: In.
-    decision: Full AC.
+    status: planning
+    summary: "Depends on whether an electric compressor fits."
 
   - id: t-decide-battery-location
     title: Battery location

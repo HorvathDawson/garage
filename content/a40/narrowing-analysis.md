@@ -1,6 +1,7 @@
 ---
 title: "Narrowing and tyre fit"
 date: 2026-02-15
+updated: 2026-12-29
 status: in-progress
 epic: narrowing
 kind: tutorial
@@ -56,7 +57,7 @@ The hub face is fixed, so the wheel centre is the hub face minus the offset, and
 
 So the 205s on ET{{wheel_et:raw}} sit about {{tyre_poke}} per side outside the stock tyres ({{tyre_outer_front}} outside to outside against {{a40_stock_outer}}). At the exact {{front_track}} track it's {{tyre_poke_exact}} per side; the {{tyre_poke_rounding}} difference is inside the uncertainty on the donor track. They also reach about {{tyre_inner_shift}} further in than the stock tyre.
 
-This is the main fitment risk, so I'll check it against the body scan:
+This is the main fitment risk. I've checked it in CAD against the body scan ([below](#full-lock-with-full-bump)), and these get checked again on the real car:
 
 1. Put the tyre in the scan at ride height (wheel centre {{hp_front_half_track}} from centreline) and measure sidewall to lip and tread to arch. I want 25 to 50 mm.
 2. Full bump, wheels straight: outer shoulder against the lip.
@@ -77,4 +78,12 @@ When I build the brackets:
 
 ## Full lock with full bump
 
-An earlier sweep had the inside front of the tyre touching the inner arch by a few mm at full lock and full bump. That sweep used the wrong tyre position, so it needs doing again (step 4 above). If it still touches, I'll set the steering stops so it clears (I need stops anyway, see [steering](./steering)), then look at bump stops that limit travel at lock, then trim the arch locally. I'll decide on the jig with the real knuckle and tyre against the body.
+In CAD, against the body scan:
+
+| Wheels | What happens |
+|---|---|
+| Straight ahead | clears through the full 82 mm of bump |
+| Full lock, ride height | 13 to 20 mm to the nearest metal |
+| Full lock, over a bump | touches from about 15 mm of bump on the right and 20 mm on the left |
+
+The BC inspection asks for [25 mm at any point in the turn](./bc-inspection#what-the-inspector-checks), so this doesn't pass yet. I want to keep the tyre size and the stock front wings, with no trimming and no lifted body, and cutting steering lock alone doesn't fix it. The body scan and the ride height are each good to a few mm, so I'll decide once the real wheel and knuckle are mocked up against the body.

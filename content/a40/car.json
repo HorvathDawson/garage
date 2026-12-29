@@ -139,6 +139,7 @@
       "title": "Start",
       "posts": [
         "overview",
+        "parts-and-materials",
         "teardown",
         "suspension-options",
         "motor-selection"
@@ -166,8 +167,7 @@
       "posts": [
         "frame-jig",
         "frame-design",
-        "design-overview",
-        "design-finalization"
+        "design-overview"
       ]
     },
     {

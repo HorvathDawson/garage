@@ -1,6 +1,7 @@
 ---
 title: "Springs, dampers and alignment"
 date: 2026-02-16
+updated: 2026-12-29
 status: in-progress
 epic: narrowing
 kind: reference
@@ -13,15 +14,15 @@ These are the parts and settings I'm starting with. The geometry behind them is 
 
 ## Springs
 
-12 kgf/mm front and 7 kgf/mm rear, 2.5" ID coilover springs, 7" long at both ends. It's a casual-track starting point on the Bilstein coilovers. Tender springs keep them seated at full droop. Front motion ratio is {{hp_front_mr}} and rear is {{hp_rear_mr}}, which Hardpoint turns into [wheel rates](/hardpoint/#theory=wheel-rate). With the weights from the [parts list](./build-constants), the [ride frequencies](/hardpoint/#theory=natural-frequency) come out at {{hp_ride_freq_front}} front and {{hp_ride_freq_rear}} rear. That's firm for the street, so they're worth another look once the car's been weighed.
+7 kgf/mm front and 8 kgf/mm rear, 2.5" ID coilover springs, picked for the street and some autocross. I started at 12 and 7, but that made the front stiffer than the rear and pitched the car more over bumps. Front motion ratio is {{hp_front_mr}} and rear is {{hp_rear_mr}}, which Hardpoint turns into [wheel rates](/hardpoint/#theory=wheel-rate). With the weights from the [parts list](./build-constants), the [ride frequencies](/hardpoint/#theory=natural-frequency) come out at {{hp_ride_freq_front}} front and {{hp_ride_freq_rear}} rear. The rear being the higher one is what lets the two ends settle together after a bump.
 
 ## Dampers
 
-Bilstein NA/NB Miata dampers: 24-014885 front at about 407 mm ride length, 24-014892 rear at about 321 mm. The shock tops sit 15 mm higher than I first drew them, which leaves room for a longer bump stop. They're Bilstein's B6, so the valving is fixed and changing it means a revalve. I won't know if it suits until the car drives. The A40 has more roll inertia than a Miata, so what works on a Miata might not work here.
+I'm building the coilovers myself, on Bilstein NA/NB Miata dampers: 24-014885 front at about 407 mm ride length, 24-014892 rear at about 321 mm. The shock tops sit 15 mm higher than I first drew them, which leaves room for a longer bump stop. They're Bilstein's B6, so the valving is fixed and changing it means a revalve. I won't know if it suits until the car drives. The A40 has more roll inertia than a Miata, so what works on a Miata might not work here.
 
 ## Anti-roll bars
 
-Mounts on both axles, with adjustable end links so nothing binds at full travel. I'm making my own bars, and Hardpoint does the [bar rate](/hardpoint/#theory=roll-bar-rate), [roll stiffness](/hardpoint/#theory=roll-stiffness) and [load transfer](/hardpoint/#theory=lateral-load-transfer). With the weights from the [parts list](./build-constants) and no bars, the car rolls {{hp_roll_gradient_nobars}} with {{hp_lltd_nobars}} of the load transfer on the front. A first pass of {{hp_bar_front}} front and {{hp_bar_rear}} rear, measured on the shock line, brings that to {{hp_roll_gradient}} at {{hp_lltd}} front. Bar diameters come next, and all of it gets checked again once the car's been weighed.
+Mounts on both axles, with adjustable end links so nothing binds at full travel. I'm making my own bars, and Hardpoint does the [bar rate](/hardpoint/#theory=roll-bar-rate), [roll stiffness](/hardpoint/#theory=roll-stiffness) and [load transfer](/hardpoint/#theory=lateral-load-transfer). With the weights from the [parts list](./build-constants) and no bars, the car rolls {{hp_roll_gradient_nobars}} with {{hp_lltd_nobars}} of the load transfer on the front. A first pass of {{hp_bar_front}} front and {{hp_bar_rear}} rear, measured on the shock line, brings that to {{hp_roll_gradient}} at {{hp_lltd}} front. Those rates were picked with the old springs. The bars are still being designed, and they matter more now: with these springs and no bars, the rear lets go first.
 
 ## Alignment
 
@@ -40,5 +41,5 @@ The rear lower arm cams set toe as well as camber, so thrust angle gets set on t
 ## Still to do
 
 1. Corner-weigh the rolling chassis, measure the CG and put it in Hardpoint.
-2. Size the bars and check ride frequencies. Look at the spring split again: the front is stiffer than the rear in ride frequency, and something like 9k front may ride better.
+2. Size the bars and check ride frequencies.
 3. Drive it and see if the dampers need a revalve.
