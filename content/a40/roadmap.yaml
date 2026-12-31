@@ -17,6 +17,9 @@
 #   summary     one short line
 #   decision    what was picked (decide jobs)
 #   deferrable  why it can wait
+# buy_order: optional. The buy jobs still open, most important first, in
+#   groups (title, why, jobs). The build fails if an open one is missing or
+#   sits above something it waits on.
 #   A40 text may use {{constant}} placeholders from constants.yaml.
 
 phases:
@@ -35,6 +38,69 @@ streams:
   - { id: brake, name: Brakes and pedals }
   - { id: elec, name: Electrics and dash }
   - { id: cabin, name: Interior and road legal }
+
+buy_order:
+  - title: Before the frame plates can be cut
+    why: "Small parts I have to measure first, because plates wait on their sizes."
+    jobs:
+      - t-buy-top-hat
+      - t-buy-gearbox-mount
+      - t-buy-steering-rack
+  - title: To weld the frame
+    why: Everything that has to be there on welding day.
+    jobs:
+      - t-buy-jig-steel
+      - t-buy-metal
+      - t-buy-plates
+      - t-buy-miata-rear
+  - title: "To place the driver, pedals and steering"
+    why: "The pedal bracket, the firewall and the seat mounts wait on these."
+    jobs:
+      - t-buy-epas
+      - t-buy-brake-master
+      - t-buy-dbw-pedal
+      - t-buy-belt-seats
+      - t-buy-steering-column
+      - t-buy-wheel-hub
+  - title: To get it rolling
+    jobs:
+      - t-buy-shocks-front
+      - t-buy-shocks-rear
+      - t-buy-tires
+      - t-buy-arb
+      - t-buy-brake-lines
+      - t-buy-prop-valve
+      - t-buy-ebrake
+      - t-buy-half-shafts
+  - title: To get the engine in and running
+    jobs:
+      - t-buy-clutch
+      - t-buy-clutch-hyd
+      - t-buy-oil-filter-relocation
+      - t-buy-injectors
+      - t-buy-exhaust-manifold
+      - t-buy-radiator
+      - t-buy-intercooler
+      - t-buy-cooling-fans
+      - t-buy-intake-piping
+      - t-buy-coolant-hoses
+      - t-buy-oil-cooler
+      - t-buy-catch-can
+      - t-buy-fuel-lines
+      - t-buy-exhaust-system
+      - t-buy-driveshaft
+      - t-buy-ecu
+      - t-buy-alternator
+      - t-buy-battery
+      - t-buy-kill-switch
+  - title: To finish the car
+    jobs:
+      - t-buy-hvac
+      - t-buy-dash-switches
+      - t-buy-harnesses
+      - t-buy-wipers
+      - t-buy-lighting
+      - t-buy-glass-seals
 
 jobs:
   - id: t-overview
@@ -71,8 +137,27 @@ jobs:
     phase: research
     status: decided
     posts: [steering, epas-can-gateway]
-    summary: Rack and assist column donors.
-    decision: "Miata NA rack, narrowed. Prius Gen 4 EPAS column if assist goes in."
+    summary: Rack and electric column donors.
+    decision: A narrowed rack and an electric column from a 2013 on Subaru BRZ. Which rack is its own decision.
+
+  - id: t-scan-rack
+    title: Scan my Mustang II rack
+    type: design
+    stream: susp
+    phase: design
+    status: planning
+    posts: [steering]
+    summary: "At both locks, to find its centre and its input shaft."
+
+  - id: t-decide-rack
+    title: Which steering rack
+    type: decide
+    stream: susp
+    phase: design
+    status: planning
+    needs: [t-scan-rack]
+    posts: [steering]
+    summary: "My manual Mustang II rack or a Miata one, narrowed either way."
 
   - id: t-motor-research
     title: Engine choice
@@ -249,7 +334,7 @@ jobs:
     status: in-progress
     needs: [t-teardown]
     posts: [design-overview]
-    summary: "One model of the whole car, jig fixturing included."
+    summary: "The whole car in one model, cabin included. Clash check done; the finds are being sorted."
 
   - id: t-decide-tubbing
     title: Tubs or wider fenders
@@ -290,27 +375,30 @@ jobs:
     status: complete
     needs: [t-exhaust-routing, t-steering-research]
     after: [t-decide-firewall]
-    summary: "Rerouted for the new rack spot, one middle joint."
+    summary: Three joints and a support bearing. Only the round shaft goes through the firewall.
+    posts: [steering]
 
   - id: t-decide-firewall
     title: Firewall position
     type: design
     stream: frame
     phase: design
-    status: planning
+    status: complete
     needs: [t-decide-engine-placement, t-decide-trans]
     after: [t-decide-turbo]
-    summary: "Where the firewall sits. A recess round the engine is being drawn."
+    summary: "One flat wall right across, set back round the engine."
+    posts: [design-overview]
 
   - id: t-firewall-design
     title: Firewall CAD
     type: design
     stream: frame
     phase: design
-    status: planning
+    status: in-progress
     needs: [t-decide-firewall]
     after: [t-hvac-design]
-    summary: "Engine recess, pass-throughs, heat shielding."
+    summary: "Walls, rounded tunnel and toe box drawn. Flat patterns still to do."
+    posts: [design-overview]
 
   - id: t-decide-pedal
     title: Pedal box position
@@ -321,29 +409,38 @@ jobs:
     needs: [t-decide-engine-placement, t-exhaust-routing]
     after: [t-decide-firewall]
     summary: Hanging Tilton 72-607 set.
-    deferrable: "Reserve the space now; detail later."
     posts: [design-overview, rear-suspension]
     decision: "Tilton 72-607, hanging, masters on the engine side."
 
   - id: t-pedal-box-design
-    title: Pedal box CAD
+    title: Pedal and column bracket CAD
     type: design
     stream: brake
     phase: design
     status: in-progress
     needs: [t-decide-pedal]
     after: [t-decide-brake-system, t-decide-power-brakes]
-    summary: "Pedals and steering shaft placed; mount plate to finalise."
-    deferrable: "Reserve the space now; detail later."
+    summary: "One bracket for the pedals, gas pedal and column. Drawn; the final check waits on the real column and rack."
+    posts: [design-overview]
+
+  - id: t-pedal-bracket
+    title: Make the pedal and column bracket
+    type: build
+    stream: brake
+    phase: fabrication
+    status: planning
+    needs: [t-pedal-box-design, t-buy-epas, t-buy-brake-master, t-buy-dbw-pedal, t-decide-rack]
+    summary: "Laser-cut sheet, a square tube and a cross bar to the passenger's door post."
 
   - id: t-decide-seat-position
     title: Driver seating position
     type: design
     stream: cabin
     phase: design
-    status: planning
+    status: in-progress
     needs: [t-exhaust-routing, t-decide-pedal, t-decide-firewall]
-    summary: "Hip point in CAD, checked in the car."
+    summary: Driver's side set. The passenger's seat runs into the new tunnel and has to move.
+    posts: [seat-belts]
 
   - id: t-decide-shifter
     title: "Shifter: native or remote"
@@ -361,9 +458,9 @@ jobs:
     type: design
     stream: drive
     phase: design
-    status: planning
+    status: in-progress
     needs: [t-decide-shifter]
-    summary: "ASE kit on the CD009: tunnel hole and clearance."
+    summary: ASE kit on the CD009. The tunnel is drawn round it.
 
   - id: t-cooling-design
     title: Radiator and intercooler CAD
@@ -406,7 +503,7 @@ jobs:
     needs: [t-decide-rear-suspension, t-decide-shocks-front, t-decide-shocks-rear, t-decide-engine-placement, t-decide-body-mounting]
     after: [t-firewall-design, t-pedal-box-design, t-decide-seat-position, t-steering-rack-design, t-cooling-design, t-teardown, t-decide-tubbing, t-fuel-design, t-decide-trans, t-decide-arb, t-decide-cage, t-decide-battery-location, t-decide-arb-front]
     posts: [frame-design]
-    summary: "Brackets, crossmember, engine mounts and body mounts drawn. Rear shock tops wait on a real top hat."
+    summary: "Rails, brackets, crossmember and mounts drawn. A few plates wait on a real top hat, gearbox mount and rack."
 
   - id: t-steering-rack-design
     title: Rack narrowing CAD
@@ -414,9 +511,9 @@ jobs:
     stream: susp
     phase: design
     status: in-progress
-    needs: [t-decide-steering-route]
+    needs: [t-decide-steering-route, t-decide-rack]
     posts: [steering]
-    summary: "Position and bracket done; cut length waits on the real rack."
+    summary: Position set. The bracket is drawn for a Miata rack; the cut waits on the real one.
 
   - id: t-design-finalization
     title: Final design and cut list
@@ -424,10 +521,10 @@ jobs:
     stream: frame
     phase: design
     status: planning
-    needs: [t-measure-donor-rear, t-buy-seats, t-frame-design, t-sa-v2]
-    after: [t-buy-steering-column]
+    needs: [t-buy-seats, t-frame-design, t-sa-v2, t-buy-top-hat, t-buy-gearbox-mount, t-decide-rack]
+    after: [t-measure-donor-rear]
     posts: [frame-design]
-    summary: "Last checks, then order the plate."
+    summary: "Measure the real parts, last checks, then order the plate."
 
   - id: t-digital-dash-design
     title: Digital dash plan
@@ -436,7 +533,26 @@ jobs:
     phase: design
     status: complete
     posts: [digital-dash]
-    summary: "Pi 5, 12.3 in screen behind the original bezel."
+    summary: Pi 5 and a 12.3 in screen behind the original gauge plate.
+
+  - id: t-dash-controls
+    title: "Knobs, buttons and key"
+    type: design
+    stream: elec
+    phase: design
+    status: complete
+    posts: [digital-dash]
+    summary: "Heater dials, AC and hazard buttons and the key, in the dash's old holes."
+
+  - id: t-buy-dash-switches
+    title: Dash switches and key
+    type: buy
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-dash-controls]
+    posts: [digital-dash]
+    summary: Measure the key and fan switches before opening up any dash holes.
 
   - id: t-dash-hardware
     title: Dash hardware
@@ -490,17 +606,27 @@ jobs:
     summary: For the screen and shroud fit.
 
   - id: t-dash-shroud
-    title: Print the dash shroud
+    title: Print the screen mount
     type: build
     stream: elec
     phase: fabrication
     status: planning
     needs: [t-dash-bezel-scan]
     after: [t-dash-hardware]
-    summary: "Panel, trim and screen cradle."
+    summary: Holds the screen behind the stock gauge plate.
+
+  - id: t-ledge-and-cover
+    title: Dash ledge and column cover
+    type: build
+    stream: cabin
+    phase: fabrication
+    status: planning
+    needs: [t-buy-epas, t-hvac-design]
+    posts: [design-overview]
+    summary: "The car's own ledge moved back, with a printed cover on the column."
 
   - id: t-frame-jig
-    title: Frame jig
+    title: Jig table
     type: build
     stream: frame
     phase: fabrication
@@ -508,14 +634,44 @@ jobs:
     posts: [frame-jig]
     summary: Built.
 
+  - id: t-scan-jig-table
+    title: Scan the jig table
+    type: design
+    stream: frame
+    phase: design
+    status: planning
+    needs: [t-frame-jig]
+    posts: [frame-jig]
+    summary: "For its real size, before the jig steel is cut."
+
+  - id: t-jig-fixture
+    title: Rail and pickup jig
+    type: design
+    stream: frame
+    phase: design
+    status: in-progress
+    needs: [t-frame-design, t-scan-jig-table]
+    posts: [frame-jig]
+    summary: "2x2 bars and printed blocks on the table, set with a laser level. Drawn, not settled."
+
+  - id: t-buy-jig-steel
+    title: Jig steel
+    type: buy
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-jig-fixture]
+    posts: [frame-jig]
+    summary: "About 67 ft of 2x2 tube, 11 ft of angle, M12 rod and printer filament."
+
   - id: t-jig-reference-points
-    title: Pickup points on the jig
+    title: Set up the jig
     type: build
     stream: frame
     phase: fabrication
     status: planning
-    needs: [t-frame-design, t-frame-jig]
-    summary: Mark the CAD points on the table.
+    needs: [t-jig-fixture, t-buy-jig-steel, t-frame-jig]
+    summary: Tack the bars to the table and check them with the laser.
 
   - id: t-buy-metal
     title: Frame steel
@@ -523,9 +679,30 @@ jobs:
     stream: frame
     phase: fabrication
     status: in-progress
-    needs: [t-design-finalization]
-    summary: "Rail tube is here. Crossmember tube and bracket plate still to order."
+    needs: [t-decide-body-mounting]
+    summary: "Rail tube is here. Still to get: cross tubes, crossmember tube, sleeves and seat bolt bar."
     posts: [parts-and-materials]
+    after: [t-frame-design]
+
+  - id: t-rail-cert
+    title: Rail steel certificate
+    type: design
+    stream: frame
+    phase: design
+    status: planning
+    posts: [frame-design]
+    summary: Shows which strength figure is the real one.
+
+  - id: t-buy-plates
+    title: Laser-cut bracket plates
+    type: buy
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-design-finalization]
+    after: [t-rail-cert]
+    posts: [frame-design, parts-and-materials]
+    summary: "A36, cut flat, for both ends and the crossmember."
 
   - id: t-buy-mandrel-tubes
     title: Frame bends
@@ -626,7 +803,18 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-decide-trans]
-    summary: "Flat GM-style rubber mount."
+    summary: Flat GM TH350 style. The crossmember shelf waits on its height and bolt holes.
+    posts: [frame-design]
+
+  - id: t-buy-top-hat
+    title: One top hat to measure
+    type: buy
+    stream: frame
+    phase: fabrication
+    status: planning
+    needs: [t-decide-shocks-front, t-decide-shocks-rear]
+    posts: [frame-design, suspension-tuning]
+    summary: "NB Miata, NC10-28-340C. All the shock top plates wait on its size."
 
   - id: t-buy-half-shafts
     title: Half-shafts
@@ -666,32 +854,53 @@ jobs:
     summary: "Bilstein 24-014892, 8 kgf/mm springs, sleeves, top hats, bump stops."
 
   - id: t-buy-epas
-    title: EPAS column
+    title: BRZ electric column
     type: buy
     stream: susp
     phase: fabrication
     status: planning
     needs: [t-steering-research, t-decide-steering-assist]
-    summary: "Prius Gen 4, if assist goes in."
-    deferrable: Only with EPAS.
+    summary: "2013 on BRZ, FR-S or 86, with the steering computer, plugs and angle sensor from the same car."
+    posts: [steering]
 
   - id: t-buy-steering-column
-    title: Steering column
+    title: Steering shaft and joints
     type: buy
     stream: susp
     phase: fabrication
     status: planning
-    needs: [t-steering-research, t-decide-steering-route, t-decide-steering-assist, t-decide-epas-control, t-decide-quick-release]
-    summary: "Column, U-joints and shaft."
+    needs: [t-decide-steering-route, t-decide-rack, t-buy-epas]
+    summary: "Three joints, two bars, a support bearing and a firewall boot. Sizes wait on the rack."
+    posts: [steering]
+
+  - id: t-buy-wheel-hub
+    title: Steering wheel hub
+    type: buy
+    stream: susp
+    phase: fabrication
+    status: planning
+    needs: [t-buy-epas, t-decide-quick-release]
+    posts: [steering]
+    summary: "Short BRZ hub and a spacer, on a common wheel bolt pattern."
 
   - id: t-buy-seats
-    title: Seats
+    title: MR2 seats
     type: buy
     stream: cabin
     phase: fabrication
     status: complete
     needs: [t-decide-seat-position]
-    summary: "MR2 seats, on hand. The fallback if no seat with its own belt fits."
+    summary: The fallback if no seat with its own belt fits.
+
+  - id: t-buy-belt-seats
+    title: Front seats with belts
+    type: buy
+    stream: cabin
+    phase: fabrication
+    status: planning
+    needs: [t-decide-seat-position]
+    posts: [seat-belts]
+    summary: Measure before buying. The seat bolt bars get welded in once these are here.
 
   - id: t-buy-brake-master
     title: "Pedals and master cylinders"
@@ -735,9 +944,10 @@ jobs:
     stream: frame
     phase: fabrication
     status: planning
-    needs: [t-buy-wheels, t-buy-tires, t-jig-reference-points, t-buy-metal, t-buy-mandrel-tubes, t-design-finalization]
+    needs: [t-jig-reference-points, t-buy-metal, t-buy-mandrel-tubes, t-buy-plates, t-design-finalization]
     posts: [frame-design]
     summary: "Cut, fit and weld on the jig."
+    after: [t-buy-wheels, t-buy-tires]
 
   - id: t-firewall-build
     title: Build the firewall
@@ -755,7 +965,7 @@ jobs:
     status: planning
     needs: [t-frame-build, t-firewall-build]
     after: [t-decide-seat-position, t-shifter-design]
-    summary: Floors and tunnel.
+    summary: "Floors, tunnel and a left foot rest by the clutch."
 
   - id: t-wheelwell-fab
     title: Widen the rear fenders
@@ -852,7 +1062,7 @@ jobs:
     stream: elec
     phase: fabrication
     status: planning
-    needs: [t-buy-ecu, t-engine-install, t-charging-design, t-buy-battery, t-decide-harness-strategy, t-harness-routing-review]
+    needs: [t-buy-ecu, t-engine-install, t-charging-design, t-buy-battery, t-buy-alternator, t-decide-harness-strategy, t-harness-routing-review]
     after: [t-digital-dash-design, t-buy-kill-switch]
     posts: [wiring-overview]
     summary: Built from scratch.
@@ -970,7 +1180,16 @@ jobs:
     status: planning
     needs: [t-decide-battery-location]
     after: [t-design-overview]
-    summary: "Alternator, fuses, cable runs."
+    summary: "Alternator, fuses, cable runs. The AC compressor sets the alternator size."
+
+  - id: t-buy-alternator
+    title: Alternator and bracket
+    type: buy
+    stream: elec
+    phase: fabrication
+    status: planning
+    needs: [t-charging-design]
+    summary: Sized for the AC compressor and the electric column.
 
   - id: t-buy-battery
     title: Battery and tray
@@ -995,7 +1214,7 @@ jobs:
     stream: elec
     phase: fabrication
     status: planning
-    needs: [t-dash-haltech-integration, t-dash-shroud, t-frame-build, t-wiring]
+    needs: [t-dash-haltech-integration, t-dash-shroud, t-frame-build, t-wiring, t-buy-dash-switches, t-ledge-and-cover]
     after: [t-firewall-build, t-dash-fdduo-swap]
 
   - id: t-buy-can-hat-duo
@@ -1007,7 +1226,6 @@ jobs:
     needs: [t-decide-epas-control]
     posts: [epas-can-gateway]
     summary: "PiCAN FD Duo, on hand."
-    deferrable: Only with EPAS.
 
   - id: t-dash-fdduo-swap
     title: Dual CAN bring-up
@@ -1018,7 +1236,6 @@ jobs:
     needs: [t-buy-can-hat-duo, t-dash-hardware]
     posts: [epas-can-gateway]
     summary: Both CAN channels working.
-    deferrable: Only with EPAS.
 
   - id: t-epas-gateway-software
     title: EPAS gateway software
@@ -1028,8 +1245,7 @@ jobs:
     status: planning
     needs: [t-decide-epas-control, t-decide-ecu]
     posts: [epas-can-gateway]
-    summary: Haltech speed and RPM to the Prius column.
-    deferrable: Only with EPAS.
+    summary: Haltech engine and road speed to the BRZ column.
 
   - id: t-epas-gateway-bench
     title: EPAS gateway bench test
@@ -1039,8 +1255,7 @@ jobs:
     status: planning
     needs: [t-dash-fdduo-swap, t-epas-gateway-software, t-buy-epas]
     posts: [epas-can-gateway]
-    summary: Assist changes with speed on the bench.
-    deferrable: Only with EPAS.
+    summary: "Does it wake, and does assist change with speed. Before anything is cut for it."
 
   - id: t-paint
     title: Paint
@@ -1064,11 +1279,11 @@ jobs:
     type: design
     stream: air
     phase: design
-    status: planning
+    status: in-progress
     needs: [t-decide-firewall, t-decide-ac-scope]
     after: [t-decide-engine-placement]
-    deferrable: "Mid-build, if the firewall leaves room."
-    summary: "New heater; the old one is coming out."
+    summary: Heater and AC in one box behind the dash ledge. The compressor and condenser still need a place.
+    posts: [design-overview]
 
   - id: t-buy-hvac
     title: Heater and AC parts
@@ -1077,7 +1292,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-hvac-design]
-    summary: "Heater core and blower. AC only if it fits."
+    summary: "Miata blower, heater core, AC core and round vents, plus an electric compressor and a condenser."
 
   - id: t-hvac-install
     title: Heater and AC in
@@ -1103,8 +1318,8 @@ jobs:
     stream: susp
     phase: fabrication
     status: planning
-    needs: [t-steering-research]
-    summary: Miata donor.
+    needs: [t-decide-rack]
+    summary: Only if the Mustang II rack I have doesn't fit. Then it's a Miata one.
 
   - id: t-narrow-steering-rack
     title: Narrow the rack
@@ -1112,16 +1327,18 @@ jobs:
     stream: susp
     phase: fabrication
     status: planning
-    needs: [t-buy-steering-rack, t-steering-rack-design, t-decide-track-front]
+    needs: [t-decide-rack, t-steering-rack-design, t-decide-track-front]
+    after: [t-buy-steering-rack]
+    summary: "Measured first, then cut."
 
   - id: t-steering-wheel-adapt
-    title: Fit the A40 wheel to the column
+    title: Fit the A40 wheel to the hub
     type: build
     stream: susp
     phase: fabrication
     status: planning
-    needs: [t-buy-steering-column, t-decide-quick-release]
-    summary: Hub adapter.
+    needs: [t-buy-epas, t-buy-wheel-hub, t-decide-quick-release]
+    summary: "Same bolt pattern as the hub, with the horn and signal wires through it if they fit."
 
   - id: t-steering-install
     title: Steering in
@@ -1129,8 +1346,7 @@ jobs:
     stream: susp
     phase: fabrication
     status: planning
-    needs: [t-narrow-steering-rack, t-buy-steering-column, t-steering-wheel-adapt, t-decide-steering-route, t-frame-build]
-    after: [t-epas-install]
+    needs: [t-narrow-steering-rack, t-buy-steering-column, t-steering-wheel-adapt, t-decide-steering-route, t-frame-build, t-epas-install]
     summary: "Rack, column, wheel."
 
   - id: t-buy-control-arms
@@ -1248,7 +1464,7 @@ jobs:
     status: planning
     after: [t-decide-cage]
     posts: [seat-belts]
-    summary: "3-point. Built into the seats if one fits, bolted to the frame if not."
+    summary: "Rear 3-point belts, and front ones if the seats don't have their own."
 
   - id: t-seats-install
     title: Seats and belts in
@@ -1256,17 +1472,16 @@ jobs:
     stream: cabin
     phase: fabrication
     status: planning
-    needs: [t-buy-seats, t-buy-harnesses, t-frame-build]
+    needs: [t-buy-belt-seats, t-buy-harnesses, t-frame-build]
 
   - id: t-epas-install
-    title: EPAS in
+    title: Electric column in
     type: build
     stream: susp
     phase: fabrication
     status: planning
-    needs: [t-epas-gateway-bench, t-buy-epas, t-frame-build]
+    needs: [t-epas-gateway-bench, t-buy-epas, t-frame-build, t-pedal-bracket]
     after: [t-wiring]
-    deferrable: Only with EPAS.
 
   - id: t-trans-crossmember
     title: Trans crossmember
@@ -1375,9 +1590,10 @@ jobs:
     type: decide
     stream: susp
     phase: design
-    status: planning
+    status: in-progress
     needs: [t-sa-v2]
-    summary: "Front from the numbers; rear at the rolling-chassis test."
+    summary: Straight 1 in bars with welded arms drawn for both ends. Not picked yet.
+    posts: [suspension-tuning]
 
   - id: t-buy-arb
     title: Anti-roll bars
@@ -1418,7 +1634,7 @@ jobs:
     stream: elec
     phase: fabrication
     status: planning
-    summary: "The wipers go electric."
+    summary: "Miata wiper motor behind the dash, plus washers and mirrors."
 
   - id: t-wipers-install
     title: Wipers and mirrors in
@@ -1549,17 +1765,18 @@ jobs:
     type: decide
     stream: air
     phase: design
-    status: planning
-    summary: "Depends on whether an electric compressor fits."
+    status: decided
+    summary: "In, with the heater."
+    decision: "Yes, in one unit with the heater."
 
   - id: t-decide-battery-location
     title: Battery location
     type: decide
     stream: elec
     phase: design
-    status: planning
-    summary: Probably the boot.
-    deferrable: Before the frame tabs go on.
+    status: decided
+    summary: In the boot.
+    decision: In the boot.
 
   - id: t-decide-ecu
     title: ECU
@@ -1577,7 +1794,7 @@ jobs:
     stream: brake
     phase: fabrication
     status: planning
-    needs: [t-firewall-build, t-pedal-box-design]
+    needs: [t-firewall-build, t-pedal-bracket]
 
   - id: t-shifter-install
     title: Shifter in
@@ -1715,9 +1932,11 @@ jobs:
     type: decide
     stream: susp
     phase: design
-    status: planning
+    status: decided
     needs: [t-steering-research]
     posts: [steering]
+    summary: Electric.
+    decision: "Electric assist, on the column."
 
   - id: t-decide-epas-control
     title: EPAS control
@@ -1728,16 +1947,17 @@ jobs:
     needs: [t-decide-steering-assist]
     posts: [epas-can-gateway]
     summary: Gateway on the dash Pi.
-    decision: Dash Pi passes speed and RPM to the column.
+    decision: Dash Pi sends engine and road speed to the column.
 
   - id: t-decide-quick-release
     title: Steering quick-release
     type: decide
     stream: susp
     phase: research
-    status: planning
+    status: decided
     after: [t-steering-research]
-    deferrable: Before the column is bought.
+    summary: Not for now.
+    decision: Not for now. A short hub with a spacer leaves room for one later.
 
   - id: t-decide-arb-front
     title: Front anti-roll bar
@@ -1746,4 +1966,4 @@ jobs:
     phase: narrowing
     status: in-progress
     after: [t-sa-v2]
-    summary: Diameter and mounts.
+    summary: Goes with the bar sizes.

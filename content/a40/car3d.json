@@ -81,8 +81,8 @@
     },
     {
       "id": "steering", "name": "Steering and pedals", "apart": [0, -80, 420], "from": [0.75, -0.75, 0.5], "motion": "steer",
-      "text": "A Miata rack cut down to {{rack_length}} between its inner joints, about {{rack_narrowing}} shorter than stock. The shaft takes three joints to get round the exhaust. The pedals are a hanging Tilton set on the firewall and the brakes are manual.",
-      "note": "The column drawn here is an electric one from a Prius. I haven't settled on power assist yet.",
+      "text": "A rack cut down to {{rack_length}} between its inner joints, drawn here as a Miata one. The shaft takes three joints to get round the exhaust. The pedals are a hanging Tilton set on the firewall and the brakes are manual.",
+      "note": "The column drawn here is the older plan, an electric one from a Prius. The car gets a Subaru BRZ one, and the pedals and shaft have moved a little since.",
       "posts": ["steering", "epas-can-gateway"],
       "models": ["miata-steering-rack-narrowed", "steering-shaft-three-joint", "tilton-72-607-pedal-box", "stock-a40-steering-wheel"],
       "with": ["frame/rails", "suspension/front-knuckle", "wheels/front-wheel", "wheels/front-tyre"],

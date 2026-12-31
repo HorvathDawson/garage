@@ -183,6 +183,14 @@ html:has(.log), html:has(.log) body { background: #0f172a; scroll-padding-top: 2
 .rp-next .rp-job summary { padding: 10px 0; font-size: 18px; }
 
 .rp-streams { border-top: 1px solid var(--lg-line); }
+.rp-buy { border-bottom: 1px solid var(--lg-line); }
+.rp-buy > summary { padding: 12px 0; color: var(--lg-ink); font: 700 15px/1.5 var(--lg-mono); }
+.rp-buy > summary:hover { color: var(--lg-link); }
+.rp-buy ol { margin: 0 0 14px; padding-left: 32px; }
+.rp-buy li::marker { font: 12.5px var(--lg-mono); color: var(--lg-ink-3); }
+.rp-buy .rp-type { display: none; }
+.rp-buy .rp-job-more { margin-left: 0; }
+
 .rp-stream { border-bottom: 1px solid var(--lg-line); }
 .rp-stream > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; padding: 14px 0; }
 .rp-stream-name { color: var(--lg-ink); font: 700 15px/1.5 var(--lg-mono); }

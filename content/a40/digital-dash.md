@@ -1,6 +1,7 @@
 ---
 title: "Digital dash"
 date: 2026-04-16
+updated: 2026-12-31
 status: in-progress
 epic: fabrication
 kind: tutorial
@@ -8,7 +9,7 @@ tags: [electronics, dash, raspberry-pi, haltech, can-bus]
 summary: A Raspberry Pi 5 dash on a 1920×720 screen: power, boot, the Slint gauges and the splash.
 ---
 
-The original A40 cluster is coming out. In its place, a Raspberry Pi 5 behind the original bezel runs a Slint dashboard that reads the Haltech Nexus S2 CAN broadcast. If EPAS is fitted, the same Pi also runs the [EPAS CAN gateway](./epas-can-gateway). Sensor wiring is covered in the [wiring overview](./wiring-overview).
+The original A40 cluster is coming out. In its place, a Raspberry Pi 5 behind the original bezel runs a Slint dashboard that reads the Haltech Nexus S2 CAN broadcast. The same Pi also runs the [EPAS CAN gateway](./epas-can-gateway) for the steering. Sensor wiring is covered in the [wiring overview](./wiring-overview).
 
 ## Try it: the dash simulator
 
@@ -16,7 +17,7 @@ This is the real dash app (Slint, compiled to WebAssembly) running on a fake Hal
 
 <figure class="wide">
   <iframe src="/garage/assets/projects/a40-austin/blog/dash/demo/index.html" title="A40 dash simulator" loading="lazy" style="width:100%;aspect-ratio:1920/890;border:0;display:block;background:#15130f"></iframe>
-  <figcaption>Live dash simulator: turn the key to boot it (about 8 MB). On a phone it shows the dash alone; the corner button goes full screen. The wood panel is the Plus option; it's an overlay in the simulator only, the car has the printed panel instead.</figcaption>
+  <figcaption>Live dash simulator: turn the key to boot it (about 8 MB). On a phone it shows the dash alone; the corner button goes full screen. The wood panel is the Plus option, as an overlay. The car keeps its own gauge plate.</figcaption>
 </figure>
 
 The same app runs on a desktop with no hardware:
@@ -78,7 +79,7 @@ cargo run --bin haltech-decode -- drive.log                 # or a candump -l lo
 | ECU | Haltech Nexus S2 | CAN broadcast source (`can0`, 1 Mbit/s) |
 | Computer | Raspberry Pi 5, 4 GB | Official Active Cooler is required: it throttles fast in a closed dash pod |
 | Storage | Freenove M.2 adapter V2 + Crucial 256 GB NVMe | Boots from NVMe |
-| CAN | [PiCAN FD Duo Isolated (non-SMPS)](https://copperhilltech.com/pican-fd-duo-board-with-real-time-clock-for-raspberry-pi/) | `can0` Haltech 1 Mbit/s, `can1` Prius EPAS 500 kbit/s (only if EPAS is fitted). Two isolated channels on SPI0 CE0/CE1 |
+| CAN | [PiCAN FD Duo Isolated (non-SMPS)](https://copperhilltech.com/pican-fd-duo-board-with-real-time-clock-for-raspberry-pi/) | `can0` Haltech 1 Mbit/s, `can1` BRZ steering column 500 kbit/s. Two isolated channels on SPI0 CE0/CE1 |
 | Power manager / 5 V supply | Mini-Box DCDC-USB | Ignition-aware shutdown, V(out) jumpered to 5 V (default is 12 V). Only 5 V source: Pi + display ([manual](/garage/assets/projects/a40-austin/blog/dash/PWR-DCDC-USB-manual.pdf)) |
 | Display | [Waveshare 12.3-DSI-TOUCH-A](https://www.waveshare.com/wiki/12.3-DSI-TOUCH-A), 1920×720 | DSI ribbon; 5 V ≥ 1 A input |
 | Bench PSU | Official Pi 5 27 W USB-C | Desk testing only |
@@ -98,7 +99,7 @@ Power budget at 5 V: Pi 5 at 5 A (25 W) + display ~1-1.5 A (~5-7.5 W) ≈ 33 W. 
 | Display | DCDC-USB V(out) 5 V → display 5 V/GND (separate pair) | 18-20 AWG, short. This is the display's only feed. Not also from the Pi GPIO 5 V pins, and not 12 V. |
 | Shutdown | DCDC-USB PSW → Pi 5 J2 power-button header | 2-wire, verify polarity |
 | `can0` | HAT ch0 → Haltech CAN (H, L, CAN ground) | Twisted pair. HAT terminator off (the bus already has two) |
-| `can1` (if EPAS) | HAT ch1 → Prius column (H, L, ground) | Twisted pair, ~1-1.5 m, 120 Ω at each end |
+| `can1` | HAT ch1 → BRZ steering computer (H, L, ground) | Twisted pair, ~1-1.5 m, 120 Ω at each end |
 
 Rules:
 
@@ -118,7 +119,7 @@ A short key-off (a fuel stop) inside the first minute doesn't reboot the dash. B
 Fallback: if the Pi still reports undervoltage (`vcgencmd get_throttled` non-zero, or the low-voltage warning) with short heavy leads, jumper V(out) back to 12 V and add an automotive 12 → 5.1 V / 5 A buck for the Pi and display.
 
 <figure class="wide">
-  <img src="/garage/assets/projects/a40-austin/blog/dash/dash-wiring.svg" alt="Dash wiring: constant 12 V with 5 A fuse and ignition sense into the Mini-Box DCDC-USB, its V(out) jumpered to 5 V feeding the Raspberry Pi 5 USB-C and, on a separate pair, the Waveshare display, PSW to the Pi 5 J2 header, PiCAN FD Duo Isolated with can0 to the Haltech Nexus S2 and can1 to the Prius EPAS column" />
+  <img src="/garage/assets/projects/a40-austin/blog/dash/dash-wiring.svg" alt="Dash wiring: constant 12 V with 5 A fuse and ignition sense into the Mini-Box DCDC-USB, its V(out) jumpered to 5 V feeding the Raspberry Pi 5 USB-C and, on a separate pair, the Waveshare display, PSW to the Pi 5 J2 header, PiCAN FD Duo Isolated with can0 to the Haltech Nexus S2 and can1 to the BRZ steering column" />
   <figcaption>Dash + gateway wiring. Source: <a href="https://github.com/HorvathDawson/garage/blob/main/scripts/a40-dash-wiring.py">scripts/a40-dash-wiring.py</a> (plain Python → SVG).</figcaption>
 </figure>
 
@@ -325,11 +326,11 @@ Everything is drawn in screen pixels, in layers, so the Slint app only moves nee
 | `glass.png` | Faint glass sheen, the top layer. |
 | `manifest.json` | Pivots, hinges, needle angles, number-window boxes and lamp positions, all in screen pixels. |
 
-The fonts are bundled in `scripts/fonts` (Jost Medium, a Futura-style face), so the output is the same on any machine. The repo keeps the Plus layout's set (the chosen panel); run the script to regenerate it or render the others.
+The fonts are bundled in `scripts/fonts` (Jost Medium, a Futura-style face), so the output is the same on any machine. The repo keeps the Plus layout's set for now; run the script to regenerate it or render the others.
 
 <figure class="wide">
   <img src="/garage/assets/projects/a40-austin/blog/dash/gauges/plus/preview.png" alt="The 1920 by 720 dash screen with demo values: cream period-style faces visible through five openings, black elsewhere" />
-  <figcaption>What the screen shows (Plus panel, demo values). Everything outside the openings is hidden by the panel.</figcaption>
+  <figcaption>What the screen shows (Plus panel, demo values). The car keeps the smaller stock openings.</figcaption>
 </figure>
 
 ## Panel options: bigger gauges, same look
@@ -357,13 +358,15 @@ The original openings are small: the side gauges are 23 × 39 mm, and their numb
   <figcaption>Max: biggest gauges. The wood between the openings drops to about 7 mm, so it reads more like a modern cluster.</figcaption>
 </figure>
 
-**Decision (Dec 2026): Plus.** A printed panel with the original layout and about 30 % bigger openings, and a new chrome trim loop. The mock-ups' wood and chrome are rendered and only give a sense of proportion. Making the printed panel:
+**Decision (Dec 2026): Stock.** I first picked Plus, but I'd rather keep the original gauge plate. The side gauges stay small, and the plate is easy to change later if that bothers me.
 
-- **Material:** ASA, or PETG at the least. PLA softens at about 55-60 °C, and a dash top in the sun gets hotter than that.
-- **Wood finish:** real wood veneer glued over the print looks most like the original. Hand-grained paint with a clear coat is the cheaper option.
-- **Chrome trim:** Stock reuses the original trim. Plus and Max need a new trim loop, because its shape follows the openings. The most period-correct option is polished stainless or aluminium half-round bead bent around a printed former. A printed trim with chrome-effect paint, or a vacuum-metallizing service, also works.
-- **Fit to the screen:** the panel's back face should sit within about 1 mm of the screen glass. The baked edge shadow assumes the panel lip sits right over the face, and a bigger gap shows parallax at the edges of the openings.
-- **Mounting:** a printed cradle clamps the screen to the back of the panel, so the openings and the art can't drift apart. The art is drawn from the same outlines as the panel CAD, so print the panel from the layout the script used.
+- **Where the screen goes:** behind the dash, about 23 mm behind the plate, because the dash curves in around the glass. The plate and its five holes stay uncut. Two hidden nicks in the dash's folded edge clear the glass's lower corners.
+- **Moving the art:** with that gap, each gauge has to be drawn up to about 5 mm over so it lines up with its hole from the driver's seat. That isn't done yet, and the simulator still shows the Plus panel.
+- **Mount:** a printed cradle holds the screen to the back of the dash. ASA, or PETG at the least, because PLA softens at about 55-60 °C and a dash in the sun gets hotter than that.
+
+## Knobs, buttons and key
+
+The middle of the dash has eleven old holes. Three dials for the heater (temperature, where the air goes, fan speed) go in them, with buttons for AC, outside air and hazards, one spare, and a key in the old lock's place. The key is the tight one, with about 5 mm to the wiper links behind it, so I'll measure the real switches before opening up any holes.
 
 ## The dash code
 
@@ -447,7 +450,7 @@ Two more options are in [scripts/a40-boot-emblems/](https://github.com/HorvathDa
 - **Spinning Flying A.** Drawn as a vector outline (`flying_a.py`, saved as `flying-a.svg`): a few anchor points read off the bonnet scan (`extract.py` cuts the mascot out of it) joined by smooth curves, sharp only at the wing tips, feet and notch. Then it's made like the casting: extruded 3 mm each side of the centre plane, faces crowned 1.1 mm, every edge rounded 2.4 mm. The finish is a plated casting rather than a perfect mirror: a slow waviness in the surface, a fine plating texture and a thin parting seam round the edges where the die halves met (all in the shader, so they stay on the part as it turns). `render.mjs` renders a 120-frame turn with three.js (supersampled, in a soft-edged studio so the reflections sweep smoothly), and `package.py` turns that into a Plymouth script theme that spins it while the Pi boots.
 - **Classic Austin emblem.** The outline is the reference picture's, redrawn as smooth curves (`austin.py`, saved as `austin.svg`). Everything on its face is modelled: layered feathers, the steering-wheel ring and spoke, the rod and collar, the domed base with two scrolls, and a round-profile script. Then it's rendered the same way, as a still.
 
-Both are built as rounded solids from the vector outline (`vector.py`: signed distance field, then marching cubes), so the edges are true curves, with no pixel steps or scan lumps. In the car the screen sits behind the Plus panel, so only the centre opening shows a splash. `package.py` scales both to fit it (500 × 540 px).
+Both are built as rounded solids from the vector outline (`vector.py`: signed distance field, then marching cubes), so the edges are true curves, with no pixel steps or scan lumps. In the car the screen sits behind the gauge plate, so only the centre opening shows a splash. `package.py` scales both to fit it (500 × 540 px).
 
 ```bash
 python3 scripts/a40-boot-emblems/flying_a.py && python3 scripts/a40-boot-emblems/austin.py
@@ -506,7 +509,7 @@ Each milestone ends with a test that has to pass before the next one starts, so 
 | 3 | **Bench power.** DCDC-USB on a 12 V bench supply, a toggle switch as the ignition. | 5.0-5.25 V at the Pi under `stress-ng`, `vcgencmd get_throttled` = `0x0`. Key off → clean shutdown after 1 min → power cut 1 min later. Key off then on within the first minute: the dash stays up. Drop the supply to 9 V for 1 s (cranking): no reboot, or a clean recovery. |
 | 4 | **Read-only root.** Overlay file system on. | Pull the 12 V feed mid-run 20 times: it boots clean every time and no logs are lost from the rw partition. |
 | 5 | **Haltech on the bench.** Nexus S2 on a bench harness, CAN broadcast on. | `candump can0 | haltech-decode` shows every channel the ECU sends, and every value on the dash matches the Haltech software's live view (rpm, oil pressure, coolant, MAP, AFR, IAT, battery, speed, fuel, gear, lamps). Unplug `can0`: needles fade within 0.5 s, and recover when it's plugged back in. |
-| 6 | **Gateway on the bench** (if EPAS). Column on its own 12 V supply and IG wake. | Assist changes with spoofed speed. With no frames for the first 20 s after IG on, the column gives fixed assist and logs no latched fault. Pull `can1` at simulated speed: no latched fault, and it fails to manual. |
+| 6 | **Gateway on the bench.** Column on its own 12 V supply and ignition feed. | Assist changes with spoofed speed. With no frames for the first 20 s after IG on, the column gives fixed assist and logs no latched fault. Pull `can1` at simulated speed: no latched fault, and it fails to manual. |
 | 7 | **In the car, parked.** Panel and screen fitted, harness connected. | 50 key cycles, including short ones: dash up every time. Daylight: readable at noon with the sun on the dash. Night: dims with the headlight switch. Lamps match the real indicators and beam. |
 | 8 | **Driving.** | Speed within 2 % of a phone GPS at a steady 50 and 100 km/h. Oil pressure warning curve checked against the warm baseline. 1 h in summer sun: no thermal throttling (`vcgencmd get_throttled`), panel and DCDC-USB under their limits. |
 
@@ -522,7 +525,7 @@ An independent review of this post found the items below. The bring-up steps abo
 6. **Supply margin.** ±2.5 % regulation means "5 V" can be 4.875 V before cable drop. The DCDC-USB output can be set over USB in 0.25 V steps: set **5.25 V** (the top of the display's 4.75-5.25 V range) and confirm ≥5.0 V at the Pi under load.
 7. **Logging.** `candump -l` (or the sidecar) to the rw partition with rotation, plus a battery on the Pi 5's RTC header (J5) so log timestamps are right.
 8. **Boot time.** NVMe-first `BOOT_ORDER=0xf416`, `disable_splash=1`, disable cloud-init and the wait-online services, Wi-Fi off in the car. Measure with `systemd-analyze critical-chain`.
-9. **Steering gateway stays on the Pi.** The FD Duo's second channel is all it needs. The Pi takes 10-20 s to boot, so the column sees no frames for that long after key-on: with no frames it gives fixed assist, which is fine at parking speed. Bench-test that it doesn't latch a fault. Keep the gateway out of the dash's way: its own service started early, a CPU core to itself and real-time priority (see the [gateway post](./epas-can-gateway)).
+9. **Steering gateway stays on the Pi.** The FD Duo's second channel is all it needs. The Pi takes 10-20 s to boot, so the column sees no frames for that long after key-on: with no frames it's reported to give a light, fixed assist. Bench-test that it doesn't latch a fault. Keep the gateway out of the dash's way: its own service started early, a CPU core to itself and real-time priority (see the [gateway post](./epas-can-gateway)).
 
 ## Software stack options (same hardware)
 

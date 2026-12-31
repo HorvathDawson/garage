@@ -386,14 +386,21 @@ def parts_tables(entries):
     clean = lambda j: substitute(entries, str(j.get("summary") or ""), f"roadmap.yaml {j['id']}").replace("|", "\\|")
     buys = sorted((j for j in jobs.values() if j["type"] == "buy"), key=lambda j: order[j["stream"]])
     have = ["| Part | Details |", "|---|---|"]
-    need = ["| Part | Details | Waits on |", "|---|---|---|"]
     for j in buys:
         if done(j):
             details = re.sub(r", on hand\b", "", clean(j))
             have.append(f"| {j['title']} | {details} |")
+    need, n = [], 0
+    for i, g in enumerate(doc["buy_order"], 1):
+        rows = [j for j in (jobs[id] for id in g["jobs"]) if not done(j)]
+        if not rows:
             continue
-        waits = [ref(r)["title"] for r in j.get("needs", []) if not done(ref(r))]
-        need.append(f"| {j['title']} | {clean(j)} | {', '.join(waits) or 'nothing'} |")
+        need += [f"### {i}. {g['title']}", ""] + ([g["why"], ""] if g.get("why") else []) + ["| # | Part | Details | Waits on |", "|---:|---|---|---|"]
+        for j in rows:
+            n += 1
+            waits = [ref(r)["title"] for r in j.get("needs", []) if not done(ref(r))]
+            need.append(f"| {n} | {j['title']} | {clean(j)} | {', '.join(waits) or 'nothing'} |")
+        need.append("")
     return {"onhand": "\n".join(have), "tobuy": "\n".join(need)}
 
 

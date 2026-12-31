@@ -1,7 +1,8 @@
 ---
 title: "Frame jig"
 date: 2025-06-22
-status: complete
+updated: 2026-12-31
+status: in-progress
 epic: fabrication
 kind: log
 tags: [frame, fabrication, jig]
@@ -26,5 +27,11 @@ A bubble level only tells you about the spot it sits on. Twist and bow in betwee
 
 1. Run a string line or laser along each rail and across both diagonals, and shim out any twist.
 2. Measure both corner-to-corner diagonals. They should match within 1 to 2 mm.
+
+## Holding the frame
+
+The table is flat, so what's left is getting every piece in the right place on it, side to side and front to back. The plan is seven 2x2 bars tacked across the table, set with a laser level. Printed blocks on the bars hold the rails at the right height and width. At the back, the car's own two big plates stand in printed feet and hold the rails, and the suspension brackets go on once the rails are welded.
+
+It's drawn but not settled. I'm 3D scanning the table first, because the bars are cut to its real size.
 
 The frame's own weld order is in [ladder frame](./frame-design#build-order).

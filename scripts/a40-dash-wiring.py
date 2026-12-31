@@ -17,7 +17,7 @@ Power architecture (matches content/a40/digital-dash.md):
   * PSW -> Pi 5 J2 power button: clean shutdown after OFFDELAY.
   * PiCAN FD Duo Isolated on the GPIO header, powered from the Pi; bus sides
     isolated. can0 Haltech 1 Mbit/s (terminator OFF, bus already has two);
-    can1 Prius EPAS 500 kbit/s (terminator ON, 120 ohm at the column too).
+    can1 BRZ steering 500 kbit/s (terminator ON, 120 ohm at the column too).
 
 Run: python3 scripts/a40-dash-wiring.py
 """
@@ -144,7 +144,7 @@ def build() -> str:
     ecu = Block(1330, hat.py(0) - HEAD - ROW / 2, 278, "Haltech Nexus S2", "can0 · 1 Mbit/s",
                 left=["CAN_H", "CAN_L", "CAN GND"],
                 notes=["Bus already has 2 terminators:", "measure ~60 Ω, add none."])
-    epas = Block(1330, ecu.y + ecu.h + 24, 278, "Prius Gen 4 EPAS column", "can1 · 500 kbit/s · if fitted",
+    epas = Block(1330, ecu.y + ecu.h + 24, 278, "Subaru BRZ steering column", "can1 · 500 kbit/s",
                  left=["CAN_H", "CAN_L", "GND"],
                  notes=["120 Ω at this end too.", "Motor feed + IG wake: separate."])
 
