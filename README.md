@@ -60,7 +60,8 @@ dawsonhorvath.com.
 - `content/<car>/car3d.json`: the 3D page at `/garage/<car>/3d`: the car's systems, their words, links and parts. It follows
   the car's current CAD, and each system's `note` says what isn't settled. The meshes are `public/assets/garage/a40-3d/*.bin`. To
   swap a part, put its new STL (in the car's origin) in the parts folder and run
-  `node scripts/car3d/pack.mjs <parts folder> <file>`, e.g. `frame`. Same rules as the models above, and the engine
+  `node scripts/car3d/pack.mjs <parts folder> <file>`, e.g. `frame`. Same rules as the models above, except
+  the BRZ steering column, a free download that is only on this page. The engine
   is only ever the plain shape in `engine-plain`, never a detailed model. `car3d-motion.json` is the solved wheel travel. After a visible change, redraw the loading picture with
   `node scripts/car3d/poster.mjs` while `npm run dev` runs.
 - `content/a40/hardpoint/`: the A40 suspension design (hardpoints + setup), the source of truth for Hardpoint.

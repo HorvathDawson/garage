@@ -89,7 +89,7 @@
     {
       "id": "steering", "name": "Steering and pedals", "apart": [0, -80, 420], "from": [0.75, -0.75, 0.5], "motion": "steer",
       "text": "An electric column from a Subaru BRZ sits under the dash, behind a printed cover. The shaft takes three joints to get round the pedals and the exhaust, and goes through the firewall in a sealed hole. The pedals are a hanging Tilton set, and one bolted bracket carries them, the gas pedal and the column. The brakes are manual.",
-      "note": "The rack is still open. It's drawn as a Miata one cut down to {{rack_length}} between its inner joints, but I'm scanning a Mustang II one first. The column is a plain shape, and the steering wheel is a stand-in.",
+      "note": "The rack is still open. It's drawn as a Miata one cut down to {{rack_length}} between its inner joints, but I'm scanning a Mustang II one first. The column is a free model I downloaded, not measured from a real one, and the steering wheel is a stand-in.",
       "posts": ["steering", "epas-can-gateway"],
       "models": ["miata-steering-rack-narrowed", "tilton-72-607-pedal-box"],
       "with": ["frame/rails", "suspension/front-knuckle", "wheels/front-wheel", "wheels/front-tyre"],
@@ -99,7 +99,7 @@
         { "id": "steering/tie-rod", "name": "Tie rods", "look": "arm", "pair": true, "moves": "tie", "apart": [160, -420, -80] },
         { "id": "steering/shaft", "name": "Steering shaft", "look": "shock", "tris": 7000, "apart": [0, -60, 60] },
         { "id": "steering/pedals", "name": "Pedals and master cylinders", "look": "alloy", "tris": 14000, "apart": [0, -80, 330] },
-        { "id": "steering/column", "name": "Steering column", "look": "cast", "apart": [0, 150, 280] },
+        { "id": "steering/column", "name": "Steering column", "look": "cast", "tris": 12000, "apart": [0, 150, 280] },
         { "id": "steering/column-cover", "name": "Column cover", "look": "dark", "tris": 9000, "apart": [0, 280, 480] },
         { "id": "steering/bracket", "name": "Pedal and column bracket", "look": "steel", "tris": 9000, "apart": [0, 60, 130] },
         { "id": "steering/gas-pedal", "name": "Gas pedal", "look": "dark", "apart": [0, 120, 0] },

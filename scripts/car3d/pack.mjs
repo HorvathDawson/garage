@@ -8,7 +8,8 @@
 // only those, so swapping a part is: replace its STL, then
 //   node scripts/car3d/pack.mjs <parts folder> frame
 //
-// Only our own models and the A40's own cleaned body scans may go in here. The
+// Only our own models and the A40's own cleaned body scans may go in here, plus the
+// BRZ steering column, a free download that stays off the models page. The
 // engine is only the plain shape in engine-plain/. The detailed models of it never
 // go public, not even our own (plainOnly below stops them).
 //
