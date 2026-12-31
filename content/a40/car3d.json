@@ -114,7 +114,7 @@
       "text": "A half-size Civic radiator with a 12 in puller fan, and the intercooler up behind the grille where it leaves most of the radiator clear. One welded frame bolts between the front rails and holds them both, leaned back together. The car's original horns hang off it, hidden inside the front wings.",
       "note": "The pipes and ducts aren't here, because their route isn't final yet.",
       "posts": ["design-overview"],
-      "models": ["a40-cooling", "a40-radiator-frame", "cx-racing-ic0045-30", "a40-horns"],
+      "models": ["a40-radiator-frame", "radiator-civic-half", "fan-spal-12in", "cx-racing-ic0045-30", "a40-horns"],
       "with": ["frame/rails"],
       "parts": [
         { "id": "cooling/frame", "name": "Radiator frame", "look": "steel" },

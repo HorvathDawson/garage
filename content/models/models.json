@@ -414,28 +414,6 @@
       "title": "Gearbox, driveshaft and diff",
       "models": [
         {
-          "id": "a40-drivetrain",
-          "name": "A40 drivetrain, placed together",
-          "short": "Placed together",
-          "about": "The CD009 gearbox, driveshaft and RX-8 diff in one file, where they sit in my A40. Every part is separate and named.",
-          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
-          "dims": [
-            [
-              "Parts",
-              "70, each named"
-            ],
-            [
-              "Between joint centres",
-              "814 mm"
-            ],
-            [
-              "Joint angles",
-              "1.5° front, 2.7° rear"
-            ]
-          ],
-          "caveat": "The engine and half shafts aren't included. The half shafts have their own file below."
-        },
-        {
           "id": "cd009",
           "name": "Nissan CD009 6-speed gearbox",
           "short": "CD009 gearbox",
@@ -592,24 +570,6 @@
     {
       "title": "Cooling, exhaust and fuel",
       "models": [
-        {
-          "id": "a40-cooling",
-          "name": "A40 cooling parts, placed together",
-          "short": "Cooling, placed together",
-          "about": "The radiator, fan, intercooler, welded frame and stock horns in one file, where they sit in my A40.",
-          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
-          "dims": [
-            [
-              "Parts",
-              "40, each named"
-            ],
-            [
-              "Leaned back",
-              "7°"
-            ]
-          ],
-          "caveat": "The pipes, ducts and radiator hoses aren't included. The intercooler is scaled from photos, so measure a real one."
-        },
         {
           "id": "a40-radiator-frame",
           "name": "A40 radiator and intercooler frame",

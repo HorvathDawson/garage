@@ -64,6 +64,10 @@ export const ModelsPage: React.FC = () => {
           Car parts I've modelled for my own builds. Look around them here, or download them for yours.
           They're good for checking fit. Measure the real part before you make anything from them.
         </p>
+        <p className="models-lede">
+          The A40's parts are placed in the car's origin, so they land where they belong when you import
+          them together. For a part that also fits other cars, pick its STEP in A40 file.
+        </p>
         <nav className="models-jump" aria-label="Groups">
           {modelGroups.map((g) => <a key={g.title} href={`#${groupId(g.title)}`}>{g.title}</a>)}
         </nav>
