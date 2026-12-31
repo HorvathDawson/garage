@@ -1,17 +1,17 @@
 ---
 title: "EPAS CAN gateway"
 date: 2026-05-18
+updated: 2026-12-31
 status: in-progress
 epic: design
 kind: reference
 tags: [electronics, can-bus, epas, steering, raspberry-pi, safety]
-summary: How the dash Pi would feed the Prius EPAS column the speed and rpm frames it needs, and how it fails safe.
+summary: How the dash Pi will feed the BRZ steering column the engine and road speed it needs, and how it fails safe.
 ---
 
-> [!note] Only if power assist goes in
-> The car might stay on manual steering. If it does, none of this gets built.
+The steering column is a 2013 on Subaru BRZ one with electric assist ([steering](./steering)). In a BRZ its computer reads engine and road speed off the car's CAN bus. With no messages it's reported to fall back to one fixed, light level, the assist it gives at 62 mph. To get more help when parking and less on the highway, it has to see the messages a BRZ would send. The dash Pi reads the Haltech broadcast and sends them on a second, isolated bus.
 
-With power assist, the column is a Gen 4 Prius (2016–2022) EPAS column (see the [steering post](./steering)), chosen because comma.ai's openpilot drives this car, so its CAN messages are decoded in [opendbc](https://github.com/commaai/opendbc). With no CAN traffic it runs a single fixed assist level. A level light enough for parking is too light and nervous at highway speed, and a level that suits the highway is heavy in a parking lot. To get speed-sensitive assist, the column has to see the Prius frames it expects. The dash Pi reads the Haltech broadcast and re-sends speed and rpm in Toyota format on a second, isolated bus.
+None of this has been tried on a bare column yet.
 
 The dash is a UI and the gateway is part of the steering, so they share a Pi and a power supply but nothing else.
 
@@ -26,7 +26,7 @@ The dash is a UI and the gateway is part of the steering, so they share a Pi and
 | Bus | Bitrate | Node(s) | Pi role | Termination |
 |---|---|---|---|---|
 | `can0` | 1 Mbit/s | Haltech Nexus S2 (+ any Haltech devices) | Listen: rpm (0x360), vehicle speed (0x370) | The Haltech bus already has two terminators. Don't add a third: HAT ch0 jumper off, ~60 Ω measured across CAN_H/L with power off. |
-| `can1` | 500 kbit/s | Prius EPAS column only | Transmit: 0x1C4 rpm, 0xB4 speed | 120 Ω at the HAT (ch1 jumper on; solder a 2-pin header to JP2 first, the board ships without one) and 120 Ω at the column, unless its ECU already has one. Measure: ~60 Ω total with power off. |
+| `can1` | 500 kbit/s | BRZ steering computer only | Transmit: engine and road speed (below). Listen: 0x370 | 120 Ω at the HAT (ch1 jumper on; solder a 2-pin header to JP2 first, the board ships without one) and 120 Ω at the column, unless its ECU already has one. Measure: ~60 Ω total with power off. |
 
 Hardware: a PiCAN FD Duo Isolated (non-SMPS), with two MCP2518FD controllers on SPI0 CE0/CE1, each channel galvanically isolated. Power and the wiring diagram are in the [digital dash post](./digital-dash).
 
@@ -36,59 +36,34 @@ Why isolation? A non-isolated transceiver tolerates a few volts of common-mode o
 
 This only works if each isolated side is referenced to its own bus. Never wire the DCDC 12 V or the Pi supply ground into the HAT's bus-side terminals, because that bypasses the isolation.
 
-## Frame translation
+## What the column wants
 
-The source is opendbc. openpilot maps every Gen 4 Prius (2016, 2017–20, 2021–22, and the Prime) to `toyota_nodsu_pt_generated.dbc`. It is generated from `opendbc/dbc/generator/toyota/_toyota_2017.dbc` (where these two messages live) plus `toyota_nodsu_pt.dbc`. The lines below are copied from `_toyota_2017.dbc` (Oct 2026). Re-check them against the current file before coding.
+These come from other people's work, listed at the end of this section. IDs are 11-bit, bytes count from 0, and the low byte comes first.
 
-```text
-BO_ 180 SPEED: 8 XXX
- SG_ ENCODER : 39|8@0+ (1,0) [0|255] "" XXX
- SG_ SPEED : 47|16@0+ (0.01,0) [0|250] "km/h" XXX
- SG_ CHECKSUM : 63|8@0+ (1,0) [0|255] "" XXX
+| ID | Every | What it carries | From Haltech |
+|---|---|---|---|
+| 0x140 | 10 ms | Engine speed: the low 14 bits of bytes 2 and 3, 1 rpm/bit | 0x360 bytes 0–1, 1 rpm/bit |
+| 0x141 | 10 ms | Engine torque, and engine speed again | rpm, torque fixed |
+| 0x142 | 10 ms | Engine torque and throttle | fixed |
+| 0x018 | 10 ms | Steering angle | fixed at centre |
+| 0x0D1 | 20 ms | Road speed: bytes 0 and 1, 0.0565 km/h per bit | 0x370 bytes 0–1, 0.1 km/h per bit |
+| 0x0D4 | 20 ms | Four wheel speeds, same scale | road speed, four times |
 
-BO_ 452 ENGINE_RPM: 8 CGW
- SG_ RPM : 7|16@0- (0.78125,0) [0|0] "rpm" SCS
- SG_ ENGINE_RUNNING : 27|1@0+ (1,0) [0|1] "" XXX
-```
+- **The first four rows** are all that one published [Arduino sketch](https://github.com/omowanai/2016-FRS-CANBUS-STEERING-) sends, described as switching on the steering in a 2016 FR-S. It went in through the car's OBD plug, so the car's other computers may have been helping.
+- **Road speed isn't in that sketch.** It should be what changes the assist, but I found no test of it on a bare column.
+- **The column answers on 0x370.** In recordings of a 2019 BRZ, bytes 2 and 3 read `23 01` with the engine off and `00 00` about 0.4 s after engine speed passes 500 rpm. I read that as "ready to assist", so it's the thing to watch on the bench.
+- **If four messages aren't enough,** 0x361 is next. It carries an engine running flag that changes at about the same time.
+- **The steering angle sensor** is a separate part on these cars. I don't know yet if the computer needs a real angle to give assist, or if a fixed one will do.
 
-`@0` is Motorola (big-endian), so start bit 47 means bytes 5–6 and start bit 7 means bytes 0–1. `-` means signed.
+One builder replayed 18 recorded messages at a bare column and saw no change, and I found no fix posted. So this gets proven on the bench before the car depends on it.
 
-| Toyota frame | Signal | Scale | From Haltech | Conversion |
-|---|---|---|---|---|
-| 0xB4 (180) SPEED | bytes 5–6, unsigned, big-endian | 0.01 km/h/bit | 0x370 bytes 0–1, vehicle speed, 0.1 km/h/bit (verify in the Haltech CAN protocol doc) | `raw = km/h / 0.01` = Haltech raw × 10. No mph step. |
-| 0x1C4 (452) ENGINE_RPM | bytes 0–1, signed, big-endian | 0.78125 rpm/bit | 0x360 bytes 0–1, 1 rpm/bit | `raw = rpm / 0.78125` (so 6000 rpm → 7680) |
-| 0x1C4 ENGINE_RUNNING | byte 3, bit 3 | 1 = running | rpm > ~300 | Set it when the engine runs; the column may read it. |
-
-`ENCODER` in 0xB4 is undocumented. Copy what a real Prius log shows, or leave it at 0 and see whether the column cares.
-
-Checksum: 0xB4 has a `CHECKSUM` signal in the last byte; 0x1C4 doesn't, so send it without one. opendbc's `toyota_checksum` (`opendbc/car/toyota/toyotacan.py`) is:
-
-```python
-def toyota_checksum(address, d):  # d = the 8 data bytes
-    s = len(d)                    # DLC
-    while address:                # 0xB4 → +0xB4
-        s += address & 0xFF
-        address >>= 8
-    s += sum(d[:-1])              # bytes 0..DLC-2
-    return s & 0xFF               # goes in the last byte
-```
-
-It's a plain sum, not a rolling counter. A wrong checksum gets the frame ignored.
-
-Send rates: not in the DBC. Log a running Gen 4 Prius (a cheap USB-CAN adapter on the OBD port's powertrain pins, or a comma/panda device) and match its rates. Expect tens of Hz. Verify.
-
-What the column needs: speed and rpm are the usual pair, but verify which frames the Gen 4 column listens for before trusting the gateway:
-1. Log a donor car with the column connected and note every frame on its bus.
-2. On the bench, feed only 0xB4 + 0x1C4 and check the assist changes and no fault sets.
-3. If it faults, add frames from the log one at a time (wheel speeds 0xAA and gateway/VSC frames are the likely candidates).
-
-Reading the column back: the column broadcasts `EPS_STATUS` (0x262, in `toyota_nodsu_pt.dbc`) and `STEER_TORQUE_SENSOR` (0x260). Log both on `can1`: a changing driver torque confirms the column is alive, and the EPS state fields show a fault before you feel it. Use the `VAL_` lines in the DBC for the state meanings.
+Sources: the sketch above, [raw logs from a 2019 BRZ](https://github.com/entitledosprey/brz-canbus), [timurrrr's ID list](https://github.com/timurrrr/RaceChronoDiyBleDevice/blob/master/can_db/ft86.md) and a [Pro-Touring thread](https://www.pro-touring.com/threads/130064-Toyota-FRS-Electric-Power-Steering-in-an-A-Body), which also has the plug wiring: A15 pin 1 is CAN high, pin 7 CAN low and pin 6 switched 12 V. A14 is battery power and ground.
 
 ## Safety requirements
 
 These come before writing any code.
 
-1. The ignition wake is hard-wired. A Prius steers with the engine stopped, so the column wakes on its ignition (IG) input, not on rpm > 0. Feed it from an ignition-switched fused circuit ([wiring overview](./wiring-overview)).
+1. The ignition wake is hard-wired. The steering computer has its own switched 12 V pin. Feed it from an ignition-switched fused circuit ([wiring overview](./wiring-overview)).
 2. Speed comes from a wheel or driveshaft speed sensor into the Nexus (→ 0x370). GPS is not acceptable. A GPS dropout reads 0 km/h, which gives parking-level assist at speed.
 3. Loss policy (gateway side):
    - If the Haltech speed is stale (for example more than 200 ms), hold the last speed.
@@ -111,14 +86,17 @@ These come before writing any code.
 |---|---|
 | Architecture (dual bus, isolated HAT) | Locked |
 | Hardware (PiCAN FD Duo Isolated, DCDC-USB with V(out) jumpered to 5 V, Pi 5) | On hand / specified |
-| Frame IDs, scaling, checksum | From opendbc (Gen 4 Prius). Send rates and the full frame set: verify with a donor log and the bench. |
+| Message IDs and scaling | Found online for the BRZ and FR-S. Not tested on a bare column |
+| Column | Not bought |
 | Code | Not written |
 | Bench rig | Not built |
 | In car | Not done |
 
 Bench test plan:
 1. FD Duo on the Pi, with a replayed Haltech log on `can0`.
-2. The column on `can1` with its own 12 V supply, motor fuse and IG wake.
+2. The column and its steering computer on `can1`, with their own 12 V supply, motor fuse and ignition feed.
 3. Measure the termination on both buses.
-4. Check that assist changes with the spoofed speed (turn the input shaft by hand and feel the effort).
-5. Run the loss tests from item 5 above.
+4. With no messages, turn the shaft and feel for the fixed assist. Log 0x370.
+5. Send the four engine and angle messages and watch for 0x370 to change. If it doesn't, add 0x361.
+6. Add road speed and check that the assist changes with it.
+7. Run the loss tests from item 5 above.

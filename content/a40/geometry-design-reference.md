@@ -24,7 +24,7 @@ KPI is {{hp_kpi}} (the workshop manual says 11⅓°). It's a bit higher because 
 
 ## More caster
 
-The stock Miata spot gave 4.8° of caster (Mazda spec is 4.4° ±0.75, from the [miata.net](https://www.miata.net/) alignment specs). At full lock that left the outside front tyre with only about −1.2° of camber, which isn't much for autocross. The upper arm mounts are my own plates anyway, so I moved the whole upper arm 8 mm back and the knuckle tips back with it. That puts caster at {{hp_caster}} and trail at {{hp_trail}}, and the outside tyre now gets about −2.5° at lock. Steering gets heavier, which counts for something if I stay [manual](./steering#manual-or-epas). The mounts are fixed holes, not slots.
+The stock Miata spot gave 4.8° of caster (Mazda spec is 4.4° ±0.75, from the [miata.net](https://www.miata.net/) alignment specs). At full lock that left the outside front tyre with only about −1.2° of camber, which isn't much for autocross. The upper arm mounts are my own plates anyway, so I moved the whole upper arm 8 mm back and the knuckle tips back with it. That puts caster at {{hp_caster}} and trail at {{hp_trail}}, and the outside tyre now gets about −2.5° at lock. Steering gets heavier, which the [electric column](./steering#the-column) should cover. The mounts are fixed holes, not slots.
 
 Tilting the knuckle lifts the outer tie-rod end about 4 mm, so the rack went up another 3 mm to keep bump steer flat. Ackermann barely changed.
 

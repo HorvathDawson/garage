@@ -1,7 +1,7 @@
 ---
 title: "Springs, dampers and alignment"
 date: 2026-02-16
-updated: 2026-12-29
+updated: 2026-12-31
 status: in-progress
 epic: narrowing
 kind: reference
@@ -22,7 +22,7 @@ I'm building the coilovers myself, on Bilstein NA/NB Miata dampers: 24-014885 fr
 
 ## Anti-roll bars
 
-Mounts on both axles, with adjustable end links so nothing binds at full travel. I'm making my own bars, and Hardpoint does the [bar rate](/hardpoint/#theory=roll-bar-rate), [roll stiffness](/hardpoint/#theory=roll-stiffness) and [load transfer](/hardpoint/#theory=lateral-load-transfer). With the weights from the [parts list](./build-constants) and no bars, the car rolls {{hp_roll_gradient_nobars}} with {{hp_lltd_nobars}} of the load transfer on the front. A first pass of {{hp_bar_front}} front and {{hp_bar_rear}} rear, measured on the shock line, brings that to {{hp_roll_gradient}} at {{hp_lltd}} front. Those rates were picked with the old springs. The bars are still being designed, and they matter more now: with these springs and no bars, the rear lets go first.
+Mounts on both axles, with adjustable end links so nothing binds at full travel. I'm making my own bars, and Hardpoint does the [bar rate](/hardpoint/#theory=roll-bar-rate), [roll stiffness](/hardpoint/#theory=roll-stiffness) and [load transfer](/hardpoint/#theory=lateral-load-transfer). With the weights from the [parts list](./build-constants) and no bars, the car rolls {{hp_roll_gradient_nobars}} with {{hp_lltd_nobars}} of the load transfer on the front. A first pass of {{hp_bar_front}} front and {{hp_bar_rear}} rear, measured on the shock line, brings that to {{hp_roll_gradient}} at {{hp_lltd}} front. Those rates were picked with the old springs. What's drawn now is a straight 1 in solid bar at each end with welded arms, a bit stiffer in front than that first pass, but I haven't settled on it. They matter more now: with these springs and no bars, the rear lets go first.
 
 ## Alignment
 

@@ -1,7 +1,7 @@
 ---
 title: "Ladder frame"
 date: 2026-02-20
-updated: 2026-12-29
+updated: 2026-12-31
 status: in-progress
 epic: design
 kind: log
@@ -58,7 +58,7 @@ That uses the higher of two yield figures for the rail tube. With the lower one,
 
 ## Build order
 
-1. Get the rail tube's mill certificate and order the bracket plate.
+1. Get the rail tube's mill certificate, measure the parts the plates wait on, and order the plate.
 2. Cut and notch the tubes.
 3. Set the rails on the [jig](./frame-jig), tack them, check the diagonals, and weld them out.
 4. Put the brackets on the finished rails. The front ones have to go on before anything blocks them.
@@ -69,11 +69,12 @@ That uses the higher of two yield figures for the rail tube. With the lower one,
 
 ## Still open
 
-- The rear shock tops need one real top hat to measure.
+- The shock tops, front and rear, need one real top hat to measure.
+- The gearbox shelf waits on the real rubber mount, and the rack bracket on [which rack it is](./steering).
 - The engine mounts are drawn. The block bolt holes come from a model, so I'll check a template on the real block before cutting them.
 - The radiator frame is drawn and waits for the real intercooler and radiator.
 - The rear hub-face width gets measured once I have the rear knuckles ([rear suspension](./rear-suspension)).
-- The upper steering column mount isn't drawn.
-- Anti-roll bar mounts are still being designed.
+- Anti-roll bar mounts are drawn but not settled.
+- Handbrake mounts and clips for the brake and fuel lines aren't drawn. They're easiest to weld on before paint.
 
 Photos and anything that changed from the CAD will go here as it happens.
