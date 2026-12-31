@@ -711,7 +711,7 @@
               "3 in"
             ]
           ],
-          "caveat": "The neck offset (66 mm), neck wall and end caps are guesses, so check them on the real one. The A40 file is a plain block shape, in its place in the car.",
+          "caveat": "The neck offset (66 mm), neck wall and end caps are guesses, so check them on the real one. The A40 file is a simpler shape, in its place in the car, with the offset neck at the front.",
           "inCar": true
         },
         {
