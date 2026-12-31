@@ -675,9 +675,9 @@
         },
         {
           "id": "a40-horns",
-          "name": "Stock A40 horns and their brackets",
+          "name": "Stock A40 horns",
           "short": "Stock horns",
-          "about": "The car's original horns, moved inside the front wings on arms from the radiator frame.",
+          "about": "The car's original horns, moved inside the front wings. Their brackets aren't drawn yet.",
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
             [
@@ -689,7 +689,7 @@
               "124 × 96 mm"
             ]
           ],
-          "caveat": "The horn shape comes from a scan. Its two mounting bolts aren't measured yet."
+          "caveat": "The horn shape comes from a scan, and the spot is rough. The two mounting bolts aren't measured yet."
         },
         {
           "id": "borla-40359-muffler",
@@ -711,7 +711,7 @@
               "3 in"
             ]
           ],
-          "caveat": "The neck offset (66 mm), neck wall and end caps are guesses, so check them on the real one.",
+          "caveat": "The neck offset (66 mm), neck wall and end caps are guesses, so check them on the real one. The A40 file is a plain block shape, in its place in the car.",
           "inCar": true
         },
         {
@@ -811,7 +811,7 @@
               "190.5 × 76.2 mm"
             ]
           ],
-          "caveat": "The master cylinder bodies are assumed, and the bracket and arm shapes are within about 2 mm. The pedals have since moved about 30 mm in the car, so the A40 file is slightly out of place.",
+          "caveat": "The master cylinder bodies are assumed, and the bracket and arm shapes are within about 2 mm.",
           "inCar": true
         },
         {
