@@ -95,8 +95,8 @@
       ]
     },
     {
-      "title": "Miata control arms",
-      "note": "NA/NB arms, left side. Mirror them for the right.",
+      "title": "Miata suspension and brakes",
+      "note": "NA/NB, left side. Mirror them for the right.",
       "models": [
         {
           "id": "miata-front-lower-arm",
@@ -185,13 +185,7 @@
               "56 mm"
             ]
           ]
-        }
-      ]
-    },
-    {
-      "title": "Miata knuckles and brakes",
-      "note": "NA/NB, left side. Mirror them for the right. Parts for the same end share an origin.",
-      "models": [
+        },
         {
           "id": "miata-front-knuckle",
           "name": "Miata front knuckle",
@@ -417,12 +411,12 @@
       ]
     },
     {
-      "title": "Drivetrain and exhaust",
+      "title": "Gearbox, driveshaft and diff",
       "models": [
         {
           "id": "a40-drivetrain",
           "name": "A40 drivetrain, placed together",
-          "short": "All together",
+          "short": "Placed together",
           "about": "The CD009 gearbox, driveshaft and RX-8 diff in one file, where they sit in my A40. Every part is separate and named.",
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
@@ -592,66 +586,16 @@
             ]
           ],
           "caveat": "The flange thickness, outside diameter, pilot height and ear shapes are guesses."
-        },
-        {
-          "id": "turbo-tubular-manifold",
-          "name": "SR20 turbo with a tubular manifold",
-          "short": "Turbo and manifold",
-          "about": "A turbo with its wastegate actuator and a four-runner exhaust manifold for an SR20, each part separate. The engine is not included.",
-          "origin": "In the middle of the manifold's face on the head, square to the engine. X points left, Y back and Z up.",
-          "dims": [
-            [
-              "Head flange",
-              "382 × 78 mm"
-            ],
-            [
-              "Ports",
-              "4, 42 × 30 mm"
-            ],
-            [
-              "Port spacing",
-              "97.5 mm"
-            ],
-            [
-              "Outlet",
-              "for a 3 in V-band"
-            ]
-          ],
-          "caveat": "For checking space, not for making a manifold: check the bolt holes and ports on a real head.",
-          "inCar": true
-        },
-        {
-          "id": "borla-40359-muffler",
-          "name": "Borla ProXS 40359 muffler",
-          "short": "Muffler",
-          "about": "A 3 in straight-through muffler, drawn from the published sizes.",
-          "origin": "In the middle of the front neck's face. X points to the driver's side, Y to the back of the car, Z up.",
-          "dims": [
-            [
-              "Case",
-              "241 × 102 × 356 mm"
-            ],
-            [
-              "Overall length",
-              "483 mm"
-            ],
-            [
-              "Necks",
-              "3 in"
-            ]
-          ],
-          "caveat": "The neck offset (66 mm), neck wall and end caps are guesses, so check them on the real one.",
-          "inCar": true
         }
       ]
     },
     {
-      "title": "Cooling",
+      "title": "Cooling, exhaust and fuel",
       "models": [
         {
           "id": "a40-cooling",
           "name": "A40 cooling parts, placed together",
-          "short": "All together",
+          "short": "Cooling, placed together",
           "about": "The radiator, fan, intercooler, welded frame and stock horns in one file, where they sit in my A40.",
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
@@ -786,11 +730,56 @@
             ]
           ],
           "caveat": "The horn shape comes from a scan. Its two mounting bolts aren't measured yet."
+        },
+        {
+          "id": "borla-40359-muffler",
+          "name": "Borla ProXS 40359 muffler",
+          "short": "Muffler",
+          "about": "A 3 in straight-through muffler, drawn from the published sizes.",
+          "origin": "In the middle of the front neck's face. X points to the driver's side, Y to the back of the car, Z up.",
+          "dims": [
+            [
+              "Case",
+              "241 × 102 × 356 mm"
+            ],
+            [
+              "Overall length",
+              "483 mm"
+            ],
+            [
+              "Necks",
+              "3 in"
+            ]
+          ],
+          "caveat": "The neck offset (66 mm), neck wall and end caps are guesses, so check them on the real one.",
+          "inCar": true
+        },
+        {
+          "id": "a40-fuel-tank",
+          "name": "A40 fuel tank, 41 L",
+          "short": "Fuel tank",
+          "about": "A flat tank for the old spare tyre space, with its rail tabs, rubber bushes and bolts.",
+          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Volume",
+              "41 L"
+            ],
+            [
+              "Size",
+              "780 × 317 × 181 mm"
+            ],
+            [
+              "Mounts",
+              "4 × M10 in rubber"
+            ]
+          ],
+          "caveat": "Not built yet. It's one solid, so shell it to your sheet thickness. The pump, sender, filler and vent aren't drawn."
         }
       ]
     },
     {
-      "title": "Steering and pedals",
+      "title": "Steering, pedals and seats",
       "models": [
         {
           "id": "miata-steering-rack-narrowed",
@@ -820,60 +809,6 @@
           "inCar": true
         },
         {
-          "id": "steering-shaft-three-joint",
-          "name": "Steering shaft with three joints",
-          "short": "Steering shaft",
-          "about": "A 3/4 in double-D shaft with three U-joints and a support bearing, routed around the turbo pipe.",
-          "origin": "On the rack joint, axes parallel to the car: X left, Y back, Z up.",
-          "dims": [
-            [
-              "Shaft",
-              "3/4 in double-D"
-            ],
-            [
-              "Upper joint to middle joint",
-              "383 mm"
-            ],
-            [
-              "Middle joint to rack joint",
-              "331 mm"
-            ],
-            [
-              "Joint angles",
-              "21 to 31°"
-            ]
-          ],
-          "caveat": "For this exact route: if a joint moves, set the twist between the yokes again. The splines and the bearing's bracket aren't drawn.",
-          "inCar": true
-        },
-        {
-          "id": "steering-column-prius-eps",
-          "name": "Prius electric power steering column",
-          "short": "Steering column",
-          "about": "A Toyota Prius type electric steering column with a 350 mm wheel, as simple shapes.",
-          "origin": "On the lower joint. Z points up the column to the driver.",
-          "dims": [
-            [
-              "Joint to top of shaft",
-              "478 mm"
-            ],
-            [
-              "Gearbox",
-              "125 mm"
-            ],
-            [
-              "Motor",
-              "89 mm"
-            ],
-            [
-              "Between bracket holes",
-              "111 mm"
-            ]
-          ],
-          "caveat": "Rough. Check a real column before making brackets. The splines, tilt lever and electronics aren't drawn.",
-          "inCar": true
-        },
-        {
           "id": "stock-a40-steering-wheel",
           "name": "Stock-style Austin A40 steering wheel",
           "short": "Stock steering wheel",
@@ -893,7 +828,7 @@
               "92 mm"
             ]
           ],
-          "caveat": "The 432 mm (17 in) rim is assumed, and every other size is scaled from it. The hub is drawn to sit on the electric column: an original one needs an adapter. In the A40, hide the column's own 350 mm wheel and boss.",
+          "caveat": "The 432 mm (17 in) rim is assumed, and every other size is scaled from it. The hub is drawn to sit on the older Prius column: an original one needs an adapter. The A40 file has it where that column put it.",
           "inCar": true
         },
         {
@@ -916,7 +851,7 @@
               "190.5 × 76.2 mm"
             ]
           ],
-          "caveat": "The master cylinder bodies are assumed, and the bracket and arm shapes are within about 2 mm.",
+          "caveat": "The master cylinder bodies are assumed, and the bracket and arm shapes are within about 2 mm. The pedals have since moved about 30 mm in the car, so the A40 file is slightly out of place.",
           "inCar": true
         },
         {
@@ -936,12 +871,7 @@
             ]
           ],
           "caveat": "The corner radii and neck position are guesses, and the bracket's holes aren't drawn."
-        }
-      ]
-    },
-    {
-      "title": "Cabin and fuel",
-      "models": [
+        },
         {
           "id": "seat-500",
           "name": "Front seat, 500 mm wide",
@@ -987,28 +917,6 @@
           ],
           "caveat": "Average limb lengths. Body widths are approximate.",
           "inCar": true
-        },
-        {
-          "id": "a40-fuel-tank",
-          "name": "A40 fuel tank, 41 L",
-          "short": "Fuel tank",
-          "about": "A flat tank for the old spare tyre space, with its rail tabs, rubber bushes and bolts.",
-          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
-          "dims": [
-            [
-              "Volume",
-              "41 L"
-            ],
-            [
-              "Size",
-              "780 × 317 × 181 mm"
-            ],
-            [
-              "Mounts",
-              "4 × M10 in rubber"
-            ]
-          ],
-          "caveat": "Not built yet. It's one solid, so shell it to your sheet thickness. The pump, sender, filler and vent aren't drawn."
         }
       ]
     },
@@ -1089,24 +997,6 @@
           "caveat": "Surfaces without thickness, for looks and drawing. Edges can be several mm off, so measure the car where it is tight."
         },
         {
-          "id": "a40-rear-wings",
-          "name": "A40 original rear wings",
-          "short": "Rear wings",
-          "about": "The car's own rear wings, left and right, redrawn in CAD from a scan of the left one.",
-          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
-          "dims": [
-            [
-              "Usual distance from the scan",
-              "1.6 mm"
-            ],
-            [
-              "Across both wings",
-              "1,554 mm"
-            ]
-          ],
-          "caveat": "Surfaces without thickness, for looks and drawing. Edges can be several mm off, so measure the car where it is tight. They don't clear the wheels; the options below do."
-        },
-        {
           "id": "a40-bumpers",
           "name": "A40 bumpers and their mounts",
           "short": "Bumpers",
@@ -1136,12 +1026,30 @@
     },
     {
       "title": "A40 rear fenders",
-      "note": "Options for my A40, in the car's origin.",
+      "note": "The car's own, and the options to replace them. In the car's origin.",
       "models": [
+        {
+          "id": "a40-rear-wings",
+          "name": "A40 original rear wings",
+          "short": "Original",
+          "about": "The car's own rear wings, left and right, redrawn in CAD from a scan of the left one.",
+          "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
+          "dims": [
+            [
+              "Usual distance from the scan",
+              "1.6 mm"
+            ],
+            [
+              "Across both wings",
+              "1,554 mm"
+            ]
+          ],
+          "caveat": "Surfaces without thickness, for looks and drawing. Edges can be several mm off, so measure the car where it is tight. They don't clear the wheels; the other rear fenders do."
+        },
         {
           "id": "a40-rear-fender-stock",
           "name": "A40 rear fenders: stock",
-          "short": "Stock",
+          "short": "Stock shape",
           "about": "The stock rear fender, rebuilt as smooth surfaces. Left and right.",
           "origin": "The car's: the middle of the front axle line, level with the underside of the frame rails. X points to the left of the car, Y to the back, Z up.",
           "dims": [
@@ -1249,6 +1157,93 @@
             ]
           ],
           "caveat": "Shaped to clear the wheel through its travel. The mounting edge comes from a scan, so check it on the car."
+        }
+      ]
+    },
+    {
+      "title": "Older versions",
+      "note": "No longer in my A40.",
+      "models": [
+        {
+          "id": "steering-column-prius-eps",
+          "name": "Prius electric power steering column",
+          "short": "Prius steering column",
+          "about": "A Toyota Prius type electric steering column with a 350 mm wheel, as simple shapes.",
+          "origin": "On the lower joint. Z points up the column to the driver.",
+          "dims": [
+            [
+              "Joint to top of shaft",
+              "478 mm"
+            ],
+            [
+              "Gearbox",
+              "125 mm"
+            ],
+            [
+              "Motor",
+              "89 mm"
+            ],
+            [
+              "Between bracket holes",
+              "111 mm"
+            ]
+          ],
+          "caveat": "The car now gets a Subaru BRZ column. Rough. Check a real column before making brackets. The splines, tilt lever and electronics aren't drawn.",
+          "inCar": true
+        },
+        {
+          "id": "steering-shaft-three-joint",
+          "name": "Steering shaft with three joints",
+          "short": "Steering shaft",
+          "about": "A 3/4 in double-D shaft with three U-joints and a support bearing, routed around the turbo pipe.",
+          "origin": "On the rack joint, axes parallel to the car: X left, Y back, Z up.",
+          "dims": [
+            [
+              "Shaft",
+              "3/4 in double-D"
+            ],
+            [
+              "Upper joint to middle joint",
+              "383 mm"
+            ],
+            [
+              "Middle joint to rack joint",
+              "331 mm"
+            ],
+            [
+              "Joint angles",
+              "21 to 31°"
+            ]
+          ],
+          "caveat": "The shaft now takes a different route, to a different column. For this exact route: if a joint moves, set the twist between the yokes again. The splines and the bearing's bracket aren't drawn.",
+          "inCar": true
+        },
+        {
+          "id": "turbo-tubular-manifold",
+          "name": "SR20 turbo with a tubular manifold",
+          "short": "Turbo and manifold",
+          "about": "A turbo with its wastegate actuator and a four-runner exhaust manifold for an SR20, each part separate. The engine is not included.",
+          "origin": "In the middle of the manifold's face on the head, square to the engine. X points left, Y back and Z up.",
+          "dims": [
+            [
+              "Head flange",
+              "382 × 78 mm"
+            ],
+            [
+              "Ports",
+              "4, 42 × 30 mm"
+            ],
+            [
+              "Port spacing",
+              "97.5 mm"
+            ],
+            [
+              "Outlet",
+              "for a 3 in V-band"
+            ]
+          ],
+          "caveat": "The car now gets a BorgWarner EFR 6258 on a twin-scroll manifold. For checking space, not for making a manifold: check the bolt holes and ports on a real head.",
+          "inCar": true
         }
       ]
     }
