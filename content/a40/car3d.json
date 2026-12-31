@@ -160,8 +160,8 @@
     },
     {
       "id": "cooling", "name": "Cooling", "apart": [0, -900, -250], "from": [0.7, -1, 0.35],
-      "text": "A half-size Civic radiator with a 12 in puller fan, and the intercooler up behind the grille where it leaves most of the radiator clear. One welded frame bolts between the front rails and holds them both, leaned back together. The car's original horns hang off it, hidden inside the front wings.",
-      "note": "The coolant hoses aren't here, because their route isn't final yet.",
+      "text": "A half-size Civic radiator with a 12 in puller fan, and the intercooler up behind the grille where it leaves most of the radiator clear. One welded frame bolts between the front rails and holds them both, leaned back together. The car's original horns go inside the front wings.",
+      "note": "The coolant hoses aren't here, because their route isn't final yet. The horns' spot is rough, and their brackets aren't drawn.",
       "posts": ["design-overview"],
       "models": ["a40-radiator-frame", "radiator-civic-half", "fan-spal-12in", "cx-racing-ic0045-30", "a40-horns"],
       "with": ["frame/rails"],
@@ -171,8 +171,7 @@
         { "id": "cooling/fan", "name": "Fan", "look": "dark", "tris": 6000, "apart": [0, 330, 0] },
         { "id": "cooling/intercooler", "name": "Intercooler", "look": "alloy", "apart": [0, -200, 260] },
         { "id": "cooling/top-bracket", "name": "Intercooler bracket", "look": "steel", "apart": [0, 0, 480] },
-        { "id": "cooling/horns", "name": "Stock horns", "look": "cast", "apart": [0, -260, -80] },
-        { "id": "cooling/horn-arms", "name": "Horn arms", "look": "steel", "apart": [0, -130, -40] }
+        { "id": "cooling/horns", "name": "Stock horns", "look": "cast", "tris": 10500, "apart": [0, -260, -80] }
       ]
     },
     {
