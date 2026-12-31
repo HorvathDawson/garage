@@ -365,7 +365,7 @@ jobs:
     status: in-progress
     needs: [t-decide-engine-placement, t-decide-turbo]
     posts: [design-overview]
-    summary: "3 in, down past the engine and out the back under the tank. Muffler to pick."
+    summary: "3 in, down past the engine and out the back under the tank. Muffler and resonator to pick."
 
   - id: t-decide-steering-route
     title: Steering column route
@@ -757,7 +757,7 @@ jobs:
     phase: fabrication
     status: planning
     needs: [t-exhaust-routing]
-    summary: "3 in downpipe, mid-pipe, muffler."
+    summary: "3 in downpipe, mid-pipe, resonator, muffler."
 
   - id: t-buy-ecu
     title: ECU
