@@ -2,7 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { postPath, type Car } from './cars';
 import { postsFor } from './postIndex';
-import type { RoadmapTask } from './roadmapData';
+import { roadmap, type RoadmapTask } from './roadmapData';
+import { indexOf, isDone } from './roadmapPlan';
 import { jobType, makePlan, plainTitle, type JobType, type Plan } from './roadmapStreams';
 
 /**
@@ -96,6 +97,33 @@ const StreamRow: React.FC<{ car: Car; s: Plan['streams'][number]; plan: Plan }> 
   );
 };
 
+/** The open buy jobs in the file's order. The first step starts open. */
+const BuyList: React.FC<{ car: Car; plan: Plan }> = ({ car, plan }) => {
+  const task = indexOf(roadmap).task;
+  const groups = roadmap.buyOrder
+    .map((g) => ({ ...g, open: g.jobs.map((id) => task.get(id)!).filter((t) => !isDone(t)) }))
+    .filter((g) => g.open.length > 0);
+  const before = (i: number) => groups.slice(0, i).reduce((n, g) => n + g.open.length, 0);
+  if (!groups.length) return null;
+  return (
+    <>
+      <h2 id="buy-list">Buy list</h2>
+      <p className="rp-note">What to buy, most important for the build first.</p>
+      {groups.map((g, i) => (
+        <details key={g.title} className="rp-buy" open={i === 0}>
+          <summary>
+            {i + 1}. {g.title} <span className="rp-small">({g.open.length})</span>
+          </summary>
+          {g.why && <p className="rp-note">{g.why}</p>}
+          <ol start={before(i) + 1}>
+            {g.open.map((t) => <li key={t.id}><Job car={car} t={t} plan={plan} /></li>)}
+          </ol>
+        </details>
+      ))}
+    </>
+  );
+};
+
 export const RoadmapPage: React.FC<{ car: Car }> = ({ car }) => {
   const plan = useMemo(() => makePlan(), []);
   return (
@@ -114,6 +142,8 @@ export const RoadmapPage: React.FC<{ car: Car }> = ({ car }) => {
       <div className="rp-next">
         {plan.nextUp.map((t) => <Job key={t.id} car={car} t={t} plan={plan} />)}
       </div>
+
+      <BuyList car={car} plan={plan} />
 
       <h2>Streams</h2>
       <p className="rp-note">Each stream can move on its own until it waits on another. Tap one to see its jobs.</p>

@@ -52,7 +52,7 @@ A40 posts never type a build number by hand. Write a placeholder and it is fille
 | `{{front_track:r10}}` | rounded to 10 |
 | `{{table:vehicle}}` | a generated table (vehicle, wheels, suspension, drivetrain) |
 
-`{{table:onhand}}` and `{{table:tobuy}}` list the roadmap's buy jobs (done, and not done), so to update the parts page, change the job in `roadmap.yaml`.
+`{{table:onhand}}` and `{{table:tobuy}}` list the roadmap's buy jobs (done, and not done), so to update the parts page, change the job in `roadmap.yaml`. The still-to-buy order, there and on the roadmap page, is `buy_order` at the top of that file.
 
 `npm run check-constants` fails on an unknown name. After editing `constants.yaml`, run `npm run constants` and commit the regenerated JSON.
 

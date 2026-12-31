@@ -56,12 +56,21 @@ export interface RoadmapEdge {
   label?: string;
 }
 
+/** A step of the buy list: what to get before the next step, most important first. */
+export interface BuyGroup {
+  title: string;
+  why?: string;
+  jobs: TaskId[];
+}
+
 export interface Roadmap {
   car: string;
   phases: Epic[];
   streams: Stream[];
   tasks: RoadmapTask[];
   edges: RoadmapEdge[];
+  /** The open buy jobs in the order they matter; empty when the file has no `buy_order`. */
+  buyOrder: BuyGroup[];
 }
 
 /* ── Reading the files ────────────────────────────── */
@@ -88,6 +97,7 @@ interface JobFile {
 interface RoadmapFile {
   phases: { id: string; title: string; status: Status }[];
   streams: Stream[];
+  buy_order?: BuyGroup[];
   jobs: JobFile[];
 }
 
@@ -130,6 +140,7 @@ function parse(car: string, text: string): Roadmap {
     streams: f.streams ?? [],
     tasks,
     edges,
+    buyOrder: f.buy_order ?? [],
   };
   validate(rm, where);
   return rm;
@@ -183,7 +194,39 @@ function validate(rm: Roadmap, where: string): void {
       break;
     }
   }
+  if (rm.buyOrder.length) errors.push(...buyOrderErrors(rm));
   if (errors.length) throw new Error(`[roadmap] ${where}:\n  - ${errors.join('\n  - ')}`);
+}
+
+/** The buy list has every open buy job once, and nothing sits above a purchase it waits on. */
+function buyOrderErrors(rm: Roadmap): string[] {
+  const errors: string[] = [];
+  const open = new Map(rm.tasks.filter((t) => t.status !== 'complete' && t.status !== 'decided').map((t) => [t.id, t]));
+  const place = new Map<TaskId, number>();
+  for (const id of rm.buyOrder.flatMap((g) => g.jobs)) {
+    if (place.has(id)) errors.push(`buy_order: ${id} is listed twice`);
+    if (rm.tasks.find((t) => t.id === id)?.type !== 'buy') errors.push(`buy_order: ${id} is not a buy job`);
+    place.set(id, place.size);
+  }
+  const needs = new Map<TaskId, TaskId[]>();
+  for (const e of rm.edges) if (e.kind === 'hard' && open.has(e.from)) needs.set(e.to, [...(needs.get(e.to) ?? []), e.from]);
+  for (const t of open.values()) {
+    if (t.type !== 'buy') continue;
+    const at = place.get(t.id);
+    if (at === undefined) {
+      errors.push(`buy_order: ${t.id} is missing`);
+      continue;
+    }
+    const seen = new Set<TaskId>();
+    const todo = [...(needs.get(t.id) ?? [])];
+    for (let id = todo.pop(); id !== undefined; id = todo.pop()) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      if ((place.get(id) ?? -1) > at) errors.push(`buy_order: ${t.id} is above ${id}, which it waits on`);
+      todo.push(...(needs.get(id) ?? []));
+    }
+  }
+  return errors;
 }
 
 /** Every car's roadmap, by car id. */

@@ -1,16 +1,19 @@
 {
   "about": "Turn it round, take it apart, or tap a part to see what it is.",
-  "caveat": "Only the parts I've settled on are here. The turbo, exhaust and seats join once their positions are final. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
+  "caveat": "This is the CAD at the end of December 2026. The seats, seat belts, anti-roll bars and strut bar aren't here because I haven't settled on them. The engine is a simplified shape, and the doors, boot lid and glass were never scanned.",
   "systems": [
     {
       "id": "body", "name": "Body", "apart": [0, 0, 1750], "from": [-0.8, -1, 0.42],
-      "text": "The 1950 Austin A40 Devon body, redrawn in CAD from my own scans of the car. It goes onto a new frame, and the stock rear wings can't stay because the rear tyres are too wide for them.",
-      "note": "It's drawn uncut, so a few parts still pass through panels that need trimming. The bumpers are drawn from photos of stock cars, not measured.",
-      "posts": ["teardown", "rear-fenders"],
+      "text": "The 1950 Austin A40 Devon body, redrawn in CAD from my own scans of the car. It goes onto a new frame, with a new firewall and gearbox tunnel to make room for the engine. The stock rear wings can't stay, because the rear tyres are too wide for them.",
+      "note": "The inner body is cut where the new firewall and tunnel go. The outside is drawn uncut, so a few parts still pass through panels that need trimming. The bumpers are drawn from photos of stock cars, not measured.",
+      "posts": ["teardown", "rear-fenders", "design-overview"],
       "models": ["a40-body-shell", "a40-floor", "a40-front-clip", "a40-hood", "a40-bumpers"],
       "parts": [
         { "id": "body/shell", "name": "Body shell", "look": "paint", "tris": 44000 },
-        { "id": "body/floor", "name": "Floor and firewall", "look": "paint", "tris": 30000, "apart": [0, 0, -420] },
+        { "id": "body/floor", "name": "Floor and inner body", "look": "paint", "tris": 30000, "apart": [0, 0, -420] },
+        { "id": "body/firewall", "name": "New firewall", "look": "alloy", "apart": [0, -200, -420] },
+        { "id": "body/tunnel", "name": "New gearbox tunnel", "look": "alloy", "apart": [0, 0, -300] },
+        { "id": "body/foot-rest", "name": "Left foot rest", "look": "alloy", "apart": [0, -200, -420] },
         { "id": "body/front", "name": "Front wings", "look": "paint", "tris": 30000, "apart": [0, -650, -750] },
         { "id": "body/hood", "name": "Hood", "look": "paint", "tris": 16000, "apart": [0, -350, 350] },
         { "id": "body/grille-hood", "name": "Upper grille", "look": "chrome", "tris": 12000, "apart": [0, -350, 350] },
@@ -26,7 +29,7 @@
     {
       "id": "frame", "name": "Frame", "apart": [0, 0, 0], "from": [-0.75, -0.8, 0.75],
       "text": "A ladder frame in 2×3 tube, drawn from scratch around the suspension and the drivetrain. At the front, flat plates that slot together on each side carry the arms and the shock. In the middle, a crossmember bolts in to hold the gearbox and stiffen the frame. At the back, two big plates tie the rails together and carry the rear arms and the diff.",
-      "note": "The rear shock tops still need a real top hat before their holes are final. The strut bar, engine mounts and the body's rubber mounts aren't on here yet.",
+      "note": "The rear shock tops still need a real top hat before their holes are final. The engine mounts and seat mounts wait for the real engine and seats.",
       "posts": ["frame-design", "frame-jig", "parts-and-materials"],
       "models": [],
       "parts": [
@@ -34,6 +37,10 @@
         { "id": "bumpers/front-arms", "name": "Front bumper arms", "look": "steel", "apart": [0, -300, 0] },
         { "id": "bumpers/rear-arms", "name": "Rear bumper mounts", "look": "steel", "apart": [0, 420, 0] },
         { "id": "frame/rear-cross-tube", "name": "Rear cross tube", "look": "steel", "apart": [0, 0, 260] },
+        { "id": "mounts/motor", "name": "Engine mounts", "look": "alloy", "apart": [0, 0, 260] },
+        { "id": "mounts/gearbox-plate", "name": "Gearbox mount plate", "look": "alloy", "apart": [0, 0, 200] },
+        { "id": "mounts/seat", "name": "Front seat mounts", "look": "steel", "apart": [0, 0, 260] },
+        { "id": "mounts/body", "name": "Body mounts", "look": "dark", "apart": [0, 0, 420] },
         { "id": "fuel/rear-bar", "name": "Rear bar", "look": "steel", "apart": [0, 300, 0] },
         { "id": "brackets-front/side-sheets", "name": "Front side sheets", "look": "alloy", "apart": [0, 0, 380] },
         { "id": "brackets-front/towers", "name": "Front tower plates", "look": "alloy", "apart": [0, -330, 380] },
@@ -81,19 +88,39 @@
     },
     {
       "id": "steering", "name": "Steering and pedals", "apart": [0, -80, 420], "from": [0.75, -0.75, 0.5], "motion": "steer",
-      "text": "A Miata rack cut down to {{rack_length}} between its inner joints, about {{rack_narrowing}} shorter than stock. The shaft takes three joints to get round the exhaust. The pedals are a hanging Tilton set on the firewall and the brakes are manual.",
-      "note": "The column drawn here is an electric one from a Prius. I haven't settled on power assist yet.",
+      "text": "An electric column from a Subaru BRZ sits under the dash, behind a printed cover. The shaft takes three joints to get round the pedals and the exhaust, and goes through the firewall in a sealed hole. The pedals are a hanging Tilton set, and one bolted bracket carries them, the gas pedal and the column. The brakes are manual.",
+      "note": "The rack is still open. It's drawn as a Miata one cut down to {{rack_length}} between its inner joints, but I'm scanning a Mustang II one first. The column is a free model I downloaded, not measured from a real one, and the steering wheel is a stand-in.",
       "posts": ["steering", "epas-can-gateway"],
-      "models": ["miata-steering-rack-narrowed", "steering-shaft-three-joint", "tilton-72-607-pedal-box", "stock-a40-steering-wheel"],
+      "models": ["miata-steering-rack-narrowed", "tilton-72-607-pedal-box"],
       "with": ["frame/rails", "suspension/front-knuckle", "wheels/front-wheel", "wheels/front-tyre"],
       "parts": [
         { "id": "steering/rack", "name": "Rack", "look": "cast", "apart": [0, -260, -80] },
         { "id": "steering/rack-bar", "name": "Rack bar and boots", "look": "dark", "moves": "rack", "apart": [0, -420, -80] },
         { "id": "steering/tie-rod", "name": "Tie rods", "look": "arm", "pair": true, "moves": "tie", "apart": [160, -420, -80] },
-        { "id": "steering/shaft", "name": "Steering shaft", "look": "shock", "tris": 7000, "apart": [0, 0, 60] },
+        { "id": "steering/shaft", "name": "Steering shaft", "look": "shock", "tris": 7000, "apart": [0, -60, 60] },
         { "id": "steering/pedals", "name": "Pedals and master cylinders", "look": "alloy", "tris": 14000, "apart": [0, -80, 330] },
-        { "id": "steering/column", "name": "Steering column", "look": "cast", "apart": [0, 150, 280] },
-        { "id": "steering/wheel", "name": "Steering wheel", "look": "cream", "tris": 9000, "apart": [0, 420, 420] }
+        { "id": "steering/column", "name": "Steering column", "look": "cast", "tris": 12000, "apart": [0, 150, 280] },
+        { "id": "steering/column-cover", "name": "Column cover", "look": "dark", "tris": 9000, "apart": [0, 280, 480] },
+        { "id": "steering/bracket", "name": "Pedal and column bracket", "look": "steel", "tris": 9000, "apart": [0, 60, 130] },
+        { "id": "steering/gas-pedal", "name": "Gas pedal", "look": "dark", "apart": [0, 120, 0] },
+        { "id": "steering/wheel", "name": "Steering wheel", "look": "dark", "apart": [0, 420, 480] }
+      ]
+    },
+    {
+      "id": "cabin", "name": "Dash, heater and wipers", "apart": [0, 250, 620], "from": [-0.15, 1, 0.5],
+      "text": "The original dash and gauge plate stay, with a 12.3 in screen behind the plate. The dials, buttons and key use the holes already in the middle. The heater and AC are one box on the firewall, hidden behind the ledge, with three round Miata vents. A Miata motor behind the dash drives the wipers.",
+      "note": "The screen is a plain block, and the hoses to the front of the car aren't drawn.",
+      "posts": ["design-overview", "digital-dash"],
+      "models": [],
+      "with": ["body/firewall", "steering/column-cover", "steering/wheel"],
+      "parts": [
+        { "id": "cabin/dash", "name": "Dash and glove box", "look": "paint", "tris": 16000, "apart": [0, 120, 260] },
+        { "id": "cabin/knobs", "name": "Dials, buttons and key", "look": "chrome", "tris": 9000, "apart": [0, 300, 260] },
+        { "id": "cabin/screen", "name": "Gauge screen", "look": "dark", "apart": [0, -60, 260] },
+        { "id": "cabin/vents", "name": "Vents", "look": "dark", "tris": 9000, "apart": [0, 200, 60] },
+        { "id": "cabin/ledge", "name": "Ledge and lower panels", "look": "paint", "apart": [0, 200, -160] },
+        { "id": "cabin/heater", "name": "Heater and AC", "look": "alloy", "tris": 16000, "apart": [0, -120, -60] },
+        { "id": "cabin/wipers", "name": "Wipers", "look": "steel", "apart": [0, -120, 420] }
       ]
     },
     {
@@ -102,7 +129,7 @@
       "note": "This is a simplified shape, close to the real one in size and outline, with the main faces things bolt to.",
       "posts": ["motor-selection", "design-overview"],
       "models": [],
-      "with": ["frame/rails", "steering/rack", "driveline/gearbox"],
+      "with": ["frame/rails", "mounts/motor", "steering/rack", "driveline/gearbox"],
       "parts": [
         { "id": "engine-plain/engine", "name": "Block and head", "look": "cast" },
         { "id": "engine-plain/cam-cover", "name": "Cam cover", "look": "brake", "apart": [0, 0, 170] },
@@ -110,9 +137,31 @@
       ]
     },
     {
+      "id": "air", "name": "Turbo, intake and exhaust", "apart": [0, -430, 250], "from": [0.75, -0.8, 0.5],
+      "text": "A twin-scroll BorgWarner EFR 6258 sits high on the driver's side. Its 3 in downpipe drops through the frame, and the exhaust runs down that side through a Vibrant resonator and a Borla muffler, and out the back under the fuel tank. The air goes through the intercooler to a Bosch 74 mm throttle and a welded aluminium intake.",
+      "note": "The intake may still change. I'll measure the real turbo before I weld the manifold. The injectors and fuel rail aren't drawn.",
+      "posts": ["design-overview"],
+      "models": ["borla-40359-muffler", "cx-racing-ic0045-30"],
+      "with": ["frame/rails", "engine-plain/engine", "cooling/intercooler"],
+      "parts": [
+        { "id": "air/turbo", "name": "Turbo", "look": "cast", "apart": [160, 0, 260] },
+        { "id": "air/manifold", "name": "Exhaust manifold", "look": "steel", "apart": [80, 0, 60] },
+        { "id": "air/exhaust", "name": "Downpipe and exhaust", "look": "alloy", "tris": 10000, "apart": [0, 0, -500] },
+        { "id": "air/muffler", "name": "Muffler", "look": "steel", "apart": [0, 0, -640] },
+        { "id": "air/resonator", "name": "Resonator", "look": "steel", "apart": [0, 0, -640] },
+        { "id": "air/intake", "name": "Intake", "look": "alloy", "tris": 12000, "apart": [-160, 0, 100] },
+        { "id": "air/throttle", "name": "Throttle", "look": "dark", "tris": 4000, "apart": [-160, -140, 100] },
+        { "id": "air/hot-pipe", "name": "Pipe to the intercooler", "look": "steel", "tris": 4000, "apart": [160, -160, -60] },
+        { "id": "air/cold-pipe", "name": "Pipe to the throttle", "look": "steel", "apart": [-160, -260, 0] },
+        { "id": "air/filter", "name": "Air filter and inlet", "look": "brake", "apart": [60, -120, 420] },
+        { "id": "air/filter-box", "name": "Filter box", "look": "dark", "apart": [0, -200, 620] },
+        { "id": "air/ducts", "name": "Air ducts", "look": "dark", "apart": [0, -420, 260] }
+      ]
+    },
+    {
       "id": "cooling", "name": "Cooling", "apart": [0, -900, -250], "from": [0.7, -1, 0.35],
       "text": "A half-size Civic radiator with a 12 in puller fan, and the intercooler up behind the grille where it leaves most of the radiator clear. One welded frame bolts between the front rails and holds them both, leaned back together. The car's original horns hang off it, hidden inside the front wings.",
-      "note": "The pipes and ducts aren't here, because their route isn't final yet.",
+      "note": "The coolant hoses aren't here, because their route isn't final yet.",
       "posts": ["design-overview"],
       "models": ["a40-radiator-frame", "radiator-civic-half", "fan-spal-12in", "cx-racing-ic0045-30", "a40-horns"],
       "with": ["frame/rails"],

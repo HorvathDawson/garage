@@ -1,7 +1,7 @@
 ---
 title: "Seats and seat belts"
 date: 2026-12-21
-updated: 2026-12-29
+updated: 2026-12-31
 status: in-progress
 epic: design
 kind: log
@@ -33,7 +33,7 @@ The door pillar limits the outside and the gearbox limits the inside. These limi
 | Above the gearbox | 535 mm wide | 535 mm wide |
 | Mounting feet up to the hip | 230 mm at most | 230 mm at most |
 
-The gearbox sits right of centre, so the passenger side is the tight one. The MR2 seats are 552 mm wide and don't quite fit either limit. The driver's bolster gets to 2 mm from the door pillar, so that seat comes in a little. The passenger's base is 4 mm from the bare gearbox, so that seat goes about 120 mm further back.
+The gearbox sits right of centre, so the passenger side is the tight one. The MR2 seats are 552 mm wide and don't quite fit either limit. The driver's bolster gets to 2 mm from the door pillar, so that seat comes in a little. The passenger's base is 4 mm from the bare gearbox and runs into the new tunnel, so that seat has to move back or out, or be a narrower one. Its mounts don't get welded in until I have the real seat.
 
 The shifter goes between the seats. The CD009's own lever would end up behind my hip, so I'm using the [ASE front mount relocation kit](https://www.autosportsengineering.com/products/autosports-engineering-cd009-shifter-relocation-front-mount). The kit is already on the gearbox in my scan, where the lever stands 680 mm behind the bellhousing face. That's about 260 mm ahead of my hip and 26 mm right of the centreline.
 

@@ -1,6 +1,7 @@
 ---
 title: "Wiring and ECU"
 date: 2026-05-11
+updated: 2026-12-31
 status: planning
 epic: fabrication
 kind: log
@@ -22,7 +23,8 @@ This is the starting point for the engine harness: the ECU choice, the decisions
 | Coils | Smart coils: LS truck (4-pin) or R35 GT-R | Open |
 | Wideband | Bosch LSU 4.9 on the Nexus wideband controller | Chosen. The S2 has it built in |
 | Harness | Built from scratch: Wiring Specialties connectors, self-terminated, self-loomed | Decided |
-| Battery | Probably the boot (not final) | Cable sizing below assumes the boot. The old battery shelf probably goes to the new heater |
+| Battery | In the boot | Decided. The old battery shelf goes when the firewall is rebuilt |
+| Alternator | Not picked | An electric AC compressor would draw about 43 to 52 A, so it has to be sized for that and the steering |
 
 ### Why the Nexus S2
 
@@ -51,13 +53,13 @@ These set the wire gauge, the fuses and which loads get a relay instead of an EC
 
 | Load | Feed | Wire | Notes |
 |---|---|---|---|
-| Battery + to starter / main bus (assumes the battery in the boot, about 4 m; not final, resize if it moves) | Main fuse or breaker within ~300 mm of the battery | 2 AWG or bigger | Matching ground: battery - to chassis in the boot, plus engine-to-chassis strap of the same size. About 4 m each way, so don't undersize it. Master switch on this run. |
+| Battery + to starter / main bus (battery in the boot, about 4 m) | Main fuse or breaker within ~300 mm of the battery | 2 AWG or bigger | Matching ground: battery - to chassis in the boot, plus engine-to-chassis strap of the same size. About 4 m each way, so don't undersize it. Master switch on this run. |
 | Starter solenoid | Relay (ECU or ignition switch drives the coil) | 12 AWG to solenoid | The solenoid pull-in current is too high for an ECU output. Not a PDM channel. |
 | Fuel pump (Aeromotive 340, inside the surge tank) | Relay or a high-current output, own fuse | 10-12 AWG | Aeromotive lists it as in-tank only, 15.5 A at most. The lift pump that fills the surge tank from the main tank is a separate small branch. |
 | Radiator fan (12 in puller) | Relay | Sized to fuse | Start-up inrush is several times the running current. Size the fuse and relay for the inrush. |
-| EPAS column motor (if EPAS) | Own fuse at the battery, ~50-80 A (verify against the donor Prius fuse box rating) | Sized to that fuse (about 8 AWG class for a few metres; verify) | Heavy chassis ground at the column. Not through the ECU. |
-| EPAS IG wake (if EPAS) | Ignition-switched, small fuse | 18-20 AWG | Hard-wired. The column has to wake with the engine stopped, the same as in a Prius. See [EPAS CAN gateway](./epas-can-gateway). |
-| EPAS CAN (`can1`, if EPAS) | From the dash Pi | 22 AWG twisted pair + ground, about 1-1.5 m | 120 Ω at each end. Separate from the Haltech bus. |
+| Steering column motor | Own fuse at the battery, ~50-80 A (check the BRZ's own fuse rating) | Sized to that fuse (about 8 AWG class for a few metres; verify) | Heavy chassis ground at the column. Not through the ECU. |
+| Steering computer, switched 12 V | Ignition-switched, small fuse | 18-20 AWG | Hard-wired, not through the Pi. See [EPAS CAN gateway](./epas-can-gateway). |
+| Steering CAN (`can1`) | From the dash Pi | 22 AWG twisted pair + ground, about 1-1.5 m | 120 Ω at each end. Separate from the Haltech bus. |
 | Dash Pi + display | Constant +12 V, 5 A fuse, plus ignition sense, into the DCDC-USB (V(out) jumpered to 5 V, ~33 W, ~3 A from 12 V) | 18-14 AWG | Detail in the [digital dash](./digital-dash) wiring section. |
 
 ## Branch list
@@ -67,7 +69,7 @@ Each branch is a connector and a run of wire to budget for in the bulkhead.
 - Engine management: crank trigger (CAS or wheel + sensor, decide when the front cover is off), cam trigger, coolant temp, IAT (added), MAP (internal), knock (1-2, depending on channel allocation), 4 injectors, 4 coils, DBW TB (6-pin) and pedal (6-pin, the pedal run goes through the bulkhead).
 - Pressures (3-pin ratiometric, 5 V / signal / ground): oil pressure (0-150 psi transducer such as AEM 30-2130-150, not the OEM switch, teed at the block boss) and fuel pressure (rail).
 - Wideband: LSU 4.9, 6-pin Bosch connector. Mounting rules are in the dash post.
-- Power: fuel pump, radiator fan, starter relay, ignition/crank signal, EPAS motor + IG wake (only if EPAS is fitted).
+- Power: fuel pump, radiator fan, starter relay, ignition/crank signal, steering column motor and its switched 12 V.
 - Gearbox: reverse light, neutral safety switch.
 - Added for the dash (signals the stock SR20 doesn't have):
 
@@ -75,7 +77,7 @@ Each branch is a connector and a run of wire to budget for in the bulkhead.
 |---|---|---|
 | Oil temp | 1/8 NPT thermistor (Haltech part, verify P/N) | 2-pin, pan bung or filter sandwich plate |
 | Fuel level | A40 sender if it survives the tank rebuild (verify its resistance range), else a custom resistive sender | 2-pin to a Nexus analog input, curve set in the ECU |
-| Vehicle speed | Wheel or driveshaft speed sensor (Hall, 3-pin) into the Nexus | Required, not optional: the speedo needs it, the EPAS gateway (if fitted) uses it for assist, and GPS drops out (see the gateway post) |
+| Vehicle speed | Wheel or driveshaft speed sensor (Hall, 3-pin) into the Nexus | Required, not optional: the speedo needs it, the steering gateway uses it for assist, and GPS drops out (see the gateway post) |
 | Gear | Calculated from speed/rpm against the gear ratios | None |
 
 Coolant temp, IAT, MAP, battery voltage, rpm, TPS and AFR reach the dash over CAN with no extra wiring.

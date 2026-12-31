@@ -12,7 +12,7 @@ export type { JobType, Stream };
 export const jobType = (t: RoadmapTask): JobType => t.type;
 
 const NAMES = new Set(
-  'Miata Prius Austin Haltech Bilstein Nissan Mazda Ford Toyota Godot Pi Onshape Hardpoint Ackermann Devon Wilwood Garrett Civic Mishimoto Vibrant Flyin'.split(' '),
+  'Miata Mustang Prius Austin Haltech Bilstein Nissan Mazda Ford Toyota Godot Pi Onshape Hardpoint Ackermann Devon Wilwood Garrett Civic Mishimoto Vibrant Flyin'.split(' '),
 );
 
 /** "Buy: Miata NA Rear Suspension" -> "Miata NA rear suspension". */
