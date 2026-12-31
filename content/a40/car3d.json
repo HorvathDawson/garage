@@ -138,8 +138,8 @@
     },
     {
       "id": "air", "name": "Turbo, intake and exhaust", "apart": [0, -430, 250], "from": [0.75, -0.8, 0.5],
-      "text": "A twin-scroll BorgWarner EFR 6258 sits high on the driver's side. Its 3 in downpipe drops through the frame, and the exhaust runs down that side and out the back under the fuel tank. The air goes through the intercooler to a Bosch 74 mm throttle and a welded aluminium intake.",
-      "note": "The intake may still change, and the muffler and resonator aren't picked for good. I'll measure the real turbo before I weld the manifold. The injectors and fuel rail aren't drawn.",
+      "text": "A twin-scroll BorgWarner EFR 6258 sits high on the driver's side. Its 3 in downpipe drops through the frame, and the exhaust runs down that side through a Vibrant resonator and a Borla muffler, and out the back under the fuel tank. The air goes through the intercooler to a Bosch 74 mm throttle and a welded aluminium intake.",
+      "note": "The intake may still change. I'll measure the real turbo before I weld the manifold. The injectors and fuel rail aren't drawn.",
       "posts": ["design-overview"],
       "models": ["borla-40359-muffler", "cx-racing-ic0045-30"],
       "with": ["frame/rails", "engine-plain/engine", "cooling/intercooler"],

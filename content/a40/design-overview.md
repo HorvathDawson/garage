@@ -37,7 +37,7 @@ The AC compressor and condenser don't have a final spot yet, and the compressor 
 
 The turbo is a BorgWarner EFR 6258 and the downpipe is 3". The turbo sits high on the forward top-mount manifold, on the driver's side. The pipe turns straight down off it with a tight elbow, drops through the frame inside the lower tube, and runs beside the oil pan and bellhousing before it heads back under the floor. It's a close fit to the firewall, manifold, gearbox and pan, so I'll check it on the real parts before welding the pipe.
 
-The rest of the exhaust stays on the driver's side, past the diff and out the back under the fuel tank. Exiting ahead of the rear wheel would be simpler and lighter, but I want the look of a pipe out the back.
+The rest of the exhaust stays on the driver's side, through a Vibrant 1794 resonator and a Borla 40359 muffler, past the diff and out the back under the fuel tank. Exiting ahead of the rear wheel would be simpler and lighter, but I want the look of a pipe out the back.
 
 The intercooler goes behind the grille, in front of the radiator. I first had it under the nose, but there the pipes ran too close to the front tyres and it hung low. It's an off-the-shelf CX Racing one, picked because it's narrow enough to fit and only covers a small part of the radiator. The pipes come forward from the turbo on the driver's side and go back to the intake on the passenger side, on silicone couplers. The radiator is a Civic half-size aluminium one with a 12 in puller fan. One welded frame holds them all, and the inner wings need holes for the pipes.
 
